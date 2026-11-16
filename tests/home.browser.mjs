@@ -12,10 +12,15 @@ const adres = `http://127.0.0.1:${port}`;
 const bazaHero = '201931a';
 const oryginal = execFileSync('git', ['show', bazaHero + ':index.html'], {encoding:'utf8'}).replace('./assets/css/home.css', './assets/css/oryginal-home.css').replace('./assets/css/hero.css','./assets/css/oryginal-hero.css');
 const oryginalnyCss = execFileSync('git', ['show', bazaHero + ':assets/css/home.css'], {encoding:'utf8'});
+const kafelkiTestowe = {
+  ciemne: await readFile('tests/fixtures/home-mapa/ciemna.svg'),
+  satelitarne: await readFile('tests/fixtures/home-mapa/satelitarna.svg'),
+};
 const serwer = spawn(process.execPath, ['scripts/serve.mjs', '--root', 'dist', '--no-live'], {
   env:{...process.env, PORT:port}, stdio:['ignore','pipe','pipe'],
 });
-const wyniki = [], smoke = [], bledy = [], konsola = [], kafelki = new Map(), pomiaryZrzutow=[];
+const wyniki = [], smoke = [], bledy = [], konsola = [], kafelkiLokalne = {satelitarne:0, ciemne:0}, pomiaryZrzutow=[];
+let kafelkiAnulowane = 0;
 let przegladarka;
 let argumentyPrzegladarki=[];
 
@@ -156,15 +161,25 @@ try {
   argumentyPrzegladarki=(await sesjaPrzegladarki.send('Browser.getBrowserCommandLine')).arguments.filter(argument=>['--disable-gpu','--disable-skia-runtime-opts','--enable-automation'].includes(argument));
   await sesjaPrzegladarki.detach();
   const kontekst = await przegladarka.newContext({deviceScaleFactor:1, reducedMotion:'reduce'});
-  // Obie strony otrzymują te same bajty prawdziwych kafelków pobranych online.
+  // Regresja używa lokalnych obrazów mapy, niezależnych od dostępności dostawców.
   await kontekst.route(/https:\/\/(server\.arcgisonline\.com|a\.basemaps\.cartocdn\.com)\//, async trasa => {
     const url = trasa.request().url();
-    if (!kafelki.has(url)) kafelki.set(url, (async () => {
-      const odpowiedz = await trasa.fetch({maxRetries:2});
-      assert.equal(odpowiedz.status(), 200, `Kafelek online: ${url}`);
-      return {body:await odpowiedz.body(), contentType:odpowiedz.headers()['content-type'], status:200};
-    })());
-    await trasa.fulfill(await kafelki.get(url));
+    const jestWarstwaSatelitarna = url.includes('server.arcgisonline.com');
+    kafelkiLokalne[jestWarstwaSatelitarna ? 'satelitarne' : 'ciemne']++;
+    try {
+      await trasa.fulfill({
+        status:200,
+        contentType:'image/svg+xml',
+        body:jestWarstwaSatelitarna ? kafelkiTestowe.satelitarne : kafelkiTestowe.ciemne,
+      });
+    } catch (blad) {
+      const komunikat = String(blad?.message || blad);
+      if (/net::ERR_ABORTED|(?:route|request).*aborted/i.test(komunikat)) {
+        kafelkiAnulowane++;
+        return;
+      }
+      bledy.push(`Obsługa kafelka ${url}: ${komunikat}`);
+    }
   });
   await kontekst.route(`${adres}/assets/css/oryginal-hero.css`, trasa => trasa.fulfill({body:execFileSync('git',['show',bazaHero+':assets/css/hero.css'],{encoding:'utf8'}),contentType:'text/css'}));
   await kontekst.route(`${adres}/assets/css/oryginal-home.css`, trasa => trasa.fulfill({body:oryginalnyCss, contentType:'text/css'}));
@@ -267,6 +282,7 @@ try {
     await strona.locator('#mapa-satelita').click();
     await strona.waitForFunction(() => [...document.querySelectorAll('.mapa-kafelek')].every(obraz => obraz.complete && obraz.naturalWidth > 0));
     assert.equal(await strona.locator('#mapa-satelita').getAttribute('aria-pressed'), 'true');
+    assert.match(await strona.locator('.mapa-kafelek').first().getAttribute('src'), /arcgisonline/);
     const pozycja = () => strona.locator('[data-mapa-miasto="Trzebiatów"]').getAttribute('style');
     const przedZoom = await pozycja();
     await strona.locator('#mapa-przybliz').click(); assert.notEqual(await pozycja(), przedZoom);
@@ -375,9 +391,11 @@ try {
   console.log('PASS CTA HERO: klawiatura → dostępność internetu; kliknięcie → pakiety');
   await assert.rejects(access('dist/docs/archiwum/MAD-NET_HOME_V3_JEDEN_PLIK_ORIGINAL.html'));
   await assert.rejects(access('dist/home.html'));
+  assert.ok(kafelkiLokalne.ciemne > 0, 'Załadowano lokalne kafelki warstwy ciemnej');
+  assert.ok(kafelkiLokalne.satelitarne > 0, 'Załadowano lokalne kafelki warstwy satelitarnej');
   assert.deepEqual(bledy, []); assert.deepEqual(konsola, []);
   console.log('PASS dwie strony w dist, zasoby HOME pod /MAD-NET/, archiwum poza dist, brak błędów JS/konsoli');
 } finally {
-  await writeFile(`${katalog}/wyniki.json`, JSON.stringify({wyniki, smoke, bledy, konsola, pomiaryZrzutow, argumentyPrzegladarki, kafelkiOnline:kafelki.size}, null, 2));
+  await writeFile(`${katalog}/wyniki.json`, JSON.stringify({wyniki, smoke, bledy, konsola, pomiaryZrzutow, argumentyPrzegladarki, kafelkiLokalne, kafelkiAnulowane}, null, 2));
   await przegladarka?.close(); serwer.kill();
 }

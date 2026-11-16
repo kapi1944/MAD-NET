@@ -64,6 +64,13 @@ const layer=document.getElementById('link-layer');
 const hoverPath=document.getElementById('link-hover');
 const activePath=document.getElementById('link-active');
 const cableUnderlay=document.getElementById('link-casing');
+const konektorRuchomyFiber=document.createElementNS('http://www.w3.org/2000/svg','g');
+konektorRuchomyFiber.setAttribute('id','konektor-ruchomy-fiber');
+konektorRuchomyFiber.setAttribute('class','konektor-ruchomy-fiber');
+konektorRuchomyFiber.setAttribute('visibility','hidden');
+const modelKonektoraFiber=document.createElementNS('http://www.w3.org/2000/svg','use');
+for(const [nazwa,wartosc] of Object.entries({href:'#sc-apc-konektor',x:-11,y:-51.333,width:22,height:51.333}))modelKonektoraFiber.setAttribute(nazwa,wartosc);
+konektorRuchomyFiber.append(modelKonektoraFiber);layer.append(konektorRuchomyFiber);
 const waveIcon=`<svg viewBox="0 0 64 48" aria-hidden="true"><path class="wifi-arc wifi-arc--middle" d="M18 26 Q32 12 46 26"/><path class="wifi-arc wifi-arc--large" d="M9 18 Q32 -2 55 18"/><path class="wifi-arc wifi-arc--small" d="M25 34 Q32 27 39 34"/><circle cx="32" cy="42" r="3"/></svg>`;
 // W AIR nie pokazujemy wielkiego znaku nad urządzeniem. Każdy kanał/kafelek ma własne animowane łuki Wi-Fi.
 const stanyLink=new Map();
@@ -87,7 +94,7 @@ const radioPeriod=(speed)=>Math.round(Math.max(700,2400/(1+Math.max(0,speed-10)*
 const portName=()=>technology==='FIBER'?'SC/APC SIMPLEX':technology==='LAN'?'RJ-45':'KANAŁ RADIOWY';
 function socketHtml(kind,interaktywny=true){
  if(kind==='LAN')return `<span class="jack-rj" aria-hidden="true">${diodyPortu()}<span class="rj-mouth">${interaktywny?'<span class="rj-plug"><span class="rj-plug-grip"></span></span>':''}</span></span>`;
- if(kind==='FIBER')return interaktywny?adapterFiber():adapterTabeliFiber()+diodyPortu();
+ if(kind==='FIBER')return interaktywny?adapterFiber():adapterTabeliFiber();
  return `<span class="air-virtual" aria-hidden="true">${waveIcon}</span>`;
 }
 function makeCentralPort(p,i){
@@ -95,7 +102,7 @@ function makeCentralPort(p,i){
  const interval=Math.round(1000/hz);
  const caption=technology==='AIR'?'Wirtualny kanał':'Port '+(i+1);
  const accessibleName=`${caption} ${i+1}, ${p.down} Mbit/s, wybierz pakiet ${p.id}`;
- const indicators=technology==='LAN'?'':technology==='AIR'?'<span class="signal-tag" aria-hidden="true">RF / TX</span>':'<span class="port-leds" aria-hidden="true"><i></i><i></i></span>';
+ const indicators=technology==='AIR'?'<span class="signal-tag" aria-hidden="true">RF / TX</span>':'';
  return `<button class="speed-port speed-port--${technology}" type="button" data-port-plan-id="${escapeText(p.id)}" data-speed="${p.down}" style="--pulse-ms:${interval}ms;--wifi-period:${radioPeriod(p.down)}ms" title="${escapeText(accessibleName)}" aria-label="${escapeText(accessibleName)}" aria-pressed="false">
    ${indicators}
    ${socketHtml(technology)}
@@ -136,7 +143,7 @@ function makePlan(p){
  const etykietaPortu=technology==='AIR'?'<strong>WĘZEŁ RADIOWY</strong> <small>/ BEZ KABLA</small>':`<small>1 ×</small> <strong>${technology==='FIBER'?'SC/APC SIMPLEX':'RJ-45'}</strong>`;
  return `<article class="plan${selected?' is-selected':''}" data-plan-id="${escapeText(p.id)}" data-technology="${technology}" data-speed="${p.down}" data-port-count="1" data-blink-hz="${hz.toFixed(2)}" data-blink-ms="${interval}" aria-label="Pakiet ${escapeText(p.id)}: pobieranie ${p.down}, wysyłanie ${p.up} Mbit/s" style="--pulse-ms:${interval}ms;--wifi-period:${radioPeriod(p.down)}ms">
  <button class="plan-hit" type="button" data-select-plan="${escapeText(p.id)}" aria-pressed="${selected}" aria-label="Wybierz ${escapeText(p.id)}: ${p.down} Mbit/s, ${phone?'wycena indywidualna':cenaWybranegoOkresu+' zł miesięcznie'}"></button>
- <div class="card-terminal"><span class="card-terminal-label">${etykietaPortu}</span><div class="mini-interface mini-interface--${technology}" data-card-port="${escapeText(p.id)}">${technology==='FIBER'?diodyPortu():''}${socketHtml(technology,true)}</div></div>
+ <div class="card-terminal"><span class="card-terminal-label">${etykietaPortu}</span><div class="mini-interface mini-interface--${technology}" data-card-port="${escapeText(p.id)}">${socketHtml(technology,true)}</div></div>
  <div class="plan-body"><div class="plan-name"><span>● Pakiet MAD-NET</span></div>
  <div class="plan-speed"><span class="nazwa-technologii">${technology}</span>-${p.down}</div>
  <div class="specs"><div class="spec"><b class="predkosc-pobierania"><span aria-hidden="true">↓</span> <strong>${p.down}</strong> <small>Mbit/s</small></b><span>POBIERANIE</span></div><div class="spec"><b class="predkosc-wysylania"><span aria-hidden="true">↑</span> <strong>${p.up}</strong> Mbit/s</b><span>WYSYŁANIE</span></div></div></div>
@@ -287,6 +294,53 @@ function drawStaticPath(node,id){
  node.classList.toggle('is-visible',!!geometry);
  return geometry;
 }
+function rysujKonektorRuchomyFiber(){
+ const dlugoscTrasy=activePath.getAttribute('d')?activePath.getTotalLength():0;
+ if(!polaczenieFiber?.ruchomyWidoczny||!dlugoscTrasy||polaczenieFiber.postep<.012){
+  konektorRuchomyFiber.setAttribute('visibility','hidden');
+  return;
+ }
+ const odleglosc=dlugoscTrasy*Math.min(1,polaczenieFiber.postep);
+ const punkt=activePath.getPointAtLength(odleglosc);
+ const krok=Math.min(4,Math.max(1,dlugoscTrasy/100));
+ const przed=activePath.getPointAtLength(Math.max(0,odleglosc-krok));
+ const za=activePath.getPointAtLength(Math.min(dlugoscTrasy,odleglosc+krok));
+ const kat=Math.atan2(za.y-przed.y,za.x-przed.x)*180/Math.PI+90;
+ const wtyk=polaczenieFiber.cel.querySelector('.sc-konektor');
+ const szerokosc=Math.max(1,wtyk.getBoundingClientRect().width);
+ const wysokosc=szerokosc*112/48;
+ const model=konektorRuchomyFiber.querySelector('use');
+ model.setAttribute('x',String(-szerokosc/2));model.setAttribute('y',String(-wysokosc));
+ model.setAttribute('width',String(szerokosc));model.setAttribute('height',String(wysokosc));
+ konektorRuchomyFiber.setAttribute('transform',`translate(${punkt.x} ${punkt.y}) rotate(${kat})`);
+ const obrys=konektorRuchomyFiber.getBoundingClientRect();
+ const przeszkody=[...document.querySelectorAll('#plans .plan-body,#plans .plan-bottom,#plans .card-terminal-label,#device-guide,.device-foot span'),
+  ...[...document.querySelectorAll('#plans .plan')].filter(karta=>karta.dataset.planId!==polaczenieFiber.id)];
+ const kolizja=przeszkody.some(element=>{
+  const prostokat=element.getBoundingClientRect();
+  return obrys.left<prostokat.right&&obrys.right>prostokat.left&&obrys.top<prostokat.bottom&&obrys.bottom>prostokat.top;
+ });
+ konektorRuchomyFiber.setAttribute('visibility',kolizja?'hidden':'visible');
+}
+function ustawPostepWidocznegoPrzewoduFiber(){
+ const aktywna=polaczenieFiber?.ruchomyWidoczny&&activePath.getAttribute('d');
+ if(aktywna){
+  const odsuniecie=String(1-Math.min(1,polaczenieFiber.postep));
+  for(const przewod of [activePath,cableUnderlay]){
+   przewod.setAttribute('pathLength','1');
+   przewod.style.transition='none';
+   przewod.style.strokeDasharray='1';
+   przewod.style.strokeDashoffset=odsuniecie;
+  }
+ }else if(!activePath.classList.contains('is-drawing')){
+  for(const przewod of [activePath,cableUnderlay]){
+   przewod.removeAttribute('pathLength');
+   przewod.style.strokeDasharray='';
+   przewod.style.strokeDashoffset='0';
+  }
+ }
+ rysujKonektorRuchomyFiber();
+}
 function updateLinks(){
  if(!zone.isConnected)return;
  const w=Math.max(zone.clientWidth,1),h=Math.max(zone.clientHeight,1);
@@ -298,6 +352,7 @@ function updateLinks(){
    drawStaticPath(activePath,selectedPlanId);
    if(!wasAnimating){activePath.style.strokeDasharray='';activePath.style.strokeDashoffset='0';}
  }else{activePath.setAttribute('d','');cableUnderlay.setAttribute('d','');activePath.classList.remove('is-visible');}
+ ustawPostepWidocznegoPrzewoduFiber();
  drawStaticPath(hoverPath,hoveredPlanId&&hoveredPlanId!==selectedPlanId?hoveredPlanId:null);
 }
 function scheduleLinks(){
@@ -438,8 +493,9 @@ document.getElementById('cennik').addEventListener('contextmenu',e=>{
  if(touchSession?.held||performance.now()-lastTouchInteraction<750){e.preventDefault();}
 });
 const waitFor=(ms)=>new Promise(resolve=>setTimeout(resolve,ms));
-async function scrollToSelectedCard(card,sequence){
- if(!card||sequence!==activationSequence)return;
+async function scrollToSelectedCard(card,sequence,sygnal){
+ const przerwano=()=>sequence!==activationSequence||sygnal?.aborted;
+ if(!card||przerwano())return;
  const navHeight=document.querySelector('.nav')?.getBoundingClientRect().height||75;
  const rect=card.getBoundingClientRect();
  const topBoundary=navHeight+12;
@@ -454,14 +510,28 @@ async function scrollToSelectedCard(card,sequence){
  const smooth=animationEnabled();
  window.scrollTo({top:destination,behavior:smooth?'smooth':'instant'});
  if(!smooth)return;
- const started=performance.now();
  await new Promise(resolve=>{
-  function check(){
-   if(sequence!==activationSequence||Math.abs(window.scrollY-destination)<4||performance.now()-started>1800)return resolve();
-   requestAnimationFrame(check);
+  let klatka=0,stabilneKlatki=0,poprzednie=window.scrollY,zamknieto=false;
+  const zakoncz=(anulujPrzewijanie=false)=>{
+   if(zamknieto)return;
+   zamknieto=true;cancelAnimationFrame(klatka);
+   sygnal?.removeEventListener('abort',anuluj);
+   if(anulujPrzewijanie)window.scrollTo({top:window.scrollY,behavior:'instant'});
+   resolve();
+  };
+  const anuluj=()=>zakoncz(true);
+  function sprawdz(){
+   if(przerwano())return zakoncz(true);
+   const teraz=window.scrollY;
+   stabilneKlatki=Math.abs(teraz-poprzednie)<.5?stabilneKlatki+1:0;
+   poprzednie=teraz;
+   if(Math.abs(teraz-destination)<4||stabilneKlatki>=10)return zakoncz();
+   klatka=requestAnimationFrame(sprawdz);
   }
-  requestAnimationFrame(check);
+  sygnal?.addEventListener('abort',anuluj,{once:true});
+  klatka=requestAnimationFrame(sprawdz);
  });
+ sygnal?.throwIfAborted();
 }
 async function selectPlan(id,animate=true,source='card'){
  if(!PLAN_DATA[technology].some(p=>p.id===id))return;
@@ -572,7 +642,8 @@ document.getElementById('animation-toggle').addEventListener('click',ev=>{
   activePath.getAnimations().forEach(animacja=>animacja.cancel());
   centralRoot.querySelectorAll('.is-connecting').forEach(n=>n.classList.remove('is-connecting'));
   plansRoot.querySelectorAll('.is-connecting').forEach(n=>n.classList.remove('is-connecting'));
-  activePath.classList.remove('is-drawing');activePath.style.transition='none';activePath.style.strokeDasharray='';activePath.style.strokeDashoffset='';
+  if(polaczenieFiber?.trasa){polaczenieFiber.postep=1;polaczenieFiber.trasa.zakoncz();updateLinks();}
+  else if(technology!=='FIBER'){activePath.classList.remove('is-drawing');activePath.style.transition='none';activePath.style.strokeDasharray='';activePath.style.strokeDashoffset='';}
  }
  scheduleLinks();
 });
@@ -635,29 +706,27 @@ document.getElementById('compare-clear').addEventListener('click',()=>{
  widoczneTechnologieTabel.clear();renderComparisonTable();
 });
 
-// Jeden kontroler sprzętu, jeden docelowy pakiet, najwyżej jeden przewód.
+// Jeden port urządzenia, jedna karta i najwyżej jeden patchcord FIBER.
 let polaczenieFiber=null;
-let oczekiwanePolaczenieFiber=null;
 let kontrolerFiber=new AbortController();
 let trwaSekwencjaFiber=false;
 let klatkaFiber=0;
-function ustawStanFiber(polaczenie,stan){
+function ustawStanFiber(polaczenie,stan,elementy=polaczenie.elementy,stanKoncow=stan){
  if(stan==='CONNECTED')stanyLink.set(polaczenie.id,true);
  if(['COVER_OPEN','IDLE'].includes(stan))stanyLink.delete(polaczenie.id);
  odswiezDiody();
  polaczenie.stan=stan;
  zone.dataset.fiberState=stan;
- for(const element of polaczenie.elementy)element.dataset.stanPolaczenia=stan;
- const opisy={SELECTED:'wybrano pakiet',OPENING_COVER:'otwieranie osłony',COVER_OPEN:'wejście odsłonięte',CONNECTOR_APPROACH:'wyrównanie wtyku SC/APC',INSERTING:'wsuwanie wtyku',ROUTING_CABLE:'rozwijanie przewodu',CONNECTED:'SC/APC Simplex — połączono',DISCONNECTING:'wysuwanie wtyku',CLOSING_COVER:'zamykanie osłony',IDLE:'odłączono'};
+ elementy.forEach(element=>element.dataset.stanPolaczenia=stanKoncow);
+ const opisy={SELECTED:'wybrano pakiet',OPENING_COVER:'otwieranie osłony portu urządzenia',COVER_OPEN:'osłona urządzenia otwarta',CONNECTOR_APPROACH:'ustawianie pierwszego konektora',INSERTING:'wsuwanie pierwszego konektora',DEVICE_CONNECTED:'pierwszy konektor osadzony',SCROLLING:'przewijanie do wybranego pakietu',ROUTING_CABLE:'rozwijanie patchcordu SC/APC',CARD_CONNECTOR_APPROACH:'otwieranie adaptera karty',CARD_INSERTING:'wsuwanie drugiego konektora',CARD_CONNECTED:'drugi konektor osadzony',CONNECTED:'SC/APC Simplex — połączono',DISCONNECTING:'wysuwanie konektorów',CLOSING_COVER:'zamykanie osłon',IDLE:'odłączono'};
  document.getElementById('connection-state').textContent=polaczenie.id+': '+opisy[stan]+'.';
  scheduleLinks();
 }
-async function przejdzStanFiber(polaczenie,stan,sygnal){
+async function przejdzStanFiber(polaczenie,stan,sygnal,elementy=polaczenie.elementy,stanKoncow=stan){
  sygnal.throwIfAborted();
- // Odczyt poprzedniej pozycji umożliwia transition także po kilku zmianach w jednej klatce.
- polaczenie.elementy.forEach(element=>element.getBoundingClientRect());
- ustawStanFiber(polaczenie,stan);
- const animacje=[...new Set(polaczenie.elementy.flatMap(element=>element.getAnimations({subtree:true})))].filter(animacja=>animacja.effect?.getTiming().iterations!==Infinity);
+ elementy.forEach(element=>element.getBoundingClientRect());
+ ustawStanFiber(polaczenie,stan,elementy,stanKoncow);
+ const animacje=[...new Set(elementy.flatMap(element=>element.getAnimations({subtree:true})))].filter(animacja=>animacja.effect?.getTiming().iterations!==Infinity);
  await poczekajNaRuchFiber(animacje,sygnal);
 }
 async function poczekajNaRuchFiber(animacje,sygnal){
@@ -667,39 +736,80 @@ async function poczekajNaRuchFiber(animacje,sygnal){
  finally{sygnal.removeEventListener('abort',zakonczAnulowanie);}
  sygnal.throwIfAborted();
 }
-async function rozwinPrzewodFiber(polaczenie,sygnal){
- sygnal.throwIfAborted();
- updateLinks();
- if(!polaczenie.animuj||!animationEnabled()||!activePath.getAttribute('d'))return;
- activePath.classList.add('is-drawing');
- // Ułamek długości pozostaje poprawny po przeliczeniu trasy, np. przy obrocie telefonu.
- activePath.setAttribute('pathLength','1');
- activePath.style.strokeDasharray='1';
- const animacja=activePath.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:480,easing:'cubic-bezier(.2,.8,.3,1)'});
- try{await poczekajNaRuchFiber([animacja],sygnal);}
- finally{
-  animacja.cancel();
-  if(sygnal===kontrolerFiber.signal){
-   activePath.removeAttribute('pathLength');
-   activePath.classList.remove('is-drawing');activePath.style.strokeDasharray='';activePath.style.strokeDashoffset='0';
-  }
- }
+function przygotujWejscieKartyFiber(polaczenie,sygnal){
+ if(polaczenie.przygotowanieKarty)return polaczenie.przygotowanieKarty;
+ polaczenie.cel.classList.add('sc-ukryj-konektor-trasy');
+ polaczenie.przygotowanieKarty=przejdzStanFiber(polaczenie,'CARD_CONNECTOR_APPROACH',sygnal,[polaczenie.cel],'CONNECTOR_APPROACH');
+ void polaczenie.przygotowanieKarty.catch(()=>{});
+ return polaczenie.przygotowanieKarty;
 }
 function odswiezGeometrieFiber(){
  if(!trwaSekwencjaFiber){klatkaFiber=0;return;}
+ if(polaczenieFiber?.trasa){
+  const trasa=polaczenieFiber.trasa;
+  const uplyw=animationEnabled()?Math.min(1,(performance.now()-trasa.start)/trasa.czas):1;
+  polaczenieFiber.postep=uplyw*uplyw*(3-2*uplyw);
+  if(polaczenieFiber.postep>=.9&&!polaczenieFiber.przygotowanieKarty){
+   void przygotujWejscieKartyFiber(polaczenieFiber,trasa.sygnal).catch(()=>{});
+  }
+  if(uplyw>=1){polaczenieFiber.postep=1;trasa.zakoncz();}
+ }
  updateLinks();
  klatkaFiber=requestAnimationFrame(odswiezGeometrieFiber);
 }
+async function rozwinPrzewodFiber(polaczenie,sygnal){
+ sygnal.throwIfAborted();
+ layer.classList.remove('sc-przewod-przygotowanie');
+ linkPending=false;
+ polaczenie.ruchomyWidoczny=true;
+ polaczenie.postep=0;
+ ustawStanFiber(polaczenie,'ROUTING_CABLE',[]);
+ activePath.classList.add('is-drawing');
+ activePath.style.transition='none';cableUnderlay.style.transition='none';
+ updateLinks();
+ if(polaczenie.animuj&&animationEnabled()&&activePath.getAttribute('d')){
+  await new Promise((resolve,reject)=>{
+   const trasa={start:performance.now(),czas:1350,sygnal,zakoncz:null};
+   const zakoncz=()=>{
+    if(polaczenie.trasa!==trasa)return;
+    polaczenie.trasa=null;sygnal.removeEventListener('abort',przerwij);resolve();
+   };
+   const przerwij=()=>{
+    if(polaczenie.trasa!==trasa)return;
+    polaczenie.trasa=null;reject(new DOMException('Animacja anulowana','AbortError'));
+   };
+   trasa.zakoncz=zakoncz;polaczenie.trasa=trasa;
+   sygnal.addEventListener('abort',przerwij,{once:true});
+   if(!klatkaFiber)klatkaFiber=requestAnimationFrame(odswiezGeometrieFiber);
+  });
+  sygnal.throwIfAborted();
+ }else{
+  polaczenie.postep=1;updateLinks();
+ }
+ if(!polaczenie.przygotowanieKarty)przygotujWejscieKartyFiber(polaczenie,sygnal);
+ await polaczenie.przygotowanieKarty;
+ sygnal.throwIfAborted();
+ polaczenie.ruchomyWidoczny=false;
+ konektorRuchomyFiber.setAttribute('visibility','hidden');
+ polaczenie.cel.classList.remove('sc-ukryj-konektor-trasy');
+ activePath.classList.remove('is-drawing');
+ for(const przewod of [activePath,cableUnderlay]){
+  przewod.removeAttribute('pathLength');
+  przewod.style.strokeDasharray='';przewod.style.strokeDashoffset='0';
+ }
+ updateLinks();
+}
+function odswiezGeometriePolaczeniaFiber(){
+ if(!trwaSekwencjaFiber){klatkaFiber=0;return;}
+ odswiezGeometrieFiber();
+}
 function wyczyscPolaczenieFiber(){
+ kontrolerFiber.abort();kontrolerFiber=new AbortController();
+ cancelAnimationFrame(klatkaFiber);klatkaFiber=0;trwaSekwencjaFiber=false;
  stanyLink.clear();odswiezDiody();
- kontrolerFiber.abort();
- kontrolerFiber=new AbortController();
- cancelAnimationFrame(klatkaFiber);klatkaFiber=0;
- trwaSekwencjaFiber=false;
  if(polaczenieFiber){
-  // Odmontowanie: najpierw schowaj wycofany wtyk, następnie zamknij klapkę bez ruchu.
   const elementy=polaczenieFiber.elementy;
-  elementy.forEach(element=>{element.classList.add('sc-bez-ruchu');element.dataset.stanPolaczenia='COVER_OPEN';});
+  elementy.forEach(element=>{element.classList.add('sc-bez-ruchu');element.classList.remove('sc-ukryj-konektor-trasy');element.dataset.stanPolaczenia='COVER_OPEN';});
   elementy.forEach(element=>element.getBoundingClientRect());
   elementy.forEach(element=>element.dataset.stanPolaczenia='IDLE');
   elementy.forEach(element=>element.getBoundingClientRect());
@@ -707,76 +817,85 @@ function wyczyscPolaczenieFiber(){
   selectedPlanId=null;
  }
  activePath.getAnimations().forEach(animacja=>animacja.cancel());
- activePath.removeAttribute('pathLength');
- activePath.classList.remove('is-drawing');activePath.style.strokeDasharray='';activePath.style.strokeDashoffset='0';
+ activePath.removeAttribute('pathLength');cableUnderlay.removeAttribute('pathLength');
+ activePath.classList.remove('is-drawing');activePath.style.transition='';cableUnderlay.style.transition='';
+ for(const przewod of [activePath,cableUnderlay]){przewod.style.strokeDasharray='';przewod.style.strokeDashoffset='0';}
+ activePath.setAttribute('d','');cableUnderlay.setAttribute('d','');activePath.classList.remove('is-visible');
+ konektorRuchomyFiber.setAttribute('visibility','hidden');
  layer.classList.remove('sc-przewod-przygotowanie');
- polaczenieFiber=null;oczekiwanePolaczenieFiber=null;
- zone.dataset.fiberState='IDLE';
- linkPending=false;
+ polaczenieFiber=null;zone.dataset.fiberState='IDLE';linkPending=false;
  scheduleLinks();
 }
-function wybierzPolaczenieFiber(id,zrodlo,animuj=true){
- const poprzedni=oczekiwanePolaczenieFiber;
- oczekiwanePolaczenieFiber=poprzedni?.id===id?null:{id,zrodlo,animuj};
- if(trwaSekwencjaFiber)return;
- const sygnal=kontrolerFiber.signal;
- trwaSekwencjaFiber=true;
- klatkaFiber=requestAnimationFrame(odswiezGeometrieFiber);
- (async()=>{
-  while(!sygnal.aborted){
-   if(polaczenieFiber){
-    if(polaczenieFiber.zadanie===oczekiwanePolaczenieFiber)break;
-    if(['CONNECTOR_APPROACH','INSERTING','ROUTING_CABLE','CONNECTED'].includes(polaczenieFiber.stan)){
-     await przejdzStanFiber(polaczenieFiber,'DISCONNECTING',sygnal);
-     await przejdzStanFiber(polaczenieFiber,'COVER_OPEN',sygnal);
-    }
-    linkPending=true;
-    await przejdzStanFiber(polaczenieFiber,'CLOSING_COVER',sygnal);
-    ustawStanFiber(polaczenieFiber,'IDLE');
-    polaczenieFiber=null;selectedPlanId=null;syncStates();
-   }
-   const zadanie=oczekiwanePolaczenieFiber;
-   if(!zadanie)break;
-   const urzadzenie=centralRoot.querySelector(`[data-port-plan-id="${zadanie.id}"] .sc-simplex`);
-   const cel=plansRoot.querySelector(`[data-plan-id="${zadanie.id}"] .sc-simplex`);
-   if(!urzadzenie||!cel){oczekiwanePolaczenieFiber=null;break;}
-   const elementy=[urzadzenie,cel];
-   polaczenieFiber={...zadanie,zadanie,elementy,cel,urzadzenie,stan:'SELECTED'};
-   layer.classList.add('sc-przewod-przygotowanie');
-   if(!zadanie.animuj)elementy.forEach(element=>element.classList.add('sc-bez-ruchu'));
-   selectedPlanId=zadanie.id;hoveredPlanId=null;linkPending=true;
-   syncStates();
-   ustawStanFiber(polaczenieFiber,'SELECTED');
-   await przejdzStanFiber(polaczenieFiber,'OPENING_COVER',sygnal);
-   if(zadanie!==oczekiwanePolaczenieFiber)continue;
-   await przejdzStanFiber(polaczenieFiber,'COVER_OPEN',sygnal);
-   if(zadanie.zrodlo==='port'){
-    await scrollToSelectedCard(plansRoot.querySelector(`[data-plan-id="${zadanie.id}"]`),activationSequence);
-    sygnal.throwIfAborted();
-   }
-   if(zadanie!==oczekiwanePolaczenieFiber)continue;
-   linkPending=false;
-   await przejdzStanFiber(polaczenieFiber,'CONNECTOR_APPROACH',sygnal);
-   if(zadanie!==oczekiwanePolaczenieFiber)continue;
-   await przejdzStanFiber(polaczenieFiber,'INSERTING',sygnal);
-   if(zadanie!==oczekiwanePolaczenieFiber)continue;
-   // SVG śledzi kotwice już podczas wsuwania. Odsłaniamy przewód po osadzeniu wtyków.
-   layer.classList.remove('sc-przewod-przygotowanie');
-   await Promise.all([przejdzStanFiber(polaczenieFiber,'ROUTING_CABLE',sygnal),rozwinPrzewodFiber(polaczenieFiber,sygnal)]);
-   if(zadanie!==oczekiwanePolaczenieFiber)continue;
-   await przejdzStanFiber(polaczenieFiber,'CONNECTED',sygnal);
-   elementy.forEach(element=>element.classList.remove('sc-bez-ruchu'));
+async function wykonajPolaczenieFiber(polaczenie,sygnal){
+ trwaSekwencjaFiber=true;klatkaFiber=requestAnimationFrame(odswiezGeometriePolaczeniaFiber);
+ try{
+  layer.classList.add('sc-przewod-przygotowanie');
+  if(!polaczenie.animuj)polaczenie.elementy.forEach(element=>element.classList.add('sc-bez-ruchu'));
+  selectedPlanId=polaczenie.id;hoveredPlanId=null;linkPending=true;syncStates();
+  ustawStanFiber(polaczenie,'SELECTED');
+  await przejdzStanFiber(polaczenie,'OPENING_COVER',sygnal,[polaczenie.urzadzenie]);
+  await przejdzStanFiber(polaczenie,'COVER_OPEN',sygnal,[polaczenie.urzadzenie]);
+  await przejdzStanFiber(polaczenie,'CONNECTOR_APPROACH',sygnal,[polaczenie.urzadzenie]);
+  await przejdzStanFiber(polaczenie,'INSERTING',sygnal,[polaczenie.urzadzenie]);
+  await przejdzStanFiber(polaczenie,'DEVICE_CONNECTED',sygnal,[polaczenie.urzadzenie]);
+  if(polaczenie.zrodlo==='port'){
+   ustawStanFiber(polaczenie,'SCROLLING',[]);
+   await scrollToSelectedCard(plansRoot.querySelector(`[data-plan-id="${polaczenie.id}"]`),activationSequence,sygnal);
   }
- })().catch(blad=>{if(!sygnal.aborted)console.error('Połączenie SC/APC:',blad);}).finally(()=>{
+  sygnal.throwIfAborted();
+  await rozwinPrzewodFiber(polaczenie,sygnal);
+  await przejdzStanFiber(polaczenie,'CARD_INSERTING',sygnal,[polaczenie.cel],'INSERTING');
+  await przejdzStanFiber(polaczenie,'CARD_CONNECTED',sygnal,[polaczenie.cel],'CONNECTED');
+  await przejdzStanFiber(polaczenie,'CONNECTED',sygnal,polaczenie.elementy,'CONNECTED');
+  polaczenie.elementy.forEach(element=>element.classList.remove('sc-bez-ruchu'));
+ }catch(blad){
+  if(!sygnal.aborted){console.error('Połączenie SC/APC:',blad);wyczyscPolaczenieFiber();}
+ }finally{
   if(sygnal!==kontrolerFiber.signal)return;
-  trwaSekwencjaFiber=false;
-  cancelAnimationFrame(klatkaFiber);klatkaFiber=0;
+  trwaSekwencjaFiber=false;cancelAnimationFrame(klatkaFiber);klatkaFiber=0;
   if(!polaczenieFiber)zone.dataset.fiberState='IDLE';
   syncStates();
- });
+ }
+}
+async function wykonajOdlaczenieFiber(polaczenie,sygnal){
+ trwaSekwencjaFiber=true;klatkaFiber=requestAnimationFrame(odswiezGeometriePolaczeniaFiber);
+ try{
+  await przejdzStanFiber(polaczenie,'DISCONNECTING',sygnal);
+  await przejdzStanFiber(polaczenie,'COVER_OPEN',sygnal);
+  linkPending=true;scheduleLinks();
+  await przejdzStanFiber(polaczenie,'CLOSING_COVER',sygnal);
+  ustawStanFiber(polaczenie,'IDLE');
+  polaczenie.elementy.forEach(element=>element.classList.remove('sc-bez-ruchu','sc-ukryj-konektor-trasy'));
+  selectedPlanId=null;polaczenieFiber=null;
+ }catch(blad){if(!sygnal.aborted){console.error('Odłączanie SC/APC:',blad);wyczyscPolaczenieFiber();}}
+ finally{
+  if(sygnal!==kontrolerFiber.signal)return;
+  trwaSekwencjaFiber=false;cancelAnimationFrame(klatkaFiber);klatkaFiber=0;
+  if(!polaczenieFiber)zone.dataset.fiberState='IDLE';
+  syncStates();
+ }
+}
+function wybierzPolaczenieFiber(id,zrodlo,animuj=true){
+ if(polaczenieFiber?.id===id){
+  if(polaczenieFiber.stan==='CONNECTED'){
+   kontrolerFiber.abort();kontrolerFiber=new AbortController();
+   void wykonajOdlaczenieFiber(polaczenieFiber,kontrolerFiber.signal);
+  }else{wyczyscPolaczenieFiber();syncStates();}
+  return;
+ }
+ wyczyscPolaczenieFiber();
+ const urzadzenie=centralRoot.querySelector(`[data-port-plan-id="${id}"] .sc-simplex`);
+ const cel=plansRoot.querySelector(`[data-plan-id="${id}"] .sc-simplex`);
+ if(!urzadzenie||!cel)return;
+ const polaczenie={id,zrodlo,animuj,elementy:[urzadzenie,cel],urzadzenie,cel,stan:'SELECTED',postep:0,ruchomyWidoczny:false};
+ polaczenieFiber=polaczenie;
+ void wykonajPolaczenieFiber(polaczenie,kontrolerFiber.signal);
 }
 window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',()=>{
- if(!animationEnabled())activePath.getAnimations().forEach(animacja=>animacja.cancel());
+ if(!animationEnabled()){
+  activePath.getAnimations().forEach(animacja=>animacja.cancel());
+  if(polaczenieFiber?.trasa){polaczenieFiber.postep=1;polaczenieFiber.trasa.zakoncz();updateLinks();}
+ }
 });
 window.addEventListener('pagehide',zdarzenie=>{
  if(zdarzenie.persisted)return;

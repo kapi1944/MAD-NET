@@ -46,11 +46,11 @@ function rysunekSprzetuFiber(nazwa,klasa=''){
  return `<svg class="${klasa}" viewBox="0 0 ${nazwa==='konektor'?'48 112':'48 40'}" aria-hidden="true"><use href="#sc-apc-${nazwa}"/></svg>`;
 }
 function adapterFiber(){
- return `<span class="sc-simplex" data-stan-polaczenia="IDLE" aria-hidden="true">${rysunekSprzetuFiber('adapter','sc-adapter')}${rysunekSprzetuFiber('zaslepka','sc-zaslepka')}<span class="sc-wtyk-tor"><span class="sc-konektor">${rysunekSprzetuFiber('konektor')}<i class="sc-kabel-punkt"></i></span></span></span>`;
+ return `<span class="sc-simplex" data-stan-polaczenia="IDLE" aria-hidden="true">${rysunekSprzetuFiber('adapter','sc-adapter')}${rysunekSprzetuFiber('zaslepka','sc-zaslepka')}<span class="sc-wtyk-tor"><span class="sc-konektor">${rysunekSprzetuFiber('konektor')}<i class="sc-kabel-punkt"></i></span></span><span class="port-leds port-leds--fiber-case"><i></i><i></i></span></span>`;
 }
 // MAD-NET UI PATCH 2026-11-12: bez dekoracyjnych poziomych listew ponad gniazdem.
 function adapterTabeliFiber(){
- return `<span class="adapter-tabeli-fiber">${rysunekSprzetuFiber('adapter','sc-adapter')}</span>`;
+ return `<span class="adapter-tabeli-fiber">${rysunekSprzetuFiber('adapter','sc-adapter')}<span class="port-leds port-leds--fiber-case" aria-hidden="true"><i></i><i></i></span></span>`;
 }
 
 // Lokalne wycinki RJ-45 zachowują metal, zagłębienie i osiem styków bitmapy RACK.
@@ -76,11 +76,16 @@ for(const kanal of document.querySelectorAll('[data-technologia-kanalu="LAN"],[d
  const technologia=kanal.dataset.technologiaKanalu;
  kanal.dataset.ledPakiet=technologia+'-'+kanal.dataset.speed+'M';
  const numer=[...kanal.parentNode.querySelectorAll('[data-technologia-kanalu="'+technologia+'"]')].indexOf(kanal);
- const prawy=technologia==='LAN'?618+numer*82:[644,722,800][numer];
- const lewy=technologia==='LAN'?prawy-60:prawy-20;
- const gora=technologia==='LAN'?304:482;
+ const obudowaFiber=[616,694,772][numer];
+ const prawy=technologia==='LAN'?618+numer*82:obudowaFiber+54.5;
+ const lewy=technologia==='LAN'?prawy-60:obudowaFiber+2;
+ const gora=technologia==='LAN'?304:500;
+ const tloX=technologia==='LAN'?lewy-2:lewy-1.5;
+ const tloPrawy=technologia==='LAN'?prawy-2:prawy-1.5;
+ const tloSzerokosc=technologia==='LAN'?18:16.5;
+ const tloWysokosc=technologia==='LAN'?18:12.5;
  const tlo=document.createElementNS('http://www.w3.org/2000/svg','g');
- tlo.innerHTML='<rect x="'+(lewy-2)+'" y="'+(gora-2)+'" width="18" height="18" fill="#18201b"/><rect x="'+(prawy-2)+'" y="'+(gora-2)+'" width="18" height="18" fill="#18201b"/>';
+ tlo.innerHTML='<rect x="'+tloX+'" y="'+(technologia==='LAN'?gora-2:gora-1.5)+'" width="'+tloSzerokosc+'" height="'+tloWysokosc+'" fill="#18201b"/><rect x="'+tloPrawy+'" y="'+(technologia==='LAN'?gora-2:gora-1.5)+'" width="'+tloSzerokosc+'" height="'+tloWysokosc+'" fill="#18201b"/>';
  kanal.prepend(tlo);
  const aktywnosc=kanal.querySelector('.rj-link,.fiber-activity');
  aktywnosc.innerHTML='<rect x="'+prawy+'" y="'+gora+'" width="13.5" height="9.5" rx="1.5" fill="#e6a346" stroke="#ffe0a5" stroke-opacity=".4"/>';

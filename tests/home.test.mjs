@@ -44,7 +44,7 @@ test('cennik: specjalistyczny main i chronione moduły pozostają zgodne z basel
   const skrotyEtapu05 = {
   "assets/css/hero-hybryda.css": "bfd2165094d6bb39ce53236f554731b0e1b4354ee6f1a40cf0324b089a7dcc1b",
   "assets/css/styles.css": "ed95b7d0065ee14a8662773b5792df72366e5d944e93a80a913b481f98750721",
-  "assets/js/cennik.js": "fbab08d0eb3165ba5f6179cc3adc942baa563c863f046514db4789d7b1579371",
+  "assets/js/cennik.js": "a2f5ad8db61a7f426b9f94ec7d8117ce61b7b9071cbb395747d51c0f00ba85be",
   "assets/js/hero-rack.js": "4c11a7d6bdc8da3ac38af32bcd09cd50d54dec15b647d4d56ffa1d424e8e91aa",
   "assets/js/dostepnosc.js": "e7cbb3a8c562bf2c48eb99710384613e13ff3485ae0f1b467cd06f1bbfb8f041"
 };

@@ -48,7 +48,8 @@ try{
     if(etap!=='przed')for(const port of document.querySelectorAll('.compare-head-port--FIBER')){
      const adapter=port.querySelector('.adapter-tabeli-fiber').getBoundingClientRect();
      const diody=[...port.querySelectorAll('.port-leds i')];
-     if(diody.length!==2||diody.some(dioda=>dioda.getBoundingClientRect().bottom>adapter.top))kolizje.push('Kontrolki tabeli FIBER poza górnym pasem');
+     const obrysy=diody.map(dioda=>dioda.getBoundingClientRect());
+     if(obrysy.length!==2||obrysy.some(obrys=>obrys.left<adapter.left||obrys.right>adapter.right||obrys.top<adapter.top||obrys.bottom>adapter.top+12)||obrysy[0]?.left>=obrysy[1]?.left)kolizje.push('Diody FIBER tabeli nie leżą w górnych narożnikach obudowy');
     }
     // Obrys zawartości SVG obejmuje całą bitmapę; mierzymy widoczne, przycięte okno portu.
     const portySzafy=[...document.querySelectorAll('.porty-szafy-lan svg')].map(element=>{

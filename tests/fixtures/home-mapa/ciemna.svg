@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <pattern id="kwartaly" width="52" height="52" patternUnits="userSpaceOnUse" patternTransform="rotate(-9)">
+      <rect width="52" height="52" fill="#18212a"/>
+      <path d="M5 7h17v13H5zm26 2h15v17H31zM8 31h19v15H8zm27-3h11v17H35z" fill="#202d38" stroke="#2b3945" stroke-width="1"/>
+      <path d="M0 0h52M0 0v52" fill="none" stroke="#33414c" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="256" height="256" fill="#111a22"/>
+  <path d="M0 0h256v256H0z" fill="url(#kwartaly)"/>
+  <path d="M-15 188C45 167 74 206 124 177s88-49 153-39" fill="none" stroke="#354d5a" stroke-width="13"/>
+  <path d="M-15 188C45 167 74 206 124 177s88-49 153-39" fill="none" stroke="#253b47" stroke-width="8"/>
+  <path d="M41-12c8 42 8 69 31 101s37 62 31 179M180-10c-17 47-18 76 2 112s26 83 14 166" fill="none" stroke="#4b535a" stroke-width="7"/>
+  <path d="M41-12c8 42 8 69 31 101s37 62 31 179M180-10c-17 47-18 76 2 112s26 83 14 166" fill="none" stroke="#303b45" stroke-width="4"/>
+  <path d="M0 76h256M0 234h256" fill="none" stroke="#39434b" stroke-width="3"/>
+</svg>

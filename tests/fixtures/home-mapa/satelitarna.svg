@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <pattern id="pola" width="64" height="64" patternUnits="userSpaceOnUse" patternTransform="rotate(13)">
+      <rect width="64" height="64" fill="#53604b"/>
+      <path d="M0 0h29v26H0zm35 3h27v20H35zM4 32h24v29H4zm31-4h26v32H35z" fill="#667052" stroke="#39473f" stroke-width="2"/>
+      <path d="M0 0h64M0 0v64" fill="none" stroke="#737052" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="256" height="256" fill="#485746"/>
+  <rect width="256" height="256" fill="url(#pola)"/>
+  <path d="M-16 188C40 165 75 207 124 177s87-49 152-39" fill="none" stroke="#707267" stroke-width="13"/>
+  <path d="M-16 188C40 165 75 207 124 177s87-49 152-39" fill="none" stroke="#b5a984" stroke-width="8"/>
+  <path d="M41-12c8 42 8 69 31 101s37 62 31 179M180-10c-17 47-18 76 2 112s26 83 14 166" fill="none" stroke="#635f4e" stroke-width="8"/>
+  <path d="M41-12c8 42 8 69 31 101s37 62 31 179M180-10c-17 47-18 76 2 112s26 83 14 166" fill="none" stroke="#b2a47b" stroke-width="4"/>
+  <path d="M0 76h256M0 234h256" fill="none" stroke="#a99c75" stroke-width="3"/>
+</svg>

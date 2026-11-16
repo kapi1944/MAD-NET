@@ -11,7 +11,9 @@
 .sc-kabel-punkt{position:absolute;width:0;height:0;left:50%;bottom:0}
 .sc-simplex:is([data-stan-polaczenia="CONNECTOR_APPROACH"],[data-stan-polaczenia="DISCONNECTING"]) .sc-konektor{opacity:1;transform:translate(-50%,8%)}
 .sc-simplex[data-stan-polaczenia="INSERTING"] .sc-konektor{opacity:1;transform:translate(-50%,-16.07%)}
-.sc-simplex:is([data-stan-polaczenia="ROUTING_CABLE"],[data-stan-polaczenia="CONNECTED"]) .sc-konektor{opacity:1;transform:translate(-50%,-14.286%);transition-timing-function:cubic-bezier(.2,.8,.3,1)}
+.sc-simplex:is([data-stan-polaczenia="DEVICE_CONNECTED"],[data-stan-polaczenia="ROUTING_CABLE"],[data-stan-polaczenia="CARD_CONNECTED"],[data-stan-polaczenia="CONNECTED"]) .sc-konektor{opacity:1;transform:translate(-50%,-14.286%);transition-timing-function:cubic-bezier(.2,.8,.3,1)}
+.sc-simplex.sc-ukryj-konektor-trasy .sc-konektor{opacity:0!important}
+.konektor-ruchomy-fiber{pointer-events:none;overflow:visible}
 .mini-interface--FIBER .sc-simplex{--szerokosc-wtyku:22px;transform:none;width:45px;height:38px}
 /* Ramki FIBER mają wymiary zbliżone do LAN. Wysuwany konektor i przewód NIE należą do układu ramki:
    .sc-wtyk-tor jest pozycjonowany absolutnie i wystaje poza obrys (overflow ramki pozostaje widoczny),
@@ -24,13 +26,12 @@
 .plan[data-technology="FIBER"] .card-terminal{padding-bottom:54px}
 @media(max-width:560px){.mini-interface--FIBER{height:43px;padding-top:2px}.device-shell[data-technology="FIBER"] .device-mid{padding-bottom:46px}}
 .speed-port--FIBER .speed-label{order:-1}
-.speed-port--FIBER .port-leds{gap:5px}
-.speed-port--FIBER .port-leds i{width:8px;height:5.5px}
 .device-shell[data-technology="FIBER"]{background:linear-gradient(165deg,#383c3c,#212526 45%,#101516);border-color:#69716c;border-bottom-color:#0b1010;border-left:3px solid #ff7b19}
 .device-shell[data-technology="FIBER"] .device-foot{color:#d9ded7}
 
 .tech-FIBER .link-active{filter:none;stroke:#e7c66a;stroke-width:3.5px}
 .tech-FIBER .link-casing{stroke:#4d4430;stroke-width:5px;filter:none}
+.tech-FIBER .connection-zone:has(.link-active.is-drawing) .link-casing{opacity:.98}
 .tech-FIBER .link-hover{filter:none}
 .sc-przewod-przygotowanie :is(.link-active,.link-casing){visibility:hidden}
 .tech-FIBER .connection-zone{z-index:3}
@@ -70,30 +71,14 @@
 /* MAD-NET UI PATCH 2026-11-12 — porty tabel FIBER i ceny 24/12.
    Nie zmieniamy fizycznych gabarytow ramek ani wysokosci urzadzenia FIBER. */
 /* Dwie kontrolki LINK/ACT sa w GORNYM pasie miniportu tabeli, nie pod adapterem. */
-.compare-head-port--FIBER{
-  position:relative;
-  justify-content:flex-end;
-  align-items:center;
-  padding:13px 3px 3px;
-}
-.compare-head-port--FIBER > .port-leds{
-  position:absolute;
-  top:3px;
-  left:7px;
-  right:7px;
-  width:auto;
-  height:7px;
-  min-height:7px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:0;
-  z-index:2;
-}
+.compare-head-port--FIBER{position:relative;justify-content:center;align-items:center;padding:3px}
 .compare-head-port--FIBER .adapter-tabeli-fiber{
   margin:0;
 }
-/* W duzym urzadzeniu i kartach diody FIBER juz sa nad adapterami. */
+/* Wspolne narożniki LED dla wszystkich obudow SC/APC. */
+.port-leds--fiber-case{position:absolute!important;top:2px;left:2px;right:2px;display:flex!important;justify-content:space-between!important;align-items:flex-start!important;gap:0!important;width:auto!important;height:auto!important;min-height:0!important;z-index:4}
+.port-leds--fiber-case i{width:8px!important;height:5.5px!important;border-radius:1.5px}
+.adapter-tabeli-fiber .port-leds--fiber-case{top:2px;left:2px;right:2px}
 
 /* Dwa abonamenty obok siebie: 2 lata dominujace po lewej, rok cichszy po prawej. */
 #plans .plan-bottom .price--dual{

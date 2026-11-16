@@ -32,7 +32,11 @@ try{
   for(const technologia of ['LAN','FIBER']){
    await strona.locator(`.device-tech-tabs [data-technology="${technologia}"]`).click();
    assert.equal(await strona.locator('[data-link="connected"]').count(),0);
-   assert.equal(await strona.locator('.sc-simplex .port-leds,.adapter-szafy-fiber .port-leds').count(),0,'Pasywny adapter nie zawiera LED');
+   if(technologia==='FIBER'){
+    assert.equal(await strona.locator('.sc-simplex .port-leds').count(),6,'Dwie diody są częścią każdej obudowy FIBER');
+    assert.equal(await strona.locator('.adapter-tabeli-fiber .port-leds').count(),3,'Statyczne porty tabeli mają diody w narożnikach obudowy');
+    assert.equal(await strona.locator('.adapter-szafy-fiber .port-leds').count(),0,'Adaptery RACK pozostają osobnymi elementami od diod');
+   }
    const okresy=await strona.locator('.speed-port .port-leds i:last-child').evaluateAll(elementy=>elementy.map(element=>parseFloat(getComputedStyle(element).animationDuration)));
    assert.ok(okresy.every((okres,numer)=>okres>0&&(!numer||okres<okresy[numer-1])),'ACT przyspiesza wraz z nominalną prędkością');
    const id=technologia==='LAN'?'LAN-40M':'FIBER-100M';
@@ -45,7 +49,26 @@ try{
    }));
    assert.equal(Math.min(...przygaszenie.klatki),.85,'ACT zachowuje 85% w fazie przygaszonej');
    assert.equal(przygaszenie.filtr,'brightness(0.7)','Niepodłączony ACT zachowuje 70% jasności');
-   assert.ok(przygaszenie.szerokosc>=8&&przygaszenie.wysokosc>=5.5,'Większe diody LINK/ACT');
+   assert.equal(przygaszenie.szerokosc,8,'Wspólny wymiar diody');
+   assert.equal(przygaszenie.wysokosc,5.5,'Wspólny wymiar diody');
+   if(technologia==='FIBER'){
+    const narozniki=await strona.evaluate(id=>{
+     const odczytaj=(selektor,obudowa)=>{
+      const host=document.querySelector(selektor),ramka=document.querySelector(obudowa).getBoundingClientRect();
+      const diody=[...host.querySelectorAll('.port-leds i')].map(element=>{
+       const rect=element.getBoundingClientRect();
+       return {lewy:(rect.left-ramka.left)/ramka.width,prawy:(ramka.right-rect.right)/ramka.width,gora:(rect.top-ramka.top)/ramka.height};
+      });
+      return diody;
+     };
+     return [
+      odczytaj(`[data-port-plan-id="${id}"] .sc-simplex`,`[data-port-plan-id="${id}"] .sc-simplex`),
+      odczytaj(`[data-plan-id="${id}"] .sc-simplex`,`[data-plan-id="${id}"] .sc-simplex`),
+      odczytaj(`.compare-head-port[data-led-pakiet="${id}"] .adapter-tabeli-fiber`,`.compare-head-port[data-led-pakiet="${id}"] .adapter-tabeli-fiber`)
+     ];
+    },id);
+    assert.ok(narozniki.every(diody=>diody.length===2&&diody[0].lewy<.08&&diody[1].prawy<.08&&diody.every(dioda=>dioda.gora<.1)),`LINK lewy górny i ACT prawy górny narożnik: ${JSON.stringify(narozniki)}`);
+   }
    assert.equal(await strona.locator(`.grafika-hybrydowa [data-led-pakiet="${id}"] .rj-link,.grafika-hybrydowa [data-led-pakiet="${id}"] .fiber-activity`).evaluate(element=>Math.min(...element.getAnimations()[0].effect.getKeyframes().map(klatka=>Number(klatka.opacity)))),.85,'RACK zachowuje ten sam czytelny stan ACT');
    const jasnosci=await strona.locator(`[data-port-plan-id="${id}"] .port-leds,.plan[data-plan-id="${id}"] .port-leds,.compare-head-port[data-led-pakiet="${id}"] .port-leds,.grafika-hybrydowa [data-led-pakiet="${id}"] :is(.rj-link,.fiber-activity)`).evaluateAll(elementy=>elementy.map(element=>Number(getComputedStyle(element).filter.match(/brightness\(([0-9.]+)\)/)[1])));
    assert.ok(jasnosci.length>=4&&jasnosci.every(jasnosc=>jasnosc===.7),'70% we wszystkich reprezentacjach ACT');
