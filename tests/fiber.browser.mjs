@@ -67,19 +67,25 @@ async function rozpocznijPomiar(strona){
     }
     window.przewodyFiber.push({stan:polaczenieFiber.stan,
      kolizje,
+     ...(kolizje?{trasa:przewod.getAttribute('d')}:{}),
      pionowyPoczatek:Math.abs(dalej.x-poczatek.x)<.1&&dalej.y-poczatek.y>9.9,
      pionowyKoniec:Math.abs(przed.x-koniec.x)<.1&&przed.y-koniec.y>9.9,
      bladPoczatku:Math.hypot(ekranPoczatku.x-zrodlo.x,ekranPoczatku.y-zrodlo.y),
      bladKonca:Math.hypot(ekranKonca.x-cel.x,ekranKonca.y-cel.y)});
     const ruchomy=document.querySelector('#konektor-ruchomy-fiber');
-    if(polaczenieFiber.ruchomyWidoczny&&ruchomy.getAttribute('visibility')==='visible'){
+    if(polaczenieFiber.ruchomyWidoczny){
      const koniecWidocznego=przewod.getPointAtLength(dlugosc*polaczenieFiber.postep).matrixTransform(macierz);
      const kotwica=new DOMPoint(0,0).matrixTransform(ruchomy.getScreenCTM());
      const obrys=ruchomy.getBoundingClientRect();
      const przeszkodyKonektora=[...document.querySelectorAll('#plans .plan-body,#plans .plan-bottom,#plans .card-terminal-label,#device-guide,.device-foot span'),
       ...[...document.querySelectorAll('#plans .plan')].filter(karta=>karta.dataset.planId!==polaczenieFiber.id)].map(element=>({nazwa:element.className||element.textContent,prostokat:element.getBoundingClientRect()}));
      const kolizjeKonektora=przeszkodyKonektora.filter(({prostokat})=>obrys.left<prostokat.right&&obrys.right>prostokat.left&&obrys.top<prostokat.bottom&&obrys.bottom>prostokat.top).map(({nazwa})=>nazwa);
-     window.konektoryFiber.push({stan:polaczenieFiber.stan,postep:polaczenieFiber.postep,widoczny:true,
+     const styl=getComputedStyle(ruchomy);
+     window.konektoryFiber.push({stan:polaczenieFiber.stan,postep:polaczenieFiber.postep,
+      widoczny:styl.visibility==='visible'&&Number(styl.opacity)>0&&obrys.width>0&&obrys.height>0,
+      pozaEkranem:Math.max(0,-obrys.left,obrys.right-innerWidth),
+      przepelnienie:document.documentElement.scrollWidth-innerWidth,
+      x:kotwica.x,y:kotwica.y+scrollY,dlugosc,
       bladTrasy:Math.hypot(koniecWidocznego.x-kotwica.x,koniecWidocznego.y-kotwica.y),kolizje:kolizjeKonektora});
     }
    }
@@ -108,11 +114,22 @@ async function zakonczPomiar(strona){
 function sprawdzPrzebiegPrzewodu(przebieg,szerokosc){
  assert.ok(przebieg.przewody.length>10,'Pomiar przewodu podczas animacji');
  assert.ok(przebieg.przewody.every(probka=>probka.pionowyPoczatek&&probka.pionowyKoniec&&probka.bladPoczatku<1&&probka.bladKonca<1),'Kierunek i kotwice podczas animacji (szer. '+szerokosc+'): '+JSON.stringify(przebieg.przewody.filter(probka=>!probka.pionowyPoczatek||!probka.pionowyKoniec||probka.bladPoczatku>=1||probka.bladKonca>=1)));
- assert.ok(przebieg.przewody.every(probka=>probka.kolizje===0),'Kolizje podczas animacji (szer. '+szerokosc+'): '+JSON.stringify(przebieg.przewody.filter(probka=>probka.kolizje)));
+ assert.ok(przebieg.przewody.every(probka=>probka.kolizje===0),'Kolizje podczas animacji (szer. '+szerokosc+'): '+JSON.stringify(przebieg.przewody.filter(probka=>probka.kolizje).slice(0,3)));
  assert.ok(przebieg.konektory.length>10,'Drugi konektor pozostaje widoczny podczas rozwijania (szer. '+szerokosc+')');
+ const przerwy=przebieg.konektory.filter(probka=>!probka.widoczny);
+ assert.equal(przerwy.length,0,'Przerwy widoczności konektora (szer. '+szerokosc+'): '+JSON.stringify(przerwy.slice(0,3)));
+ assert.ok(przebieg.konektory.every(probka=>probka.pozaEkranem<.5&&probka.przepelnienie===0),'Konektor mieści się poziomo w oknie: '+JSON.stringify(przebieg.konektory.filter(probka=>probka.pozaEkranem>=.5||probka.przepelnienie!==0).slice(0,3)));
+ for(let numer=1;numer<przebieg.konektory.length;numer++){
+  const poprzednia=przebieg.konektory[numer-1],obecna=przebieg.konektory[numer];
+  const droga=obecna.dlugosc*(obecna.postep-poprzednia.postep);
+  const zmianaTrasy=Math.abs(obecna.dlugosc-poprzednia.dlugosc);
+  assert.ok(droga>=0&&Math.hypot(obecna.x-poprzednia.x,obecna.y-poprzednia.y)<=droga+zmianaTrasy+2,'Konektor porusza się bez skoków między klatkami (szer. '+szerokosc+')');
+ }
  assert.ok(przebieg.konektory.every(probka=>probka.widoczny&&probka.bladTrasy<1),'Ruchomy konektor jest zsynchronizowany z końcem widocznego przewodu: '+JSON.stringify(przebieg.konektory.filter(probka=>probka.bladTrasy>=1)));
  assert.ok(przebieg.konektory.every(probka=>probka.kolizje.length===0),'Konektor omija tekst, ceny, przyciski i inne karty: '+JSON.stringify(przebieg.konektory.filter(probka=>probka.kolizje.length)));
  assert.ok(Math.min(...przebieg.konektory.map(probka=>probka.postep))<.45&&Math.max(...przebieg.konektory.map(probka=>probka.postep))>.98,'Konektor jest widoczny w trakcie rozwijania i dociera do karty, bez kolizji');
+ const wsuwanie=przebieg.probki.filter(probka=>probka.koniec==='karta'&&probka.stan==='CARD_INSERTING');
+ assert.ok(wsuwanie.length>0&&wsuwanie.every(probka=>probka.wtyk>.99),'Wtyk karty jest widoczny od pierwszej klatki wsuwania');
 }
 async function sprawdzGeometrie(strona,id){
  await strona.waitForFunction(()=>document.querySelector('#link-active').getAttribute('d')&&Number(getComputedStyle(document.querySelector('#link-active')).opacity)>.8,null,{timeout:5000});
@@ -216,7 +233,7 @@ try{
   await rozpocznijPomiar(strona);
   await strona.locator('[data-select-plan="FIBER-100M"]').click();await stan(strona,'CONNECTED');
   await sprawdzGeometrie(strona,100);
-  const przebiegKarty=await zakonczPomiar(strona);przebiegi.push({szerokosc,zrodlo:'card',...przebiegKarty});sprawdzPrzebiegPrzewodu(przebiegKarty);
+  const przebiegKarty=await zakonczPomiar(strona);przebiegi.push({szerokosc,zrodlo:'card',...przebiegKarty});sprawdzPrzebiegPrzewodu(przebiegKarty,szerokosc);
   await strona.locator('.device-tech-tabs [data-technology="LAN"]').click();await stan(strona,'IDLE');
   await strona.waitForFunction(()=>!document.querySelector('#link-active').getAttribute('d'));
   assert.equal(await strona.locator('#central-device .jack-rj').count(),5);
@@ -231,6 +248,8 @@ try{
   for(const id of [50,100,300]){
    await strona.locator(`[data-select-plan="FIBER-${id}M"]`).click();await stan(strona,'CONNECTED');
    await sprawdzGeometrie(strona,id);
+   assert.equal(await strona.locator('#konektor-ruchomy-fiber').getAttribute('visibility'),'hidden','Ograniczony ruch kończy się z wtykiem osadzonym w porcie');
+   assert.equal(await strona.locator('#link-active').getAttribute('pathLength'),null,'Ograniczony ruch pokazuje od razu pełną trasę');
    await strona.locator(`[data-select-plan="FIBER-${id}M"]`).click();await stan(strona,'IDLE');
   }
   await strona.emulateMedia({reducedMotion:'no-preference'});
@@ -334,8 +353,11 @@ try{
  await dotyk.locator(kartaFiber(50)).tap();await stan(dotyk,'CONNECTED');await sprawdzGeometrie(dotyk,50);
  await dotyk.setViewportSize({width:844,height:390});await dotyk.waitForTimeout(150);await sprawdzGeometrie(dotyk,50);
  await dotyk.locator(kartaFiber(50)).tap();await stan(dotyk,'IDLE');
- await dotyk.locator(kartaFiber(100)).scrollIntoViewIfNeeded();await dotyk.locator(kartaFiber(100)).tap();await stan(dotyk,'CONNECTED');
+ await dotyk.setViewportSize({width:390,height:844});
+ await dotyk.locator(kartaFiber(100)).scrollIntoViewIfNeeded();await rozpocznijPomiar(dotyk);
+ await dotyk.locator(kartaFiber(100)).tap();await stan(dotyk,'CONNECTED');
  await sprawdzGeometrie(dotyk,100);
+ sprawdzPrzebiegPrzewodu(await zakonczPomiar(dotyk),390);
  assert.deepEqual(bledy,[],'Błędy JavaScript/konsoli');
  console.log('PASS szybkie przełączanie, anulowanie, klawiatura, zachowanie tabel, reduced motion, tap/long press/scroll, orientacja i brak błędów JS');
 }finally{

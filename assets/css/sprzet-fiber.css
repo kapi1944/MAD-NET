@@ -11,6 +11,7 @@
 .sc-kabel-punkt{position:absolute;width:0;height:0;left:50%;bottom:0}
 .sc-simplex:is([data-stan-polaczenia="CONNECTOR_APPROACH"],[data-stan-polaczenia="DISCONNECTING"]) .sc-konektor{opacity:1;transform:translate(-50%,8%)}
 .sc-simplex[data-stan-polaczenia="INSERTING"] .sc-konektor{opacity:1;transform:translate(-50%,-16.07%)}
+.plan .sc-simplex[data-stan-polaczenia="INSERTING"] .sc-konektor{transition-property:transform}
 .sc-simplex:is([data-stan-polaczenia="DEVICE_CONNECTED"],[data-stan-polaczenia="ROUTING_CABLE"],[data-stan-polaczenia="CARD_CONNECTED"],[data-stan-polaczenia="CONNECTED"]) .sc-konektor{opacity:1;transform:translate(-50%,-14.286%);transition-timing-function:cubic-bezier(.2,.8,.3,1)}
 .sc-simplex.sc-ukryj-konektor-trasy .sc-konektor{opacity:0!important}
 .konektor-ruchomy-fiber{pointer-events:none;overflow:visible}
@@ -24,6 +25,8 @@
    przewodu ma miejsce dopiero poza obrysem portu i poza tekstem stopki / treścią karty. */
 .device-shell[data-technology="FIBER"] .device-mid{padding-bottom:46px}
 .plan[data-technology="FIBER"] .card-terminal{padding-bottom:54px}
+.mini-interface--FIBER .sc-simplex:is([data-stan-polaczenia="IDLE"],[data-stan-polaczenia="SELECTED"],[data-stan-polaczenia="CONNECTOR_APPROACH"],[data-stan-polaczenia="DISCONNECTING"],[data-stan-polaczenia="COVER_OPEN"]) .sc-konektor{transform:translate(-50%,-8%)}
+@media(max-width:560px){.plan[data-technology="FIBER"] .card-terminal{padding-bottom:46px}}
 @media(max-width:560px){.mini-interface--FIBER{height:43px;padding-top:2px}.device-shell[data-technology="FIBER"] .device-mid{padding-bottom:46px}}
 .speed-port--FIBER .speed-label{order:-1}
 .device-shell[data-technology="FIBER"]{background:linear-gradient(165deg,#383c3c,#212526 45%,#101516);border-color:#69716c;border-bottom-color:#0b1010;border-left:3px solid #ff7b19}

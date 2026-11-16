@@ -169,14 +169,16 @@ function locate(id){
  const pos=(x,y)=>({x:x-z.left,y:y-z.top});
  // Końce połączenia znajdują się POD dolną krawędzią portu (brak wejścia od góry).
  const sprzetPodlaczony=technology==='FIBER'&&id===selectedPlanId&&polaczenieFiber;
+ const polowaWtyku=sprzetPodlaczony?odsunieciePrzewoduFiber(cardSocket)/2:0;
  const punktUrzadzenia=sprzetPodlaczony?deviceSocket.querySelector('.sc-kabel-punkt').getBoundingClientRect():null;
  const punktKarty=sprzetPodlaczony?cardSocket.querySelector('.sc-kabel-punkt').getBoundingClientRect():null;
  const origin=punktUrzadzenia?pos(punktUrzadzenia.x,punktUrzadzenia.y):pos(src.left+src.width/2,src.bottom-2);
  const endpoint=punktKarty?pos(punktKarty.x,punktKarty.y):pos(dst.left+dst.width/2,dst.bottom-1);
  // Połowy odstępów między portem a kartą, z korektą na rzeczywistą szerokość podpisu.
  const podpis=terminalLabel?.getBoundingClientRect();
- const entryLeft=Math.min((cardRect.left+interfaceRect.left)/2,(podpis?.left??Infinity)-6)-z.left;
- const entryRight=Math.max((interfaceRect.right+cardRect.right)/2,(podpis?.right??-Infinity)+6)-z.left;
+ const odstepWejscia=polowaWtyku?polowaWtyku+15:6;
+ const entryLeft=Math.max(polowaWtyku?cardRect.left+polowaWtyku+2:-Infinity,Math.min((cardRect.left+interfaceRect.left)/2,(podpis?.left??Infinity)-odstepWejscia))-z.left;
+ const entryRight=Math.min(polowaWtyku?cardRect.right-polowaWtyku-2:Infinity,Math.max((interfaceRect.right+cardRect.right)/2,(podpis?.right??-Infinity)+odstepWejscia))-z.left;
  const rects=[...plansRoot.querySelectorAll('.plan')].map(el=>({el,rect:el.getBoundingClientRect()}));
  const rows=[];
  for(const item of rects){
@@ -194,13 +196,14 @@ function locate(id){
  // Wewnątrz KARTY: po wejściu jednym z dopuszczonych punktów schodzimy,
  // skręcamy pod złączem i wpinamy od dołu, nie przecinając opisu, ceny ani CTA.
  const labelTop=podpis?podpis.top-z.top:Infinity;
- const insideY=technology==='FIBER'?endpoint.y+odsunieciePrzewoduFiber(cardSocket):Math.max(endpoint.y+5,Math.min(endpoint.y+11,labelTop-4));
+ const insideY=technology==='FIBER'?endpoint.y+(sprzetPodlaczony?17:odsunieciePrzewoduFiber(cardSocket)):Math.max(endpoint.y+5,Math.min(endpoint.y+11,labelTop-4));
  const firstRowTop=rows[0].top;
  const centralBottom=document.getElementById('central-area').getBoundingClientRect().bottom-z.top;
  // Górny korytarz znajduje się POMIĘDZY urządzeniem a pierwszym rzędem.
- const topLane=centralBottom+Math.max(5,(firstRowTop-centralBottom)*.5);
- const wyjscie=technology==='AIR'?[origin,{x:origin.x,y:topLane}]:wyjsciePrzewodu(origin,topLane,z);
- const laneForTarget=targetRow===0?topLane:
+ const topLane=centralBottom+(polowaWtyku&&rows[0].items.length>1?0:Math.max(5,(firstRowTop-centralBottom)*.5));
+ const wyjscie=technology==='AIR'?[origin,{x:origin.x,y:topLane}]:wyjsciePrzewodu(origin,topLane,z,polowaWtyku);
+ const wejscieBokiem=polowaWtyku&&targetRow>0&&rows[targetRow].items.length===1;
+ const laneForTarget=targetRow===0?topLane:wejscieBokiem?rows[targetRow].top+24:
   rows[targetRow-1].bottom+Math.max(5,(rows[targetRow].top-rows[targetRow-1].bottom)*.5);
  const candidateEntries=[entryLeft,entryRight];
  let best=null;
@@ -217,7 +220,8 @@ function locate(id){
    const leftEdge=Math.min(...earlier.map(rect=>rect.left-z.left));
    const rightEdge=Math.max(...earlier.map(rect=>rect.right-z.left));
    const outsideOptions=[leftEdge-14,rightEdge+14];
-   for(const outside of outsideOptions){
+   const korytarze=wejscieBokiem?[outsideOptions[entryX===entryLeft?0:1]]:outsideOptions;
+   for(const outside of korytarze){
     const route=[...wyjscie,{x:outside,y:topLane},
      {x:outside,y:laneForTarget},{x:entryX,y:laneForTarget},
      {x:entryX,y:insideY},{x:endpoint.x,y:insideY},endpoint];
@@ -231,20 +235,22 @@ function locate(id){
   const score=points.slice(1).reduce((sum,p,i)=>sum+Math.abs(p.x-points[i].x)+Math.abs(p.y-points[i].y),0);
   if(!best||score<best.score)best={points,score};
  }
- return best?roundedCablePath(best.points,6):'';
+ return best?roundedCablePath(best.points,6,polowaWtyku?10.2:0):'';
 }
-function wyjsciePrzewodu(poczatek,korytarz,obszar){
+function wyjsciePrzewodu(poczatek,korytarz,obszar,polowaWtyku){
  // Omijamy napisy, mierząc rzeczywiste wiersze tekstu zamiast całej obudowy.
- const odstep=6;
- const lewyBrzeg=3,prawyBrzeg=obszar.width-lewyBrzeg;
+ const odstep=polowaWtyku?polowaWtyku+22:6;
+ const lewyBrzeg=polowaWtyku?polowaWtyku+2-obszar.left:3;
+ const prawyBrzeg=polowaWtyku?document.documentElement.clientWidth-obszar.left-polowaWtyku-2:obszar.width-lewyBrzeg;
  const zakres=document.createRange();
  const przeszkody=[...zone.querySelectorAll('.device-foot span,.device-hint,#device-guide')].flatMap(element=>{
   zakres.selectNodeContents(element);
-  return [...zakres.getClientRects()].map(prostokat=>({
+  const prostokaty=polowaWtyku?[element.getBoundingClientRect()]:[...zakres.getClientRects()];
+  return prostokaty.map(prostokat=>({
    // Zapas może wejść w boczny margines, ale oś przewodu mieści się w SVG.
    lewo:Math.max(lewyBrzeg,prostokat.left-obszar.left-odstep),
    prawo:Math.min(prawyBrzeg,prostokat.right-obszar.left+odstep),
-   gora:prostokat.top-obszar.top-odstep,dol:prostokat.bottom-obszar.top+odstep
+   gora:prostokat.top-obszar.top-odstep,dol:prostokat.bottom-obszar.top+(polowaWtyku?2:odstep)
   }));
  }).filter(prostokat=>prostokat.dol>poczatek.y&&prostokat.gora<korytarz);
  const wolnyPion=x=>przeszkody.every(prostokat=>x<=prostokat.lewo||x>=prostokat.prawo);
@@ -253,14 +259,14 @@ function wyjsciePrzewodu(poczatek,korytarz,obszar){
   .filter(wolnyPion)
   .sort((lewa,prawa)=>Math.abs(lewa-poczatek.x)-Math.abs(prawa-poczatek.x));
  const przeciete=przeszkody.filter(prostokat=>prostokat.lewo<Math.max(x,poczatek.x)&&prostokat.prawo>Math.min(x,poczatek.x));
- const skret=Math.min(...przeciete.map(prostokat=>prostokat.gora));
+ const skret=Math.max(poczatek.y+(polowaWtyku?11:0),Math.min(...przeciete.map(prostokat=>prostokat.gora)));
  return [poczatek,{x:poczatek.x,y:skret},{x,y:skret},{x,y:korytarz}];
 }
 // Promień gięcia wynika z szerokości fizycznego wtyku także podczas jego ruchu.
 function odsunieciePrzewoduFiber(gniazdo){
  return gniazdo.querySelector('.sc-konektor').getBoundingClientRect().width;
 }
-function roundedCablePath(raw,radius){
+function roundedCablePath(raw,radius,pionowyPoczatek=0){
  const pts=[];
  for(const point of raw){
   if(!Number.isFinite(point.x)||!Number.isFinite(point.y))continue;
@@ -279,7 +285,7 @@ function roundedCablePath(raw,radius){
   const a=pts[i-1],p=pts[i],b=pts[i+1];
   const incoming=Math.hypot(p.x-a.x,p.y-a.y),outgoing=Math.hypot(b.x-p.x,b.y-p.y);
   if(incoming<.5||outgoing<.5)continue;
-  const corner=Math.min(radius,incoming/2,outgoing/2);
+  const corner=Math.min(radius,incoming/2,outgoing/2,i===1?Math.max(0,incoming-pionowyPoczatek):Infinity);
   const p1={x:p.x+(a.x-p.x)*corner/incoming,y:p.y+(a.y-p.y)*corner/incoming};
   const p2={x:p.x+(b.x-p.x)*corner/outgoing,y:p.y+(b.y-p.y)*corner/outgoing};
   d+=` L ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} Q ${p.x} ${p.y} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
@@ -296,31 +302,37 @@ function drawStaticPath(node,id){
 }
 function rysujKonektorRuchomyFiber(){
  const dlugoscTrasy=activePath.getAttribute('d')?activePath.getTotalLength():0;
- if(!polaczenieFiber?.ruchomyWidoczny||!dlugoscTrasy||polaczenieFiber.postep<.012){
+ if(!polaczenieFiber?.ruchomyWidoczny||!dlugoscTrasy){
   konektorRuchomyFiber.setAttribute('visibility','hidden');
   return;
  }
  const odleglosc=dlugoscTrasy*Math.min(1,polaczenieFiber.postep);
  const punkt=activePath.getPointAtLength(odleglosc);
- const krok=Math.min(4,Math.max(1,dlugoscTrasy/100));
- const przed=activePath.getPointAtLength(Math.max(0,odleglosc-krok));
- const za=activePath.getPointAtLength(Math.min(dlugoscTrasy,odleglosc+krok));
- const kat=Math.atan2(za.y-przed.y,za.x-przed.x)*180/Math.PI+90;
  const wtyk=polaczenieFiber.cel.querySelector('.sc-konektor');
- const szerokosc=Math.max(1,wtyk.getBoundingClientRect().width);
+ const szerokoscDocelowa=wtyk.getBoundingClientRect().width;
+ const zblizenie=Math.max(0,1-(dlugoscTrasy-odleglosc)/12);
+ // Wąskie korytarze mieszczą mniejszy model o tych samych proporcjach.
+ // Na ostatniej prostej model dochodzi do rozmiaru osadzanego wtyku.
+ const skala=.67+.33*zblizenie*zblizenie*(3-2*zblizenie);
+ const szerokosc=szerokoscDocelowa*skala;
  const wysokosc=szerokosc*112/48;
+ // Przód wtyku wyprzedza punkt styku kabla. Kierunek ze stycznej do ciasnego
+ // łuku wyrzucał go na zewnątrz, zanim kabel zdążył skręcić.
+ let blisko=odleglosc+wysokosc,daleko=blisko+wysokosc;
+ let przod;
+ for(let proba=0;proba<8;proba++){
+  const pozycja=(blisko+daleko)/2;
+  przod=activePath.getPointAtLength(pozycja);
+  przod.y-=Math.max(0,pozycja-dlugoscTrasy);
+  if(Math.hypot(przod.x-punkt.x,przod.y-punkt.y)<wysokosc)blisko=pozycja;
+  else daleko=pozycja;
+ }
+ const kat=Math.atan2(przod.y-punkt.y,przod.x-punkt.x)*180/Math.PI+90;
  const model=konektorRuchomyFiber.querySelector('use');
  model.setAttribute('x',String(-szerokosc/2));model.setAttribute('y',String(-wysokosc));
  model.setAttribute('width',String(szerokosc));model.setAttribute('height',String(wysokosc));
  konektorRuchomyFiber.setAttribute('transform',`translate(${punkt.x} ${punkt.y}) rotate(${kat})`);
- const obrys=konektorRuchomyFiber.getBoundingClientRect();
- const przeszkody=[...document.querySelectorAll('#plans .plan-body,#plans .plan-bottom,#plans .card-terminal-label,#device-guide,.device-foot span'),
-  ...[...document.querySelectorAll('#plans .plan')].filter(karta=>karta.dataset.planId!==polaczenieFiber.id)];
- const kolizja=przeszkody.some(element=>{
-  const prostokat=element.getBoundingClientRect();
-  return obrys.left<prostokat.right&&obrys.right>prostokat.left&&obrys.top<prostokat.bottom&&obrys.bottom>prostokat.top;
- });
- konektorRuchomyFiber.setAttribute('visibility',kolizja?'hidden':'visible');
+ konektorRuchomyFiber.setAttribute('visibility','visible');
 }
 function ustawPostepWidocznegoPrzewoduFiber(){
  const aktywna=polaczenieFiber?.ruchomyWidoczny&&activePath.getAttribute('d');
