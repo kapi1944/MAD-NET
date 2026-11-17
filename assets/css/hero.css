@@ -16,9 +16,8 @@
 .hero-kontakt{display:inline-flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:22px;color:#bbc1ca;font-size:12px;min-height:44px}
 .hero-kontakt .ikona{width:17px;height:17px;color:#ed465d}
 .hero-kontakt strong{color:#f5f6f8;font-weight:650}
-.hero-glowne>.hero-motto{margin-top:12px;font-size:11px;color:#89939f;letter-spacing:.04em}
 .hero-obraz{min-width:0;position:relative;isolation:isolate}
-.hero-fotografia{position:relative;aspect-ratio:1350/970;margin:0}
+.hero-fotografia{position:relative;aspect-ratio:16/10;margin:0}
 .sciezki-hero{position:absolute;z-index:-1;inset:0;width:100%;height:100%;pointer-events:none;opacity:.2}
 .sciezki-hero path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .sciezki-hero .pcb-sciezka{stroke:#a64959;stroke-width:1}
@@ -47,7 +46,7 @@
  .hero-zawartosc{grid-template-columns:1fr;gap:22px;padding-block:36px 26px}
  .hero-glowne h1{font-size:clamp(46px,8.5vw,66px);margin-block:22px}
  .hero-glowne>p{font-size:14px}
- .hero-obraz{width:min(100%,560px);margin-inline:auto}
+ .hero-obraz{width:100%}
  .hero-przyciski{flex-direction:row}
  .zalety-glowne{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 16px;padding-block:24px}.zaleta:nth-child(3){border-right:0}
 }
@@ -65,7 +64,6 @@
 
 /* Istniejąca fotografia regionu w kompozycji HOME V5. */
 .hero-fotografia{overflow:hidden;border:1px solid #39414a;border-radius:8px;background:#171f28;box-shadow:0 24px 60px #0004}
-.hero-latarnia{display:block;width:100%;height:100%;object-fit:cover;object-position:left center;filter:brightness(.76) saturate(.65)}
-.hero-fotografia::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#10131808 45%,#101318ed 100%)}
-.hero-fotografia figcaption{position:absolute;z-index:1;inset:auto 24px 23px;color:#f5f6f8;font-size:17px;font-weight:650;line-height:1.7}
-.hero-fotografia figcaption span{display:block;color:#bdc5ce;font-size:11px;font-weight:450;letter-spacing:.04em}
+.hero-latarnia{display:block;width:100%;height:100%;object-fit:cover;object-position:5% center;filter:brightness(.88) saturate(.72);transform:scale(1.02)}
+.hero-fotografia::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 56%,#101318d9 100%)}
+.hero-fotografia figcaption{position:absolute;z-index:1;inset:auto clamp(14px,2vw,24px) clamp(12px,1.8vw,20px);color:#f5f6f8;font-size:12px;font-weight:650;line-height:1.5}
