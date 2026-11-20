@@ -189,9 +189,11 @@ try {
   const cennikPrzed = execFileSync('git', ['show', 'a6a146b4fa2bf1d46bbebc38e79f68eaf68f2d9a:index.html'], {encoding:'utf8'})
     .replace(/<link[^>]+href="https:\/\/unpkg.com\/leaflet@1.9.4\/dist\/leaflet.css"[^>]*>/,'<link rel="stylesheet" href="./assets/vendor/leaflet/leaflet.css">')
     .replace('<script src="./assets/js/cennik.js">','<script src="./assets/js/sprzet-fiber.js"></script><script src="./assets/js/cennik.js">')
-    .replace('</head>','<link rel="stylesheet" href="./assets/css/sprzet-fiber.css"></head>')
+    .replace('</head>','<link rel="stylesheet" href="./assets/css/sprzet-fiber.css"><link rel="stylesheet" href="./assets/css/dostepnosc.css"></head>')
     .replaceAll('SC/UPC','SC/APC')
-    .replace(/<p class="compare-sub">[\s\S]*?<\/p>/,aktualnyCennik.match(/<p class="compare-sub">[\s\S]*?<\/p>/)[0]);
+    .replace(/<p class="compare-sub">[\s\S]*?<\/p>/,aktualnyCennik.match(/<p class="compare-sub">[\s\S]*?<\/p>/)[0])
+    // Formularz 09A ma własną regresję. Pozostała geometria i asercje historyczne pozostają ścisłe.
+    .replace(/<section class="contact contact--with-map"[\s\S]*?<\/section>/,aktualnyCennik.match(/<section class="contact contact--with-map"[\s\S]*?<\/section>/)[0]);
   await kontekst.route(`${adres}/oryginal-cennik.html`, trasa => trasa.fulfill({body:cennikPrzed, contentType:'text/html; charset=utf-8'}));
   // Symulacja montowania niezmienionego dist w podkatalogu GitHub Pages.
   await kontekst.route(`${adres}/MAD-NET/**`, async trasa => {

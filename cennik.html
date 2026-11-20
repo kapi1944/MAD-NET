@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="./assets/css/hero-hybryda.css">
 <link rel="stylesheet" href="./assets/css/sprzet-fiber.css">
 <link rel="stylesheet" href="./assets/css/nawigacja.css">
+<link rel="stylesheet" href="./assets/css/dostepnosc.css">
 </head>
 <body>
 <header class="wspolny-naglowek nav" id="start">
@@ -275,8 +276,8 @@
   <form id="availability-form" novalidate>
    <div class="availability-interest">
     <div class="availability-interest-top"><div class="availability-label"><span class="availability-step">01</span><span>Technologia i pakiet internetowy</span></div><span class="availability-tag">MOŻESZ WYBRAĆ KILKA OPCJI</span></div>
-    <p class="availability-mini">Zaznacz jedną lub więcej technologii, następnie wybierz pakiety. Opcja „Dowolny pakiet” oznacza prośbę o przedstawienie dostępnych możliwości.</p>
-    <div id="availability-interests" class="availability-interest-grid" aria-label="Zainteresowanie ofertami MAD-NET"></div>
+    <p class="availability-mini">Wymagana jest przynajmniej jedna technologia. Wybór pakietu w cenniku dodaje go do zapytania; tutaj możesz wybrać kilka pakietów i je odznaczyć. „Dowolny pakiet” oznacza prośbę o przedstawienie możliwości.</p>
+    <div id="availability-interests" class="availability-interest-grid" role="group" tabindex="-1" aria-label="Zainteresowanie ofertami MAD-NET"></div>
     <div class="availability-contract"><div class="availability-label"><span class="availability-step">02</span><span>Preferowany czas umowy</span></div><fieldset class="availability-contract-options"><legend class="sr-only">Czas trwania umowy — wybierz jedną opcję</legend>
        <label><input type="radio" name="umowa" value="24" checked><span class="availability-contract-card"><span class="availability-contract-icon" aria-hidden="true">✓</span><span class="availability-contract-copy"><b>24 miesiące</b><small>Umowa dwuletnia</small></span></span></label>
        <label><input type="radio" name="umowa" value="12"><span class="availability-contract-card"><span class="availability-contract-icon" aria-hidden="true">✓</span><span class="availability-contract-copy"><b>12 miesięcy</b><small>Umowa roczna</small></span></span></label>
@@ -286,22 +287,23 @@
    </div>
    <div class="availability-panel" id="lokalizacja-formularz">
     <div class="availability-fields"><div class="availability-label"><span class="availability-step">03</span><span>Adres i dane kontaktowe</span></div>
-     <p class="availability-mini">Podaj miejscowość i ulicę lub wskaż punkt na mapie. Potrzebujemy też przynajmniej jednej formy kontaktu.</p>
+     <p class="availability-mini" id="availability-address-help">Podaj miejscowość oraz ulicę i numer budynku albo wskaż punkt na mapie. Mapa jest opcjonalna. Wystarczy telefon lub e-mail — nie wymagamy obu.</p>
      <div class="availability-field"><label for="availability-name">Imię i nazwisko <small>(opcjonalnie)</small></label><input id="availability-name" name="imie" type="text" autocomplete="name" maxlength="100" placeholder="Jak mamy się do Ciebie zwracać?"></div>
-     <div class="availability-field"><label for="availability-town">Miejscowość</label><input id="availability-town" name="miejscowosc" type="text" autocomplete="address-level2" maxlength="90" placeholder="np. Trzebiatów"></div>
-     <div class="availability-field"><label for="availability-street">Ulica i numer budynku</label><input id="availability-street" name="ulica" type="text" autocomplete="street-address" maxlength="130" placeholder="np. Kołobrzeska 12"></div>
+     <div class="availability-field"><label for="availability-town">Miejscowość</label><input id="availability-town" name="miejscowosc" type="text" autocomplete="address-level2" maxlength="90" aria-describedby="availability-address-help" placeholder="np. Trzebiatów"></div>
+     <div class="availability-field"><label for="availability-street">Ulica i numer budynku <small>(lub sam numer, gdy nie ma ulicy)</small></label><input id="availability-street" name="ulica" type="text" autocomplete="street-address" maxlength="130" aria-describedby="availability-address-help" placeholder="np. Kołobrzeska 12"></div>
      <div class="availability-field"><button type="button" id="availability-address-search" class="availability-geo-search">⌖ Wyszukaj adres na mapie</button><small class="availability-help">Po zakończeniu wpisywania adresu spróbujemy także automatycznie ustawić znacznik. Lokalizacja będzie orientacyjna.</small></div>
      <div class="availability-location-summary" id="availability-location-summary" role="status" aria-live="polite"><span class="availability-location-status-dot"></span><span id="availability-location-description">Nie wskazano jeszcze miejsca na mapie.</span></div>
-     <div class="availability-field-row"><div class="availability-field"><label for="availability-phone">Telefon kontaktowy</label><input id="availability-phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="25" placeholder="np. 608 123 456"></div><div class="availability-field"><label for="availability-email">Adres e-mail</label><input id="availability-email" type="email" autocomplete="email" maxlength="150" placeholder="np. klient@domena.pl"></div></div>
-     <p class="availability-help">Podaj numer telefonu, adres e-mail albo oba. Na podany e-mail może zostać wysłane automatyczne potwierdzenie.</p>
+     <div class="availability-field-row"><div class="availability-field"><label for="availability-phone">Telefon kontaktowy</label><input id="availability-phone" name="telefon" type="tel" autocomplete="tel" inputmode="tel" maxlength="25" aria-describedby="availability-contact-help" placeholder="np. 608 123 456"></div><div class="availability-field"><label for="availability-email">Adres e-mail</label><input id="availability-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="150" aria-describedby="availability-contact-help" placeholder="np. klient@domena.pl"></div></div>
+     <p class="availability-help" id="availability-contact-help">Wymagany jest telefon lub e-mail. Drugi sposób kontaktu jest opcjonalny.</p>
      <div class="availability-field"><label for="availability-comment">Dodatkowe informacje <small>(opcjonalnie)</small></label><textarea id="availability-comment" maxlength="600" rows="3" placeholder="Np. dom jednorodzinny, planowany termin instalacji..."></textarea></div>
      <label class="availability-consent"><input id="availability-consent" type="checkbox" required><span>Proszę o kontakt w sprawie zapytania i potwierdzam, że podane dane mogą zostać wykorzystane do jego obsługi.</span></label>
+     <div class="pulapka-formularza" aria-hidden="true"><label for="availability-website">Pozostaw puste</label><input id="availability-website" name="website" type="text" tabindex="-1" autocomplete="off" maxlength="200"></div>
      <div class="availability-actions"><button type="submit" id="availability-submit" class="availability-submit">Wyślij zapytanie <span aria-hidden="true">↗</span></button><button type="button" id="availability-copy" class="availability-copy">⧉ Kopiuj szczegóły</button></div>
-     <p id="availability-feedback" class="availability-feedback" role="status" aria-live="polite"></p>
-     <p class="availability-legal">Zapytania są obsługiwane przez operatora, nie przez automatyczną mapę zasięgu. Działająca wysyłka wymaga uruchomienia modułu serwerowego SMTP; w lokalnym pliku HTML dostępne jest przygotowanie i skopiowanie danych.</p>
-     <div class="availability-thanks" id="availability-thanks" hidden role="status" aria-live="polite"><span class="availability-thanks-check">✓</span><div><strong>Dziękujemy za przesłanie zapytania!</strong><p>Skontaktujemy się na podany numer telefonu lub adres e-mail po sprawdzeniu możliwości podłączenia. Jeśli podano e-mail, automatyczne potwierdzenie zostanie wysłane przez skonfigurowany serwer.</p><button type="button" id="availability-new">Wyślij kolejne zapytanie</button></div></div>
+     <p id="availability-feedback" class="availability-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+     <p class="availability-legal">Obsługa wysyłki przez formularz nie została jeszcze uruchomiona. Możesz przygotować zapytanie, skopiować szczegóły i skontaktować się z MAD-NET e-mailem lub telefonicznie. Dostępność usługi potwierdza operator.</p>
+     <div class="availability-thanks" id="availability-thanks" hidden role="status" aria-live="polite" tabindex="-1"><span class="availability-thanks-check">✓</span><div><strong>Zapytanie przyjęte do obsługi</strong><p>MAD-NET sprawdzi możliwość podłączenia i odpowie wybraną drogą kontaktu.</p><button type="button" id="availability-new">Przygotuj kolejne zapytanie</button></div></div>
     </div>
-    <div class="availability-map-col"><div class="availability-map-heading"><div class="availability-label"><span class="availability-step">04</span><span>Wskaż punkt podłączenia</span></div><span class="availability-map-pill">PUNKT ORIENTACYJNY</span></div>
+    <div class="availability-map-col"><div class="availability-map-heading"><div class="availability-label"><span class="availability-step">04</span><span>Wskaż punkt podłączenia</span></div><span class="availability-map-pill">OPCJONALNIE</span></div>
      <p class="availability-mini">Wpisz adres i wybierz „Wyszukaj adres na mapie” lub uruchom mapę, a następnie kliknij, aby przesunąć pinezkę. Jej pozycję można poprawić ręcznie.</p>
      <div class="availability-map-shell"><div id="availability-map" class="availability-map" aria-label="Mapa interaktywna okolic Trzebiatowa służąca do wskazania miejsca podłączenia"></div>
       <div class="availability-map-loading" id="availability-map-loading"><div class="availability-map-preview-icon" aria-hidden="true">⌖</div><strong>Mapa okolic Trzebiatowa</strong><span>Włącz mapę, aby zobaczyć podkład OpenStreetMap i wybrać lokalizację.</span><button type="button" id="availability-map-load">Uruchom mapę</button><small>Wymaga połączenia z internetem.</small></div></div>

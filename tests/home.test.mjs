@@ -46,7 +46,7 @@ test('cennik: specjalistyczny main i chronione moduły pozostają zgodne z basel
   "assets/css/styles.css": "ed95b7d0065ee14a8662773b5792df72366e5d944e93a80a913b481f98750721",
   "assets/js/cennik.js": "76255ec36d3c84f185af5f24419cf3b2d601da8ec40922db15b26a5fb697f8c3",
   "assets/js/hero-rack.js": "4c11a7d6bdc8da3ac38af32bcd09cd50d54dec15b647d4d56ffa1d424e8e91aa",
-  "assets/js/dostepnosc.js": "e7cbb3a8c562bf2c48eb99710384613e13ff3485ae0f1b467cd06f1bbfb8f041"
+  "assets/js/dostepnosc.js": "625b0137409ecf4a6a250eeface2932f3ea5fd819e0d1b4058547b8bf6842132"
 };
   for (const wpis of manifest.filter(wpis => wpis.plik.startsWith('assets/'))) {
     // Git może zmieniać końce linii tekstu między Windows a Linux.
@@ -63,7 +63,12 @@ test('cennik: specjalistyczny main i chronione moduły pozostają zgodne z basel
   const daneBazowe = execFileSync('git', ['show', '1987ad3aa8a65fd1aa86f077af1addf3225bb228:assets/js/cennik.js'], {encoding:'utf8'}).replaceAll('\r\n', '\n');
   assert.equal(czytaj('assets/js/cennik.js').toString().replaceAll('\r\n', '\n').split('const TITLES=')[0], daneBazowe.split('const TITLES=')[0], '13 pakietów, ceny i opłaty bez zmian');
   const main = tresc => tresc.match(/<main>[\s\S]*?<\/main>/)[0].replaceAll('\r\n', '\n');
-  assert.equal(main(czytaj('cennik.html').toString().replace(opisEtapu05, opisBazowy).replaceAll('SC/APC', 'SC/UPC')), main(przed));
+  // Zatwierdzony zakres 09A: nowy wzorzec wyłącznie formularza, reszta main nadal identyczna.
+  const sekcjaFormularza=/<section class="contact contact--with-map"[\s\S]*?<\/section>/;
+  const aktualnyCennik=czytaj('cennik.html').toString();
+  assert.equal(skrot(aktualnyCennik.match(sekcjaFormularza)[0].replaceAll('\r\n','\n')),'4e67449a182c0b8562cfa500fe49dd7532ee0d40b8f480e1b3810e8e65e43df9','Zatwierdzony formularz 09A');
+  assert.equal(skrot(czytaj('assets/css/dostepnosc.css').toString().replaceAll('\r\n','\n')),'90e862954569c471d1354563d76ca01aa9ea22c8d6044bc58111204503771f73','Lokalne style formularza 09A');
+  assert.equal(main(aktualnyCennik.replace(sekcjaFormularza,przed.match(sekcjaFormularza)[0]).replace(opisEtapu05, opisBazowy).replaceAll('SC/APC', 'SC/UPC')), main(przed));
 });
 
 

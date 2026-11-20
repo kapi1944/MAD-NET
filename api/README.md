@@ -11,3 +11,5 @@ Przed uruchomieniem publicznym należy dostarczyć backend z:
 - zgodną z RODO obsługą/retencją danych.
 
 Nie umieszczaj haseł i kluczy pocztowych w repo. Nie myl formularza demonstracyjnego z działającą wysyłką.
+
+Etap 09A określa [kontrakt API](../docs/etap-09/09A-kontrakt-api.md), w tym przyjęcie do obsługi, idempotencję, walidację i błędy. Samo `{ok:true}` nie potwierdza doręczenia wiadomości. GitHub Pages nie uruchamia PHP; wybór backendu wymaga informacji o docelowym hostingu MAD-NET. Ten etap nie dodaje endpointu ani SMTP.
