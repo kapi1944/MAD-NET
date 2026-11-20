@@ -31,6 +31,10 @@ test('build waliduje obie strony i zasoby przed zastąpieniem dist; kopiuje tylk
   await writeFile(join(katalog, 'index.html'), home);
   await mkdir(join(katalog, 'docs/archiwum'), {recursive:true});
   await writeFile(join(katalog, 'docs/archiwum/oryginal.html'), 'nie do publikacji');
+  await mkdir(join(katalog, 'api/private'), {recursive:true});
+  await writeFile(join(katalog, 'api/serwer.mjs'), 'wyłącznie backend');
+  await writeFile(join(katalog, 'api/private/zapytania.sqlite'), 'syntetyczny znacznik prywatnego magazynu');
+  await writeFile(join(katalog, '.env'), 'syntetyczny znacznik konfiguracji');
   await writeFile(join(katalog, 'MAD-NET_HOME_V3_JEDEN_PLIK.html'), 'źródło');
   const wynik = uruchom(); assert.equal(wynik.status, 0, wynik.stderr);
   assert.deepEqual((await readdir(join(katalog, 'dist'))).sort(), ['assets', 'cennik.html', 'index.html', ...dodatkoweStrony].sort());

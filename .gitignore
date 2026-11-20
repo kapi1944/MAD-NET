@@ -16,3 +16,6 @@ api/config.php
 api/.env
 *.pem
 *.key
+*.sqlite
+*.sqlite-*
+*.eml
