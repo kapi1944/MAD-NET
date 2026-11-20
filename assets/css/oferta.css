@@ -149,3 +149,86 @@
 }
 @media(max-width:360px){.oferta-hero h1{font-size:36px}.oferta-internet .scena-internetu,.scena-zabezpieczen,.oferta-it .scena-sieci,.scena-telewizji{padding:15px}.naglowek-wizualizacji{font-size:7px}.wezel-sieci b{font-size:14px}.odbiorcy-sieci .wezel-sieci{grid-template-columns:60px 1fr;gap:8px;padding:12px 9px}.odbiorcy-sieci .sprzet-oferty{width:60px}.projekt-www{padding:12px}.projekt-uklad strong{font-size:24px}.projekt-grafika{min-height:110px}.tablet-www .projekt-www{padding:9px}.tablet-www .projekt-uklad strong{font-size:18px}.telefon-www .projekt-uklad strong{font-size:14px}.telefon-www .projekt-menu b{font-size:6px}.telefon-www .projekt-przycisk{font-size:6px;padding-inline:4px}.oferta .makieta-www{gap:22px 12px}.opis-toru{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.oferta .sygnal{animation:none!important}}
+
+/* Etap 08B.2 — wyłącznie cztery ilustracje usług. */
+.scena-zabezpieczen .naglowek-wizualizacji,.scena-sieci .naglowek-wizualizacji,.scena-telewizji .naglowek-wizualizacji{font-size:10px;letter-spacing:.04em}
+.opis-planu text{fill:#bfcdd6;font:21px Arial,sans-serif}
+.plan-zabezpieczen .plan-obiektu{filter:none;margin-block:18px}
+.scena-zabezpieczen .sygnal{animation:none;stroke:#b79c70;stroke-dasharray:none}
+.urzadzenia-alarmu{display:flex;flex-wrap:wrap;gap:5px 16px;margin:12px 0 0;padding:0;list-style:none;color:#aebdca;font-size:11px;line-height:1.7}
+.urzadzenia-alarmu b{color:#e0e6eb;font-weight:500}
+.topologia-sieci{grid-template-columns:1fr 48px 1fr 48px 1.4fr}
+.odbiorcy-sieci{grid-auto-rows:1fr}
+.odbiorcy-sieci::before{left:-24px;top:calc((100% - 32px)/6);bottom:calc((100% - 32px)/6)}
+.odbiorcy-sieci .wezel-sieci::before{left:-24px;width:24px}
+.wezel-sieci .sprzet-oferty{filter:drop-shadow(0 7px 6px #0003)}
+.scena-sieci .oferta-podpis{margin-top:0;max-width:650px}
+
+.oferta-www .makieta-www{grid-template-columns:1fr .36fr .15fr;align-items:end;gap:24px;padding-top:12px}
+.urzadzenie-www{container-type:inline-size}
+.nazwa-ekranu{font-size:11px;letter-spacing:.1em;margin-bottom:14px}
+.oferta-www .makieta-www .tablet-www{align-self:end}
+.oferta-www .ekran-www{box-sizing:border-box;aspect-ratio:16/10;display:flex;flex-direction:column;padding:7px;border-color:#727e87;border-radius:9px;box-shadow:0 14px 25px -9px #0009,0 1px 2px #0008;background:linear-gradient(145deg,#78838b,#26313a 18%,#111820 80%)}
+.oferta-www .ekran-pasek{flex-shrink:0;font-size:1.3cqw;padding:1.4cqw 2cqw;border-radius:2px 2px 0 0;gap:2cqw}
+.oferta-www .ekran-pasek span{font-size:1cqw}
+.oferta-www .projekt-www{flex:1;min-height:0;padding:3.5cqw;display:flex;flex-direction:column;border-radius:0 0 2px 2px}
+.oferta-www .projekt-menu{flex-shrink:0;padding:0 0 2.4cqw;font-size:1.4cqw}
+.oferta-www .projekt-menu b{font-size:2cqw}.oferta-www .projekt-menu span{font-size:1.4cqw}
+.oferta-www .projekt-uklad{flex:1;min-height:0;grid-template-columns:1.05fr 1fr;align-items:center;gap:3cqw;padding:3.5cqw 0}
+.oferta-www .projekt-uklad small{font-size:1.3cqw;letter-spacing:.06em}
+.oferta-www .projekt-uklad strong{font-size:4.6cqw;line-height:1.12;margin:2cqw 0}
+.oferta-www .projekt-uklad p{font-size:1.7cqw;line-height:1.5;margin:0 0 2cqw}
+.oferta-www .projekt-przycisk{font-size:1.5cqw;padding:1.6cqw 2cqw}
+.oferta-www .projekt-grafika{display:block;position:relative;align-self:stretch;min-height:0;height:auto;padding:0;border-radius:2px;background:#c7cec0;box-shadow:none}
+.projekt-grafika img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:63% center}
+.oferta-www .projekt-stopka{font-size:1.4cqw;padding-top:2cqw;flex-shrink:0}
+.oferta-www .podstawa-monitora{height:28px}
+.oferta-www .tablet-www .ekran-www{aspect-ratio:3/4;border-radius:15px;padding:10px 7px}
+.oferta-www .telefon-www .ekran-www{aspect-ratio:9/19.5;border-radius:20px;padding:12px 5px 9px}
+.oferta-www :is(.tablet-www,.telefon-www) .projekt-www{padding:5cqw;border-radius:3px}
+.oferta-www :is(.tablet-www,.telefon-www) .projekt-menu{padding-bottom:5cqw}
+.oferta-www :is(.tablet-www,.telefon-www) .projekt-menu b{font-size:3.8cqw}
+.oferta-www :is(.tablet-www,.telefon-www) .projekt-menu span{font-size:4cqw}
+.oferta-www :is(.tablet-www,.telefon-www) .projekt-uklad{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:6cqw;padding:6cqw 0 0;align-items:start}
+.oferta-www .tablet-www .projekt-uklad strong{font-size:7.5cqw;margin:0 0 4cqw}
+.oferta-www .telefon-www .projekt-uklad strong{font-size:8.5cqw;margin:0 0 5cqw}
+.oferta-www :is(.tablet-www,.telefon-www) .projekt-uklad p{font-size:3.3cqw;margin-bottom:4cqw}
+.oferta-www :is(.tablet-www,.telefon-www) .projekt-przycisk{font-size:3cqw;padding:3cqw 4cqw}
+.oferta-www :is(.tablet-www,.telefon-www) .projekt-grafika{height:100%;min-height:0}
+.oferta-www .telefon-www{margin-top:0}
+.scena-www .oferta-podpis{max-width:650px;margin-inline:auto}
+
+.scena-telewizji{padding:24px;gap:20px}
+.scena-telewizji .tory-telewizji .naglowek-wizualizacji{gap:12px}
+.tor-telewizji svg{margin-top:18px}
+.tor-telewizji+.tor-telewizji{margin-top:22px;padding-top:22px}
+.opis-toru{grid-template-columns:1fr 1.3fr 1fr;font-size:11px;gap:12px}
+.opis-toru span:nth-child(2){text-align:center}
+.opis-toru small{display:block;font-size:10px;color:#94a7b7;margin-top:3px}
+.scena-telewizji .oferta-podpis{border-top:1px solid #35404a;padding-top:16px}
+@media(max-width:1100px) and (min-width:761px){
+ .topologia-sieci{grid-template-columns:1fr 35px 1fr 48px 1.3fr}
+}
+@media(max-width:1000px){
+ .oferta-monitoring .oferta-hero,.oferta-tv .oferta-hero{grid-template-columns:1fr;gap:30px}
+ .oferta-monitoring .oferta-hero>div:first-child,.oferta-tv .oferta-hero>div:first-child{max-width:650px}
+ .oferta-monitoring .scena-zabezpieczen,.oferta-tv .scena-telewizji{max-width:650px;justify-self:center}
+}
+@media(max-width:760px){
+ .oferta-it .topologia-sieci{grid-template-columns:1fr;padding-block:22px}
+ .topologia-sieci>.wezel-sieci{display:grid;grid-template-columns:90px 1fr;gap:16px;align-items:center;text-align:left;padding:16px}
+ .topologia-sieci>.wezel-sieci .sprzet-oferty{width:90px;margin:0}
+ .odbiorcy-sieci::before{left:-15px;top:0;bottom:calc((100% - 28px)/6)}
+ .odbiorcy-sieci::after{right:calc(50% + 15px)}
+ .odbiorcy-sieci .wezel-sieci::before{left:-15px;width:15px}
+ .oferta-www .makieta-www{grid-template-columns:1fr .42fr;gap:24px 20px}
+ .oferta-www .komputer-www{grid-column:1/-1}.oferta-www .tablet-www{grid-column:1}.oferta-www .telefon-www{grid-column:2}
+ .oferta-www .ekran-www{padding:5px}.oferta-www .tablet-www .ekran-www{padding:7px 5px;border-radius:12px}.oferta-www .telefon-www .ekran-www{padding:9px 4px 6px;border-radius:14px}
+ .oferta-www .podstawa-monitora{height:22px}
+ .scena-zabezpieczen .naglowek-wizualizacji,.scena-sieci .naglowek-wizualizacji,.scena-telewizji .naglowek-wizualizacji{font-size:10px;letter-spacing:0}
+ .scena-telewizji{padding:20px}
+}
+@media(max-width:360px){
+ .topologia-sieci>.wezel-sieci{grid-template-columns:70px 1fr;gap:12px;padding:14px 12px}.topologia-sieci>.wezel-sieci .sprzet-oferty{width:70px}
+ .oferta-www .makieta-www{gap:22px 12px}.scena-telewizji{padding:15px}.opis-toru{font-size:10px;gap:7px}.opis-toru small{font-size:9px}
+}

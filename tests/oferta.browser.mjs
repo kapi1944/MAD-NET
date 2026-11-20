@@ -119,7 +119,29 @@ try{
         }).map(tekst=>tekst.textContent);
       }));
       assert.deepEqual(kolizje,[],`${plik} ${szerokosc}: tekst poza urządzeniem lub schematem`);
+      if(plik==='sieci-it'){
+        const polaczenia=await strona.locator('.odbiorcy-sieci').evaluate(element=>{
+          const ramka=element.getBoundingClientRect(),pion=getComputedStyle(element,'::before');
+          const wezly=[...element.children].map(wezel=>{
+            const pole=wezel.getBoundingClientRect(),odgalezienie=getComputedStyle(wezel,'::before');
+            return {srodek:pole.y+pole.height/2,x:pole.x+wezel.clientLeft+parseFloat(odgalezienie.left),koniec:pole.x+wezel.clientLeft+parseFloat(odgalezienie.left)+parseFloat(odgalezienie.width),krawedz:pole.x};
+          });
+          return {gora:ramka.y+parseFloat(pion.top),dol:ramka.bottom-parseFloat(pion.bottom),x:ramka.x+parseFloat(pion.left),wezly};
+        });
+        assert.ok(Math.abs(polaczenia.dol-polaczenia.wezly.at(-1).srodek)<1.1,'Pion topologii dochodzi dokładnie do ostatniego odbiorcy');
+        if(szerokosc>760)assert.ok(Math.abs(polaczenia.gora-polaczenia.wezly[0].srodek)<1.1,'Pion topologii zaczyna się przy pierwszym odbiorcy');
+        for(const wezel of polaczenia.wezly){
+          assert.ok(Math.abs(wezel.x-polaczenia.x)<1.1,'Każda gałąź dochodzi do pionu');
+          assert.ok(Math.abs(wezel.koniec-wezel.krawedz)<1.1,'Każda gałąź dochodzi do karty urządzenia');
+        }
+      }
       if(plik==='strony-www-hosting'){
+        const ekrany=await strona.locator('.urzadzenie-www .ekran-www').evaluateAll(elementy=>elementy.map(element=>{
+          const pole=element.getBoundingClientRect();return {proporcja:pole.width/pole.height,wysokosc:pole.height};
+        }));
+        for(const [numer,oczekiwana] of [16/10,3/4,9/19.5].entries())assert.ok(Math.abs(ekrany[numer].proporcja-oczekiwana)<.01,`Proporcje urządzenia WWW ${numer+1}`);
+        assert.ok(ekrany[2].wysokosc<ekrany[1].wysokosc*.75,'Telefon jest wyraźnie mniejszy od tabletu');
+        if(szerokosc>760)assert.ok(ekrany[1].wysokosc<ekrany[0].wysokosc,'Na wspólnej podstawie tablet jest niższy od monitora');
         const urzadzenia=await strona.locator('.urzadzenie-www').evaluateAll(elementy=>elementy.map(element=>{const r=element.getBoundingClientRect();return {x:r.x,y:r.y,prawa:r.right,dol:r.bottom};}));
         assert.equal(urzadzenia.length,3,'Komputer, tablet i telefon');
         for(let a=0;a<urzadzenia.length;a++)for(let b=a+1;b<urzadzenia.length;b++){
