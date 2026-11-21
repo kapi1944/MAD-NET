@@ -46,7 +46,8 @@ test('cennik: specjalistyczny main i chronione moduły pozostają zgodne z basel
   "assets/css/styles.css": "ed95b7d0065ee14a8662773b5792df72366e5d944e93a80a913b481f98750721",
   "assets/js/cennik.js": "76255ec36d3c84f185af5f24419cf3b2d601da8ec40922db15b26a5fb697f8c3",
   "assets/js/hero-rack.js": "4c11a7d6bdc8da3ac38af32bcd09cd50d54dec15b647d4d56ffa1d424e8e91aa",
-  "assets/js/dostepnosc.js": "e7cbb3a8c562bf2c48eb99710384613e13ff3485ae0f1b467cd06f1bbfb8f041"
+  // Etap 09C: potwierdzenie przyjęcia i wysyłki wymaga wartości logicznej true.
+  "assets/js/dostepnosc.js": "e3c3f800ffc1b73e8b3f5544dc3317046a3b5c5894e43ccdc0a0eb02ec146c0d"
 };
   for (const wpis of manifest.filter(wpis => wpis.plik.startsWith('assets/'))) {
     // Git może zmieniać końce linii tekstu między Windows a Linux.

@@ -235,10 +235,10 @@
     body:JSON.stringify(d),cache:'no-store'
    });
    let answer;try{answer=await response.json();}catch{throw new Error('Serwer nie zwrócił odpowiedzi JSON.');}
-   if(!response.ok||!answer.ok)throw new Error(answer.message||'Nie można wysłać zgłoszenia.');
+   if(!response.ok||answer?.ok!==true)throw new Error(answer?.message||'Nie można wysłać zgłoszenia.');
    const thanks=$('availability-thanks');
    thanks.hidden=false;
-   thanks.querySelector('p').textContent=d.email?(answer.confirmationSent?
+   thanks.querySelector('p').textContent=d.email?(answer.confirmationSent===true?
     'Wysłaliśmy potwierdzenie na Twój e-mail. Po weryfikacji warunków podłączenia skontaktujemy się na podany telefon lub e-mail.':
     'Zapytanie dotarło do operatora. Po sprawdzeniu możliwości podłączenia skontaktujemy się na podany telefon lub e-mail. Potwierdzenie e-mail może dotrzeć później.'):
     'Zapytanie dotarło do operatora. Po sprawdzeniu możliwości podłączenia skontaktujemy się na podany numer telefonu.';
