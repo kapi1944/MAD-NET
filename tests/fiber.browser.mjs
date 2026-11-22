@@ -77,8 +77,14 @@ async function rozpocznijPomiar(strona){
      const koniecWidocznego=przewod.getPointAtLength(dlugosc*polaczenieFiber.postep).matrixTransform(macierz);
      const kotwica=new DOMPoint(0,0).matrixTransform(ruchomy.getScreenCTM());
      const obrys=ruchomy.getBoundingClientRect();
-     const przeszkodyKonektora=[...document.querySelectorAll('#plans .plan-body,#plans .plan-bottom,#plans .card-terminal-label,#device-guide,.device-foot span'),
+     const przeszkodyKonektora=[...document.querySelectorAll('#plans .plan-body,#plans .plan-bottom,#plans .card-terminal-label'),
       ...[...document.querySelectorAll('#plans .plan')].filter(karta=>karta.dataset.planId!==polaczenieFiber.id)].map(element=>({nazwa:element.className||element.textContent,prostokat:element.getBoundingClientRect()}));
+     // Instrukcja jest blokiem szerszym od tekstu. Mierzymy wszystkie wiersze,
+     // tak samo jak dla przewodu; pełne obrysy kart pozostają przeszkodami.
+     for(const element of document.querySelectorAll('#device-guide,.device-hint,.device-foot span')){
+      zakres.selectNodeContents(element);
+      for(const prostokat of zakres.getClientRects())przeszkodyKonektora.push({nazwa:element.className||element.textContent,prostokat});
+     }
      const kolizjeKonektora=przeszkodyKonektora.filter(({prostokat})=>obrys.left<prostokat.right&&obrys.right>prostokat.left&&obrys.top<prostokat.bottom&&obrys.bottom>prostokat.top).map(({nazwa})=>nazwa);
      const styl=getComputedStyle(ruchomy);
      window.konektoryFiber.push({stan:polaczenieFiber.stan,postep:polaczenieFiber.postep,
