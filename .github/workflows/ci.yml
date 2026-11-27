@@ -20,6 +20,8 @@ jobs:
           cache: npm
       - name: Zależności testowe
         run: npm ci
+      - name: Zależność backendu do kontrolowanych testów SMTP
+        run: npm ci --prefix api --ignore-scripts
       - name: Testy projektu
         run: npm test
       - name: Budowanie strony
@@ -49,6 +51,8 @@ jobs:
         run: npm run test:pcb
       - name: Regresja dziewięciu stron
         run: npm run test:integracja
+      - name: Formularz z lokalnym API i transportem testowym
+        run: npm run test:backend:e2e
       - name: Artefakt witryny po pełnej walidacji
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3

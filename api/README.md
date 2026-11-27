@@ -1,13 +1,17 @@
-# Backend zapytań — jeszcze niewdrożony
+# Backend zapytań — lokalny wariant 09B
 
-Frontend z `assets/js/dostepnosc.js` wysyła `POST` na `api/zapytanie.php`.
-W tym repozytorium **nie istnieje jeszcze produkcyjny endpoint** ani konfiguracja SMTP.
+Node.js 24.17+ obsługuje `POST /api/zapytanie.php` zgodny z kontraktem 09A. Jest to trasa HTTP, nie plik PHP. PHP nie jest dostępne lokalnie; hosting firmy pozostaje nieznany. Produkcyjny endpoint ani firmowa konfiguracja SMTP nie są wdrożone.
 
-Przed uruchomieniem publicznym należy dostarczyć backend z:
-- walidacją danych oraz dozwolonych technologii/pakietów;
-- bezpiecznym wysyłaniem na `biuro@mad-net.pl` przez SMTP lub zaakceptowaną usługę serwerową;
-- potwierdzeniem na adres e-mail klienta (jeżeli go podał);
-- ochroną przed spamem, rate limitingiem i obsługą błędów;
-- zgodną z RODO obsługą/retencją danych.
+Przyjęcie oznacza trwały zapis do SQLite, nie doręczenie e-maila. Oddzielny worker obsługuje pocztę przez Nodemailer. Domyślnie start i SMTP są zablokowane, potwierdzenia klienta wyłączone. Tryb testowy nie kontaktuje się z SMTP.
 
-Nie umieszczaj haseł i kluczy pocztowych w repo. Nie myl formularza demonstracyjnego z działającą wysyłką.
+```powershell
+npm ci --prefix api --ignore-scripts
+npm run test:backend
+npm run test:backend:e2e
+```
+
+Testy SMTP używają wyłącznie loopback, tymczasowego certyfikatu i adresów example.invalid. Potrzebny OpenSSL z Git na Windows lub systemowy na Linux; własna ścieżka przez MADNET_OPENSSL. Nie instalują globalnych narzędzi ani nie wysyłają prawdziwych wiadomości.
+
+Konfiguracja: [.env.example](.env.example); prawdziwy plik poza repo i katalogiem publicznym. Nie kopiować api ani bazy do dist. GitHub Pages nie uruchamia Node ani PHP.
+
+[Kontrakt 09A](../docs/etap-09/09A-kontrakt-api.md) · [Architektura, testy i wdrożenie 09B](../docs/etap-09/09B-backend.md) · [Informacje od właściciela](../docs/etap-09/09B-decyzje-wlasciciela.md)

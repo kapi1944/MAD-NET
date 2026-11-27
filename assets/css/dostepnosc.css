@@ -1,0 +1,10 @@
+/* Etap 09A: tylko formularz dostępności, bez zmian cennika i ilustracji. */
+#availability-form .blad-pola{margin:7px 0 12px;color:#ffadba;font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+#availability-form .blad-pola[hidden]{display:none}
+#availability-form [aria-invalid="true"]{border-color:#ff8f9f;outline:2px solid #ff8f9f;outline-offset:2px}
+#availability-form .blad-pola:empty{display:none}
+#availability-interests:focus-visible,#availability-thanks:focus-visible{outline:3px solid #fff;outline-offset:4px}
+#availability-form .availability-submit:disabled{opacity:.65;cursor:default}
+#availability-form .pulapka-formularza{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#availability-form .availability-help,#availability-form .availability-legal{color:#a8b7c7!important}
+#availability-form .availability-feedback{overflow-wrap:anywhere}

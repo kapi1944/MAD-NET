@@ -172,10 +172,12 @@ try{
  await strona.locator('#availability-phone').fill('608123456');
  await strona.locator('#availability-consent').check();
  const zapytania=[];
- await strona.route('**/api/zapytanie.php',r=>{zapytania.push(r.request().postDataJSON());return r.fulfill({json:{ok:true,confirmationSent:false}})});
+ await strona.route('**/api/zapytanie.php',r=>{zapytania.push(r.request().postDataJSON());return r.fulfill({status:202,json:{ok:true,status:'accepted',requestId:'TEST-V21-'+zapytania.length}})});
  await strona.locator('#availability-submit').click();
  await strona.waitForFunction(()=>!document.querySelector('#availability-thanks').hidden);
  assert.equal(zapytania[0].mapSource,'manual');
+ assert.equal(zapytania[0].consent,true);
+ assert.match(await strona.locator('#availability-feedback').innerText(),/TEST-V21-1/);
  const status=await strona.locator('#availability-location-description').innerText();
  assert.ok(status.includes(zapytania[0].position.lat.toFixed(6))&&status.includes(zapytania[0].position.lng.toFixed(6)));
  await strona.locator('#availability-map-clear').click();

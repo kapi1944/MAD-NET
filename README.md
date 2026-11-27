@@ -6,6 +6,8 @@ Projekt strony lokalnego operatora MAD-NET (internet LAN, FIBER i AIR). Początk
 
 > **Stan:** repozytorium rozwojowe, nie publikować jako ukończonej witryny. Formularz zawiera interfejs API, ale w repo **nie ma jeszcze działającego serwera SMTP**. Wysyłka e-mail wymaga osobnego wdrożenia backendu.
 
+Etap 09B dodaje [lokalny backend i instrukcję wdrożenia](docs/etap-09/09B-backend.md): trwałe przyjmowanie w SQLite, adapter SMTP i testy bez prawdziwej poczty. Backend i pełne testy wymagają Node.js **24.17+**, `npm ci --prefix api --ignore-scripts` oraz OpenSSL do lokalnego testu TLS. Hosting i firmowe SMTP pozostają niepotwierdzone; GitHub Pages nie uruchamia backendu. `npm run test:backend` i `npm run test:backend:e2e` sprawdzają nowy zakres.
+
 ## Szybkie uruchomienie na Windows
 
 Wymagany **Node.js 22+** (zalecany 24). Zainstalowany Node 24 nie wymaga żadnych dodatkowych pakietów npm.

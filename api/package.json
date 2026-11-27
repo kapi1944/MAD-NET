@@ -1,0 +1,7 @@
+{
+  "name": "mad-net-backend",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=24.17.0"},
+  "dependencies": {"nodemailer": "10.5.0"}
+}
