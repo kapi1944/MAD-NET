@@ -838,6 +838,10 @@ body.tech-FIBER .link-active{stroke:#ffd04a!important}
 .pricing .connection-note{margin-bottom:8px}
 .device-techbar{display:flex;justify-content:space-between;gap:12px 24px;max-width:none;margin:12px 0;padding:12px 0;border:0;border-top:1px solid #ffffff16;border-bottom:1px solid #ffffff16;border-radius:0;background:none}
 .wybor-cennika{display:flex;align-items:center;gap:12px;min-width:0}
+.device-techbar{flex-direction:column;align-items:stretch;gap:8px}
+.wybor-cennika{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px}
+.wybor-cennika>.device-techbar-title{grid-column:1;justify-self:start;white-space:normal;font-size:11px;letter-spacing:.06em;text-transform:none;color:#c3ccd7}
+.wybor-cennika>.segmented{grid-column:2;justify-self:center}
 .device-techbar .segmented{gap:5px}
 .device-techbar .segmented button{min-width:0;min-height:44px;padding:10px 14px;font-size:12px;flex-direction:row}
 .naglowek-urzadzenia{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;flex-wrap:wrap}
@@ -853,10 +857,13 @@ body.tech-FIBER .link-active{stroke:#ffd04a!important}
 .compare-note a{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:1100px){
  .device-techbar{justify-content:center}
+ .wybor-cennika{grid-template-columns:1fr;justify-items:center;gap:6px}
+ .wybor-cennika>.device-techbar-title,.wybor-cennika>.segmented{grid-column:1;justify-self:center;text-align:center}
 }
 @media(max-width:600px){
  .device-techbar{gap:10px;padding:12px 0}
- .wybor-cennika{width:100%;flex-direction:column;align-items:stretch;gap:6px}
+ .wybor-cennika{width:100%;display:flex;flex-direction:column;align-items:stretch;gap:6px}
+ .wybor-cennika>.device-techbar-title{font-size:11px}
  .device-techbar-title{font-size:9px}
  .device-techbar .segmented{width:100%;flex-wrap:nowrap}
  .device-techbar .segmented button{flex:1;padding:9px 6px;font-size:11px;justify-content:center}

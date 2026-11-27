@@ -43,7 +43,7 @@ test('cennik: specjalistyczny main i chronione moduły pozostają zgodne z basel
   // Kontrakt portów, pionowych przewodów i lokalnej biblioteki mapy po konsolidacji.
   const skrotyEtapu05 = {
   "assets/css/hero-hybryda.css": "32c7bdc0a97e5c24f5989c1ed00d2bb4246d24cc92b8540433db0f5ad80ba8ea",
-  "assets/css/styles.css": "93849f6a2faa361f403f238bb19e7b63e6e795ba30b69fdf00fb4d99ccf95f9f",
+  "assets/css/styles.css": "4fcd3560b58999973137d6a4ad3a09c5fe29f2c7ccf8022e5bc5105f720a6a7c",
   "assets/js/cennik.js": "76255ec36d3c84f185af5f24419cf3b2d601da8ec40922db15b26a5fb697f8c3",
   "assets/js/hero-rack.js": "4c11a7d6bdc8da3ac38af32bcd09cd50d54dec15b647d4d56ffa1d424e8e91aa",
   "assets/js/dostepnosc.js": "625b0137409ecf4a6a250eeface2932f3ea5fd819e0d1b4058547b8bf6842132"
@@ -68,7 +68,7 @@ test('cennik: specjalistyczny main i chronione moduły pozostają zgodne z basel
   const aktualnyCennik=czytaj('cennik.html').toString();
   assert.equal(skrot(aktualnyCennik.match(sekcjaFormularza)[0].replaceAll('\r\n','\n')),'4e67449a182c0b8562cfa500fe49dd7532ee0d40b8f480e1b3810e8e65e43df9','Zatwierdzony formularz 09A');
   assert.equal(skrot(czytaj('assets/css/dostepnosc.css').toString().replaceAll('\r\n','\n')),'90e862954569c471d1354563d76ca01aa9ea22c8d6044bc58111204503771f73','Lokalne style formularza 09A');
-  assert.equal(main(aktualnyCennik.replace(sekcjaFormularza,przed.match(sekcjaFormularza)[0]).replace(opisEtapu05, opisBazowy).replaceAll('SC/APC', 'SC/UPC')), main(przed));
+  assert.equal(main(aktualnyCennik.replace(sekcjaFormularza,przed.match(sekcjaFormularza)[0]).replace(opisEtapu05, opisBazowy).replace('Krok 1: Wybierz technologię','TECHNOLOGIA INTERNETU').replace('Krok 2: Wybierz czas umowy','UMOWA').replaceAll('SC/APC', 'SC/UPC')), main(przed));
 });
 
 
