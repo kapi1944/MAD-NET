@@ -42,7 +42,7 @@ test('cennik: specjalistyczny main i chronione moduły pozostają zgodne z basel
   const manifest = JSON.parse(czytaj('docs/integracja-home-v3/dowody/manifest-cennika.json'));
   // Kontrakt portów, pionowych przewodów i lokalnej biblioteki mapy po konsolidacji.
   const skrotyEtapu05 = {
-  "assets/css/hero-hybryda.css": "bfd2165094d6bb39ce53236f554731b0e1b4354ee6f1a40cf0324b089a7dcc1b",
+  "assets/css/hero-hybryda.css": "32c7bdc0a97e5c24f5989c1ed00d2bb4246d24cc92b8540433db0f5ad80ba8ea",
   "assets/css/styles.css": "ed95b7d0065ee14a8662773b5792df72366e5d944e93a80a913b481f98750721",
   "assets/js/cennik.js": "76255ec36d3c84f185af5f24419cf3b2d601da8ec40922db15b26a5fb697f8c3",
   "assets/js/hero-rack.js": "4c11a7d6bdc8da3ac38af32bcd09cd50d54dec15b647d4d56ffa1d424e8e91aa",

@@ -69,7 +69,7 @@ try{
     },id);
     assert.ok(narozniki.every(diody=>diody.length===2&&diody[0].lewy<.08&&diody[1].prawy<.08&&diody.every(dioda=>dioda.gora<.1)),`LINK lewy górny i ACT prawy górny narożnik: ${JSON.stringify(narozniki)}`);
    }
-   assert.equal(await strona.locator(`.grafika-hybrydowa [data-led-pakiet="${id}"] .rj-link,.grafika-hybrydowa [data-led-pakiet="${id}"] .fiber-activity`).evaluate(element=>Math.min(...element.getAnimations()[0].effect.getKeyframes().map(klatka=>Number(klatka.opacity)))),.85,'RACK zachowuje ten sam czytelny stan ACT');
+   assert.equal(await strona.locator(`.grafika-hybrydowa [data-led-pakiet="${id}"] .rj-link,.grafika-hybrydowa [data-led-pakiet="${id}"] .fiber-activity`).evaluate(element=>Math.min(...element.getAnimations()[0].effect.getKeyframes().map(klatka=>Number(klatka.opacity)))),.18,'RACK wyraźnie wygasza ACT pomiędzy impulsami');
    const jasnosci=await strona.locator(`[data-port-plan-id="${id}"] .port-leds,.plan[data-plan-id="${id}"] .port-leds,.compare-head-port[data-led-pakiet="${id}"] .port-leds,.grafika-hybrydowa [data-led-pakiet="${id}"] :is(.rj-link,.fiber-activity)`).evaluateAll(elementy=>elementy.map(element=>Number(getComputedStyle(element).filter.match(/brightness\(([0-9.]+)\)/)[1])));
    assert.ok(jasnosci.length>=4&&jasnosci.every(jasnosc=>jasnosc===.7),'70% we wszystkich reprezentacjach ACT');
    const przed=await strona.evaluate(id=>{
