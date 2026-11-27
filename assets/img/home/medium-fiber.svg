@@ -23,8 +23,8 @@
 
   <path d="M0 86h24c38 0 56-20 86-20" fill="none" stroke="url(#kabel)" stroke-width="9"/>
   <path d="M0 83h25c39-1 56-20 85-20" fill="none" stroke="#ffd6a2" stroke-opacity=".55"/>
-  <path d="M95 62c17 0 22-9 41-9h17v26h-17c-19 0-24-9-41-9z" fill="#315b3a" stroke="#638d5b" stroke-width="1.2"/>
-  <path d="M107 60v12m8-15v18m8-21v24m8-25v26" stroke="#203c2a" stroke-width="1.6"/>
+  <path d="M95 62c17 0 22-9 41-9h17v26h-17c-19 0-24-9-41-9z" fill="url(#obudowa)" stroke="#638d5b" stroke-width="1.2"/>
+  <path d="M107 60v12m8-15v18m8-21v24m8-25v26" fill="none" stroke="#315b3a" stroke-width="1.6"/>
 
   <!-- Obudowa push-pull, klucz prowadzący i ferrula -->
   <path d="M139 46h55l13 9v28h-57l-11-9z" fill="url(#obudowa)" stroke="#8bac78" stroke-width="1.2" stroke-linejoin="round"/>

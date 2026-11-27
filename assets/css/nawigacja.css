@@ -13,7 +13,10 @@
 .menu-glowne>a[aria-current]:after,.menu-uslugi>a[aria-current]:after{content:"";position:absolute;left:0;right:0;bottom:3px;height:2px;background:var(--madnet-czerwien)}
 .menu-uslugi{position:relative;display:flex;align-items:center;gap:3px}
 .rozwijanie-uslug,.otwieranie-menu{font:inherit;color:#fff;border:1px solid #3c4856;background:#131c26;border-radius:5px;cursor:pointer;min-width:32px;min-height:32px;display:grid;place-items:center}
-.rozwijanie-uslug[aria-expanded=true]{border-color:var(--madnet-czerwien);background:#391622}
+.rozwijanie-uslug{position:relative;appearance:none;padding:0;border:0;border-radius:0;background:transparent;color:#b8c2ce;font-size:0}
+.rozwijanie-uslug::before{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:8.66px solid currentColor}
+.rozwijanie-uslug:hover{color:#fff}
+.rozwijanie-uslug[aria-expanded=true]{color:var(--madnet-czerwien)}
 .lista-uslug{position:absolute;top:100%;left:-16px;width:300px;padding:10px;background:#101923;border:1px solid #4c3542;box-shadow:0 18px 40px #0009;z-index:2}
 .lista-uslug[hidden]{display:none!important}
 .lista-uslug a{display:block;padding:12px 10px;font-size:12px;font-weight:650;line-height:1.4;border-left:2px solid transparent}
