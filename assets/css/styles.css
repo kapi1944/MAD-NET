@@ -140,7 +140,7 @@ body.tech-AIR{--active-tech:#2d9cff;--active-rgb:45,156,255;--shell-a:#438dca;--
 .device-title strong{font-size:15px;display:block;letter-spacing:.05em}
 .device-mid{display:flex;align-items:stretch;gap:13px;padding-top:12px}
 .device-power{width:49px;min-width:49px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-right:1px solid #0005;font:800 8px ui-monospace,Consolas,monospace;color:#e5edf4}
-.power-light{width:15px;height:10px;display:block;border:2px solid #205b34;border-radius:2px;background:radial-gradient(circle at 38% 28%,#d5ffb4,#59fc74 65%,#328b43);box-shadow:0 0 12px #76ff83e0}
+.power-light{width:15px;height:10px;display:block;border:2px solid #205b34;border-radius:2px;background:radial-gradient(circle at 38% 28%,#d5ffb4,#59fc74 65%,#328b43);box-shadow:0 0 12px #76ff83e0;filter:brightness(1.15)}
 .device-ports{flex:1;min-width:0;display:flex;align-items:stretch;justify-content:center;gap:10px}
 .speed-port{appearance:none;position:relative;flex:1 1 0;min-width:0;max-width:122px;min-height:91px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;border:1px solid #ffffff38;border-radius:7px;padding:5px 4px 7px;background:linear-gradient(155deg,#202a33c5,#10151db5);color:#d5e2ed;box-shadow:inset 0 2px 5px #0009,0 1px 0 #ffffff15;cursor:pointer;transition:transform .2s,background .2s,border-color .2s,box-shadow .2s;transform-origin:center}
 .speed-port:hover,.speed-port.is-hovered,.speed-port:focus-visible{transform:scale(1.08);z-index:3;border-color:var(--active-tech);background:linear-gradient(145deg,#243547,#0b1825);box-shadow:0 0 0 2px rgba(var(--active-rgb),.26),0 4px 18px #000a,0 0 18px rgba(var(--active-rgb),.28);color:#fff}

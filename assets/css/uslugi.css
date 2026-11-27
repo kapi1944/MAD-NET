@@ -5,7 +5,7 @@ body.strona-uslug{margin:0;min-width:320px;background:#0b1016;color:#f4f6f8;font
 .katalog-hero{padding:50px 0 64px;border-bottom:1px solid #3e2733;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 85% 80%,#69203922,transparent 60%),#0b1119}
 .okruszki{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:#9baaba;margin-bottom:45px}.okruszki a{text-underline-offset:5px}.okruszki span{color:#ff405a}
 .etykieta-uslug{font-size:10px;font-weight:800;letter-spacing:.18em;color:#aab7c5;display:flex;align-items:center;gap:10px}.etykieta-uslug:before{content:"";width:5px;height:15px;background:#ff203e}
-.katalog-hero h1{font-size:clamp(40px,5.4vw,76px);line-height:1.06;letter-spacing:-.045em;margin:22px 0;max-width:940px;font-weight:850}.katalog-hero h1 em{color:#ff203e;font-style:normal}
+.katalog-hero h1{font-size:clamp(40px,calc(28px + 1.875vw),76px);line-height:1.06;letter-spacing:-.045em;margin:22px 0;max-width:940px;font-weight:850}.katalog-hero h1 em{color:#ff203e;font-style:normal}
 .opis-katalogu{display:flex;justify-content:space-between;align-items:end;gap:32px}.opis-katalogu p{max-width:610px;color:#b7c2cf;font-size:15px;line-height:1.75;margin:0}.droga-do-cennika{font-size:12px;font-weight:750;text-decoration:none;border-bottom:1px solid #963047;padding:12px 0;white-space:nowrap}.droga-do-cennika:hover{color:#ff405a}
 .katalog-lista{position:relative;isolation:isolate;overflow:hidden;padding:15px 0 70px}
 .baner-uslugi{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:65px;align-items:center;padding:55px 0;border-bottom:1px solid #303b47;text-decoration:none;position:relative}

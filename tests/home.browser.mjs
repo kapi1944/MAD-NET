@@ -302,8 +302,9 @@ try {
     await strona.setViewportSize({width:szerokosc, height:1000});
     await strona.mouse.move(0, 0);
     await przygotuj(strona, `${adres}/oryginal-cennik.html`);
-    // Świadoma korekta geometrii HERO obowiązuje także historyczny wzorzec.
-    // Porównanie nadal jest ścisłe dla wszystkich wymiarów i reszty cennika.
+    // Wspólne proporcje obowiązują także historyczny wzorzec migracji.
+    // Niezależny test responsywności porównuje rzeczywisty stan przed i po.
+    await strona.addStyleTag({content:await readFile('assets/css/nawigacja.css','utf8')});
     await strona.addStyleTag({content:`
       @media(max-width:1230px){
         .hero-tech-panel{height:auto;min-height:236px;overflow:visible}

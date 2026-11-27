@@ -43,7 +43,7 @@ test('cennik: specjalistyczny main i chronione moduły pozostają zgodne z basel
   // Kontrakt portów, pionowych przewodów i lokalnej biblioteki mapy po konsolidacji.
   const skrotyEtapu05 = {
   "assets/css/hero-hybryda.css": "32c7bdc0a97e5c24f5989c1ed00d2bb4246d24cc92b8540433db0f5ad80ba8ea",
-  "assets/css/styles.css": "ed95b7d0065ee14a8662773b5792df72366e5d944e93a80a913b481f98750721",
+  "assets/css/styles.css": "93849f6a2faa361f403f238bb19e7b63e6e795ba30b69fdf00fb4d99ccf95f9f",
   "assets/js/cennik.js": "76255ec36d3c84f185af5f24419cf3b2d601da8ec40922db15b26a5fb697f8c3",
   "assets/js/hero-rack.js": "4c11a7d6bdc8da3ac38af32bcd09cd50d54dec15b647d4d56ffa1d424e8e91aa",
   "assets/js/dostepnosc.js": "625b0137409ecf4a6a250eeface2932f3ea5fd819e0d1b4058547b8bf6842132"
