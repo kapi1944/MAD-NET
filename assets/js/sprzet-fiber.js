@@ -71,25 +71,23 @@ if(warstwaSzafyFiber){
  warstwaSzafyFiber.append(panelFiber);
 }
 
-// LINK/ACT w istniejących narożnikach RJ-45 oraz na panelu FIBER, poza adapterami.
-for(const kanal of document.querySelectorAll('[data-technologia-kanalu="LAN"],[data-technologia-kanalu="FIBER"]')){
- const technologia=kanal.dataset.technologiaKanalu;
- kanal.dataset.ledPakiet=technologia+'-'+kanal.dataset.speed+'M';
- const numer=[...kanal.parentNode.querySelectorAll('[data-technologia-kanalu="'+technologia+'"]')].indexOf(kanal);
- const obudowaFiber=[616,694,772][numer];
- const prawy=technologia==='LAN'?618+numer*82:obudowaFiber+54.5;
- const lewy=technologia==='LAN'?prawy-60:obudowaFiber+2;
- const gora=technologia==='LAN'?304:500;
- const tloX=technologia==='LAN'?lewy-2:lewy-1.5;
- const tloPrawy=technologia==='LAN'?prawy-2:prawy-1.5;
- const tloSzerokosc=technologia==='LAN'?18:16.5;
- const tloWysokosc=technologia==='LAN'?18:12.5;
- const tlo=document.createElementNS('http://www.w3.org/2000/svg','g');
- tlo.innerHTML='<rect x="'+tloX+'" y="'+(technologia==='LAN'?gora-2:gora-1.5)+'" width="'+tloSzerokosc+'" height="'+tloWysokosc+'" fill="#18201b"/><rect x="'+tloPrawy+'" y="'+(technologia==='LAN'?gora-2:gora-1.5)+'" width="'+tloSzerokosc+'" height="'+tloWysokosc+'" fill="#18201b"/>';
- kanal.prepend(tlo);
- const aktywnosc=kanal.querySelector('.rj-link,.fiber-activity');
- aktywnosc.innerHTML='<rect x="'+prawy+'" y="'+gora+'" width="13.5" height="9.5" rx="1.5" fill="#e6a346" stroke="#ffe0a5" stroke-opacity=".4"/>';
- const link=document.createElementNS('http://www.w3.org/2000/svg','rect');
- for(const [nazwa,wartosc] of Object.entries({x:lewy,y:gora,width:13.5,height:9.5,rx:1.5,class:'dioda-link-szafy'}))link.setAttribute(nazwa,wartosc);
- kanal.append(link);
+// Diody skalują się razem z grafiką portu we wspólnym układzie współrzędnych.
+for(const technologia of ['LAN','FIBER']){
+ const kanaly=[...warstwaSzafyFiber.querySelectorAll('[data-technologia-kanalu="'+technologia+'"]')];
+ kanaly.forEach((kanal,numer)=>{
+  kanal.dataset.ledPakiet=technologia+'-'+kanal.dataset.speed+'M';
+  const port=warstwaSzafyFiber.querySelectorAll(technologia==='LAN'?'.porty-szafy-lan svg':'.adapter-szafy-fiber')[numer];
+  const poczatek=technologia==='LAN'?[559,638,718,798,878][numer]:0;
+  const lewy=poczatek+(technologia==='LAN'?5:2);
+  const prawy=poczatek+(technologia==='LAN'?49:54.5);
+  const gora=technologia==='LAN'?313:2;
+  const szerokosc=technologia==='LAN'?11:13.5;
+  const wysokosc=technologia==='LAN'?7.5:9.5;
+  const aktywnosc=kanal.querySelector('.rj-link,.fiber-activity');
+  aktywnosc.innerHTML='<rect x="'+prawy+'" y="'+gora+'" width="'+szerokosc+'" height="'+wysokosc+'" rx="1.5" fill="#e6a346" stroke="#ffe0a5" stroke-opacity=".4"/>';
+  const link=document.createElementNS('http://www.w3.org/2000/svg','rect');
+  for(const [nazwa,wartosc] of Object.entries({x:lewy,y:gora,width:szerokosc,height:wysokosc,rx:1.5,class:'dioda-link-szafy'}))link.setAttribute(nazwa,wartosc);
+  kanal.append(link);
+  port.append(kanal);
+ });
 }
