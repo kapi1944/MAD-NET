@@ -21,14 +21,10 @@
    więc animacja nie zwiększa wysokości portu, karty ani urządzenia. */
 .mini-interface--FIBER{height:46px;align-items:flex-start;padding-top:3px;overflow:visible;background:linear-gradient(155deg,#303536,#13191a);box-shadow:inset 0 1px #b4beb13d,0 3px 6px #0006}
 .speed-port--FIBER{justify-content:space-between;gap:4px;padding-bottom:7px;overflow:visible;touch-action:pan-y}
-/* Korytarz przewodu leży POD ramką (poza jej wymiarem): wtyk wystaje z ramki, a pierwszy zakręt
-   przewodu ma miejsce dopiero poza obrysem portu i poza tekstem stopki / treścią karty. */
-.device-shell[data-technology="FIBER"] .device-mid{padding-bottom:46px}
 .plan[data-technology="FIBER"] .card-terminal{padding-bottom:54px}
 .mini-interface--FIBER .sc-simplex:is([data-stan-polaczenia="IDLE"],[data-stan-polaczenia="SELECTED"],[data-stan-polaczenia="CONNECTOR_APPROACH"],[data-stan-polaczenia="DISCONNECTING"],[data-stan-polaczenia="COVER_OPEN"]) .sc-konektor{transform:translate(-50%,-8%)}
 @media(max-width:560px){.plan[data-technology="FIBER"] .card-terminal{padding-bottom:46px}}
-@media(max-width:560px){.mini-interface--FIBER{height:43px;padding-top:2px}.device-shell[data-technology="FIBER"] .device-mid{padding-bottom:46px}}
-.speed-port--FIBER .speed-label{order:-1}
+@media(max-width:560px){.mini-interface--FIBER{height:43px;padding-top:2px}}
 .device-shell[data-technology="FIBER"]{background:linear-gradient(165deg,#383c3c,#212526 45%,#101516);border-color:#69716c;border-bottom-color:#0b1010;border-left:3px solid #ff7b19}
 .device-shell[data-technology="FIBER"] .device-foot{color:#d9ded7}
 

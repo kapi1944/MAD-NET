@@ -239,13 +239,17 @@ function locate(id){
 }
 function wyjsciePrzewodu(poczatek,korytarz,obszar,polowaWtyku){
  // Omijamy napisy, mierząc rzeczywiste wiersze tekstu zamiast całej obudowy.
+ // FIBER (polowaWtyku>0): przewód może przejść pionowo przez wiersz stopki urządzenia
+ // („ADAPTERY SC/APC SIMPLEX”, „LINK / ACT · DEMO”), więc z napisów liczą się tylko podpis i instrukcja
+ // POD obudową, a zakręt wypada w szczelinie pod urządzeniem, tak jak w LAN. Wymiary urządzenia nie zależą od trasy.
  const odstep=polowaWtyku?polowaWtyku+22:6;
  const lewyBrzeg=polowaWtyku?polowaWtyku+2-obszar.left:3;
  const prawyBrzeg=polowaWtyku?document.documentElement.clientWidth-obszar.left-polowaWtyku-2:obszar.width-lewyBrzeg;
  const zakres=document.createRange();
- const przeszkody=[...zone.querySelectorAll('.device-foot span,.device-hint,#device-guide')].flatMap(element=>{
+ const przeszkody=[...zone.querySelectorAll(polowaWtyku?'.device-hint,#device-guide':'.device-foot span,.device-hint,#device-guide')].flatMap(element=>{
   zakres.selectNodeContents(element);
-  const prostokaty=polowaWtyku?[element.getBoundingClientRect()]:[...zakres.getClientRects()];
+  // Mierzymy glify tekstu (a nie pustą ramkę na całą szerokość urządzenia), by przewód nie obchodził instrukcji bokiem.
+  const prostokaty=[...zakres.getClientRects()];
   return prostokaty.map(prostokat=>({
    // Zapas może wejść w boczny margines, ale oś przewodu mieści się w SVG.
    lewo:Math.max(lewyBrzeg,prostokat.left-obszar.left-odstep),
@@ -259,7 +263,15 @@ function wyjsciePrzewodu(poczatek,korytarz,obszar,polowaWtyku){
   .filter(wolnyPion)
   .sort((lewa,prawa)=>Math.abs(lewa-poczatek.x)-Math.abs(prawa-poczatek.x));
  const przeciete=przeszkody.filter(prostokat=>prostokat.lewo<Math.max(x,poczatek.x)&&prostokat.prawo>Math.min(x,poczatek.x));
- const skret=Math.max(poczatek.y+(polowaWtyku?11:0),Math.min(...przeciete.map(prostokat=>prostokat.gora)));
+ let skret=Math.max(poczatek.y+(polowaWtyku?11:0),Math.min(...przeciete.map(prostokat=>prostokat.gora)));
+ if(polowaWtyku){
+  // Zakręt tuż pod dolną krawędzią obudowy, w szczelinie przed podpisem urządzenia (maksymalny luz od instrukcji).
+  const obudowa=zone.querySelector('.device-shell'),podpis=zone.querySelector('.device-hint');
+  if(obudowa&&podpis){
+   const dol=obudowa.getBoundingClientRect().bottom,szczelina=podpis.getBoundingClientRect().top-dol;
+   skret=Math.max(poczatek.y+11,dol+Math.min(4,szczelina/2)-obszar.top);
+  }
+ }
  return [poczatek,{x:poczatek.x,y:skret},{x,y:skret},{x,y:korytarz}];
 }
 // Promień gięcia wynika z szerokości fizycznego wtyku także podczas jego ruchu.

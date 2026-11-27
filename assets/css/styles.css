@@ -149,7 +149,9 @@ body.tech-AIR{--active-tech:#2d9cff;--active-rgb:45,156,255;--shell-a:#438dca;--
 .port-leds i{width:10.5px;height:8px;border:1px solid #23653f;border-radius:2px;background:#6fff80;box-shadow:0 0 7px #64ff81b8}
 .port-leds i:last-child{animation:rj45-activity var(--pulse-ms) linear infinite}
 @keyframes rj45-activity{0%,32%{opacity:1;filter:brightness(1.2)}33%,100%{opacity:.85;filter:brightness(1)}}
-.speed-port .speed-label{font:900 12px ui-monospace,Consolas,monospace;white-space:nowrap;color:#fff;text-shadow:0 1px 2px #000}
+.speed-port .speed-label{order:-2;font:900 12px ui-monospace,Consolas,monospace;white-space:nowrap;color:#fff;text-shadow:0 1px 2px #000}
+/* Prędkość zawsze NAD gniazdem: przewód wychodzi z dolnej krawędzi portu i nie może zasłaniać opisu. */
+.speed-port .signal-tag{order:-3}
 .speed-port .speed-label small{font-size:7px;margin-left:2px;color:#b6c4d4}
 .jack-rj{display:block;position:relative;width:50px;height:45px;max-width:100%;flex-shrink:0;border:3px solid #c1c9c9;border-bottom-color:#68757e;border-radius:3px;background:linear-gradient(140deg,#b7c4c8,#65727e 13%,#090e15 20%,#04070a 90%,#6d7b81);box-shadow:inset 0 4px 8px #000b,0 1px 3px #000b}
 .jack-rj:before{content:'';position:absolute;inset:4px 4px 3px;background:linear-gradient(#030507,#07111a);border:1px solid #283b49;clip-path:polygon(0 0,100% 0,100% 76%,80% 76%,80% 100%,20% 100%,20% 76%,0 76%)}
@@ -254,7 +256,6 @@ body.tech-AIR{--active-tech:#2d9cff;--active-rgb:45,156,255;--shell-a:#438dca;--
 #central-device{display:flex;justify-content:center;width:100%;min-width:0}
 .central-unit{width:100%}
 .device-shell{width:min(100%,760px)}
-.device-shell[data-technology="FIBER"]{width:min(100%,570px)}
 /* MAD-NET V8 — RJ-45: osadzenie wtyku WEWNĄTRZ wycięcia portu. */
 .jack-rj{isolation:isolate;overflow:hidden}
 .jack-rj:before{z-index:0;left:3px;right:3px;top:3px;bottom:2px}

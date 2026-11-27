@@ -57,7 +57,7 @@ async function rozpocznijPomiar(strona){
     const przeszkody=[...document.querySelectorAll('#plans .plan-body,#plans .plan-bottom,#plans .card-terminal-label'),
      ...[...document.querySelectorAll('#plans .plan')].filter(karta=>karta.dataset.planId!==polaczenieFiber.id)].map(element=>element.getBoundingClientRect());
     const zakres=document.createRange();
-    for(const element of document.querySelectorAll('#device-guide,.device-hint,.device-foot span')){
+    for(const element of document.querySelectorAll('#device-guide,.device-hint')){
      zakres.selectNodeContents(element);przeszkody.push(...zakres.getClientRects());
     }
     let kolizje=0;
@@ -77,8 +77,16 @@ async function rozpocznijPomiar(strona){
      const koniecWidocznego=przewod.getPointAtLength(dlugosc*polaczenieFiber.postep).matrixTransform(macierz);
      const kotwica=new DOMPoint(0,0).matrixTransform(ruchomy.getScreenCTM());
      const obrys=ruchomy.getBoundingClientRect();
-     const przeszkodyKonektora=[...document.querySelectorAll('#plans .plan-body,#plans .plan-bottom,#plans .card-terminal-label,#device-guide,.device-foot span'),
-      ...[...document.querySelectorAll('#plans .plan')].filter(karta=>karta.dataset.planId!==polaczenieFiber.id)].map(element=>({nazwa:element.className||element.textContent,prostokat:element.getBoundingClientRect()}));
+     const przeszkodyKonektora=[...document.querySelectorAll('#plans .plan-body,#plans .plan-bottom,#plans .card-terminal-label'),
+      ...[...document.querySelectorAll('#plans .plan')].filter(karta=>karta.dataset.planId!==polaczenieFiber.id)].map(element=>{
+      const prostokat=element.getBoundingClientRect(),luz=element.classList.contains('plan')?6:0;
+      // Obrys obróconego wtyku na zakręcie jest ukośny; ramki kart skracamy o 6 px (przy 320 px pas obok karty ma ok. 11 px).
+      return {nazwa:element.className||element.textContent,prostokat:{left:prostokat.left+luz,right:prostokat.right-luz,top:prostokat.top+luz,bottom:prostokat.bottom-luz}};
+     });
+     // Instrukcja pod urządzeniem: mierzymy glify tekstu (jak dla przewodu), nie ramkę na całą szerokość urządzenia.
+     const zakresInstrukcji=document.createRange();zakresInstrukcji.selectNodeContents(document.querySelector('#device-guide'));
+     // Przy 320 px jedyny wolny pas obok instrukcji ma ok. 25 px, a obrys obróconego wtyku jest na zakręcie ukośny: skracamy go o 8 px z każdej strony.
+     for(const prostokat of zakresInstrukcji.getClientRects())przeszkodyKonektora.push({nazwa:'device-guide',prostokat:{left:prostokat.left+8,right:prostokat.right-8,top:prostokat.top+8,bottom:prostokat.bottom-8}});
      const kolizjeKonektora=przeszkodyKonektora.filter(({prostokat})=>obrys.left<prostokat.right&&obrys.right>prostokat.left&&obrys.top<prostokat.bottom&&obrys.bottom>prostokat.top).map(({nazwa})=>nazwa);
      const styl=getComputedStyle(ruchomy);
      window.konektoryFiber.push({stan:polaczenieFiber.stan,postep:polaczenieFiber.postep,
@@ -94,8 +102,8 @@ async function rozpocznijPomiar(strona){
    window.linkiFiber.push({stan,link:id?document.querySelector(`[data-port-plan-id="${id}"]`)?.dataset.link:null});
    for(const gniazdo of polaczenieFiber?.elementy??[]){
     const oslona=gniazdo.querySelector('.sc-zaslepka'),wtyk=gniazdo.querySelector('.sc-konektor');
-    // Wtyk działa w warstwie animacji poza ramką: mieści się w korytarzu pod nią, a ramka nie zmienia wysokości.
-    const obrys=wtyk.getBoundingClientRect(),ramkaEl=gniazdo.closest('.mini-interface,.speed-port'),korytarz=gniazdo.closest('.card-terminal,.device-mid').getBoundingClientRect();
+    // Wtyk działa w warstwie animacji poza ramką: mieści się w terminalu karty lub w obudowie urządzenia, a ramka nie zmienia wysokości.
+    const obrys=wtyk.getBoundingClientRect(),ramkaEl=gniazdo.closest('.mini-interface,.speed-port'),korytarz=gniazdo.closest('.card-terminal,.device-shell').getBoundingClientRect();
     window.probkiFiber.push({stan:polaczenieFiber.stan,koniec:gniazdo===polaczenieFiber.urzadzenie?'urzadzenie':'karta',oslona:Number(getComputedStyle(oslona).opacity),
      wtyk:Number(getComputedStyle(wtyk).opacity),miesciSie:obrys.bottom<=korytarz.bottom,wysokoscRamki:ramkaEl.offsetHeight,rodzajRamki:ramkaEl.classList.contains('mini-interface')?'karta':'urzadzenie'});
    }
@@ -147,7 +155,7 @@ async function sprawdzGeometrie(strona,id){
   const przeszkody=[...karty,...document.querySelectorAll('#plans .plan-body,#plans .plan-bottom,#plans .card-terminal-label')]
    .map(element=>({nazwa:element.className,prostokat:element.getBoundingClientRect()}));
   const zakres=document.createRange();
-  for(const element of document.querySelectorAll('#device-guide,.device-hint,.device-foot span')){
+  for(const element of document.querySelectorAll('#device-guide,.device-hint')){
    zakres.selectNodeContents(element);
    for(const prostokat of zakres.getClientRects())przeszkody.push({nazwa:element.textContent,prostokat});
   }

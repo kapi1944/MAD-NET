@@ -40,6 +40,8 @@ try{
      const obrys=port.getBoundingClientRect(),gniazdo=port.querySelector(klasa).getBoundingClientRect(),etykieta=port.querySelector('.speed-label').getBoundingClientRect();
      if(gniazdo.left<obrys.left||gniazdo.right>obrys.right||gniazdo.top<obrys.top||gniazdo.bottom>obrys.bottom)kolizje.push('Port poza ramką '+port.dataset.portPlanId);
      if(gniazdo.left<etykieta.right&&gniazdo.right>etykieta.left&&gniazdo.top<etykieta.bottom&&gniazdo.bottom>etykieta.top)kolizje.push('Port zasłania prędkość');
+     // Przewód wychodzi z dołu portu, więc podpis prędkości leży NAD gniazdem.
+     if(etykieta.bottom>gniazdo.top+1)kolizje.push('Podpis prędkości nie leży nad gniazdem '+port.dataset.portPlanId);
     }
     for(const dioda of document.querySelectorAll('#central-device .port-leds i,#plans .port-leds i,.compare-head-port .port-leds i')){
      const obrys=dioda.getBoundingClientRect(),ramka=dioda.closest('.jack-rj,.mini-interface,.speed-port,.compare-head-port').getBoundingClientRect();
@@ -64,7 +66,7 @@ try{
     }).length;
     if(portySzafy.some((obrys,numer)=>numer&&obrys.left<portySzafy[numer-1].right))kolizje.push('Porty RACK nachodzą na siebie');
     const wys=selektor=>{const e=document.querySelector(selektor);return e?e.getBoundingClientRect().height:null;};
-    const wysokosci={port:wys('#central-device .speed-port--'+technologia),mini:wys('#plans .mini-interface--'+technologia),urzadzenie:wys('#central-device .device-shell'),terminal:wys('#plans .card-terminal')};
+    const wysokosci={port:wys('#central-device .speed-port--'+technologia),mini:wys('#plans .mini-interface--'+technologia),urzadzenie:wys('#central-device .device-shell'),urzadzenieSzer:document.querySelector('#central-device .device-shell').getBoundingClientRect().width,terminal:wys('#plans .card-terminal')};
     return {szerokosc:innerWidth,technologia,wysokosci,centralny:rozmiar('#central-device '+klasa),karta:rozmiar('#plans '+klasa),tabela:rozmiar(`#comparison-${technologia} .compare-head-port`),dioda:rozmiar('#central-device .port-leds i'),portySzafy:portySzafy.length,przeskalowanePorty,kolizje,przepelnienie:document.documentElement.scrollWidth-innerWidth};
    },{technologia,etap});
    pomiary.push(pomiar);
@@ -76,6 +78,9 @@ try{
      const lan=pomiary.find(p=>p.technologia==='LAN'&&p.szerokosc===pomiar.szerokosc).wysokosci;
      assert.ok(Math.abs(w.port-lan.port)/lan.port<=.1,`Ramka portu FIBER/LAN przy ${szerokosc}px: ${w.port}/${lan.port}`);
      assert.ok(Math.abs(w.mini-lan.mini)/lan.mini<=.1,`Ramka karty FIBER/LAN przy ${szerokosc}px: ${w.mini}/${lan.mini}`);
+     // Przełączenie technologii zmienia tylko kolory, napisy i porty: obudowa urządzenia ma stały wymiar.
+     assert.equal(w.urzadzenie,lan.urzadzenie,`Wysokość urządzenia FIBER/LAN przy ${szerokosc}px: ${w.urzadzenie}/${lan.urzadzenie}`);
+     assert.equal(w.urzadzenieSzer,lan.urzadzenieSzer,`Szerokość urządzenia FIBER/LAN przy ${szerokosc}px: ${w.urzadzenieSzer}/${lan.urzadzenieSzer}`);
     }
    }
    if(etap!=='przed'){
