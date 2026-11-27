@@ -76,7 +76,7 @@ try{
    assert.deepEqual(pakiet.wiersze,[`${down} Mbit/s`,`${up} Mbit/s`,...(monthly12===null?[]:[`${monthly12} zł`]),`${monthly24} zł`,'Wycena indywidualna']);
    assert.deepEqual(pakiet.okresy,Array(technologia==='AIR'?3:1).fill(pakiet.oczekiwany));
    assert.equal(pakiet.link,technologia==='AIR'?null:'rgb(41, 74, 52)');
-   assert.equal(pakiet.jasnosc,technologia==='AIR'?null:'brightness(0.7)');
+   assert.equal(pakiet.jasnosc,technologia==='AIR'?null:'brightness(0.9)');
   }
   assert.ok(pakiety.every((pakiet,numer)=>!numer||pakiet.oczekiwany<pakiety[numer-1].oczekiwany));
   if(szerokosc<=390){
