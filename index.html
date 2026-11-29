@@ -62,14 +62,25 @@
 
       <div class="kontener hero-zawartosc">
         <div class="hero-glowne">
-          <div class="mikro-etykieta mikro-pin"><svg class="ikona"><use href="#ik-pin"/></svg> TRZEBIATÓW / REWAL I OKOLICE</div>
+          <div class="mikro-etykieta mikro-pin"><svg class="ikona" aria-hidden="true"><use href="#ik-pin"/></svg> Trzebiatów, Rewal i okolice</div>
           <h1 id="tytul-glowny">Internet.<br><span>Po sąsiedzku.</span></h1>
           <p>Internet dla domu i firmy w Trzebiatowie, Rewalu i okolicach. Sprawdź, które łącze możemy podłączyć pod Twoim adresem.</p>
+          <form class="hero-sprawdz" id="sprawdz-zasieg" action="./cennik.html#kontakt" method="get" novalidate>
+            <label class="hero-sprawdz__etykieta" for="hero-miejscowosc">Twoja miejscowość</label>
+            <div class="hero-sprawdz__wiersz">
+              <input class="hero-sprawdz__pole" id="hero-miejscowosc" name="miejscowosc" type="text" list="hero-miejscowosci" autocomplete="address-level2" maxlength="80" placeholder="np. Rewal" aria-describedby="hero-wynik-tekst" required>
+              <datalist id="hero-miejscowosci"></datalist>
+              <button class="mn-przycisk" type="submit"><svg class="mn-ikona" aria-hidden="true"><use href="#ik-pin"/></svg>Sprawdź</button>
+            </div>
+            <div class="hero-wynik" id="hero-wynik">
+              <p class="hero-wynik__tekst" id="hero-wynik-tekst" role="status" aria-live="polite"></p>
+              <a class="mn-przycisk mn-przycisk--maly hero-wynik__przycisk" id="hero-wynik-link" href="./cennik.html#kontakt" hidden><svg class="mn-ikona" aria-hidden="true"><use href="#ik-mail"/></svg>Wyślij zapytanie</a>
+            </div>
+          </form>
           <div class="hero-przyciski">
-            <a class="przycisk przycisk-czerwony" href="./cennik.html#kontakt" data-do-formularza><svg class="ikona"><use href="#ik-pin"/></svg>Sprawdź dostępność internetu <svg class="ikona ikona-mala"><use href="#ik-strzalka"/></svg></a>
-            <a class="przycisk przycisk-obrys" href="./cennik.html#cennik"><svg class="ikona"><use href="#ik-serwer"/></svg>Zobacz pakiety internetu <svg class="ikona ikona-mala"><use href="#ik-strzalka"/></svg></a>
+            <a class="mn-przycisk mn-przycisk--obrys" href="./cennik.html#cennik">Zobacz pakiety internetu</a>
+            <a class="hero-kontakt" href="tel:+48608144747"><svg class="ikona" aria-hidden="true"><use href="#ik-telefon"/></svg>Zadzwoń: <strong>608 144 747</strong></a>
           </div>
-          <a class="hero-kontakt" href="tel:+48913874500"><svg class="ikona"><use href="#ik-telefon"/></svg>Porozmawiajmy: <strong>91 387 45 00</strong></a>
         </div>
         <div class="hero-obraz">
           <figure class="hero-fotografia">
@@ -79,22 +90,20 @@
           <svg class="sciezki sciezki-hero" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true"><path class="pcb-sciezka" d="M0 25h52l20-22h140M0 62h64l25-28h86M1440 55h-84l-18 24h-120M1440 360h-120l-24 24h-166v32h-140M0 425h95l24 22h224v38h110M1080 590h110l28-26h222"/><path class="pcb-puls" d="M0 425h95l24 22h224v38h110M1440 360h-120l-24 24h-166v32h-140"/><circle cx="453" cy="485" r="4"/><circle cx="990" cy="416" r="4"/><circle cx="1338" cy="79" r="4"/></svg>
         </div>
       </div>
-      <div class="kontener zalety-glowne">
-        <div class="zaleta"><svg class="ikona"><use href="#ik-blysk"/></svg><div><strong>Lokalny operator</strong><span>Internet dla domu i firmy</span></div></div>
-        <div class="zaleta"><svg class="ikona"><use href="#ik-pin"/></svg><div><strong>Lokalny serwis</strong><span>Trzebiatów, Rewal i okolice</span></div></div>
-        <div class="zaleta"><svg class="ikona"><use href="#ik-osoby"/></svg><div><strong>Bezpośredni kontakt</strong><span>Telefon i e-mail do zespołu</span></div></div>
-        <div class="zaleta"><svg class="ikona"><use href="#ik-zebatka"/></svg><div><strong>LAN · FIBER · AIR</strong><span>Trzy technologie transmisji</span></div></div>
-        <div class="zaleta"><svg class="ikona"><use href="#ik-tarcza"/></svg><div><strong>Usługi w jednym miejscu</strong><span>Monitoring, sieci, TV i WWW</span></div></div>
-      </div>
+      <ul class="kontener pasek-faktow" aria-label="MAD-NET w skrócie">
+        <li class="fakt"><svg class="ikona" aria-hidden="true"><use href="#ik-zegar"/></svg><span><strong>Od 2013 r.</strong><span>Działamy od 18 października 2013</span></span></li>
+        <li class="fakt"><svg class="ikona" aria-hidden="true"><use href="#ik-zebatka"/></svg><span><strong>LAN · FIBER · AIR</strong><span>Kablowy, światłowód, radiowy</span></span></li>
+        <li class="fakt"><svg class="ikona" aria-hidden="true"><use href="#ik-budynek"/></svg><span><strong>Biuro w Trzebiatowie</strong><span>ul. Kamieniecka 19B/7</span></span></li>
+      </ul>
     </section>
 
     <section class="sekcja sekcja-technologie" id="technologie" aria-labelledby="tytul-technologie">
       <div class="kontener">
-        <div class="naglowek-sekcji naglowek-z-opisem"><div><div class="mikro-etykieta">INTERNET MAD-NET</div><h2 id="tytul-technologie">Trzy drogi. <span>Jeden kontakt.</span></h2></div><p>Technologia zależy od lokalnej infrastruktury. Dostępność i możliwości podłączenia potwierdzamy indywidualnie.</p><a class="link-tekstowy" href="./cennik.html#kontakt">Zapytaj o swój adres <svg class="ikona"><use href="#ik-strzalka"/></svg></a></div>
+        <div class="naglowek-sekcji naglowek-z-opisem"><div><p class="mn-etykieta">Technologie internetu</p><h2 id="tytul-technologie">Trzy drogi. <span>Jeden kontakt.</span></h2></div><p>Technologia zależy od infrastruktury w Twojej okolicy. Przy zapytaniu dobieramy łącze do adresu.</p><a class="mn-link link-tekstowy" href="./cennik.html#kontakt"><svg class="mn-ikona" aria-hidden="true"><use href="#ik-pin"/></svg>Zapytaj o swój adres</a></div>
         <div class="technologie-siatka">
-          <article class="technologia-karta technologia-lan"><div class="technologia-naglowek"><svg class="ikona"><use href="#ik-serwer"/></svg><span>01 / KABEL MIEDZIANY</span></div><h3>LAN <span>Internet kablowy</span></h3><img class="medium-transmisji medium-lan" src="./assets/img/home/medium-lan.svg" width="360" height="120" alt="" loading="lazy" decoding="async"><p>Internet przez przewód Ethernet i złącze RJ-45. Fizyczne połączenie z siecią operatora.</p><a href="./cennik.html?technologia=LAN#cennik">Zobacz pakiety LAN <span aria-hidden="true">↗</span></a></article>
-          <article class="technologia-karta technologia-fiber"><div class="technologia-naglowek"><svg class="ikona"><use href="#ik-blysk"/></svg><span>02 / ŚWIATŁOWÓD</span></div><h3>FIBER <span>Internet światłowodowy</span></h3><img class="medium-transmisji medium-fiber" src="./assets/img/home/medium-fiber.svg" width="360" height="120" alt="" loading="lazy" decoding="async"><p>Dane przesyłane światłem we włóknie optycznym. Zielone złącze SC/APC Simplex, polerowanie 8°.</p><a href="./cennik.html?technologia=FIBER#cennik">Zobacz pakiety FIBER <span aria-hidden="true">↗</span></a></article>
-          <article class="technologia-karta technologia-air"><div class="technologia-naglowek"><svg class="ikona"><use href="#ik-wifi"/></svg><span>03 / FALE RADIOWE</span></div><h3>AIR <span>Internet bezprzewodowy</span></h3><img class="medium-transmisji medium-air" src="./assets/img/home/medium-air.svg" width="360" height="120" alt="" loading="lazy" decoding="async"><p>Połączenie radiowe z siecią operatora. Transmisja bez kabla pomiędzy punktami radiowymi.</p><a href="./cennik.html?technologia=AIR#cennik">Zobacz pakiety AIR <span aria-hidden="true">↗</span></a></article>
+          <article class="technologia-karta technologia-lan"><div class="technologia-naglowek"><svg class="ikona" aria-hidden="true"><use href="#ik-serwer"/></svg><span>Kabel miedziany</span></div><h3>LAN <span>Internet kablowy</span></h3><p class="technologia-predkosc">do <strong data-predkosc-max="LAN">80</strong> Mbit/s</p><img class="medium-transmisji medium-lan" src="./assets/img/home/medium-lan.svg" width="360" height="120" alt="" loading="lazy" decoding="async"><p>Internet przez przewód Ethernet i złącze RJ-45. Fizyczne połączenie z siecią operatora.</p><a href="./cennik.html?technologia=LAN#cennik">Zobacz pakiety LAN</a></article>
+          <article class="technologia-karta technologia-fiber"><div class="technologia-naglowek"><svg class="ikona" aria-hidden="true"><use href="#ik-blysk"/></svg><span>Światłowód</span></div><h3>FIBER <span>Internet światłowodowy</span></h3><p class="technologia-predkosc">do <strong data-predkosc-max="FIBER">300</strong> Mbit/s</p><img class="medium-transmisji medium-fiber" src="./assets/img/home/medium-fiber.svg" width="360" height="120" alt="" loading="lazy" decoding="async"><p>Dane przesyłane światłem we włóknie optycznym. Zielone złącze SC/APC SIMPLEX, polerowanie APC 8°.</p><a href="./cennik.html?technologia=FIBER#cennik">Zobacz pakiety FIBER</a></article>
+          <article class="technologia-karta technologia-air"><div class="technologia-naglowek"><svg class="ikona" aria-hidden="true"><use href="#ik-wifi"/></svg><span>Fale radiowe</span></div><h3>AIR <span>Internet bezprzewodowy</span></h3><p class="technologia-predkosc">do <strong data-predkosc-max="AIR">80</strong> Mbit/s</p><img class="medium-transmisji medium-air" src="./assets/img/home/medium-air.svg" width="360" height="120" alt="" loading="lazy" decoding="async"><p>Połączenie radiowe z siecią operatora. Transmisja bez kabla pomiędzy punktami radiowymi.</p><a href="./cennik.html?technologia=AIR#cennik">Zobacz pakiety AIR</a></article>
         </div>
       </div>
     </section>
@@ -102,30 +111,37 @@
     <section class="sekcja sekcja-uslugi obwod" id="uslugi" aria-labelledby="tytul-uslugi">
       <div class="kontener">
         <div class="naglowek-sekcji naglowek-z-opisem">
-          <div><div class="mikro-etykieta">NASZE USŁUGI</div><h2 id="tytul-uslugi">Internet i <span>więcej możliwości.</span></h2></div>
+          <div><p class="mn-etykieta">Usługi</p><h2 id="tytul-uslugi">Internet i <span>więcej możliwości.</span></h2></div>
           <p>Internet jest podstawą naszej oferty. Uzupełniamy go usługami dla domu i firmy.</p>
-          <a href="./uslugi.html" class="link-tekstowy">Zobacz wszystkie usługi <svg class="ikona"><use href="#ik-strzalka"/></svg></a>
+          <a href="./uslugi.html" class="mn-link link-tekstowy">Zobacz wszystkie usługi</a>
         </div>
         <div class="siatka-uslug">
           <article class="karta-uslugi" id="internet">
-            <a class="zdjecie-uslugi" href="./internet.html" aria-label="Zobacz ofertę internetu"><img src="./assets/img/home/usluga-internet.jpg" loading="lazy" alt="Laptop z ikoną Wi-Fi — oferta internetu"/><span class="ikona-na-zdjeciu"><svg class="ikona"><use href="#ik-wifi"/></svg></span></a>
-            <div class="tresc-uslugi"><span class="usluga-wyroznienie">NASZA GŁÓWNA USŁUGA</span><h3>Internet dla domu i firmy</h3><p>LAN, światłowód FIBER i radiowy AIR. Poznaj technologie, porównaj pakiety i zapytaj o podłączenie.</p><a class="link-karty" href="./internet.html">Sprawdź ofertę <svg class="ikona"><use href="#ik-strzalka"/></svg></a></div>
+            <a class="zdjecie-uslugi" href="./internet.html" aria-label="Zobacz ofertę internetu"><img src="./assets/img/home/usluga-internet.jpg" loading="lazy" alt="Laptop z ikoną Wi-Fi — oferta internetu"/><span class="ikona-na-zdjeciu"><svg class="ikona" aria-hidden="true"><use href="#ik-wifi"/></svg></span></a>
+            <div class="tresc-uslugi"><span class="usluga-wyroznienie">Nasza główna usługa</span><h3>Internet dla domu i firmy</h3><p>LAN, światłowód FIBER i radiowy AIR. Poznaj technologie, porównaj pakiety i zapytaj o podłączenie.</p>
+              <ul class="chipy-technologii" aria-label="Maksymalne prędkości">
+                <li class="chip-technologii chip-lan"><span>LAN</span> do <strong data-predkosc-max="LAN">80</strong> Mbit/s</li>
+                <li class="chip-technologii chip-fiber"><span>FIBER</span> do <strong data-predkosc-max="FIBER">300</strong> Mbit/s</li>
+                <li class="chip-technologii chip-air"><span>AIR</span> do <strong data-predkosc-max="AIR">80</strong> Mbit/s</li>
+              </ul>
+              <a class="mn-przycisk mn-przycisk--pelny karta-dostepnosc" href="./cennik.html#kontakt"><svg class="mn-ikona" aria-hidden="true"><use href="#ik-pin"/></svg>Sprawdź dostępność</a>
+              <a class="link-karty" href="./internet.html">Sprawdź ofertę</a></div>
           </article>
           <article class="karta-uslugi" id="monitoring">
-            <a class="zdjecie-uslugi" aria-label="Szczegóły monitoringu i alarmów" href="./monitoring-alarmy.html"><img src="./assets/img/home/usluga-monitoring.jpg" loading="lazy" alt="Profesjonalna kamera monitoringu"/><span class="ikona-na-zdjeciu"><svg class="ikona"><use href="#ik-tarcza"/></svg></span></a>
-            <div class="tresc-uslugi"><h3>Monitoring i alarmy</h3><p>Kamery, systemy alarmowe, kontrola dostępu. Bezpieczny dom i firma.</p><a class="link-karty" href="./monitoring-alarmy.html">Poznaj rozwiązania <svg class="ikona"><use href="#ik-strzalka"/></svg></a></div>
+            <a class="zdjecie-uslugi" aria-label="Szczegóły monitoringu i alarmów" href="./monitoring-alarmy.html"><img src="./assets/img/home/usluga-monitoring.jpg" loading="lazy" alt="Profesjonalna kamera monitoringu"/><span class="ikona-na-zdjeciu"><svg class="ikona" aria-hidden="true"><use href="#ik-tarcza"/></svg></span></a>
+            <div class="tresc-uslugi"><h3>Monitoring i alarmy</h3><p>Kamery, systemy alarmowe, kontrola dostępu. Bezpieczny dom i firma.</p><a class="link-karty" href="./monitoring-alarmy.html">Poznaj rozwiązania</a></div>
           </article>
           <article class="karta-uslugi" id="dla-firm">
-            <a class="zdjecie-uslugi" aria-label="Szczegóły usług IT i sieci" href="./sieci-it.html"><img src="./assets/img/home/usluga-it.jpg" loading="lazy" alt="Profesjonalne okablowanie sieciowe i szafa IT"/><span class="ikona-na-zdjeciu"><svg class="ikona"><use href="#ik-serwer"/></svg></span></a>
-            <div class="tresc-uslugi"><h3>Usługi IT i sieci</h3><p>Serwis komputerów, sieci LAN/Wi‑Fi, administracja serwerami.</p><a class="link-karty" href="./sieci-it.html">Zobacz możliwości <svg class="ikona"><use href="#ik-strzalka"/></svg></a></div>
+            <a class="zdjecie-uslugi" aria-label="Szczegóły usług IT i sieci" href="./sieci-it.html"><img src="./assets/img/home/usluga-it.jpg" loading="lazy" alt="Profesjonalne okablowanie sieciowe i szafa IT"/><span class="ikona-na-zdjeciu"><svg class="ikona" aria-hidden="true"><use href="#ik-serwer"/></svg></span></a>
+            <div class="tresc-uslugi"><h3>Usługi IT i sieci</h3><p>Serwis komputerów, sieci LAN/Wi‑Fi, administracja serwerami.</p><a class="link-karty" href="./sieci-it.html">Zobacz możliwości</a></div>
           </article>
           <article class="karta-uslugi" id="strony-www">
-            <a class="zdjecie-uslugi" aria-label="Szczegóły stron WWW i hostingu" href="./strony-www-hosting.html"><img src="./assets/img/home/usluga-www.jpg" loading="lazy" alt="Laptop z projektem strony internetowej"/><span class="ikona-na-zdjeciu"><svg class="ikona"><use href="#ik-kod"/></svg></span></a>
-            <div class="tresc-uslugi"><h3>Strony WWW i hosting</h3><p>Nowoczesne strony internetowe, hosting i wsparcie techniczne.</p><a class="link-karty" href="./strony-www-hosting.html">Zobacz szczegóły <svg class="ikona"><use href="#ik-strzalka"/></svg></a></div>
+            <a class="zdjecie-uslugi" aria-label="Szczegóły stron WWW i hostingu" href="./strony-www-hosting.html"><img src="./assets/img/home/usluga-www.jpg" loading="lazy" alt="Laptop z projektem strony internetowej"/><span class="ikona-na-zdjeciu"><svg class="ikona" aria-hidden="true"><use href="#ik-kod"/></svg></span></a>
+            <div class="tresc-uslugi"><h3>Strony WWW i hosting</h3><p>Nowoczesne strony internetowe, hosting i wsparcie techniczne.</p><a class="link-karty" href="./strony-www-hosting.html">Zobacz szczegóły</a></div>
           </article>
           <article class="karta-uslugi" id="zobacz-wiecej">
-            <a class="zdjecie-uslugi" aria-label="Szczegóły instalacji antenowych" href="./instalacje-tv-sat.html"><img src="./assets/img/home/usluga-anteny.jpg" loading="lazy" alt="Instalacja antenowa na tle zachodzącego słońca"/><span class="ikona-na-zdjeciu"><svg class="ikona"><use href="#ik-antena"/></svg></span></a>
-            <div class="tresc-uslugi"><h3>Instalacje antenowe i TV/SAT</h3><p>Instalacje telewizyjne, satelitarne i sieciowe.</p><a class="link-karty" href="./instalacje-tv-sat.html">Sprawdź szczegóły <svg class="ikona"><use href="#ik-strzalka"/></svg></a></div>
+            <a class="zdjecie-uslugi" aria-label="Szczegóły instalacji antenowych" href="./instalacje-tv-sat.html"><img src="./assets/img/home/usluga-anteny.jpg" loading="lazy" alt="Instalacja antenowa na tle zachodzącego słońca"/><span class="ikona-na-zdjeciu"><svg class="ikona" aria-hidden="true"><use href="#ik-antena"/></svg></span></a>
+            <div class="tresc-uslugi"><h3>Instalacje antenowe i TV/SAT</h3><p>Instalacje telewizyjne, satelitarne i sieciowe.</p><a class="link-karty" href="./instalacje-tv-sat.html">Sprawdź szczegóły</a></div>
           </article>
         </div>
       </div>
@@ -133,71 +149,64 @@
 
     <section class="sekcja sekcja-obszar obwod" id="obszar" aria-labelledby="tytul-obszar">
       <div class="kontener obszar-uklad">
-        <div class="obszar-tekst"><div class="mikro-etykieta">OBSŁUGIWANY REGION</div><h2 id="tytul-obszar">Lokalnie. <span>Zawsze blisko.</span></h2>
-          <p>Świadczymy usługi na terenie gminy Trzebiatów, Rewal i w okolicznych miejscowościach. Punkty na mapie pokazują miejscowości regionu, a nie techniczny zasięg sieci. Dostępność internetu sprawdzamy pod konkretnym adresem.</p>
-          <div class="obszar-atuty"><div><svg class="ikona"><use href="#ik-tarcza"/></svg><p><strong>Sprawna realizacja</strong><span>Bez zbędnych, ogólnopolskich ścieżek</span></p></div><div><svg class="ikona"><use href="#ik-pin"/></svg><p><strong>Znamy lokalną infrastrukturę</strong><span>i specyfikę techniczną okolicy</span></p></div><div><svg class="ikona"><use href="#ik-osoby"/></svg><p><strong>Bez zbędnych procedur</strong><span>Rozmawiasz bezpośrednio z fachowcem</span></p></div></div>
-          <a class="przycisk przycisk-czerwony" href="./cennik.html#kontakt" data-do-formularza><svg class="ikona"><use href="#ik-pin"/></svg>Sprawdź dostępność w swojej miejscowości<svg class="ikona ikona-mala"><use href="#ik-strzalka"/></svg></a>
+        <div class="obszar-tekst"><p class="mn-etykieta">Obszar działania</p><h2 id="tytul-obszar">Lokalnie. <span>Zawsze blisko.</span></h2>
+          <p>Działamy w gminach Trzebiatów i Rewal oraz w okolicznych miejscowościach. Nie ma Twojej miejscowości na liście? Wyślij zapytanie z adresem.</p>
+          <a class="mn-przycisk" href="./cennik.html#kontakt"><svg class="mn-ikona" aria-hidden="true"><use href="#ik-pin"/></svg>Sprawdź dostępność w swojej miejscowości</a>
         </div>
-        <div class="mapa-otoczenie" aria-label="Schematyczna mapa obszaru działania MAD-NET. Nie przedstawia faktycznego zasięgu internetu.">
-          <div class="mapa-ramka mapa-rzeczywista" id="mapa-ramka" role="region" aria-label="Geograficzna mapa miejscowości regionu Trzebiatowa, z rzeczywistymi współrzędnymi GPS">
+        <div class="mapa-otoczenie">
+          <div class="mapa-ramka mapa-rzeczywista" id="mapa-ramka" role="region" aria-label="Mapa miejscowości, w których działamy">
             <div class="mapa-podklad" id="mapa-podklad" aria-hidden="true"></div>
             <div class="mapa-tekstura" aria-hidden="true"></div>
             <div class="punkty-mapy mapa-pinezki" id="mapa-pinezki" aria-label="Miejscowości"></div>
             <div class="mapa-kontrolki">
               <button type="button" id="mapa-przybliz" title="Przybliż mapę" aria-label="Przybliż mapę">+</button>
               <button type="button" id="mapa-oddal" title="Oddal mapę" aria-label="Oddal mapę">−</button>
-              <button type="button" id="mapa-widok" title="Zobacz cały region" aria-label="Pokaż cały region">⌖</button>
+              <button type="button" id="mapa-widok" title="Zobacz cały region" aria-label="Pokaż cały region"><svg class="ikona" aria-hidden="true"><use href="#ik-cel"/></svg></button>
             </div>
             <div class="mapa-tryby" role="group" aria-label="Rodzaj mapy">
               <button type="button" id="mapa-dark" aria-pressed="false">MAPA</button>
               <button type="button" id="mapa-satelita" aria-pressed="true">SATELITA</button>
             </div>
-            <div class="mapa-gps-badge" aria-hidden="true">● RZECZYWISTE WSPÓŁRZĘDNE GPS</div>
-            <div class="etykieta-mapy" aria-live="polite"><small>WYBRANA MIEJSCOWOŚĆ</small><strong id="wybrane-miasto">Trzebiatów</strong><span id="wybrane-wspolrzedne">54.06263°N · 15.26566°E</span><span>Dostępność usług potwierdzamy indywidualnie.</span><a id="otworz-w-osm" href="https://www.openstreetmap.org/?mlat=54.06263&mlon=15.26566#map=13/54.06263/15.26566" target="_blank" rel="noopener noreferrer">Zobacz w OpenStreetMap ↗</a></div>
+            <div class="etykieta-mapy" aria-live="polite"><small>Wybrana miejscowość</small><strong id="wybrane-miasto">Trzebiatów</strong><a id="otworz-w-osm" href="https://www.openstreetmap.org/?mlat=54.06263&amp;mlon=15.26566#map=13/54.06263/15.26566" target="_blank" rel="noopener noreferrer">Mapa w OpenStreetMap</a></div>
             <span class="mapa-legenda"><span id="mapa-status">Podkład satelitarny online</span> · © Esri / Maxar</span>
           </div>
-          <div class="lista-miejscowosci"><strong><svg class="ikona"><use href="#ik-pin"/></svg>Działamy w regionie:</strong><div class="miejscowosci-przyciski"><button data-miasto="Trzebiatów" class="wybrany">Trzebiatów</button><button data-miasto="Mrzeżyno">Mrzeżyno</button><button data-miasto="Rogowo">Rogowo</button><button data-miasto="Rewal">Rewal</button><button data-miasto="Niechorze">Niechorze</button><button data-miasto="Pogorzelica">Pogorzelica</button><button data-miasto="Pobierowo">Pobierowo</button><span>... i nie tylko.</span></div></div>
+          <div class="lista-miejscowosci"><strong><svg class="ikona" aria-hidden="true"><use href="#ik-pin"/></svg>Działamy w regionie:</strong><div class="miejscowosci-przyciski"><button type="button" data-miasto="Trzebiatów" class="wybrany">Trzebiatów</button><button type="button" data-miasto="Mrzeżyno">Mrzeżyno</button><button type="button" data-miasto="Rogowo">Rogowo</button><button type="button" data-miasto="Rewal">Rewal</button><button type="button" data-miasto="Niechorze">Niechorze</button><button type="button" data-miasto="Pogorzelica">Pogorzelica</button><button type="button" data-miasto="Pobierowo">Pobierowo</button><span>... i nie tylko.</span></div></div>
         </div>
       </div>
     </section>
 
     <section class="sekcja sekcja-powody obwod" id="o-nas" aria-labelledby="tytul-powody">
-      <div class="kontener"><div class="naglowek-sekcji"><div class="mikro-etykieta">DLACZEGO MAD-NET?</div><h2 id="tytul-powody">Realne wsparcie. <span>Bez zbędnych procedur.</span></h2></div>
+      <div class="kontener"><div class="naglowek-sekcji"><p class="mn-etykieta">Dlaczego MAD-NET</p><h2 id="tytul-powody">Realne wsparcie. <span>Bez zbędnych procedur.</span></h2></div>
         <div class="siatka-powodow">
-          <div class="powod"><svg class="ikona"><use href="#ik-blysk"/></svg><div><h3>Szybki serwis i pomoc</h3><p>Znamy teren, jesteśmy blisko. Reagujemy sprawnie, bo działamy lokalnie.</p></div></div>
-          <div class="powod"><svg class="ikona"><use href="#ik-osoby"/></svg><div><h3>Bez kolejek i infolinii</h3><p>Bez skomplikowanych systemów zgłoszeń. Rozmawiasz z nami bezpośrednio.</p></div></div>
-          <div class="powod"><svg class="ikona"><use href="#ik-cel"/></svg><div><h3>Indywidualne podejście</h3><p>Dobieramy rozwiązania do Twoich potrzeb — domu, firmy lub obiektu.</p></div></div>
-          <div class="powod"><svg class="ikona"><use href="#ik-zebatka"/></svg><div><h3>Wieloletnia praktyka</h3><p>Znamy wyzwania związane z lokalną infrastrukturą telekomunikacyjną.</p></div></div>
+          <div class="powod"><svg class="ikona" aria-hidden="true"><use href="#ik-pin"/></svg><div><h3>Jesteśmy na miejscu</h3><p>Znamy tutejszą infrastrukturę. Montaż i serwis robimy sami, w Trzebiatowie, Rewalu i okolicach.</p></div></div>
+          <div class="powod"><svg class="ikona" aria-hidden="true"><use href="#ik-osoby"/></svg><div><h3>Rozmawiasz z nami</h3><p>Bez infolinii i systemu zgłoszeń. Dzwonisz albo piszesz bezpośrednio do nas.</p></div></div>
+          <div class="powod"><svg class="ikona" aria-hidden="true"><use href="#ik-cel"/></svg><div><h3>Łącze dobrane do adresu</h3><p>Sprawdzamy, czy pod Twoim adresem podłączymy LAN, FIBER czy AIR, i dobieramy pakiet do domu, firmy lub obiektu.</p></div></div>
+          <div class="powod"><svg class="ikona" aria-hidden="true"><use href="#ik-tarcza"/></svg><div><h3>Jeden dostawca</h3><p>Internet, monitoring, sieci IT, strony WWW i anteny TV/SAT załatwisz w jednym miejscu.</p></div></div>
         </div>
       </div>
     </section>
 
     <section class="sekcja sekcja-proces obwod" id="jak-dzialamy" aria-labelledby="tytul-proces">
-      <div class="kontener"><div class="naglowek-sekcji"><div class="mikro-etykieta">JAK TO DZIAŁA?</div><h2 id="tytul-proces">Od zapytania do działania — <span>szybko i prosto.</span></h2></div>
+      <div class="kontener"><div class="naglowek-sekcji"><p class="mn-etykieta">Jak to działa</p><h2 id="tytul-proces">Od zapytania do działania — <span>szybko i prosto.</span></h2></div>
         <ol class="kroki">
-          <li><span class="numer-kroku">1</span><div><h3>Skontaktuj się z nami</h3><p>Telefon, formularz lub e-mail.</p></div></li>
-          <li><span class="numer-kroku">2</span><div><h3>Ustalamy potrzeby</h3><p>Dobieramy najlepsze rozwiązania.</p></div></li>
-          <li><span class="numer-kroku">3</span><div><h3>Realizacja i montaż</h3><p>Sprawna instalacja w dogodnym terminie.</p></div></li>
-          <li><span class="numer-kroku">4</span><div><h3>Wsparcie i serwis</h3><p>Jesteśmy do dyspozycji również po montażu.</p></div></li>
+          <li><span class="numer-kroku">1</span><div><h3>Wysyłasz zapytanie</h3><p>Przez formularz, telefonicznie (608 144 747) albo e-mailem (biuro@mad-net.pl). Podaj adres, pod którym chcesz mieć internet.</p></div></li>
+          <li><span class="numer-kroku">2</span><div><h3>Sprawdzamy adres i oddzwaniamy</h3><p>Odpowiadamy <span class="do-uzupelnienia">[do uzupełnienia: czas odpowiedzi, F8]</span>. <span class="do-uzupelnienia">[do uzupełnienia: kto dzwoni i co ustalamy w rozmowie, F10]</span></p></div></li>
+          <li><span class="numer-kroku">3</span><div><h3>Wizyta i montaż</h3><p><span class="do-uzupelnienia">[do uzupełnienia: przebieg wizyty i co przygotować, F10]</span> Od zgłoszenia do podłączenia mija zwykle <span class="do-uzupelnienia">[do uzupełnienia: czas dla LAN, FIBER i AIR, F9]</span>.</p></div></li>
+          <li><span class="numer-kroku">4</span><div><h3>Serwis po montażu</h3><p>Awarie i zmiany pakietu zgłaszasz telefonicznie lub e-mailem. <span class="do-uzupelnienia">[do uzupełnienia: czas reakcji serwisu]</span></p></div></li>
         </ol>
-      </div>
-    </section>
-
-    <section class="sekcja sekcja-relacje obwod" id="relacje" aria-labelledby="tytul-relacje">
-      <div class="kontener relacje-uklad"><div class="relacje-lewa"><div class="mikro-etykieta">NASZE PODEJŚCIE / LOKALNE RELACJE</div><h2 id="tytul-relacje">Zaufanie budowane<br>na <span>lokalnych relacjach</span></h2><p>Stawiamy na bezpośredni kontakt, sprawny serwis i rozwiązania dopasowane do potrzeb naszych sąsiadów.</p><a class="link-tekstowy" href="https://www.google.com/maps/search/?api=1&query=MAD-NET+Trzebiat%C3%B3w" target="_blank" rel="noopener noreferrer">Znajdź MAD-NET w Google <svg class="ikona"><use href="#ik-strzalka"/></svg></a></div>
-        <div class="relacje-karty"><div class="relacja"><span class="cudzyslow">“</span><p>Internet, monitoring i wsparcie techniczne — jeden lokalny kontakt zamiast wielu oddzielnych dostawców.</p><strong>Kompleksowość</strong><small>Rozwiązania pod jednym dachem</small></div><div class="relacja"><span class="cudzyslow">“</span><p>Znajomość infrastruktury i realiów regionu ułatwia dobranie rozwiązania do konkretnej lokalizacji.</p><strong>Lokalność</strong><small>Trzebiatów, Rewal i okolice</small></div><div class="relacja"><span class="cudzyslow">“</span><p>Po wykonanej instalacji nadal możesz liczyć na pomoc i bezpośredni kontakt z zespołem.</p><strong>Wsparcie</strong><small>Również po montażu</small></div></div>
       </div>
     </section>
 
     <section class="sekcja-kontakt obwod" id="kontakt" aria-labelledby="tytul-kontakt">
       <div class="kontakt-fotografia" aria-hidden="true"></div>
-      <div class="kontener kontakt-uklad"><div><div class="mikro-etykieta">SKONTAKTUJ SIĘ Z NAMI</div><h2 id="tytul-kontakt">Porozmawiajmy o <span>Twoich potrzebach.</span></h2><p>Masz pytania? Potrzebujesz wyceny? Chcesz sprawdzić dostępność internetu? Skontaktuj się z nami — chętnie pomożemy.</p></div>
-        <div class="kontakt-kafelki"><a href="tel:+48913874500"><svg class="ikona"><use href="#ik-telefon"/></svg><span><strong>+48 91 387 45 00</strong><small>Kontakt telefoniczny</small></span></a><a href="mailto:biuro@mad-net.pl"><svg class="ikona"><use href="#ik-mail"/></svg><span><strong>biuro@mad-net.pl</strong><small>Napisz do nas</small></span></a><a href="https://www.google.com/maps/search/?api=1&query=MAD-NET+Trzebiat%C3%B3w" target="_blank" rel="noopener noreferrer"><svg class="ikona"><use href="#ik-pin"/></svg><span><strong>Trzebiatów</strong><small>Sprawdź dojazd i lokalizację</small></span></a></div>
+      <div class="kontener kontakt-uklad"><div><p class="mn-etykieta">Kontakt</p><h2 id="tytul-kontakt">Porozmawiajmy o <span>Twoich potrzebach.</span></h2><p>Masz pytania? Potrzebujesz wyceny? Chcesz sprawdzić dostępność internetu? Zadzwoń albo napisz.</p></div>
+        <div class="kontakt-kafelki"><a href="tel:+48608144747"><svg class="ikona" aria-hidden="true"><use href="#ik-telefon"/></svg><span><strong>608 144 747</strong><small>Zadzwoń</small></span></a><a href="mailto:biuro@mad-net.pl"><svg class="ikona" aria-hidden="true"><use href="#ik-mail"/></svg><span><strong>biuro@mad-net.pl</strong><small>Napisz do nas</small></span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=Kamieniecka+19B%2F7%2C+72-320+Trzebiat%C3%B3w" target="_blank" rel="noopener noreferrer"><svg class="ikona" aria-hidden="true"><use href="#ik-pin"/></svg><span><strong>ul. Kamieniecka 19B/7, Trzebiatów</strong><small>Dojazd w Mapach Google</small></span></a></div>
       </div>
     </section>
   </main>
 
   <footer class="wspolna-stopka"><div class="stopka-wiersz"><a class="wspolne-logo" href="./index.html" aria-label="MAD-NET — strona główna"><img src="./assets/img/mad-net-logo.png" width="204" height="60" alt="MAD-NET"></a><nav aria-label="Menu w stopce"><a href="./index.html">Start</a><a href="./cennik.html">Internet</a><a href="./uslugi.html">Usługi</a><a href="./index.html#o-nas">O firmie</a><a href="./kontakt.html">Kontakt</a></nav></div><p class="stopka-uwaga">© <span id="rok">2026</span> MAD-NET. Projekt rozwojowy strony. Dostępność usług potwierdzamy indywidualnie.</p></footer>
+<script src="./assets/js/zasieg.js"></script>
 <script src="./assets/js/home.js"></script>
 <script src="./assets/js/nawigacja.js"></script>
 </body>
