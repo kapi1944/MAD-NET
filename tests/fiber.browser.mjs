@@ -45,7 +45,12 @@ async function rozpocznijPomiar(strona){
   const przewin=window.scrollTo;
   window.poleceniaPrzewijaniaFiber=[];
   window.scrollTo=function(...argumenty){
-   window.poleceniaPrzewijaniaFiber.push({stan:strefa.dataset.fiberState,cel:argumenty[0]?.top,y:scrollY});
+   const gniazdo=polaczenieFiber?.urzadzenie;
+   window.poleceniaPrzewijaniaFiber.push({
+    stan:strefa.dataset.fiberState,cel:argumenty[0]?.top,y:scrollY,
+    osadzony:gniazdo?.dataset.stanPolaczenia==='DEVICE_CONNECTED'&&
+     Number(getComputedStyle(gniazdo.querySelector('.sc-konektor')).opacity)>.99
+   });
    return przewin.apply(this,argumenty);
   };
   window.zakonczSledzeniePrzewijaniaFiber=()=>{
@@ -55,7 +60,7 @@ async function rozpocznijPomiar(strona){
   window.obserwatorTestowyFiber=new MutationObserver(wpisy=>{
    wpisy.forEach(wpis=>window.stanyFiber.push({stan:wpis.oldValue,czas:performance.now(),y:scrollY}));
    const stan=document.querySelector('#connection-zone').dataset.fiberState;
-   window.stanyFiber.push({stan,czas:performance.now(),y:scrollY});
+   window.stanyFiber.push({stan,czas:performance.now(),y:scrollY,goraStrefy:strefa.getBoundingClientRect().top+scrollY});
   });
   window.obserwatorTestowyFiber.observe(document.querySelector('#connection-zone'),{attributes:true,attributeFilter:['data-fiber-state'],attributeOldValue:true});
   function zmierz(){
@@ -255,10 +260,12 @@ try{
   assert.deepEqual(przedPrzewijaniem,[],'Widok pozostaje nieruchomy do osadzenia pierwszego konektora');
   assert.equal(przebieg.poleceniaPrzewijania.length,1,'Jedno polecenie przewinięcia do pakietu');
   const [polecenie]=przebieg.poleceniaPrzewijania;
-  assert.equal(polecenie.stan,'SCROLLING','Aplikacja przewija dopiero po osadzeniu pierwszego konektora');
+  assert.equal(polecenie.stan,'SCROLLING','Aplikacja inicjuje przewijanie we właściwej fazie');
+  assert.ok(polecenie.osadzony,'Pierwszy konektor jest widoczny i osadzony przy rozpoczęciu przewijania');
   assert.ok(przebieg.przewijania.some(zdarzenie=>zdarzenie.stan==='SCROLLING'&&Math.abs(zdarzenie.y-polecenie.y)>=4),
    'Przeglądarka faktycznie przewija do pakietu');
   const poczatekRozwijania=przebieg.zdarzenia.find(zdarzenie=>zdarzenie.stan==='ROUTING_CABLE');
+  assert.ok(Math.abs(poczatekRozwijania.goraStrefy-poczatekPrzewijania.goraStrefy)<1,'Status połączenia nie przesuwa strefy przewodu');
   assert.ok(Math.abs(poczatekRozwijania.y-polecenie.cel)<4,'Przed rozwijaniem widok dociera do pakietu: '+JSON.stringify({polecenie,poczatekRozwijania,przewijania:przebieg.przewijania}));
   assert.equal(przebieg.przewody[0].stan,'ROUTING_CABLE','Pierwsza geometria kabla pojawia się dopiero po przewijaniu');
   const linkPrzedOsadzeniem=przebieg.linki.filter(probka=>['SELECTED','OPENING_COVER','COVER_OPEN','CONNECTOR_APPROACH','INSERTING','DEVICE_CONNECTED','SCROLLING','ROUTING_CABLE','CARD_CONNECTOR_APPROACH','CARD_INSERTING','CARD_CONNECTED'].includes(probka.stan));

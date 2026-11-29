@@ -501,7 +501,11 @@ function updateLinks(){
 function scheduleLinks(){
  if(framePending)return;
  framePending=true;
- requestAnimationFrame(()=>{framePending=false;updateLinks();});
+ requestAnimationFrame(()=>{
+  framePending=false;updateLinks();
+  if(technology==='LAN'&&(selectedPlanId||hoveredPlanId)&&zone.getAnimations({subtree:true}).some(animacja=>
+   animacja.playState==='running'&&animacja.transitionProperty==='transform'&&animacja.effect?.target?.matches?.('.plan,.speed-port')))scheduleLinks();
+ });
 }
 function syncStates(){
  odswiezDiody();
@@ -540,6 +544,8 @@ const MOVE_TOLERANCE=10;
 let touchSession=null;
 let suppressNativeClickUntil=0;
 let lastTouchInteraction=-Infinity;
+let klikPoDotknieciu=null;
+const przyciskPakietu='.speed-port[data-port-plan-id],.plan-hit[data-select-plan]';
 function touchTarget(event){
  const port=event.target.closest('.speed-port[data-port-plan-id]');
  if(port)return port.dataset.portPlanId;
@@ -569,7 +575,8 @@ document.getElementById('cennik').addEventListener('pointerdown',e=>{
  const id=touchTarget(e);if(!id)return;
  lastTouchInteraction=performance.now();
  cancelTouch();
- const data={id,pointerId:e.pointerId,x:e.clientX,y:e.clientY,start:performance.now(),held:false,moved:false,timer:null};
+ const przycisk=e.target.closest(przyciskPakietu);
+ const data={id,przycisk,pointerId:e.pointerId,x:e.clientX,y:e.clientY,start:performance.now(),held:false,moved:false,timer:null};
  data.timer=setTimeout(()=>{
   if(touchSession===data&&!data.moved){data.held=true;setHover(id);}
  },HOLD_MS);
@@ -587,6 +594,10 @@ window.addEventListener('pointerup',e=>{
  lastTouchInteraction=performance.now();
  if(t.held||t.moved)suppressNativeClickUntil=performance.now()+550;
  cancelTouch();
+ if(t.held||t.moved||!t.przycisk||document.elementFromPoint(e.clientX,e.clientY)?.closest(przyciskPakietu)!==t.przycisk)return;
+ // Po przewijaniu Chromium może zakończyć poprawne dotknięcie bez zdarzenia click.
+ klikPoDotknieciu={przycisk:t.przycisk,doKiedy:performance.now()+550};
+ selectPlan(t.id,true,t.przycisk.matches('.speed-port')?'port':'card');
 },{passive:true});
 window.addEventListener('pointercancel',e=>{
  if(touchSession?.pointerId===e.pointerId){suppressNativeClickUntil=performance.now()+550;lastTouchInteraction=performance.now();cancelTouch();}
@@ -596,7 +607,9 @@ window.addEventListener('scroll',()=>{
  if(touchSession){touchSession.moved=true;clearTimeout(touchSession.timer);setHover(null);}
 },{passive:true});
 document.getElementById('cennik').addEventListener('click',e=>{
- if(e.detail!==0&&performance.now()<suppressNativeClickUntil){
+ const powtorzenieDotkniecia=klikPoDotknieciu&&performance.now()<klikPoDotknieciu.doKiedy&&
+  e.target.closest(przyciskPakietu)===klikPoDotknieciu.przycisk&&((!e.pointerType||e.pointerType==='touch')||e.sourceCapabilities?.firesTouchEvents);
+ if(e.detail!==0&&(powtorzenieDotkniecia||performance.now()<suppressNativeClickUntil)){
   e.preventDefault();e.stopImmediatePropagation();
  }
 },true);
@@ -831,9 +844,11 @@ window.addEventListener('scroll',scheduleLinks,{passive:true});
 for(const zdarzenie of ['wheel','touchmove'])window.addEventListener(zdarzenie,()=>{
  if(polaczenieLan)polaczenieLan.prowadzWidok=false;
 },{passive:true});
-zone.addEventListener('transitionend',zdarzenie=>{
- if(technology==='LAN'&&zdarzenie.propertyName==='transform'&&zdarzenie.target.matches('.plan,.speed-port'))scheduleLinks();
-});
+for(const nazwa of ['transitionrun','transitionend','transitioncancel']){
+ zone.addEventListener(nazwa,zdarzenie=>{
+  if(technology==='LAN'&&zdarzenie.propertyName==='transform'&&zdarzenie.target.matches('.plan,.speed-port'))scheduleLinks();
+ });
+}
 const obserwatorPolaczen=new ResizeObserver(scheduleLinks);
 obserwatorPolaczen.observe(zone);
 

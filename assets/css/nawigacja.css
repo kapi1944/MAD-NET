@@ -88,4 +88,6 @@ body .hero--rack-3col .hero-in{max-width:var(--madnet-limit)}
  .hero-tech-facts small{font-size:8px}
  .hero-tech-facts strong{font-size:11px;min-height:4.2em}
 }
+/* Przy progu układu desktopowego opis AIR może zająć dodatkowy wiersz. */
+@media(min-width:1231px) and (max-width:1280px){.hero-tech-panel-content{row-gap:14px}}
 @media(min-width:1500px){.hero-tech-panel{min-height:max(470px,var(--panel-wysokosc,310px))}}
