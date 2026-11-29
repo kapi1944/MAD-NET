@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 516 420" width="516" height="420" role="img" aria-labelledby="t">
+<title id="t">Strony WWW: laptop i telefon z makietą strony internetowej</title>
+<!-- Etap 09B: laptop i telefon odsunięte od krawędzi pionowego cięcia. -->
+<defs>
+<radialGradient id="tlo" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#121c27"/><stop offset="1" stop-color="#080c11"/></radialGradient>
+<pattern id="siatka" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 .5H.5V24" fill="none" stroke="#17222d"/></pattern>
+<linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16202b"/><stop offset="1" stop-color="#0e151d"/></linearGradient>
+<linearGradient id="ekran" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1822"/><stop offset="1" stop-color="#0a1017"/></linearGradient>
+<style>.l{fill:none;stroke:#a4b4c4;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.l2{fill:none;stroke:#536576;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}.t{fill:none;stroke:#1d2a36;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}.a{fill:none;stroke:#ff2848;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.af{fill:#ff2848}.h{fill:#ff2848;opacity:.18}.p{fill:url(#panel);stroke:#a4b4c4;stroke-width:1.6;stroke-linejoin:round}.b{fill:none;stroke:#5d6f81;stroke-width:3;stroke-linecap:round}.b2{fill:none;stroke:#3b4b5b;stroke-width:2;stroke-linecap:round}.k{fill:none;stroke:#3b4b5b;stroke-width:1.1;stroke-linejoin:round}</style>
+</defs>
+<rect width="516" height="420" fill="url(#tlo)"/>
+<rect width="516" height="420" fill="url(#siatka)" opacity=".6"/>
+<path class="t" d="M0 60h72l22-22h90M516 70h-60l-20 20h-38M0 360h64l20 20h76M516 372h-48l-18-18"/>
+<circle class="t" cx="184" cy="38" r="3"/><circle class="t" cx="398" cy="90" r="3"/><circle class="t" cx="160" cy="380" r="3"/>
+<g transform="translate(31 49) scale(.88)">
+<!-- laptop: ekran -->
+<rect class="p" x="92" y="78" width="284" height="190" rx="9"/>
+<rect x="104" y="90" width="260" height="168" rx="2" fill="url(#ekran)" stroke="#536576" stroke-width="1.2"/>
+<circle class="l2" cx="234" cy="84" r="1.6"/>
+<!-- makieta strony: pasek menu -->
+<rect class="af" x="116" y="100" width="10" height="10" rx="2"/>
+<path class="b" d="M132 105h26"/>
+<path class="b2" d="M262 105h16M286 105h16M310 105h16"/>
+<rect x="334" y="99" width="20" height="12" rx="3" fill="none" stroke="#ff2848" stroke-width="1.2"/>
+<path class="l2" d="M104 118H364"/>
+<!-- sekcja główna -->
+<path d="M118 134h86M118 146h64" fill="none" stroke="#c2cfdb" stroke-width="5" stroke-linecap="round"/>
+<path class="b2" d="M118 162h96M118 170h82M118 178h90"/>
+<rect class="af" x="118" y="190" width="50" height="14" rx="3"/>
+<rect x="176" y="190" width="44" height="14" rx="3" fill="none" stroke="#5d6f81" stroke-width="1.2"/>
+<rect x="238" y="128" width="112" height="76" rx="3" fill="#121b25" stroke="#536576" stroke-width="1.2"/>
+<path class="a" d="M246 190l18-16 14 9 20-22 16 10 26-18" opacity=".9"/>
+<circle class="af" cx="298" cy="161" r="2.4"/><circle class="h" cx="298" cy="161" r="6"/>
+<path class="k" d="M246 196h96"/>
+<!-- karty -->
+<rect class="k" x="118" y="216" width="70" height="32" rx="3"/>
+<rect class="k" x="199" y="216" width="70" height="32" rx="3"/>
+<rect class="k" x="280" y="216" width="70" height="32" rx="3"/>
+<circle class="a" cx="130" cy="228" r="4"/><circle class="l2" cx="211" cy="228" r="4"/><circle class="l2" cx="292" cy="228" r="4"/>
+<path class="b2" d="M140 226h38M140 234h28M221 226h38M221 234h28M302 226h38M302 234h28"/>
+<!-- kursor nad przyciskiem -->
+<path d="M160 198l0 17 4.5-4 3 6.5 3-1.4-3-6.4 6-.4z" fill="#e9eef3" stroke="#0a1017" stroke-width="1" stroke-linejoin="round"/>
+<!-- laptop: podstawa -->
+<path class="p" d="M70 268H398L420 290Q422 296 414 296H54Q46 296 48 290Z"/>
+<path class="l2" d="M206 268q0 6 6 6h44q6 0 6-6"/>
+<path class="l2" d="M60 304H408" opacity=".6"/>
+<!-- telefon z wersją mobilną -->
+<rect class="p" x="398" y="150" width="70" height="140" rx="10"/>
+<rect x="405" y="164" width="56" height="112" rx="2" fill="url(#ekran)" stroke="#536576" stroke-width="1.1"/>
+<path class="l2" d="M426 157h14"/>
+<rect class="af" x="411" y="170" width="7" height="7" rx="1.5"/>
+<path class="b2" d="M446 173.5h9M446 170h9M446 177h9"/>
+<path d="M411 190h36M411 198h26" fill="none" stroke="#c2cfdb" stroke-width="3.6" stroke-linecap="round"/>
+<path class="b2" d="M411 210h40M411 216h34"/>
+<rect class="af" x="411" y="224" width="30" height="9" rx="2"/>
+<rect class="k" x="411" y="241" width="44" height="28" rx="2"/>
+<path class="a" d="M415 263l9-8 7 4 9-10 11 6" opacity=".9"/>
+</g>
+</svg>
