@@ -23,6 +23,8 @@
 .speed-port--FIBER{justify-content:space-between;gap:4px;padding-bottom:7px;overflow:visible;touch-action:pan-y}
 .plan[data-technology="FIBER"] .card-terminal{padding-bottom:54px}
 .mini-interface--FIBER .sc-simplex:is([data-stan-polaczenia="IDLE"],[data-stan-polaczenia="SELECTED"],[data-stan-polaczenia="CONNECTOR_APPROACH"],[data-stan-polaczenia="DISCONNECTING"],[data-stan-polaczenia="COVER_OPEN"]) .sc-konektor{transform:translate(-50%,-8%)}
+/* Zmiana statusu nie przesuwa urządzenia i trasy w trakcie animacji. */
+@media(max-width:430px){.tech-FIBER .connection-note{min-height:38px}}
 @media(max-width:560px){.plan[data-technology="FIBER"] .card-terminal{padding-bottom:46px}}
 @media(max-width:560px){.mini-interface--FIBER{height:43px;padding-top:2px}}
 .device-shell[data-technology="FIBER"]{background:linear-gradient(165deg,#383c3c,#212526 45%,#101516);border-color:#69716c;border-bottom-color:#0b1010;border-left:3px solid #ff7b19}

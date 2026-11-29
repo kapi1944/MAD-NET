@@ -35,9 +35,23 @@ function sledz(strona){
 async function rozpocznijPomiar(strona){
  await strona.evaluate(()=>{
   window.probkiFiber=[];window.stanyFiber=[];window.przewodyFiber=[];window.konektoryFiber=[];window.przewijaniaFiber=[];window.linkiFiber=[];window.mierzFiber=true;
-  window.removeEventListener('scroll',window.sledzPrzewijanieFiber);
-  window.sledzPrzewijanieFiber=()=>window.przewijaniaFiber.push({stan:document.querySelector('#connection-zone').dataset.fiberState,czas:performance.now(),y:scrollY});
-  window.addEventListener('scroll',window.sledzPrzewijanieFiber,{passive:true});
+  const strefa=document.querySelector('#connection-zone');
+  const zapiszPrzewijanie=()=>window.przewijaniaFiber.push({
+   stan:strefa.dataset.fiberState,czas:performance.now(),y:scrollY,
+   goraStrefy:strefa.getBoundingClientRect().top+scrollY
+  });
+  window.addEventListener('scroll',zapiszPrzewijanie,{passive:true});
+  // Odróżniamy polecenie przewinięcia od zmian scrollY wywołanych m.in. przez kotwiczenie.
+  const przewin=window.scrollTo;
+  window.poleceniaPrzewijaniaFiber=[];
+  window.scrollTo=function(...argumenty){
+   window.poleceniaPrzewijaniaFiber.push({stan:strefa.dataset.fiberState,cel:argumenty[0]?.top,y:scrollY});
+   return przewin.apply(this,argumenty);
+  };
+  window.zakonczSledzeniePrzewijaniaFiber=()=>{
+   window.removeEventListener('scroll',zapiszPrzewijanie);
+   window.scrollTo=przewin;
+  };
   window.obserwatorTestowyFiber=new MutationObserver(wpisy=>{
    wpisy.forEach(wpis=>window.stanyFiber.push({stan:wpis.oldValue,czas:performance.now(),y:scrollY}));
    const stan=document.querySelector('#connection-zone').dataset.fiberState;
@@ -76,6 +90,11 @@ async function rozpocznijPomiar(strona){
     if(polaczenieFiber.ruchomyWidoczny){
      const koniecWidocznego=przewod.getPointAtLength(dlugosc*polaczenieFiber.postep).matrixTransform(macierz);
      const kotwica=new DOMPoint(0,0).matrixTransform(ruchomy.getScreenCTM());
+     const model=ruchomy.querySelector('use');
+     const granice=model.getBBox(),uklad=ruchomy.getScreenCTM();
+     const wierzcholki=[[granice.x,granice.y],[granice.x+granice.width,granice.y],
+      [granice.x+granice.width,granice.y+granice.height],[granice.x,granice.y+granice.height]]
+      .map(([x,y])=>new DOMPoint(x,y).matrixTransform(uklad));
      const obrys=ruchomy.getBoundingClientRect();
      const przeszkodyKonektora=[...document.querySelectorAll('#plans .plan-body,#plans .plan-bottom,#plans .card-terminal-label'),
       ...[...document.querySelectorAll('#plans .plan')].filter(karta=>karta.dataset.planId!==polaczenieFiber.id)].map(element=>{
@@ -87,13 +106,23 @@ async function rozpocznijPomiar(strona){
      const zakresInstrukcji=document.createRange();zakresInstrukcji.selectNodeContents(document.querySelector('#device-guide'));
      // Przy 320 px jedyny wolny pas obok instrukcji ma ok. 25 px, a obrys obróconego wtyku jest na zakręcie ukośny: skracamy go o 8 px z każdej strony.
      for(const prostokat of zakresInstrukcji.getClientRects())przeszkodyKonektora.push({nazwa:'device-guide',prostokat:{left:prostokat.left+8,right:prostokat.right-8,top:prostokat.top+8,bottom:prostokat.bottom-8}});
-     const kolizjeKonektora=przeszkodyKonektora.filter(({prostokat})=>obrys.left<prostokat.right&&obrys.right>prostokat.left&&obrys.top<prostokat.bottom&&obrys.bottom>prostokat.top).map(({nazwa})=>nazwa);
+     // Prostokąt ekranowy obróconego wtyku zawiera puste narożniki. Rzutujemy
+     // obie bryły na osie wtyku, a osie ekranu sprawdzamy jego obrysem.
+     const osie=[[uklad.a,uklad.b],[uklad.c,uklad.d]];
+     const kolizjeKonektora=przeszkodyKonektora.filter(({prostokat:{left,right,top,bottom}})=>{
+      if(left>=right||top>=bottom||obrys.left>=right||obrys.right<=left||obrys.top>=bottom||obrys.bottom<=top)return false;
+      return osie.every(([x,y])=>{
+       const wtyk=wierzcholki.map(punkt=>punkt.x*x+punkt.y*y);
+       const przeszkoda=[left*x+top*y,left*x+bottom*y,right*x+top*y,right*x+bottom*y];
+       return Math.max(...wtyk)>Math.min(...przeszkoda)&&Math.max(...przeszkoda)>Math.min(...wtyk);
+      });
+     }).map(({nazwa})=>nazwa);
      const styl=getComputedStyle(ruchomy);
      window.konektoryFiber.push({stan:polaczenieFiber.stan,postep:polaczenieFiber.postep,
       widoczny:styl.visibility==='visible'&&Number(styl.opacity)>0&&obrys.width>0&&obrys.height>0,
       pozaEkranem:Math.max(0,-obrys.left,obrys.right-innerWidth),
       przepelnienie:document.documentElement.scrollWidth-innerWidth,
-      x:kotwica.x,y:kotwica.y+scrollY,dlugosc,
+      x:kotwica.x,y:kotwica.y+scrollY,dlugosc,trasa:przewod.getAttribute('d'),
       bladTrasy:Math.hypot(koniecWidocznego.x-kotwica.x,koniecWidocznego.y-kotwica.y),kolizje:kolizjeKonektora});
     }
    }
@@ -115,8 +144,8 @@ async function rozpocznijPomiar(strona){
 }
 async function zakonczPomiar(strona){
  return strona.evaluate(()=>{
-  window.mierzFiber=false;window.obserwatorTestowyFiber.disconnect();
-  return {stany:window.stanyFiber.map(wpis=>wpis.stan).filter((stan,numer,lista)=>stan&&stan!==lista[numer-1]),zdarzenia:window.stanyFiber,probki:window.probkiFiber,przewody:window.przewodyFiber,konektory:window.konektoryFiber,przewijania:window.przewijaniaFiber,linki:window.linkiFiber};
+  window.mierzFiber=false;window.obserwatorTestowyFiber.disconnect();window.zakonczSledzeniePrzewijaniaFiber();
+  return {stany:window.stanyFiber.map(wpis=>wpis.stan).filter((stan,numer,lista)=>stan&&stan!==lista[numer-1]),zdarzenia:window.stanyFiber,probki:window.probkiFiber,przewody:window.przewodyFiber,konektory:window.konektoryFiber,przewijania:window.przewijaniaFiber,poleceniaPrzewijania:window.poleceniaPrzewijaniaFiber,linki:window.linkiFiber};
  });
 }
 function sprawdzPrzebiegPrzewodu(przebieg,szerokosc){
@@ -131,7 +160,7 @@ function sprawdzPrzebiegPrzewodu(przebieg,szerokosc){
   const poprzednia=przebieg.konektory[numer-1],obecna=przebieg.konektory[numer];
   const droga=obecna.dlugosc*(obecna.postep-poprzednia.postep);
   const zmianaTrasy=Math.abs(obecna.dlugosc-poprzednia.dlugosc);
-  assert.ok(droga>=0&&Math.hypot(obecna.x-poprzednia.x,obecna.y-poprzednia.y)<=droga+zmianaTrasy+2,'Konektor porusza się bez skoków między klatkami (szer. '+szerokosc+')');
+  assert.ok(droga>=0&&Math.hypot(obecna.x-poprzednia.x,obecna.y-poprzednia.y)<=droga+zmianaTrasy+2,'Konektor porusza się bez skoków między klatkami (szer. '+szerokosc+'): '+JSON.stringify({poprzednia,obecna}));
  }
  assert.ok(przebieg.konektory.every(probka=>probka.widoczny&&probka.bladTrasy<1),'Ruchomy konektor jest zsynchronizowany z końcem widocznego przewodu: '+JSON.stringify(przebieg.konektory.filter(probka=>probka.bladTrasy>=1)));
  assert.ok(przebieg.konektory.every(probka=>probka.kolizje.length===0),'Konektor omija tekst, ceny, przyciski i inne karty: '+JSON.stringify(przebieg.konektory.filter(probka=>probka.kolizje.length)));
@@ -221,7 +250,16 @@ try{
   assert.deepEqual(przebieg.stany.filter(etap=>etapy.includes(etap)),etapy);
   const indeksOsadzenia=przebieg.stany.indexOf('DEVICE_CONNECTED'),indeksPrzewijania=przebieg.stany.indexOf('SCROLLING'),indeksRozwijania=przebieg.stany.indexOf('ROUTING_CABLE');
   assert.ok(indeksOsadzenia>=0&&indeksOsadzenia<indeksPrzewijania&&indeksPrzewijania<indeksRozwijania,'Najpierw osadź konektor, potem przewiń, a następnie rozwijaj przewód: '+przebieg.stany.join(' → '));
-  assert.ok(przebieg.przewijania.every(zdarzenie=>!['SELECTED','OPENING_COVER','COVER_OPEN','CONNECTOR_APPROACH','INSERTING','DEVICE_CONNECTED'].includes(zdarzenie.stan)),'Przewijanie nie rozpoczyna się przed osadzeniem pierwszego konektora: '+JSON.stringify(przebieg.przewijania));
+  const poczatekPrzewijania=przebieg.zdarzenia.find(zdarzenie=>zdarzenie.stan==='SCROLLING');
+  const przedPrzewijaniem=przebieg.przewijania.filter(zdarzenie=>zdarzenie.czas<poczatekPrzewijania.czas);
+  assert.deepEqual(przedPrzewijaniem,[],'Widok pozostaje nieruchomy do osadzenia pierwszego konektora');
+  assert.equal(przebieg.poleceniaPrzewijania.length,1,'Jedno polecenie przewinięcia do pakietu');
+  const [polecenie]=przebieg.poleceniaPrzewijania;
+  assert.equal(polecenie.stan,'SCROLLING','Aplikacja przewija dopiero po osadzeniu pierwszego konektora');
+  assert.ok(przebieg.przewijania.some(zdarzenie=>zdarzenie.stan==='SCROLLING'&&Math.abs(zdarzenie.y-polecenie.y)>=4),
+   'Przeglądarka faktycznie przewija do pakietu');
+  const poczatekRozwijania=przebieg.zdarzenia.find(zdarzenie=>zdarzenie.stan==='ROUTING_CABLE');
+  assert.ok(Math.abs(poczatekRozwijania.y-polecenie.cel)<4,'Przed rozwijaniem widok dociera do pakietu: '+JSON.stringify({polecenie,poczatekRozwijania,przewijania:przebieg.przewijania}));
   assert.equal(przebieg.przewody[0].stan,'ROUTING_CABLE','Pierwsza geometria kabla pojawia się dopiero po przewijaniu');
   const linkPrzedOsadzeniem=przebieg.linki.filter(probka=>['SELECTED','OPENING_COVER','COVER_OPEN','CONNECTOR_APPROACH','INSERTING','DEVICE_CONNECTED','SCROLLING','ROUTING_CABLE','CARD_CONNECTOR_APPROACH','CARD_INSERTING','CARD_CONNECTED'].includes(probka.stan));
   assert.ok(linkPrzedOsadzeniem.length>0&&linkPrzedOsadzeniem.every(probka=>probka.link==='disconnected'),'LINK pozostaje nieaktywny aż do osadzenia obu konektorów');

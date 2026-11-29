@@ -621,6 +621,8 @@ async function scrollToSelectedCard(card,sequence,sygnal){
  window.scrollTo({top:destination,behavior:smooth?'smooth':'instant'});
  if(!smooth)return;
  await new Promise(resolve=>{
+  // FIBER rysuje trasę po zakończeniu przewijania; LAN prowadzi widok równolegle.
+  const tolerancja=technology==='FIBER'?1:4;
   let klatka=0,stabilneKlatki=0,poprzednie=window.scrollY,zamknieto=false;
   const zakoncz=(anulujPrzewijanie=false)=>{
    if(zamknieto)return;
@@ -635,7 +637,7 @@ async function scrollToSelectedCard(card,sequence,sygnal){
    const teraz=window.scrollY;
    stabilneKlatki=Math.abs(teraz-poprzednie)<.5?stabilneKlatki+1:0;
    poprzednie=teraz;
-   if(Math.abs(teraz-destination)<4||stabilneKlatki>=10)return zakoncz();
+   if(Math.abs(teraz-destination)<tolerancja||stabilneKlatki>=10)return zakoncz();
    klatka=requestAnimationFrame(sprawdz);
   }
   sygnal?.addEventListener('abort',anuluj,{once:true});
