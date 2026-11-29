@@ -1041,7 +1041,7 @@ body.tech-FIBER .link-active{stroke:#ffd04a!important}
 #plans .card-terminal{padding-top:14px}
 #plans .plan-name{display:flex;margin:0;font-size:var(--madnet-fs-etykieta,12px);letter-spacing:.06em}
 #plans .plan-dla-kogo{display:inline-flex;align-items:center;min-height:24px;padding:3px 9px;border:1px solid rgba(var(--tech-rgb),.5);border-radius:999px;background:rgba(var(--tech-rgb),.1);color:var(--madnet-tekst,#f5f6f8);font-size:12px;font-weight:700;letter-spacing:.02em;text-transform:none;line-height:1.2}
-#plans .plan-speed{font-size:clamp(30px,2.5vw,40px);line-height:1.05;margin:12px 0 8px;letter-spacing:normal}
+#plans .plan-speed{font-size:clamp(22px,15cqi,40px);line-height:1.05;margin:12px 0 8px;letter-spacing:normal}
 #plans .specs{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 6px}
 #plans .specs>.spec{flex:0 1 auto;min-width:0;border:0;padding:0;display:flex;align-items:baseline;gap:5px}
 #plans .specs>.spec:last-child{align-self:auto;display:flex;flex-direction:row;justify-content:flex-start}

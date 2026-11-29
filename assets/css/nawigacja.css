@@ -1,7 +1,7 @@
 /* Wspólne elementy strony; reguły nie obejmują specjalistycznego UI cennika.
    Etap 1 (docs/ui-redesign/WDROZENIE.md): 1.1 „Zadzwoń” na telefonie, 1.2 lista usług z ikoną i opisem,
    1.3 nagłówek przyklejony i kompaktowy po przewinięciu, 1.4 stopka w 4 kolumnach, U4, U6. */
-:root{--madnet-czerwien:#ff203e;--madnet-tlo:#090e14;--madnet-linia:#2d3946;--madnet-margines:clamp(18px,2.4vw,38px);--madnet-limit:clamp(1080px,calc(31.25vw + 640px),1440px);--madnet-szerokosc:min(var(--madnet-limit),calc(100% - 2 * var(--madnet-margines)))}
+:root{--madnet-czerwien:#ff203e;--madnet-tlo:#090e14;--madnet-linia:#2d3946;--madnet-margines:clamp(18px,2.4vw,38px);--madnet-limit:clamp(1080px,calc(37.5vw + 480px),1440px);--madnet-szerokosc:min(var(--madnet-limit),calc(100% - 2 * var(--madnet-margines)))}
 .wspolny-naglowek,.wspolna-stopka{font-family:var(--madnet-font-tekst,Inter,"Segoe UI",system-ui,sans-serif);color:#f5f6f8}
 .wspolny-naglowek *,.wspolna-stopka *{box-sizing:border-box}
 /* Ikony nagłówka i stopki (ścieżki z istniejącego sprite'u strony głównej, własne id nav-ik-*). */
@@ -136,7 +136,7 @@ body .hero--rack-3col .hero-in{max-width:var(--madnet-limit)}
 /* Desktop: proporcje HERO względem wspólnego kontenera; sprzęt zachowuje własną geometrię. */
 @media(min-width:1231px){
  .hero--rack-3col .hero-in{min-height:clamp(600px,28vw,720px);padding-block:clamp(44px,2.5vw,64px)}
- .hero--rack-3col h1{font-size:clamp(42px,calc(24px + 1.55vw),64px)}
+ body .hero--rack-3col h1{font-size:clamp(38px,calc(18px + 1.3vw),46px)}
  .hero--rack-3col .lead{font-size:15px}
  .hero--rack-3col .hero-actions a{font-size:11.5px;padding:12px 14px;min-height:46px}
  .hero-tech-link{min-height:54px;line-height:1.1}
