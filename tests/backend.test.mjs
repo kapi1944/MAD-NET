@@ -8,6 +8,8 @@ import {MagazynZapytan} from '../api/magazyn.mjs';
 import {utworzAPI} from '../api/aplikacja.mjs';
 import {sprawdzKonfiguracje,konfiguracjaZeSrodowiska} from '../api/konfiguracja.mjs';
 import {przygotujWiadomosc,obsluzKolejke,utworzTransportSMTP} from '../api/poczta.mjs';
+import {odczytajZasieg,ocenZasieg} from '../api/zasieg.mjs';
+import {readFile} from 'node:fs/promises';
 import {przykladoweDane,srodowiskoTestowe} from './backend-pomoc.mjs';
 
 test('backend: poprawne zapytanie zostaje trwale przyjęte przed odpowiedzią',async test=>{
@@ -144,7 +146,7 @@ test('backend: błąd potwierdzenia klienta jest osobnym wynikiem',async test=>{
  const wynik=await (await wyslij({...przykladoweDane(),email:'klient@example.invalid'})).json();assert.equal(wynik.confirmationStatus,'queued');
  const wiadomosci=[];await obsluzKolejke(magazyn,{async wyslij(wiadomosc){wiadomosci.push(wiadomosc);}},konfiguracja);
  await obsluzKolejke(magazyn,{async wyslij(wiadomosc){wiadomosci.push(wiadomosc);throw new Error('awaria');}},konfiguracja);
- assert.equal(wiadomosci.length,2);assert.match(wiadomosci[1].text,/nie zawarcia umowy/);
+ assert.equal(wiadomosci.length,2);assert.match(wiadomosci[1].text,/nie zawarcie umowy/);
  const stan=magazyn.statystyki()[0];assert.equal(stan.stan,'smtp_accepted');assert.equal(stan.potwierdzenie,'uncertain');
  assert.ok(magazyn.ponow(wynik.requestId));await obsluzKolejke(magazyn,{async wyslij(wiadomosc){assert.match(wiadomosc.subject,/przyjęcie/);}},konfiguracja);
  assert.equal(magazyn.baza.prepare('SELECT dane FROM zapytania').get().dane,null);
@@ -189,4 +191,47 @@ test('backend CLI: brak konfiguracji blokuje start; przerwanie procesu zachowuje
  }
  assert.equal(magazyn.statystyki()[0].stan,'pending');assert.equal(magazyn.statystyki()[0].liczba,1);
  assert.ok(!logi.includes(przykladoweDane().phone));assert.equal(diagnostyka,'');
+});
+test('backend etap 4: preferowany kontakt i pora — wielokrotny wybór, kolejność kanoniczna, zgodność z danymi',()=>{
+ const pelne=zwaliduj({...przykladoweDane(),email:'klient@example.invalid',contactMethods:['email','sms','phone'],contactTimes:['evening','morning']}).dane;
+ assert.deepEqual(pelne.contactMethods,['phone','sms','email']);assert.deepEqual(pelne.contactTimes,['morning','evening']);
+ const bez=zwaliduj(przykladoweDane()).dane;assert.deepEqual([bez.contactMethods,bez.contactTimes],[[],[]],'Starszy formularz bez preferencji jest przyjmowany');
+ assert.ok(zwaliduj({...przykladoweDane(),contactMethods:[],contactTimes:[]}).dane);
+ for(const zmiana of [{contactMethods:'phone'},{contactMethods:['fax']},{contactMethods:['phone','phone']},{contactMethods:[1]},{contactMethods:null},
+  {contactMethods:['phone','sms','email','phone']},{contactTimes:['noc']},{contactTimes:{0:'morning'}},{contactTimes:['morning','morning']},{kontakt:['phone']}]){
+  const wynik=zwaliduj({...przykladoweDane(),...zmiana});assert.ok(!wynik.dane,JSON.stringify(zmiana));
+ }
+ assert.equal(zwaliduj({...przykladoweDane(),contactMethods:['fax']}).kod,'invalid_contact_preferences');
+ const smsBezTelefonu=zwaliduj({...przykladoweDane(),phone:'',email:'klient@example.invalid',contactMethods:['sms']});assert.ok(smsBezTelefonu.bledy.phone);assert.ok(!smsBezTelefonu.bledy.email);
+ const mailBezAdresu=zwaliduj({...przykladoweDane(),contactMethods:['email']});assert.ok(mailBezAdresu.bledy.email);
+});
+test('backend etap 4: lista zasięgu z assets/js/zasieg.js i reguła wstępnej kwalifikacji',async()=>{
+ const zrodlo=await readFile(new URL('../assets/js/zasieg.js',import.meta.url),'utf8');
+ const lista=odczytajZasieg();assert.equal(lista.tymczasowe,true);assert.ok(lista.miejscowosci.length>0);
+ for(const wpis of lista.miejscowosci)assert.ok(zrodlo.includes(`nazwa: '${wpis.nazwa}'`),wpis.nazwa);
+ assert.equal(globalThis.madnetSprawdzZasieg,undefined,'Lista wykonywana w odizolowanym kontekście');
+ const lan=[{tech:'LAN',packages:[]}];
+ assert.deepEqual([ocenZasieg({town:'  TRZEBIATOW ',interest:lan}).status,ocenZasieg({town:'Trzebiatów',interest:lan}).miejscowosc],['w-zasiegu','Trzebiatów']);
+ assert.equal(ocenZasieg({town:'Miejscowość testowa',interest:lan}).status,'do-sprawdzenia');
+ assert.equal(ocenZasieg({town:'',interest:lan}).status,'do-sprawdzenia','Sam punkt na mapie wymaga sprawdzenia');
+ const tylkoAir={wersja:'test',tymczasowe:true,sprawdz:()=>({status:'w-zasiegu',miejscowosc:'Testowo',technologie:['AIR']})};
+ assert.equal(ocenZasieg({town:'Testowo',interest:lan},tylkoAir).status,'do-sprawdzenia','Miejscowość bez wybranej technologii');
+ assert.deepEqual(ocenZasieg({town:'Testowo',interest:[...lan,{tech:'AIR',packages:[]}]},tylkoAir).technologie,['AIR']);
+});
+test('backend etap 4: wiadomości z preferencjami, okresem umowy i wynikiem zasięgu',async test=>{
+ const {wyslij,magazyn,konfiguracja}=await srodowiskoTestowe(test,{potwierdzenia:true});const wiadomosci=[];
+ const dane={...przykladoweDane(),town:'Rewal',email:'klient@example.invalid',term:'none',contactMethods:['phone','email'],contactTimes:['afternoon'],comment:'Tekst tylko dla firmy.'};
+ assert.equal((await wyslij(dane)).status,202);
+ while(await obsluzKolejke(magazyn,{async wyslij(wiadomosc){wiadomosci.push(wiadomosc);}},konfiguracja)){}
+ assert.equal(wiadomosci.length,2);const [firmowa,klienta]=wiadomosci.map(wiadomosc=>wiadomosc.text);
+ assert.match(firmowa,/Preferowany kontakt: telefon, e-mail · pora: po południu/);
+ assert.match(firmowa,/Wstępna kwalifikacja: wstępnie w zasięgu, wymaga potwierdzenia — Rewal \(LAN; lista tymczasowa/);
+ assert.match(firmowa,/Okres umowy: bez okresu umowy/);assert.match(firmowa,/Tekst tylko dla firmy/);
+ assert.match(klienta,/Rewal: wstępnie w zasięgu, wymaga potwierdzenia\./);assert.match(klienta,/Preferowany kontakt: telefon, e-mail · pora: po południu/);
+ assert.match(klienta,/LAN: LAN-10M/);assert.match(klienta,/Okres umowy: bez okresu umowy/);assert.match(klienta,/608 144 747/);
+ assert.ok(!klienta.includes('Tekst tylko dla firmy')&&!klienta.includes(dane.name),'Do klienta nie wraca dowolny tekst z formularza');
+ assert.ok(!/LAN|FIBER|AIR/.test(klienta.split('WSTĘPNA OCENA')[1]),'Wynik dla klienta bez nazw technologii (lista tymczasowa)');
+ assert.ok(!/Mad-Net|Bezterminowo/.test(firmowa+klienta));
+ const stara=przygotujWiadomosc({dane:{...przykladoweDane(),town:''},id:'MN_test',rodzaj:'firma',utworzono:0},konfiguracja).text;
+ assert.match(stara,/Preferowany kontakt: bez preferencji/);assert.match(stara,/Wstępna kwalifikacja: do sprawdzenia — podano tylko punkt/);
 });
