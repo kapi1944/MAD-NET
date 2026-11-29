@@ -34,18 +34,27 @@ try{
  });
  strona=await kontekst.newPage();strona.on('pageerror',blad=>bledy.push(blad.message));
  for(const szerokosc of [320,390,768,1366,1920]){
-  await otworz(szerokosc);await wypelnij(szerokosc===1920);
+  await otworz(szerokosc);
   if(szerokosc===390){
+   // 4.2: mapa wczytuje się sama po wejściu w sekcję — tu jej biblioteka nie odpowiada.
    await strona.clock.install();
    await strona.route('**/assets/vendor/leaflet/leaflet.js',()=>{});
-   await strona.locator('#availability-map-load').click();
+  }
+  await wypelnij(szerokosc===1920);
+  if(szerokosc===1366){
+   // 4.3/4.6 + 4.5: preferowany kontakt, pora i miejscowość z listy zasięgu trafiają do wiadomości.
+   await strona.locator('#availability-town').fill('Trzebiatów');
+   await strona.locator('[name=kontakt][value=phone]').check();await strona.locator('[name=kontakt][value=sms]').check();
+   await strona.locator('[name=pora][value=morning]').check();
   }
   const oczekiwanie=strona.waitForResponse(odpowiedz=>odpowiedz.url().endsWith('/api/zapytanie.php'));
   await strona.locator('#availability-submit').click();const odpowiedz=await oczekiwanie;
   assert.equal(odpowiedz.status(),202);const przyjete=await odpowiedz.json();
   await strona.locator('#availability-thanks:visible').waitFor();
   const przed=await strona.locator('#availability-feedback').innerText();assert.ok(przed.includes(przyjete.requestId));
-  assert.match(przed,/nie doręczenia/);assert.ok(await strona.locator('#availability-submit').isDisabled());
+  assert.match(przed,/^Numer zgłoszenia: /);assert.ok(await strona.locator('#availability-submit').isDisabled());
+  assert.match(await strona.locator('#availability-thanks-zasieg').innerText(),szerokosc===1366?/^Trzebiatów: wstępnie w zasięgu, wymaga potwierdzenia\.$/:/musimy sprawdzić/);
+  if(szerokosc===1920)assert.match(await strona.locator('#availability-thanks-text').innerText(),/Podsumowanie wyślemy na Twój e-mail/);
   if(szerokosc===390){
    await strona.clock.fastForward(13000);assert.equal(await strona.locator('#availability-feedback').innerText(),przed);
    await strona.unroute('**/assets/vendor/leaflet/leaflet.js');await strona.clock.resume();
@@ -54,6 +63,16 @@ try{
   assert.equal(dane.interest[0].packages.length,2);
   const przedWiadomosciami=wiadomosci.length;while(await obsluzKolejke(magazyn,transport,konfiguracja)){}
   assert.equal(wiadomosci.length-przedWiadomosciami,szerokosc===1920?2:1);
+  const firmowa=wiadomosci[przedWiadomosciami].text;
+  if(szerokosc===1366){
+   assert.match(firmowa,/Preferowany kontakt: telefon, SMS · pora: rano/);
+   assert.match(firmowa,/Wstępna kwalifikacja: wstępnie w zasięgu, wymaga potwierdzenia — Trzebiatów \(LAN;/);
+  }else assert.match(firmowa,/Wstępna kwalifikacja: do sprawdzenia/);
+  if(szerokosc===1920){
+   const klienta=wiadomosci[przedWiadomosciami+1].text;
+   assert.match(klienta,/PODSUMOWANIE[\s\S]*LAN: LAN-10M, LAN-20M[\s\S]*Okres umowy: 24 miesiące[\s\S]*WSTĘPNA OCENA\nTę lokalizację musimy sprawdzić/);
+   assert.ok(!klienta.includes('Osoba')&&!klienta.includes('Mad-Net'));
+  }
   assert.equal((await wyslij(dane,klucz)).status,200);
   assert.equal(await obsluzKolejke(magazyn,transport,konfiguracja),false);
   assert.equal(await strona.evaluate(()=>document.documentElement.scrollWidth),szerokosc);
