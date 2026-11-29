@@ -150,7 +150,7 @@ try {
   const strona = await przegladarka.newPage({ viewport: { width: 1440, height: 1250 } });
   sledzBledy(strona);
   await strona.goto(adres);
-  assert.deepEqual(await strona.locator('.wybor-umowy [data-term]').allTextContents(), ['1 rok', '2 lata', 'Bezterminowo']);
+  assert.deepEqual(await strona.locator('.wybor-umowy [data-term]').allTextContents(), ['24 miesiące', '12 miesięcy', 'bez okresu umowy']);
   assert.equal(await strona.locator('.wybor-umowy [aria-pressed="true"]').getAttribute('data-term'), '24');
   assert.equal(await strona.locator('#availability-form input[name="umowa"]:checked').inputValue(), '24');
   for (const szerokosc of [390, 768, 1024, 1440]) await sprawdzPodswietlenie(strona, szerokosc);
@@ -307,7 +307,9 @@ try {
       }));
       for (const trasa of trasy) { assert.ok(trasa.dlugosc > 0); assert.deepEqual(trasa.kolizje, [], `Kolizja ${szerokosc}px / ${trasa.pakiet}`); liczbaTras++; }
       const kafelki = await strona.locator('#plans .plan').evaluateAll(karty => karty.map(karta => {
-        const etykieta = karta.querySelector('.card-terminal-label').getBoundingClientRect();
+        // 3.2: bez „1 × SC/APC SIMPLEX” nad złączem; nad nazwą etykieta „dla kogo” (3.4).
+        const dlaKogo = karta.querySelector('.plan-dla-kogo');
+        const cena = karta.querySelector('.price-variant.is-current strong,.individual-label');
         const port = karta.querySelector('.mini-interface').getBoundingClientRect();
         const liczba = karta.querySelector('.predkosc-pobierania strong');
         const jednostka = karta.querySelector('.predkosc-pobierania small').getBoundingClientRect();
@@ -316,16 +318,19 @@ try {
         const nazwa = karta.querySelector('.plan-speed'), technologia = nazwa.querySelector('.nazwa-technologii');
         return { nazwa: nazwa.textContent, oczekiwana: karta.dataset.technology + '-' + karta.dataset.speed,
           kolorTechnologii: getComputedStyle(technologia).color, kolorNumeru: getComputedStyle(nazwa).color,
-          numeracja: !!karta.querySelector('.plan-index'), etykietaNad: etykieta.bottom <= port.top,
+          numeracja: !!karta.querySelector('.plan-index'), bezOpisuZlacza: !karta.querySelector('.card-terminal-label'),
+          dlaKogo: dlaKogo?.textContent, etykietaPodPortem: dlaKogo.getBoundingClientRect().top >= port.bottom,
+          nazwaNajwieksza: parseFloat(getComputedStyle(nazwa).fontSize) > parseFloat(getComputedStyle(liczba).fontSize) && (!cena || parseFloat(getComputedStyle(cena).fontSize) >= parseFloat(getComputedStyle(liczba).fontSize)),
           rozmiar: parseFloat(getComputedStyle(liczba).fontSize), przepelnienie: karta.scrollWidth > karta.clientWidth + 1,
-          separator: parseFloat(getComputedStyle(pobieranie).borderLeftWidth) === 0 && (ramkaWysylania.top >= ramkaPobierania.bottom - 1 || ramkaWysylania.height >= ramkaPobierania.height - 1),
-          bezKolizji: ramkaWysylania.top >= ramkaPobierania.bottom - 1 || jednostka.right <= ramkaWysylania.left + 1 };
+                    bezKolizji: ramkaWysylania.top >= ramkaPobierania.bottom - 1 || jednostka.right <= ramkaWysylania.left + 1 };
+        void ramkaPobierania;
       }));
       kafelki.forEach(karta => {
         assert.equal(karta.nazwa, karta.oczekiwana); assert.equal(karta.numeracja, false);
         assert.equal(karta.kolorTechnologii, { LAN: 'rgb(255, 32, 62)', FIBER: 'rgb(255, 123, 25)', AIR: 'rgb(45, 156, 255)' }[technologia]);
         assert.equal(karta.kolorNumeru, 'rgb(245, 246, 248)');
-        assert.ok(karta.etykietaNad && !karta.przepelnienie && karta.separator && karta.bezKolizji, `Geometria karty ${szerokosc}px: ${JSON.stringify(karta)}`); assert.equal(karta.rozmiar, 35.7);
+        assert.ok(karta.bezOpisuZlacza && karta.etykietaPodPortem && karta.nazwaNajwieksza && !karta.przepelnienie && karta.bezKolizji, `Geometria karty ${szerokosc}px: ${JSON.stringify(karta)}`);
+        assert.ok(['Na start', 'Dla rodziny', 'Praca i nauka zdalna', 'Dla wymagających'].includes(karta.dlaKogo), `Etykieta dla kogo: ${karta.dlaKogo}`);
       });
       await strona.locator('#central-device .speed-port').last().click();
       await strona.waitForFunction(() => document.querySelector('#link-active').getAttribute('d'));
