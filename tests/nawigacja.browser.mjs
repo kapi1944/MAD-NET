@@ -43,7 +43,7 @@ try{
     assert.equal(await strona.locator('.wspolny-naglowek').count(),1);
     assert.equal(await strona.locator('.wspolna-stopka').count(),1);
     assert.equal(await strona.locator('.wspolne-logo img').first().getAttribute('src'),'./assets/img/mad-net-logo.png');
-    if(plik==='kontakt.html')assert.match(await strona.locator('.tymczasowa-informacja').innerText(),/Strona tymczasowa/i);
+    if(plik==='kontakt.html')assert.equal(await strona.locator('.kt-karta a[href="tel:+48608144747"]').count(),1);
   }
   console.log(`PASS linki: ${linki.length} lokalnych odnośników, ${pobrane.size} celów HTTP 200 i istniejące fragmenty`);
   for(const szerokosc of [390,768,1440,1920])for(const plik of ['index.html','cennik.html','uslugi.html']){
@@ -100,7 +100,7 @@ try{
   await strona.waitForURL(`${adres}/uslugi.html`);
   await strona.locator('.menu-glowne>a[href="./kontakt.html"]').click();
   await strona.waitForURL(`${adres}/kontakt.html`);
-  assert.match(await strona.locator('.tymczasowa-informacja').innerText(),/Strona tymczasowa/i);
+  assert.match(await strona.locator('#tresc h1').innerText(),/Porozmawiajmy/i);
   for(const baza of ['/','/index.html','/MAD-NET/','/MAD-NET/index.html'])for(const fragment of ['cennik','oplaty','kontakt']){
     await strona.goto(`${adres}${baza}#${fragment}`,{waitUntil:'commit'});
     const cel=`${adres}${baza.startsWith('/MAD-NET/')?'/MAD-NET':''}/cennik.html#${fragment}`;
