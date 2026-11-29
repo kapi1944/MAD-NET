@@ -6,10 +6,20 @@
  const tresc=document.getElementById('hero-tech-panel-content');
  if(!szafa||!panel||!tresc)return;
  const warianty={
-  LAN:{index:'01',icon:'▣',title:'LAN',subtitle:'kablowy',text:'Stabilne łącze Ethernet przez RJ-45. Prędkości od 10 do 80 Mbit/s.',count:'5 wariantów',socket:'RJ-45 / Ethernet'},
-  FIBER:{index:'02',icon:'✦',title:'FIBER',subtitle:'światłowód',text:'Łącze światłowodowe SC/APC Simplex. Prędkości 50, 100 i 300 Mbit/s.',count:'3 warianty',socket:'SC/APC Simplex'},
-  AIR:{index:'03',icon:'◉',title:'AIR',subtitle:'bezprzewodowy',text:'Internet radiowy bez przewodu do budynku. Od 10 do 80 Mbit/s, zależnie od lokalnych warunków.',count:'5 wariantów',socket:'Radio / bez gniazda'}
+  LAN:{index:'1',icon:'▣',title:'LAN',subtitle:'kablowy',text:'Stabilne łącze Ethernet przez RJ-45.',socket:'RJ-45 / Ethernet'},
+  FIBER:{index:'2',icon:'✦',title:'FIBER',subtitle:'światłowód',text:'Łącze światłowodowe SC/APC SIMPLEX.',socket:'SC/APC SIMPLEX'},
+  AIR:{index:'3',icon:'◉',title:'AIR',subtitle:'bezprzewodowy',text:'Internet radiowy bez przewodu do budynku, zależnie od lokalnych warunków.',socket:'Radio / bez gniazda'}
  };
+ // 3.6: liczba pakietów i prędkości wynikają z PLAN_DATA (cennik.js) — bez drugiej kopii danych.
+ const pakiety=typeof PLAN_DATA==='object'?PLAN_DATA:{};
+ const odmiana=liczba=>liczba===1?'wariant':[2,3,4].includes(liczba%10)&&![12,13,14].includes(liczba%100)?'warianty':'wariantów';
+ for(const [technologia,wariant] of Object.entries(warianty)){
+  const lista=(pakiety[technologia]||[]).map(pakiet=>pakiet.down);
+  if(!lista.length){wariant.count='';continue;}
+  const predkosci=lista.length<=3?(lista.length===1?String(lista[0]):lista.slice(0,-1).join(', ')+' i '+lista.at(-1)):'od '+Math.min(...lista)+' do '+Math.max(...lista);
+  wariant.text+=' Prędkości '+predkosci+' Mbit/s.';
+  wariant.count=lista.length+' '+odmiana(lista.length);
+ }
  const ograniczonyRuch=window.matchMedia('(prefers-reduced-motion:reduce)');
  let aktualna='LAN',zegar=0,numerZmiany=0;
  document.querySelectorAll('[data-hero-rack-logo]').forEach(obraz=>{
@@ -67,13 +77,15 @@
  const obudowa=szafa.querySelector('.rack-box');
  const sciana=szafa.querySelector('.tylna-krawedz')||szafa.querySelector('.rack-sidewall');
  let klatkaPomiaru=0;
+ const ODSTEP_PANELU=12;
  function dopasujPanel(){
   klatkaPomiaru=0;
   if(!window.matchMedia('(min-width:1231px)').matches)return;
   const granice=uklad.getBoundingClientRect();
   const tyl=sciana.getBoundingClientRect();
   const wymiary={
-   '--panel-lewo':tyl.right-granice.left-34,
+   // R1: panel stoi obok szafy i nie zasłania bocznej ścianki ani jej mocowań.
+   '--panel-lewo':tyl.right-granice.left+ODSTEP_PANELU,
    '--panel-gora':tyl.top-granice.top+8,
    '--panel-wysokosc':tyl.height-16
   };

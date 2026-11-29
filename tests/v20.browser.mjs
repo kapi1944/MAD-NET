@@ -88,6 +88,8 @@ async function sprawdzPodswietlenie(strona, szerokosc, ograniczonyRuch = false) 
     const poczatek = await odczytaj(urzadzenie);
     await urzadzenie.hover();
     await strona.waitForTimeout(350);
+    // Przy obciążonym procesorze przejście box-shadow może trwać dłużej niż 350 ms — czekamy na jego koniec.
+    await urzadzenie.evaluate(element => Promise.all(element.getAnimations().map(animacja => animacja.finished)));
     const aktywne = await odczytaj(urzadzenie);
     const oczekiwanyCien = await strona.evaluate(technologia => {
       const kolory = { LAN: '#ff203e', FIBER: '#FF7B19', AIR: '#3fa8ff' };
@@ -182,6 +184,14 @@ try {
             return opis.bottom <= fakty.top && (fakty.right <= przycisk.left || fakty.bottom <= przycisk.top)
               && fakty.bottom <= granice.bottom && przycisk.bottom <= granice.bottom;
           })(),
+          tekstObokSzafy: (() => {
+            const szafa = document.querySelector('.rack-box').getBoundingClientRect(), zakres = document.createRange();
+            const widoczna = { left: szafa.left + szafa.width * .02, right: szafa.right - szafa.width * .017, top: szafa.top, bottom: szafa.bottom };
+            return [...document.querySelectorAll('.hero-copy .mn-etykieta,.hero-copy h1,.hero-copy .lead,.hero-actions a')].every(element => {
+              zakres.selectNodeContents(element);
+              return [...zakres.getClientRects(), element.getBoundingClientRect()].every(r => r.right <= widoczna.left - 16 || r.left >= widoczna.right || r.bottom <= widoczna.top || r.top >= widoczna.bottom);
+            });
+          })(),
           szafaMiesciSie: tyl.right <= innerWidth && document.querySelector('.rack-box').getBoundingClientRect().left >= 0,
           portyDostepne: urzadzenia.every(urzadzenie => {
             const obszar = urzadzenie.getBoundingClientRect();
@@ -192,6 +202,7 @@ try {
       pomiary.push(pomiar);
       assert.equal(pomiar.przepelnienie, 0);
       assert.ok(pomiar.trescMiesciSie && pomiar.szafaMiesciSie && pomiar.portyDostepne);
+      assert.ok(pomiar.tekstObokSzafy, `R2: tekst wstępu nie może wchodzić na szafę: ${szerokosc}px`);
       assert.ok(pomiar.trescNieNachodzi, `Informacje i przycisk panelu nie mogą się zasłaniać: ${szerokosc}px ${technologia}`);
       assert.equal(await strona.locator('.hero-rack-hybryda .rack-device').count(), 3);
       assert.equal(await strona.locator('.grafika-hybrydowa [data-speed]').count(), 13);
@@ -216,9 +227,10 @@ try {
       }
       if (szerokosc > 1230) {
         assert.ok(pomiar.wysokoscPanelu >= pomiar.wysokoscTylnejKrawedzi - 16 - 1 && pomiar.goraTylu >= 0);
-        assert.ok(pomiar.zakladka >= 24 && pomiar.zakladka <= 44);
+        // R1 (etap 3): panel stoi obok bocznej ścianki — odstęp 8–30 px, bez zakładki na szafę.
+        assert.ok(pomiar.zakladka <= -8 && pomiar.zakladka >= -30, `Panel obok szafy: ${szerokosc}px ${pomiar.zakladka}`);
         assert.ok(pomiar.gora >= 0);
-        assert.equal(pomiar.lewyBorder, '0px');
+        assert.equal(pomiar.lewyBorder, '1px');
         const odslonietaTresc = await strona.evaluate(() => {
           const krawedz = document.querySelector('.tylna-krawedz').getBoundingClientRect();
           return [...document.querySelectorAll('.hero-tech-panel-top,#hero-tech-icon,#hero-tech-title,#hero-tech-description,.hero-tech-facts,#hero-tech-link')].every(element => element.getBoundingClientRect().left > krawedz.right + 8);
@@ -415,7 +427,8 @@ try {
   assert.equal(miganie.length, 13);
   miganie.forEach(kanal => {
     if(kanal.technologia==='AIR')assert.ok(kanal.maksimum-kanal.minimum>.2,`Brak emisji: ${kanal.nazwa}`);
-    else {assert.equal(kanal.minimum,.85,`Przygaszone ACT: ${kanal.nazwa}`);assert.equal(kanal.maksimum,1,`Impuls ACT: ${kanal.nazwa}`);}
+    else {// Diody RACK migają z przygaszeniem do 18% (commit 60d0227 „Przywróć miganie diod RACK”).
+    assert.equal(kanal.minimum,.18,`Przygaszone ACT: ${kanal.nazwa}`);assert.equal(kanal.maksimum,1,`Impuls ACT: ${kanal.nazwa}`);}
     assert.equal(kanal.stan,'running',`Zatrzymana animacja: ${kanal.nazwa}`);
   });
   for (const technologia of ['LAN', 'FIBER', 'AIR']) {

@@ -996,3 +996,41 @@ body.tech-FIBER .link-active{stroke:#ffd04a!important}
 #plans .predkosc-wysylania strong{font-size:21px;line-height:1}
 #plans .predkosc-pobierania>span{font-size:16px;font-weight:900;-webkit-text-stroke:.35px currentColor;color:#e7edf4}
 #plans .predkosc-wysylania>span{display:inline;font-size:1.6em;color:inherit;margin:0}
+/* =========================================================
+   ETAP 3 — CENNIK I RACK (docs/ui-redesign/WDROZENIE.md) — POCZĄTEK
+   ========================================================= */
+
+/* 3.1: porządek w HERO — krótka etykieta, przyciski z fundamentu, bez liczników (R8, T.5). */
+.hero--rack-3col .hero-copy .mn-etykieta{white-space:nowrap}
+.hero--rack-3col .lead{margin-bottom:28px}
+.hero--rack-3col .hero-actions{gap:12px}
+.hero--rack-3col .hero-actions a{padding:12px 20px;font-size:15px;min-height:var(--madnet-wysokosc-przycisku,48px)}
+@media(max-width:480px){.hero--rack-3col .hero-actions a{flex:1;padding:12px 10px;font-size:14px}}
+
+/* R5: etykiety panelu technologii min. 12 px. */
+.hero-tech-panel-top,.hero-tech-status{font-size:var(--madnet-fs-etykieta,12px)}
+.hero-tech-facts small{font-size:var(--madnet-fs-etykieta,12px);font-weight:700;letter-spacing:.06em;color:var(--madnet-szary-jasny,#c5ccd5)}
+.hero-tech-facts strong{font-size:14px}
+.hero-tech-link{font-size:14px}
+
+/* R1 + R2: na szerokim ekranie trzy kolumny wyrównane do nagłówka strony.
+   Szafa ma stałą szerokość (nie mniejszą niż dotychczas), tekst nie wchodzi pod szafę,
+   a panel stoi OBOK bocznej ścianki (pozycję liczy hero-rack.js), więc mocowania są widoczne. */
+@media(min-width:1231px){
+ body .hero--rack-3col .hero-in{--szer-szafy:clamp(530px,calc(13.3vw + 342px),600px);--szer-panelu:clamp(256px,calc(4vw + 200px),320px);grid-template-columns:minmax(0,1fr) var(--szer-szafy) var(--szer-panelu);column-gap:0}
+ body .hero--rack-3col .hero-copy{padding-right:26px}
+ body .hero--rack-3col h1{font-size:clamp(40px,calc(1.4vw + 20px),54px)}
+ body .hero--rack-3col .hero-actions a{font-size:15px;padding:12px 18px;min-height:48px}
+ .hero-tech-panel{right:0;border-left:1px solid color-mix(in srgb,var(--panel-tech) 45%,#465868);border-radius:12px;padding:22px 20px;background:color-mix(in srgb,var(--panel-tech) 4%,#0b141d)}
+ body .hero-tech-panel .hero-tech-facts small{font-size:var(--madnet-fs-etykieta,12px)}
+ body .hero-tech-panel .hero-tech-facts strong{font-size:14px}
+}
+@media(min-width:1500px){.hero-tech-panel{padding:24px 22px}}
+
+/* 0.6 / 0.9: tło PCB za szafą — bardzo delikatne rozmycie (~0,6 px), jasność ok. 70 %,
+   lekka czarna winieta wzdłuż krawędzi HERO i miękki, szeroki cień pod szafą. Ścieżki PCB pozostają czytelne. */
+.hero--rack-3col{isolation:isolate;background:#07090c}
+.hero--rack-3col::after{content:"";position:absolute;inset:-3px;z-index:-1;background:url("../img/hero/plyta-pcb.webp") center center / cover no-repeat;filter:blur(.6px) brightness(.7);pointer-events:none}
+.hero--rack-3col::before{background:radial-gradient(ellipse 120% 105% at 50% 50%,transparent 58%,rgba(0,0,0,.5) 100%),linear-gradient(90deg,rgba(3,5,8,.78),rgba(3,5,8,.38) 26%,transparent 50%)}
+@media(max-width:800px){.hero--rack-3col::before{background:radial-gradient(ellipse 130% 110% at 50% 50%,transparent 60%,rgba(0,0,0,.5) 100%),linear-gradient(180deg,rgba(3,5,8,.72),rgba(3,5,8,.58) 22%,transparent 42%)}}
+.hero-rack-center::before{content:"";position:absolute;z-index:-1;left:2%;right:2%;bottom:2%;height:34%;border-radius:50%;background:radial-gradient(ellipse 50% 50% at 50% 55%,rgba(0,0,0,.82),rgba(0,0,0,.45) 55%,transparent 100%);pointer-events:none}
