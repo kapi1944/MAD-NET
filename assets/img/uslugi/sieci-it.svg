@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 516 420" width="516" height="420" role="img" aria-labelledby="t">
+<title id="t">Sieci IT: szafa sieciowa z panelem krosowym, przełącznikiem i routerem</title>
+<!-- MAD-NET etap 8.2 — ilustracja techniczna w stylu RACK. Kadr 516×420 jak zdjęcia usług; motyw w pasie y 90–330 (bezpieczny przy przycięciu 2.15:1). -->
+<defs>
+<radialGradient id="tlo" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#121c27"/><stop offset="1" stop-color="#080c11"/></radialGradient>
+<pattern id="siatka" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 .5H.5V24" fill="none" stroke="#17222d"/></pattern>
+<pattern id="otwory" width="6" height="12" patternUnits="userSpaceOnUse" y="64"><rect x="1.5" y="4" width="3" height="3" fill="#3c4c5c"/></pattern>
+<pattern id="kratka" width="8" height="6" patternUnits="userSpaceOnUse"><path d="M1.5 3h5" stroke="#3c4c5c" stroke-width="1.4" stroke-linecap="round"/></pattern>
+<linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16202b"/><stop offset="1" stop-color="#0e151d"/></linearGradient>
+<linearGradient id="bok" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#121a23"/><stop offset="1" stop-color="#0a1017"/></linearGradient>
+<style>.l{fill:none;stroke:#a4b4c4;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.l2{fill:none;stroke:#536576;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}.t{fill:none;stroke:#1d2a36;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}.a{fill:none;stroke:#ff2848;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.af{fill:#ff2848}.d{fill:#3c4c5c}.h{fill:#ff2848;opacity:.18}.p{fill:url(#panel);stroke:#a4b4c4;stroke-width:1.4;stroke-linejoin:round}.s{fill:#0b1118;stroke:#7d8fa1;stroke-width:1}.w{fill:none;stroke:#8496a8;stroke-width:1.1;stroke-linejoin:round}</style>
+<g id="port"><path class="w" d="M.5 .5h7v4h-1.6v1.8H2.1V4.5H.5z"/></g>
+<g id="rzad"><use href="#port" x="200"/><use href="#port" x="210"/><use href="#port" x="220"/><use href="#port" x="230"/><use href="#port" x="240"/><use href="#port" x="250"/><use href="#port" x="260"/><use href="#port" x="270"/><use href="#port" x="280"/><use href="#port" x="290"/><use href="#port" x="300"/><use href="#port" x="310"/></g>
+<g id="sruby"><circle class="s" cx="193" cy="0" r="2.4"/><circle class="s" cx="323" cy="0" r="2.4"/></g>
+</defs>
+<rect width="516" height="420" fill="url(#tlo)"/>
+<rect width="516" height="420" fill="url(#siatka)" opacity=".6"/>
+<path class="t" d="M0 120h64l20 20h40M516 300h-70l-22 22h-40M0 330h52l18-18"/>
+<circle class="t" cx="124" cy="140" r="3"/><circle class="t" cx="384" cy="322" r="3"/>
+<!-- cała szafa lekko pomniejszona, by panel krosowy i UPS mieściły się w kadrze 2.15:1 -->
+<g transform="matrix(.86 0 0 .86 36.12 32.2)">
+<!-- korytko kablowe i przewody od góry -->
+<path class="l2" d="M108 14H408M108 24H408"/>
+<path class="l2" d="M222 24V46M232 24V46M300 24V40"/>
+<path class="a" d="M242 24V46"/>
+<!-- szafa: bok i góra (delikatna perspektywa) -->
+<path d="M348 46L372 32V356L348 370Z" fill="url(#bok)" stroke="#a4b4c4" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M168 46L192 32H372L348 46Z" fill="#141d27" stroke="#a4b4c4" stroke-width="1.6" stroke-linejoin="round"/>
+<path class="l2" d="M356 80v240M364 76v240" opacity=".7"/>
+<rect x="168" y="46" width="180" height="324" rx="3" fill="#0b1118" stroke="#a4b4c4" stroke-width="1.6"/>
+<path class="l2" d="M168 60H348"/>
+<!-- szyny z otworami montażowymi -->
+<rect x="180" y="64" width="6" height="292" fill="url(#otwory)"/>
+<rect x="330" y="64" width="6" height="292" fill="url(#otwory)"/>
+<path class="l2" d="M188 64V356M328 64V356"/>
+<!-- 1: panel krosowy -->
+<rect class="p" x="186" y="78" width="144" height="22" rx="1.5"/>
+<use href="#sruby" y="89"/>
+<use href="#rzad" y="86"/>
+<!-- organizer kabli -->
+<rect class="p" x="186" y="106" width="144" height="12" rx="1.5"/>
+<path class="l2" d="M206 106v12M236 106v12M266 106v12M296 106v12"/>
+<!-- 2: przełącznik -->
+<rect class="p" x="186" y="124" width="144" height="36" rx="1.5"/>
+<use href="#sruby" y="134"/>
+<circle class="h" cx="204" cy="156.6" r="4"/>
+<circle class="af" cx="204" cy="156.6" r="1.4"/><circle class="af" cx="214" cy="156.6" r="1.4"/><circle class="af" cx="224" cy="156.6" r="1.4"/><circle class="d" cx="234" cy="156.6" r="1.4"/><circle class="af" cx="244" cy="156.6" r="1.4"/><circle class="d" cx="254" cy="156.6" r="1.4"/><circle class="d" cx="264" cy="156.6" r="1.4"/><circle class="af" cx="274" cy="156.6" r="1.4"/><circle class="af" cx="284" cy="156.6" r="1.4"/><circle class="d" cx="294" cy="156.6" r="1.4"/><circle class="af" cx="304" cy="156.6" r="1.4"/><circle class="d" cx="314" cy="156.6" r="1.4"/>
+<use href="#rzad" y="137"/>
+<use href="#rzad" y="147"/>
+<!-- kable krosowe: z panelu do przełącznika -->
+<path class="l" d="M204 92.5V139M214 92.5V139M244 92.5V139M274 92.5V139M284 92.5V139" opacity=".85"/>
+<path class="a" d="M224 92.5V139M304 92.5V139"/>
+<!-- 3: router -->
+<rect class="p" x="186" y="166" width="144" height="24" rx="1.5"/>
+<use href="#sruby" y="178"/>
+<rect x="244" y="172" width="78" height="12" fill="url(#kratka)"/>
+<circle class="h" cx="206" cy="178" r="4.5"/>
+<circle class="af" cx="206" cy="178" r="1.8"/><circle class="af" cx="215" cy="178" r="1.8"/><circle class="d" cx="224" cy="178" r="1.8"/>
+<!-- zaślepki z kratką wentylacyjną -->
+<rect class="p" x="186" y="198" width="144" height="22" rx="1.5"/>
+<use href="#sruby" y="209"/>
+<rect x="204" y="203" width="108" height="12" fill="url(#kratka)"/>
+<rect class="p" x="186" y="226" width="144" height="22" rx="1.5"/>
+<use href="#sruby" y="237"/>
+<rect x="204" y="231" width="108" height="12" fill="url(#kratka)"/>
+<!-- półka -->
+<path class="l2" d="M186 268H330M190 268v6M326 268v6"/>
+<!-- UPS -->
+<rect class="p" x="186" y="296" width="144" height="52" rx="2"/>
+<use href="#sruby" y="304"/><use href="#sruby" y="340"/>
+<rect x="206" y="310" width="44" height="24" rx="2" fill="#0b1118" stroke="#7d8fa1" stroke-width="1.1"/>
+<path class="a" d="M212 322h22"/>
+<circle class="l2" cx="272" cy="322" r="5"/><circle class="l2" cx="292" cy="322" r="5"/>
+<circle class="af" cx="312" cy="322" r="2"/>
+<!-- nóżki i podłoga -->
+<path class="l" d="M178 370v8h14v-8M324 370v8h14v-8"/>
+<path class="l2" d="M40 380H476"/>
+</g>
+</svg>
