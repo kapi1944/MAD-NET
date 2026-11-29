@@ -36,10 +36,17 @@ async function rozpocznijPomiar(strona){
  await strona.evaluate(()=>{
   window.probkiFiber=[];window.stanyFiber=[];window.przewodyFiber=[];window.konektoryFiber=[];window.przewijaniaFiber=[];window.linkiFiber=[];window.mierzFiber=true;
   const strefa=document.querySelector('#connection-zone');
-  const zapiszPrzewijanie=()=>window.przewijaniaFiber.push({
-   stan:strefa.dataset.fiberState,czas:performance.now(),y:scrollY,
-   goraStrefy:strefa.getBoundingClientRect().top+scrollY
-  });
+  let poprzednieY=scrollY;
+  const zapiszPrzewijanie=()=>{
+   // Chromium może dostarczyć zaległe zdarzenie po ustaleniu pozycji przed kliknięciem.
+   const pozycja=scrollY;
+   if(pozycja===poprzednieY)return;
+   poprzednieY=pozycja;
+   window.przewijaniaFiber.push({
+    stan:strefa.dataset.fiberState,czas:performance.now(),y:pozycja,
+    goraStrefy:strefa.getBoundingClientRect().top+pozycja
+   });
+  };
   window.addEventListener('scroll',zapiszPrzewijanie,{passive:true});
   // Odróżniamy polecenie przewinięcia od zmian scrollY wywołanych m.in. przez kotwiczenie.
   const przewin=window.scrollTo;
@@ -228,6 +235,7 @@ try{
  const strona=await przegladarka.newPage({viewport:{width:1440,height:1100}});sledz(strona);
  for(const szerokosc of [320,360,390,430,768,1024,1280,1366,1440,1920]){
   await strona.setViewportSize({width:szerokosc,height:1100});await strona.goto(adres);
+  await strona.evaluate(()=>document.fonts.ready);
   if(szerokosc<=430){
    const instrukcja=await strona.evaluate(()=>{
     const element=document.querySelector('#device-guide'),czcionka=element.style.fontFamily;
@@ -239,9 +247,15 @@ try{
   }
   assert.equal(await strona.locator('.sc-simplex').count(),6);
   assert.equal(await strona.locator('.adapter-szafy-fiber').count(),3);
-  await strona.locator(portFiber(50)).scrollIntoViewIfNeeded();await uspokojPrzewijanie(strona);
+  const portPakietu=strona.locator(portFiber(50));
+  await portPakietu.hover();await uspokojPrzewijanie(strona);
+  const polozenie=await portPakietu.boundingBox();
+  assert.ok(polozenie,'Przycisk portu przed pomiarem jest widoczny');
+  const x=polozenie.x+polozenie.width/2,y=polozenie.y+polozenie.height/2;
+  assert.ok(await portPakietu.evaluate((element,{x,y})=>element.contains(document.elementFromPoint(x,y)),{x,y}),'Punkt kliknięcia trafia w port');
   await rozpocznijPomiar(strona);
-  await strona.locator(portFiber(50)).click();
+  // Kliknięcie przez locator może przewinąć widok już po włączeniu pomiaru.
+  await strona.mouse.click(x,y);
   await stan(strona,'DEVICE_CONNECTED');
   await stan(strona,'CONNECTED');
   await sprawdzGeometrie(strona,50);
