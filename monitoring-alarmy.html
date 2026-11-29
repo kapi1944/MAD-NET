@@ -9,6 +9,7 @@
  <a href="./index.html#o-nas">O firmie</a><a href="./kontakt.html">Kontakt</a></nav>
  <a class="wspolne-cta" href="./cennik.html#kontakt" aria-label="Sprawdź dostępność internetu"><span>Sprawdź dostępność</span> ↗</a>
  <button type="button" class="otwieranie-menu" id="otworz-menu" aria-label="Otwórz menu" aria-expanded="false" aria-controls="nawigacja">☰</button></div></header><main id="tresc">
+<svg class="ikony-oferty" aria-hidden="true" focusable="false"><symbol id="ik-telefon" viewBox="0 0 24 24"><path d="M7 2H4a2 2 0 0 0-2 2c0 10 8 18 18 18a2 2 0 0 0 2-2v-3l-6-2-2 3a16 16 0 0 1-8-8l3-2-2-6Z"/></symbol><symbol id="ik-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></symbol><symbol id="ik-pin" viewBox="0 0 24 24"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol><symbol id="ik-wifi" viewBox="0 0 24 24"><path d="M2 8.9a16 16 0 0 1 20 0M5 12.7a11 11 0 0 1 14 0M8.5 16.3a6 6 0 0 1 7 0"/><circle cx="12" cy="20" r="1.2" fill="currentColor" stroke="none"/></symbol><symbol id="ik-hamburger" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol></svg>
 <section class="katalog-hero">
 <svg class="katalog-pcb" viewBox="0 0 1600 280" preserveAspectRatio="none" aria-hidden="true">
 <path d="M-40 40H180L240 100H470M-40 58H160L220 118H410M1640 200H1450L1380 130H1200M1640 218H1430L1360 148H1240"/>
@@ -24,16 +25,16 @@
 </nav>
 <div class="oferta-hero">
 <div>
-<div class="etykieta-uslug">MAD-NET / MONITORING I ALARMY</div>
+<p class="mn-etykieta">Monitoring i alarmy</p>
 <h1>Miej wejścia<br><em>pod kontrolą.</em></h1>
 <p class="oferta-wstep">Obserwuj otoczenie i sygnalizuj zdarzenia w budynku. Dobierzemy zakres kamer, alarmu i kontroli dostępu do Twojego obiektu.</p>
-<div class="oferta-akcje">
-<a class="wspolne-cta" href="./kontakt.html">Zapytaj o rozwiązanie ↗</a>
-<a href="./uslugi.html">Zobacz wszystkie usługi</a>
+<div class="oferta-akcje mn-przyciski">
+<a class="mn-przycisk" href="./kontakt.html">Zapytaj o rozwiązanie</a>
+<a class="mn-link" href="./uslugi.html">Zobacz wszystkie usługi</a>
 </div>
 </div>
 <figure class="oferta-obraz scena-zabezpieczen">
-  <div class="naglowek-wizualizacji"><span>Strefy ochrony</span><span>Schemat poglądowy</span></div>
+  <div class="naglowek-wizualizacji"><span>Strefy ochrony</span></div>
   <div class="plan-zabezpieczen">
    <svg class="plan-obiektu" viewBox="0 0 520 338" role="img" aria-labelledby="tytul-planu opis-planu">
     <title id="tytul-planu">Ochrona wejścia i wnętrza</title>
@@ -81,97 +82,64 @@
     <path d="M459 88h18m-18 4h18m-18 4h18" stroke="#718794" stroke-width="1.5"/>
    </svg>
   </div>
-  <div class="legenda-zabezpieczen">
-   <span><i class="znacznik-kamery"></i>Pole obserwacji kamer</span>
-   <span><i class="znacznik-alarmu"></i>Czujniki → centrala → sygnalizator</span>
-  </div>
   <ul class="urzadzenia-alarmu" aria-label="Elementy alarmu"><li><b>Wejście:</b> czujnik otwarcia</li><li><b>Wnętrze:</b> czujnik ruchu i centrala</li><li><b>Na zewnątrz:</b> sygnalizator</li></ul>
-  <figcaption class="oferta-podpis">Przykładowy układ. Strefy i urządzenia dobieramy do obiektu.</figcaption>
  </figure>
 </div>
 </div>
 </section>
 <div class="ramka-uslug">
-<section class="oferta-rozdzial">
-<span class="oferta-numer">01 / MAD-NET</span>
-<h2>Zobacz wejście. Zauważ zdarzenie.</h2>
-<div class="oferta-dwie-kolumny">
-<div>
-<p>Dom, biuro i teren wokół budynku stawiają inne pytania. Zakres rozwiązania należy ustalić przed doborem urządzeń.</p>
-<aside class="potrzeby-oferty">
-<h3>Przykładowe punkty rozmowy</h3>
-<ul>
-<li>Widoczność wejścia i otoczenia.</li>
-<li>Sygnalizacja niepożądanych zdarzeń.</li>
-<li>Zasady dostępu do wybranych pomieszczeń.</li>
+<section class="oferta-rozdzial" aria-labelledby="co-robimy">
+<p class="mn-etykieta">Co robimy</p>
+<h2 id="co-robimy">Zobacz wejście. Zauważ zdarzenie.</h2>
+<p class="oferta-wprowadzenie">Zabezpieczamy domy, biura i teren wokół budynków. Najpierw ustalamy z Tobą, co chcesz chronić, potem dobieramy kamery i czujniki.</p>
+<ul class="karty-uslugi">
+<li class="karta-uslugi"><h3>Monitoring wizyjny</h3><p>Kamery przy wejściach i na terenie wokół budynku. Ustalamy, co ma być widać, jak oświetlone jest miejsce i gdzie będziesz oglądać obraz.</p></li>
+<li class="karta-uslugi"><h3>Systemy alarmowe</h3><p>Czujniki otwarcia i ruchu, centrala i sygnalizator. Strefy alarmu dzielimy według pomieszczeń w Twoim obiekcie.</p></li>
+<li class="karta-uslugi"><h3>Kontrola dostępu</h3><p>Ustalamy, kto i do których pomieszczeń może wejść. Liczba przejść i zasady korzystania decydują o doborze urządzeń.</p></li>
+<li class="karta-uslugi"><h3>Przewody i sieć</h3><p>Kamery potrzebują zasilania i połączenia. Brakujące okablowanie i sieć wykonujemy w ramach usług LAN i IT.</p><a class="mn-link" href="./sieci-it.html">Sieci LAN i usługi IT</a></li>
 </ul>
-</aside>
-</div>
-<ol class="zakres-oferty">
-<li>
-<span class="numer">01</span>
-<div>
-<b>Monitoring wizyjny</b>
-<p>Obserwacja wybranych miejsc. Ustalmy obszar widzenia, warunki oświetlenia i sposób korzystania z obrazu.</p>
-</div>
-</li>
-<li>
-<span class="numer">02</span>
-<div>
-<b>Systemy alarmowe</b>
-<p>Sygnalizacja zdarzeń w obiekcie. Do rozmowy warto przygotować podział pomieszczeń i oczekiwany sposób obsługi.</p>
-</div>
-</li>
-<li>
-<span class="numer">03</span>
-<div>
-<b>Kontrola dostępu</b>
-<p>Określenie, kto i do jakich stref powinien mieć dostęp. Liczba przejść oraz reguły użytkowania pomagają opisać potrzeby.</p>
-</div>
-</li>
+</section>
+<section class="oferta-rozdzial" aria-labelledby="wspolpraca">
+<p class="mn-etykieta">Jak współpracujemy</p>
+<h2 id="wspolpraca">Od zgłoszenia do montażu</h2>
+<ol class="kroki-wspolpracy">
+<li><span class="krok-numer">1</span><h3>Zgłoszenie</h3><p>Dzwonisz pod 608 144 747 albo piszesz do nas. Opisujesz obiekt, wejścia i miejsca do obserwacji.</p></li>
+<li><span class="krok-numer">2</span><h3>Rozmowa</h3><p>Odpowiadamy <span class="do-uzupelnienia">[do uzupełnienia: czas odpowiedzi, F8]</span>. Pytamy o pomieszczenia, istniejące przewody i zasilanie.</p></li>
+<li><span class="krok-numer">3</span><h3>Dobór urządzeń</h3><p>Proponujemy kamery, czujniki i strefy dla Twojego obiektu. <span class="do-uzupelnienia">[do uzupełnienia: czy oglądamy obiekt na miejscu, F10]</span></p></li>
+<li><span class="krok-numer">4</span><h3>Montaż</h3><p>Termin ustalamy telefonicznie. Montaż zajmuje <span class="do-uzupelnienia">[do uzupełnienia: typowy czas, F9]</span>.</p></li>
 </ol>
-</div>
 </section>
-<section class="oferta-rozdzial">
-<span class="oferta-numer">02 / MAD-NET</span>
-<h2>Zabezpiecz miejsca, które tego potrzebują.</h2>
-<div class="oferta-dwie-kolumny">
-<figure class="oferta-obraz">
-<img src="./assets/img/home/usluga-it.jpg" width="516" height="420" alt="Urządzenia i okablowanie infrastruktury sieciowej">
-<figcaption class="oferta-podpis">Ilustracja infrastruktury. Dobór urządzeń i ich funkcji wymaga osobnych ustaleń.</figcaption>
-</figure>
-<div>
-<h3>Od miejsc do obserwacji po sposób obsługi</h3>
-<p>W rozmowie opisz wejścia, pomieszczenia i teren, który ma być objęty rozwiązaniem. Warto uwzględnić istniejące okablowanie, zasilanie oraz osoby korzystające z systemu.</p>
-<p>Jeżeli potrzebna jest infrastruktura sieciowa, zobacz także zakres usług LAN i IT. Parametry sprzętu, funkcje i warunki realizacji podlegają indywidualnemu ustaleniu.</p>
-<a href="./sieci-it.html">Poznaj sieci LAN i IT ↗</a>
-</div>
-</div>
-</section>
-<section class="oferta-rozdzial">
-<span class="oferta-numer">03 / MAD-NET</span>
-<h2>Pytania o zabezpieczenia</h2>
+<section class="oferta-rozdzial" aria-labelledby="pytania">
+<p class="mn-etykieta">Pytania i odpowiedzi</p>
+<h2 id="pytania">Pytania o zabezpieczenia</h2>
 <div class="oferta-faq">
 <details>
 <summary>Co przygotować do zapytania?</summary>
 <p>Rodzaj obiektu, plan lub opis stref, liczbę wejść i informację o istniejącej instalacji. Nie przesyłaj haseł ani danych dostępowych.</p>
 </details>
-<details><summary>Czy schemat pokazuje gotowy zestaw urządzeń?</summary><p>Nie. To ilustracja zależności między kamerami, czujnikami, centralą i sygnalizatorem. Liczbę urządzeń, strefy i funkcje ustalamy dla konkretnego obiektu.</p></details>
+<details>
+<summary>Czy w budynku muszą już być przewody?</summary>
+<p>Nie. Jeśli brakuje okablowania albo sieci, wykonujemy je w ramach usług LAN i IT. Napisz, jakie przewody już są w budynku.</p>
+</details>
 </div>
 </section>
 </div>
-<section class="oferta-final">
+<section class="oferta-final pasek-kontaktu" aria-labelledby="kontakt-uslugi">
 <div class="ramka-uslug">
-<h2>Ustalmy, co chcesz chronić.</h2>
-<p>Opisz budynek, wejścia i miejsca do obserwacji. Porozmawiaj z nami: 91 387 45 00.</p>
-<div class="oferta-akcje">
-<a class="wspolne-cta" href="./kontakt.html">Zapytaj o rozwiązanie ↗</a>
-<a href="tel:+48913874500">Zadzwoń: 91 387 45 00</a>
+<div class="pasek-kontaktu__tekst">
+<p class="mn-etykieta">Kontakt</p>
+<h2 id="kontakt-uslugi">Ustalmy, co chcesz chronić.</h2>
+<p>Opisz budynek, wejścia i miejsca do obserwacji. Dodaj wskazówki dojazdu i inne informacje, które pomogą nam przygotować rozmowę.</p>
+</div>
+<div class="kafle-kontaktu">
+<a class="kafel-kontaktu" href="tel:+48608144747"><svg class="mn-ikona" aria-hidden="true"><use href="#ik-telefon"/></svg><span><small>Zadzwoń</small><strong>608 144 747</strong></span></a>
+<a class="kafel-kontaktu" href="mailto:biuro@mad-net.pl"><svg class="mn-ikona" aria-hidden="true"><use href="#ik-mail"/></svg><span><small>Napisz</small><strong>biuro@mad-net.pl</strong></span></a>
+<a class="mn-przycisk kafel-kontaktu kafel-kontaktu--glowny" href="./kontakt.html">Zapytaj o rozwiązanie</a>
 </div>
 <nav class="powiazane-uslugi" aria-label="Powiązane usługi">
 <span>Zobacz również:</span>
-<a href="./sieci-it.html">Sieci LAN i usługi IT ↗</a>
-<a href="./internet.html">Internet ↗</a>
+<a class="mn-link" href="./sieci-it.html">Sieci LAN i usługi IT</a>
+<a class="mn-link" href="./internet.html">Internet</a>
 </nav>
 </div>
 </section>

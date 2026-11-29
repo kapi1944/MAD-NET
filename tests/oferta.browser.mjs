@@ -107,7 +107,7 @@ try{
         const r=element.getBoundingClientRect();return r.width>0&&(r.left<-.5||r.right>innerWidth+.5);
       }).map(element=>element.outerHTML.slice(0,150)));
       assert.deepEqual(wystajace,[],`${plik} ${szerokosc}: obcięta treść`);
-      assert.ok(await strona.locator('main .wspolne-cta').evaluateAll(elementy=>elementy.every(element=>{
+      assert.ok(await strona.locator('main .mn-przycisk').evaluateAll(elementy=>elementy.every(element=>{
         const r=element.getBoundingClientRect(),zakres=document.createRange();zakres.selectNodeContents(element);
         return [...zakres.getClientRects()].every(tekst=>tekst.left>=r.left-1&&tekst.right<=r.right+1&&tekst.top>=r.top-1&&tekst.bottom<=r.bottom+1);
       })),`${plik} ${szerokosc}: tekst CTA wykracza poza przycisk`);
@@ -179,6 +179,30 @@ try{
       await strona.screenshot({path:`${katalog}/${plik}-${szerokosc}.png`,fullPage:true,animations:'disabled'});
       wyniki.push({plik,szerokosc,status:'PASS'});
     }
+    // Etap 6 (6.1–6.3, U2, U4, U6, U7, U10, U14, T.2): wspólny szablon pięciu podstron.
+    faza.scenariusz='szablon';
+    const etykiety=await strona.locator('main .oferta-rozdzial>.mn-etykieta').allInnerTexts();
+    assert.deepEqual(etykiety.map(tekst=>tekst.trim().toUpperCase()).slice(-2),['JAK WSPÓŁPRACUJEMY','PYTANIA I ODPOWIEDZI'],`${plik}: kolejność sekcji szablonu`);
+    assert.equal(etykiety.length,3,`${plik}: trzy sekcje treści przed paskiem kontaktu`);
+    assert.equal(await strona.locator('.oferta-hero .mn-etykieta').count(),1,`${plik}: etykieta HERO z nazwą usługi`);
+    if(plik!=='internet')assert.ok((await strona.locator('.karty-uslugi>.karta-uslugi').count())>=3,`${plik}: 3–4 karty „Co robimy”`);
+    assert.deepEqual(await strona.locator('.kroki-wspolpracy .krok-numer').allInnerTexts(),['1','2','3','4'],`${plik}: cztery kroki bez zera`);
+    assert.ok((await strona.locator('.kroki-wspolpracy .do-uzupelnienia').count())>=1,`${plik}: brakujące fakty oznaczone`);
+    const faq=strona.locator('.oferta-faq details').first();
+    assert.equal(await faq.locator('summary').evaluate(element=>getComputedStyle(element,'::after').content),'"+"',`${plik}: FAQ z „+”`);
+    await faq.locator('summary').click();
+    assert.equal(await faq.locator('summary').evaluate(element=>getComputedStyle(element,'::after').content),'"−"',`${plik}: otwarte FAQ z „−”`);
+    await faq.locator('summary').click();
+    assert.equal(await strona.locator('.pasek-kontaktu').count(),1,`${plik}: jeden pasek kontaktu`);
+    assert.equal(await strona.locator('.pasek-kontaktu .kafle-kontaktu>a').count(),3,`${plik}: telefon, e-mail, przycisk`);
+    assert.equal(await strona.locator('.pasek-kontaktu a[href="tel:+48608144747"]').count(),1);
+    assert.equal(await strona.locator('.pasek-kontaktu a[href="mailto:biuro@mad-net.pl"]').count(),1);
+    assert.ok((await strona.locator('.pasek-kontaktu__tekst p:not(.mn-etykieta)').innerText()).length>20,`${plik}: opis pod nagłówkiem paska`);
+    const tekstMain=await strona.locator('main').innerText();
+    for(const zakazane of ['91 387 45 00','↗','↘','→','◔','wersji demonstracyjnej','Schemat poglądowy','Fotografia ilustracyjna','pracownia.example','portfolio','/ MAD-NET'])assert.ok(!tekstMain.includes(zakazane),`${plik}: niedozwolony tekst „${zakazane}”`);
+    assert.equal(await strona.locator('main a[href^="tel:"]:not([href="tel:+48608144747"])').count(),0,`${plik}: jeden numer telefonu`);
+    if(plik==='monitoring-alarmy')assert.equal(await strona.locator('main img[src*="usluga-it"]').count(),0,'Monitoring bez zdjęcia serwerowni (U10)');
+    if(plik==='strony-www-hosting')assert.ok((await strona.locator('.makieta-www').innerText()).includes('MAD-NET'),'Makieta WWW pokazuje stronę MAD-NET (U14)');
     tytuly.add(await strona.title());opisy.add(await strona.locator('meta[name="description"]').getAttribute('content'));
     await strona.emulateMedia({reducedMotion:'no-preference'});
     if(plik==='internet'){
@@ -193,13 +217,17 @@ try{
     const linki=await strona.locator('main a').evaluateAll(elementy=>[...new Set(elementy.map(element=>element.getAttribute('href')))]);
     for(const href of linki){
       if(href.startsWith('tel:')){
-        assert.equal(href,'tel:+48913874500','Bezpośredni kontakt telefoniczny');
+        assert.equal(href,'tel:+48608144747','Jeden numer telefonu (U4)');
+        cele.push({plik,href,status:'PASS'});continue;
+      }
+      if(href.startsWith('mailto:')){
+        assert.equal(href,'mailto:biuro@mad-net.pl','E-mail w pasku kontaktu');
         cele.push({plik,href,status:'PASS'});continue;
       }
       Object.assign(faza,{href,scenariusz:'CTA'});
       await przejdz(strona,`${adres}/${plik}.html`);
       zapis('klik-CTA',{url:strona.url(),href});
-      await strona.locator(`main a[href="${href}"]`).first().click();
+      await strona.locator(`main a[href="${href}"]`).filter({visible:true}).first().click();
       const cel=new URL(href,`${adres}/${plik}.html`);
       await strona.waitForURL(cel.href);
       if(cel.hash)assert.equal(await strona.locator(`[id="${cel.hash.slice(1)}"]`).count(),1);
@@ -253,7 +281,7 @@ try{
     await telefon.locator('#otworz-menu').tap();
     await telefon.locator('summary').first().tap();
     assert.equal(await telefon.locator('details').first().evaluate(element=>element.open),true);
-    zapis('tap-CTA',{url:telefon.url()});await telefon.locator('.oferta-hero .wspolne-cta').tap();
+    zapis('tap-CTA',{url:telefon.url()});await telefon.locator('.oferta-hero .mn-przycisk').tap();
     await telefon.waitForURL(new URL(plik==='internet'?'./cennik.html#kontakt':'./kontakt.html',`${adres}/${plik}.html`).href);
   }
   zapis('zamykanie-mobile',{aktywne:[...aktywne.values()],strony:[...stanStron.values()]});await dotyk.close();
