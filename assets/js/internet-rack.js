@@ -22,7 +22,8 @@
   panel.querySelector('p').textContent=opisy[technologia][1];
   const link=panel.querySelector('a');
   link.href=`./cennik.html?technologia=${technologia}#cennik`;
-  link.firstChild.textContent=`Poznaj pakiety ${technologia} `;
+  // Link bez strzałki (U6): sam tekst, bez znaku ↗.
+  link.textContent=`Poznaj pakiety ${technologia}`;
  }
  przyciski.forEach(przycisk=>{
   przycisk.addEventListener('click',()=>pokazTechnologie(przycisk.dataset.rackTechnologia));
