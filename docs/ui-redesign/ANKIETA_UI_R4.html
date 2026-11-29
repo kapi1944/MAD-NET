@@ -1247,6 +1247,130 @@ const ANKIETA={
  }
 };
 
+/* Aktualizacja 10A: litery odpowiedzi i klucz zapisu pozostają bez zmian. */
+ANKIETA.wstep.tytul = 'Runda 4: dokończmy otwarte decyzje';
+ANKIETA.wstep.tekst = '12 tematów wymaga jeszcze wyboru lub doprecyzowania. Ustalenia z rund 1–3 pozostają w mocy. Makiety to propozycje, nie wdrożone zmiany. Wybierz wariant, wpisz własny lub oznacz pytanie „Do omówienia z Tatą”. Odpowiedzi zapisują się w tej przeglądarce; możesz je wyeksportować i później wczytać.';
+ANKIETA.przedKatalog = './aktualny-widok/';
+ANKIETA.podpisMakiet = 'porównanie propozycji · bez zmiany działającej strony';
+ANKIETA.czesci = [
+ {n:'A',tytul:'Decyzje wizualne',krotko:'Wygląd',opis:'Nagłówki, oznaczenia, katalog, sekcje, HERO i wiadomość.',meta:'A · wygląd'},
+ {n:'B',tytul:'Decyzje funkcjonalne',krotko:'Działanie',opis:'Mapa, mobilne pakiety i powtórzenia.',meta:'B · działanie'},
+ {n:'C',tytul:'Decyzje techniczne',krotko:'Technika',opis:'Środowisko backendu i poczty.',meta:'C · technika'},
+ {n:'D',tytul:'Dane i decyzje firmy',krotko:'Firma',opis:'Dowody jakości i sposób przedstawienia właściciela.',meta:'D · z Tatą'}
+];
+const dzialy10 = {'T.1':'A','T.7':'D','2.5':'B','3.3':'B','3.7':'A','4.4':'C','4.7':'A','5.1':'A','6.4':'B','6.5':'A','7.4':'D','8.3':'A'};
+const obecny10 = {'T.1':'home.jpg','T.7':'firma.jpg','2.5':'mapa.jpg','3.3':'pakiety-mobile.jpg','3.7':'rack.jpg','5.1':'katalog.jpg','6.4':'internet.jpg','6.5':'internet.jpg','7.4':'firma.jpg','8.3':'home.jpg'};
+for (const pytanie of ANKIETA.pytania) {
+ pytanie.cz = dzialy10[pytanie.id];
+ pytanie.przed = obecny10[pytanie.id];
+ pytanie.przedPodpis = pytanie.id === '3.3' ? 'obecny widok po etapie 09C · telefon 390 px' : 'obecny widok po etapie 09C · 1920 px';
+ pytanie.waski = pytanie.id === '3.3';
+}
+const pytanie10 = id => ANKIETA.pytania.find(pytanie => pytanie.id === id);
+pytanie10('T.1').dlaczego = 'Ustaliłeś połączenie haseł i konkretów; krój i siła pisma są już ustalone. Wybierz proporcję tych dwóch sposobów pisania. Wdrożenie zależy od potwierdzonych faktów.';
+pytanie10('T.7').dlaczego = 'Data założenia, adres i dane firmy są znane. Realizacje, ich zdjęcia i opinie wymagają potwierdzenia. Forma dowodów jakości pozostaje otwarta; nie publikujemy wymyślonych przykładów.';
+pytanie10('T.7').A[1] = 'Potwierdzone przez firmę realizacje: miejscowość · wykonana praca · rok. Szczegóły i zgodę na publikację trzeba uzyskać przed użyciem.';
+pytanie10('T.7').rec = 'B';
+pytanie10('T.7').uzasadnienie = 'Znane dane firmy można pokazać bez czekania na materiały. Autentyczne realizacje dojdą po potwierdzeniu i uzyskaniu zgód.';
+pytanie10('2.5').dlaczego = 'Na stronie jest mapa i połączona z nią lista miejscowości. W rundzie 3 ustalono, że ewentualne obszary są orientacyjne, a weryfikacja korzysta z listy. Kształt obszarów wymaga danych od firmy.';
+pytanie10('3.3').dlaczego = 'Obecnie karty pakietów przewijają się pionowo. Nadal obowiązuje 13 obecnych pakietów; cztery na technologię są jedynie planem na przyszłość. Wariant musi zachować wybór pakietu i animacje przewodów.';
+pytanie10('3.3').B[1] = 'Zwięzłe wiersze pokazują nazwę, prędkość i cenę, a szczegóły można rozwinąć. Konieczne jest sprawdzenie miejsca dla portów i animacji.';
+pytanie10('3.3').D[1] = 'Trzy zakładki LAN / FIBER / AIR i lista pakietów wybranej technologii. Liczba wierszy wynika z aktualnej oferty.';
+pytanie10('3.3').pc.B[0] = '+ bardziej zwarta lista pakietów';
+pytanie10('3.3').uzasadnienie = 'Łatwiej porównać prędkość i cenę. Układ portów i trasy przewodów wymagałyby sprawdzenia przed wdrożeniem.';
+pytanie10('3.7').dlaczego = 'W rundzie 2 zdecydowano: logo zostaje na górze szafy i na każdym urządzeniu. Otwarty jest tylko sposób jego wykończenia, bez przebudowy szafy.';
+pytanie10('4.4').dlaczego = 'Backend Node.js i kolejka SQLite działają lokalnie, ale hosting produkcyjny i SMTP nie są ustalone. Tata może wskazać obecny serwer i możliwości poczty; nie przekazuj haseł w ankiecie.';
+pytanie10('4.4').A[1] = 'Serwer firmy lub VPS z obsługą Node.js i trwałego dysku. Potrzebne są konfiguracja, kopie, SMTP i sprawdzenie kosztów oraz warunków u operatora.';
+pytanie10('4.4').uzasadnienie = 'Istniejący backend Node.js można wykorzystać po sprawdzeniu środowiska, trwałości danych i poczty. Decyzja o serwerze należy do osobnego etapu.';
+pytanie10('4.7').dlaczego = 'Wysyłka podziękowania i podsumowania została już ustalona w 4.3. Lokalny backend przygotowuje dziś wiadomość tekstową z podsumowaniem i wstępną oceną. Wygląd pozostaje do wyboru z Tatą; wiadomość powstaje tylko, gdy klient poda e-mail.';
+pytanie10('5.1').dlaczego = 'Obecnie katalog jest listą naprzemiennych sekcji z obrazami. Pasek pięciu skrótów pozostaje; wybieramy układ prezentacji usług.';
+pytanie10('6.4').dlaczego = 'Internet ma RACK, schemat trzech mediów oraz trzy karty opisujące technologie. Szafa pozostaje na stronie zgodnie z obecnym kierunkiem; decyzja dotyczy powtórzeń.';
+pytanie10('6.4').C[1] = 'Schemat na stronie Internet, a RACK wyłącznie w cenniku. Ten wariant wymaga osobnej zgody na zmianę wcześniejszego kierunku z szafą na stronie Internet.';
+pytanie10('6.5').dlaczego = 'Wspólny szablon został wybrany w 6.1. W uwadze wskazano zaletę indywidualnego wyróżnika, ale liczby i treści sekcji nie zatwierdzono. Wybór dotyczy zakresu, bez zmiany szablonu.';
+pytanie10('7.4').dlaczego = 'W dokumentacji znane jest imię i nazwisko właściciela. Publikacja wizerunku i osobistego opisu wymaga jego decyzji oraz materiałów.';
+pytanie10('8.3').dlaczego = 'Obecne HERO pokazuje latarnię i pole miejscowości. W rundzie 2 zaproponowałeś połączenie wybrzeża z prawdziwym zdjęciem portu albo latarni; materiał i prawa do zdjęcia wymagają potwierdzenia.';
+pytanie10('8.3').C[1] = 'Zdjęcie zewnętrzne po osobnym sprawdzeniu konkretnej licencji, autora i zasad wykorzystania komercyjnego.';
+
+/* Podglądy HTML wykorzystują fotografie, logo i ilustracje z projektu. */
+const ekran10 = (tresc, styl='') => `<div class="mk" style="background:#0b1119;color:#f5f6f8;min-height:170px;padding:14px;font-size:13px;line-height:1.4;${styl}">${tresc}</div>`;
+const karta10 = (tytul, opis) => `<div style="background:#141d27;border:1px solid #344250;border-radius:7px;padding:10px"><b style="color:#fff">${tytul}</b><div style="color:#b8c5d0;margin-top:4px">${opis}</div></div>`;
+const foto10 = (plik, alt, styl='') => `<img src="${plik}" alt="${alt}" style="display:block;max-width:100%;${styl}">`;
+const przycisk10 = tekst => `<span style="display:inline-block;background:#e9002d;color:white;border-radius:6px;padding:7px 10px;font-weight:700">${tekst}</span>`;
+const miejscowosci10 = '<span style="color:#dce6ef">Trzebiatów · Mrzeżyno · Rogowo · Rewal · Niechorze · Pogorzelica · Pobierowo</span>';
+const mapka10 = foto10('./aktualny-widok/podklad-mapy.jpg','Obecna mapa miejscowości','width:100%;border-radius:5px');
+const logo10 = (styl='') => foto10('../../assets/img/mad-net-logo.png','Logo MAD-NET',`width:100px;${styl}`);
+const fotouslugi10 = (nazwa) => foto10('../../assets/img/home/usluga-'+nazwa+'.jpg','Ilustracja usługi','width:100%;height:64px;object-fit:cover;border-radius:4px');
+const naglowki10 = [
+ ['Internet. <span style="color:#ff203e">Po sąsiedzku.</span>','Internet kablem, światłowodem lub radiem','Gdzie działamy'],
+ ['Internet. <span style="color:#ff203e">Po sąsiedzku.</span>','Pakiety LAN. <span style="color:#ff203e">10–80 Mbit/s.</span>','Działamy w Trzebiatowie i okolicy'],
+ ['Internet w Trzebiatowie i okolicy','Pakiety internetu','Gdzie działamy'],
+ ['Internet. <span style="color:#ff203e">Po sąsiedzku.</span>','Łącze do domu. <span style="color:#ff203e">Kontakt na miejscu.</span>','Kabel, światło i radio.']
+];
+pytanie10('T.1').A[2]=ekran10(naglowki10[0].map((x,i)=>`<div style="font-weight:800;font-size:${i?14:19}px;margin:9px 0">${x}</div>`).join(''));
+for(const [indeks,litera] of ['B','C','D'].entries()) pytanie10('T.1')[litera][2]=ekran10(naglowki10[indeks+1].map((x,i)=>`<div style="font-weight:800;font-size:${i?14:19}px;margin:9px 0">${x}</div>`).join(''));
+const propozycjeMapy10 = [
+ `${mapka10}<div style="margin-top:8px">${miejscowosci10}</div>`,
+ `<div style="position:relative">${mapka10}<div style="position:absolute;right:4%;top:7%;width:38%;background:#101923eb;border:1px solid #52606b;padding:7px;border-radius:5px"><b>Miejscowości</b><br>${miejscowosci10}</div></div>`,
+ `${karta10('Miejscowości',miejscowosci10)}<p>Technologie: do potwierdzenia dla adresu.</p>${przycisk10('Sprawdź dostępność')}`,
+ `${mapka10}<p>Obszar orientacyjny — granice po potwierdzeniu danych firmy.</p><div>${miejscowosci10}</div>`
+];
+for(const [indeks,litera] of ['A','B','C','D'].entries())pytanie10('2.5')[litera][2]=ekran10(propozycjeMapy10[indeks]);
+const pakiet10 = (nazwa,cena) => karta10(nazwa,`↓ ${nazwa.split('-')[1]} Mbit/s · <b style="color:white">${cena} zł / mies.</b><br>24 miesiące`);
+const pakiety10 = [pakiet10('FIBER-50','45'),pakiet10('FIBER-100','55'),pakiet10('FIBER-300','65')];
+const mobilne10 = [
+ `<div style="display:flex;gap:8px;overflow:hidden"><div style="min-width:78%">${pakiety10[0]}</div><div style="min-width:78%">${pakiety10[1]}</div></div><p>● ○ ○</p>`,
+ `${pakiety10.join('<div style="height:5px"></div>')}`,
+ `<table style="color:#eee;width:100%;border-collapse:collapse;text-align:left"><tr><th>Pakiet</th><th>FIBER-50</th><th>FIBER-100</th></tr><tr><td>Pobieranie</td><td>50 Mbit/s</td><td>100 Mbit/s</td></tr><tr><td>24 mies.</td><td>45 zł</td><td>55 zł</td></tr></table><p>Przesuń tabelę w bok</p>`,
+ `<div style="display:flex;gap:5px;margin-bottom:8px"><b>LAN</b> <b style="color:#ff7b19">FIBER</b> <b>AIR</b></div>${pakiety10.join('<div style="height:5px"></div>')}`
+];
+for(const [indeks,litera] of ['A','B','C','D'].entries())pytanie10('3.3')[litera][2]=ekran10(`<div style="max-width:240px;margin:auto">${mobilne10[indeks]}</div>`);
+const styleLogo10 = ['filter:grayscale(1);opacity:.75','', 'filter:grayscale(1) brightness(1.7)', 'filter:drop-shadow(0 0 4px #ff203e)'];
+for(const [indeks,litera] of ['A','B','C','D'].entries())pytanie10('3.7')[litera][2]=ekran10(`${foto10('./aktualny-widok/rack.jpg','Obecna szafa RACK','width:100%;max-height:150px;object-fit:cover;object-position:center')}<div style="background:#202a33;border:1px solid #59636d;padding:9px;margin-top:6px">${logo10(styleLogo10[indeks])}<small>Podgląd wykończenia oznaczenia</small></div>`);
+const uslugi10=[['internet','Internet'],['monitoring','Monitoring i alarmy'],['it','Sieci i IT'],['www','Strony WWW'],['anteny','TV/SAT']];
+const elemUslugi10 = ([plik,nazwa]) => `<div style="background:#151e28;border:1px solid #344250;border-radius:6px;padding:7px">${fotouslugi10(plik)}<b>${nazwa}</b><div style="color:#aab7c4">Poznaj zakres usługi</div></div>`;
+const katalog10 = [
+ `${uslugi10.slice(0,2).map((x,i)=>`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0">${i?'<span>Monitoring i alarmy<br>Kamery · alarmy</span>':fotouslugi10(x[0])}${i?fotouslugi10(x[0]):'<span>Internet<br>LAN · FIBER · AIR</span>'}</div>`).join('')}`,
+ `<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px">${uslugi10.map(elemUslugi10).join('')}</div>`,
+ uslugi10.map(x=>`<div style="border-bottom:1px solid #344250;padding:7px"><b>${x[1]}</b> · Poznaj usługę</div>`).join(''),
+ `<div style="display:grid;grid-template-columns:1fr 1.2fr;gap:7px"><div>${uslugi10.map(x=>`<div style="padding:4px">${x[1]}</div>`).join('')}</div>${elemUslugi10(uslugi10[0])}</div>`
+];
+for(const [indeks,litera] of ['A','B','C','D'].entries())pytanie10('5.1')[litera][2]=ekran10(katalog10[indeks]);
+const rack10=foto10('./aktualny-widok/rack.jpg','Obecna szafa RACK','width:100%;max-height:120px;object-fit:cover');
+const schemat10=foto10('../../assets/img/uslugi/internet.svg','Ilustracja usługi Internet','width:100%;height:90px;object-fit:contain');
+const techniki10=`<div style="display:flex;gap:5px">${['LAN','FIBER','AIR'].map(x=>karta10(x,'Zobacz pakiety')).join('')}</div>`;
+const wariantyInternet10=[rack10+schemat10, rack10+schemat10+techniki10, schemat10+przycisk10('Zobacz cennik')];
+for(const [indeks,litera] of ['A','B','C'].entries())pytanie10('6.4')[litera][2]=ekran10(wariantyInternet10[indeks]);
+const specjalne10=[
+ karta10('Wspólny układ','HERO · zakres · współpraca · FAQ · kontakt'),
+ `${karta10('Monitoring','Kamery · alarmy · kontrola dostępu')}${fotouslugi10('monitoring')}${karta10('WWW','Przykład: strona MAD-NET')}`,
+ `${karta10('Monitoring','Dobór kamer do obiektu')}${karta10('WWW','Strona MAD-NET jako przykład')}`,
+ `${karta10('Teraz','Wspólny szablon')}${karta10('Później','Wyróżnik po zebraniu materiałów')}`
+];
+for(const [indeks,litera] of ['A','B','C','D'].entries())pytanie10('6.5')[litera][2]=ekran10(specjalne10[indeks]);
+const heroFoto10=foto10('../../assets/img/home/latarnia-hero.jpg','Obecny obraz HERO','width:100%;height:130px;object-fit:cover;border-radius:6px');
+const hero10=[
+ heroFoto10,
+ `${mapka10}<small>Obecna mapa miejscowości jako punkt wyjścia do ilustracji.</small>`,
+ `${heroFoto10}<small>Przykładowe miejsce na zdjęcie zewnętrzne; autor i licencja do sprawdzenia.</small>`,
+ `<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">${mapka10}${heroFoto10}</div><small>Układ poglądowy; zdjęcie własne po dostarczeniu.</small>`
+];
+for(const [indeks,litera] of ['A','B','C','D'].entries())pytanie10('8.3')[litera][2]=ekran10(hero10[indeks]);
+const trescMaila10 = '<b>Dzień dobry,</b><p>Dziękujemy za zapytanie. Sprawdzimy dostępność pod podanym adresem.</p><p>Podsumowanie: [wybrane pakiety i adres]<br>Wstępna ocena: [wynik do potwierdzenia]</p><p>Skontaktujemy się z Tobą w najbliższym czasie.</p>';
+const mail10 = (tresc) => `<div class="mk" style="background:#fafafa;color:#20242a;border:1px solid #ddd;padding:16px;font:13px/1.5 Arial,sans-serif;min-height:170px">${tresc}</div>`;
+pytanie10('4.7').A[2] = mail10(trescMaila10+'<p>MAD-NET · 608 144 747</p>');
+pytanie10('4.7').B[2] = mail10(`<div style="background:#111a23;padding:8px">${logo10()}</div><h3>Dziękujemy za zapytanie</h3>${trescMaila10}${przycisk10('Zadzwoń')}`);
+pytanie10('4.7').C[2] = mail10(`<div style="background:#111a23;padding:6px;display:inline-block">${logo10()}</div>${trescMaila10}${przycisk10('Zadzwoń')} <span style="padding:6px;border:1px solid #777;border-radius:5px">Zobacz cennik</span>`);
+pytanie10('4.7').D[2] = mail10(`${trescMaila10}<hr><div style="background:#111a23;display:inline-block;padding:5px">${logo10()}</div><p>MAD-NET · 608 144 747<br>ul. Kamieniecka 19B/7, Trzebiatów</p>`);
+pytanie10('4.7').pc.A = ['+ prosty do odczytania w programach pocztowych','+ treść podobna do obecnej','- bez graficznego wyróżnienia marki'];
+pytanie10('4.7').pc.B = ['+ wyraźna identyfikacja wizualna','+ dobrze widoczna akcja','- wymaga testów w różnych programach pocztowych'];
+pytanie10('4.7').uzasadnienie = 'Łączy prosty tekst z logo i dwoma czytelnymi odnośnikami. Ostateczny wygląd i treść wymagają decyzji Taty oraz testów poczty.';
+pytanie10('T.7').A[2] = ekran10(karta10('Realizacja po potwierdzeniu','[miejscowość] · [zakres] · [rok]'));
+pytanie10('T.7').C[2] = ekran10(karta10('Dane po potwierdzeniu','[liczba] · [opis]'));
+pytanie10('2.5').rec = 'A';
+pytanie10('2.5').uzasadnienie = 'Mapa i lista pozostają czytelne bez wyznaczania niepotwierdzonych obszarów. Ewentualne obszary można dodać po otrzymaniu danych.';
+ANKIETA.fakty.lista.find(fakt => fakt.id === 'F12').ph = 'bez danych klientów: [miejscowość] · [zakres] · [rok], po potwierdzeniu';
+ANKIETA.pytania.sort((pierwsze, drugie) => ['A','B','C','D'].indexOf(pierwsze.cz) - ['A','B','C','D'].indexOf(drugie.cz));
+
 
 /* ====== Silnik arkusza decyzji ABCD (uniwersalny) ======
    Dane: obiekt ANKIETA zdefiniowany wyżej (format: FORMAT_DANYCH.md skilla generuj-ankiete-abcd). */
