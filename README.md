@@ -24,16 +24,20 @@ Strona główna HOME V5: **http://127.0.0.1:4173/** (`index.html`). Cennik: **ht
 Katalog: **http://127.0.0.1:4173/uslugi.html**. Pięć podstron usług ma indywidualne kompozycje, ilustracyjne schematy, FAQ i drogi kontaktu: [raport etapu 07](docs/etap-07/README.md). Kontakt pozostaje stroną tymczasową. Wspólne menu, linki i stare hashe sprawdza `npm run test:nawigacja`. [Raport etapu 03](docs/integracja-home-v3/03-raport-nawigacji.md) zawiera mapę nawigacji. Jeśli port jest zajęty, ustaw wolny `PORT`; nie zatrzymuj innych projektów.
 
 ```powershell
-npm test            # testy struktury + sprawdzenie składni JS
+npm test            # składnia, struktura, testy jednostkowe, build i szybka kontrola w przeglądarce
+npm run test:obszar -- LAN # testy wybranego obszaru
+npm run test:pelny  # pełna walidacja przed publikacją, jeden build strony
 npm run build       # gotowa statyczna strona w dist/
 npm run preview     # podgląd dist/ na http://127.0.0.1:4173
-npm run verify      # testy + build
+npm run verify      # składnia, struktura, testy jednostkowe i build
 npm run test:fiber  # SC/APC: mechanika, geometria, dotyk i 9 szerokości
 npm run test:led    # LINK/ACT: urządzenie, karty, RACK i tabele
-npm run test:integracja # dziewięć stron, 54 układy i zgodność zasobów
-npm ci              # zależności do testów przeglądarkowych
-npm run test:browser # pełna regresja; V20: 22 szerokości i 286 tras
+npm run test:integracja # dziesięć stron, 80 układów i zgodność zasobów
+npm run test:browser # dotychczasowa regresja V20/V21 i witryny
+npm run test:oferta:diagnostyka -- 3 # ręczna diagnostyka z zapisem logu każdej próby
 ```
+
+Obszary to `HOME`, `NAV`, `LAN`, `FIBER`, `AIR`, `RACK`, `PCB`, `FORMULARZ`, `BACKEND` i `USŁUGI` (także `USLUGI`). Przed szybkim lub pełnym zestawem wykonaj `npm ci` oraz instalację zależności backendu opisaną wyżej. `npm run test:home:mapa-online` sprawdza dostawców kafelków na żywo. Zestaw wymagany do publikacji sprawdza mapę na kontrolowanych danych.
 
 **Bez instalowania Electrona, frameworków i płatnych API.** To świadoma decyzja na pierwszy etap: najpierw stabilizujemy i dokumentujemy aktualny projekt. Dopiero później ocenimy korzyści Vite/React.
 

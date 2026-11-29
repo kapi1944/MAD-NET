@@ -130,15 +130,15 @@ try {
   const bledyKlienta = [];
   klient.on('console', wpis => { if (wpis.type() === 'error') bledyKlienta.push(wpis.text()); });
   const scenariusze = [
-    { nazwa: 'HTML zamiast API', status: 404, contentType: 'text/html', body: '<html>Brak API</html>' },
-    { nazwa: 'Awaria API', status: 503, contentType: 'application/json', body: '{"ok":false,"message":"Niedostępne"}' },
-    { nazwa: 'Błędny JSON', status: 200, contentType: 'application/json', body: '{' },
+    { nazwa: 'HTML zamiast API', status: 404, contentType: 'text/html', body: '<html>Brak API</html>', komunikat: /Wysyłka przez formularz nie jest jeszcze dostępna/ },
+    { nazwa: 'Awaria API', status: 503, contentType: 'application/json', body: '{"ok":false,"message":"Niedostępne"}', komunikat: /Serwer jest chwilowo niedostępny/ },
+    { nazwa: 'Błędny JSON', status: 200, contentType: 'application/json', body: '{', komunikat: /Serwer odesłał błędną odpowiedź/ },
     { nazwa: 'Odmowa przyjęcia', status: 200, contentType: 'application/json', body: '{"ok":false}' },
     { nazwa: 'Brak potwierdzenia w JSON', status: 200, contentType: 'application/json', body: '{}' },
     { nazwa: 'Tekstowe false zamiast logicznego ok', status: 200, contentType: 'application/json', body: '{"ok":"false"}' },
     { nazwa: 'Liczba zamiast logicznego ok', status: 200, contentType: 'application/json', body: '{"ok":1}' },
     { nazwa: 'Pusta odpowiedź JSON', status: 200, contentType: 'application/json', body: 'null' },
-    { nazwa: 'Zerwane połączenie', zerwij: true },
+    { nazwa: 'Zerwane połączenie', zerwij: true, komunikat: /Nie udało się połączyć z serwerem/ },
   ];
   for (const scenariusz of scenariusze) {
     await klient.goto(`${adres}/cennik.html`);
@@ -151,28 +151,29 @@ try {
     await klient.locator('#availability-submit').click();
     await klient.waitForFunction(() => !document.getElementById('availability-submit').disabled);
     assert.equal(await klient.locator('#availability-thanks').isVisible(), false, scenariusz.nazwa);
-    assert.match(await klient.locator('#availability-feedback').innerText(), /^Nie wysłano/, scenariusz.nazwa);
+    assert.match(await klient.locator('#availability-feedback').innerText(), scenariusz.komunikat ?? /Nie dostaliśmy potwierdzenia z serwera/, scenariusz.nazwa);
     assert.equal(await klient.locator('#availability-phone').inputValue(), '123456789');
     assert.equal(await klient.locator('#availability-submit').isEnabled(), true);
     await klient.unroute('**/api/zapytanie.php');
     wyniki.push(`Frontend: ${scenariusz.nazwa} — brak sukcesu, dane zachowane`);
   }
-  // Wyłącznie atrapy odpowiedzi: kontrola typów flagi, bez wysyłania wiadomości.
-  for (const potwierdzenie of ['false', false, true]) {
+  for (const [dawnaFlaga, stanPotwierdzenia] of [['false', 'false'], [false, false], [true, 'none'], [false, 'queued']]) {
     await klient.goto(`${adres}/cennik.html`);
     await klient.locator('.availability-tech-toggle[data-tech="LAN"]').check();
     await klient.locator('#availability-town').fill('Miejscowość testowa');
     await klient.locator('#availability-street').fill('Ulica testowa 1');
     await klient.locator('#availability-email').fill('test@example.invalid');
     await klient.locator('#availability-consent').check();
-    await klient.route('**/api/zapytanie.php', trasa => trasa.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, confirmationSent: potwierdzenie }) }));
+    await klient.route('**/api/zapytanie.php', trasa => trasa.fulfill({
+      status: 202,
+      json: { ok: true, status: 'accepted', requestId: '09C-test', confirmationSent: dawnaFlaga, confirmationStatus: stanPotwierdzenia },
+    }));
     await klient.locator('#availability-submit').click();
-    await klient.waitForFunction(() => !document.getElementById('availability-submit').disabled);
-    assert.equal(await klient.locator('#availability-thanks').isVisible(), true);
-    assert.equal((await klient.locator('#availability-thanks p').innerText()).includes('Wysłaliśmy potwierdzenie'), potwierdzenie === true);
+    await klient.locator('#availability-thanks').waitFor({ state: 'visible' });
+    assert.equal((await klient.locator('#availability-thanks-text').innerText()).includes('Podsumowanie wyślemy na Twój e-mail.'), stanPotwierdzenia === 'queued');
     await klient.unroute('**/api/zapytanie.php');
   }
-  wyniki.push('Frontend: confirmationSent wymaga logicznego true; tekstowe false i logiczne false nie potwierdzają wysłania');
+  wyniki.push('Frontend: podsumowanie jest zapowiadane tylko dla confirmationStatus=queued');
   assert.ok(bledyKlienta.every(blad => /Failed to load resource|net::ERR_/.test(blad)), `Tylko oczekiwane błędy sieci: ${bledyKlienta.join('; ')}`);
   assert.deepEqual(bledy, [], 'Brak błędów JS i nieoczekiwanych błędów konsoli');
   console.log(wyniki.join('\n'));

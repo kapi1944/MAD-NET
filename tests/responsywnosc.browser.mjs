@@ -26,7 +26,7 @@ try{
  for(const nazwa of strony)for(const szerokosc of szerokosci){
   const wysokosc=szerokosc>=2560?1440:szerokosc>=1920?1080:szerokosc>=1600?900:szerokosc>=1280?800:900;
   await strona.setViewportSize({width:szerokosc,height:wysokosc});
-  await strona.goto(`http://127.0.0.1:${port}/${nazwa}.html`,{waitUntil:'networkidle'});
+  await strona.goto(`http://127.0.0.1:${port}/${nazwa}.html`);
   await strona.evaluate(async()=>{await document.fonts.ready;document.querySelectorAll('img[loading]').forEach(obraz=>obraz.loading='eager');});
   const pomiar=await strona.evaluate(()=>{
    const prostokat=element=>{const r=element.getBoundingClientRect();return {x:r.x,y:r.y,szerokosc:r.width,wysokosc:r.height};};
@@ -58,7 +58,8 @@ try{
  }
  for(const szerokosc of [...szerokosci,1231,1500,1510]){
   await strona.setViewportSize({width:szerokosc,height:1000});
-  await strona.goto(`http://127.0.0.1:${port}/cennik.html`,{waitUntil:'networkidle'});
+  await strona.goto(`http://127.0.0.1:${port}/cennik.html`);
+  await strona.evaluate(()=>document.fonts.ready);
   await strona.evaluate(()=>new Promise(zakoncz=>requestAnimationFrame(()=>requestAnimationFrame(zakoncz))));
   let wysokoscPanelu;
   for(const technologia of ['LAN','FIBER','AIR']){
@@ -79,12 +80,13 @@ try{
   const kontekstDpr=await przegladarka.newContext({viewport:{width:1920,height:1080},deviceScaleFactor:dpr,reducedMotion:'reduce'});
   await kontekstDpr.route(/https:\/\/.*/,trasa=>trasa.abort());
   const stronaDpr=await kontekstDpr.newPage();
-  await stronaDpr.goto(`http://127.0.0.1:${port}/index.html`,{waitUntil:'networkidle'});
+  await stronaDpr.goto(`http://127.0.0.1:${port}/index.html`);
+  await stronaDpr.evaluate(()=>document.fonts.ready);
   const szerokosc=await stronaDpr.locator('.hero-zawartosc').evaluate(element=>element.getBoundingClientRect().width);
   assert.equal(szerokosc,wyniki.find(wynik=>wynik.nazwa==='index'&&wynik.szerokosc===1920).kontener.szerokosc);
   await kontekstDpr.close();
  }
- if(etap==='po')for(const szerokosc of [1920,2560]){
+ if(etap==='po'&&!process.argv.includes('--bez-porownania'))for(const szerokosc of [1920,2560]){
   const obrazy=await Promise.all(['przed','po'].map(async wariant=>(await readFile(`test-results/responsywnosc/${wariant}/index-${szerokosc}.png`)).toString('base64')));
   const porownanie=await kontekst.newPage();
   await porownanie.setViewportSize({width:1600,height:510});

@@ -6,9 +6,10 @@ import {createHash} from 'node:crypto';
 import {wybierzPort,poczekajNaSerwer,uruchomPrzegladarke} from './srodowisko.mjs';
 
 const publiczny=process.env.MADNET_ADRES;
-const katalog=`test-results/integracja/${publiczny?'produkcja':'lokalnie'}`;
+const szybki=process.argv.includes('--szybki');
+const katalog=`test-results/integracja/${szybki?'szybki':publiczny?'produkcja':'lokalnie'}`;
 const strony=['index.html','cennik.html','uslugi.html','kontakt.html','o-firmie.html','internet.html','monitoring-alarmy.html','sieci-it.html','strony-www-hosting.html','instalacje-tv-sat.html'];
-const szerokosci=publiczny?[320,390,768,1366,1440,1920]:[320,361,390,768,1024,1366,1440,1920];
+const szerokosci=szybki?[390]:publiczny?[320,390,768,1366,1440,1920]:[320,361,390,768,1024,1366,1440,1920];
 const port=publiczny?null:await wybierzPort('MADNET_PORT_INTEGRACJI');
 const adres=publiczny||`http://127.0.0.1:${port}/`;
 const serwer=publiczny?null:spawn(process.execPath,['scripts/serve.mjs','--root','dist','--no-live'],{env:{...process.env,PORT:port},stdio:['ignore','pipe','pipe']});
@@ -39,7 +40,7 @@ try{
  });
  for(const plik of strony)for(const szerokosc of szerokosci){
   await strona.setViewportSize({width:szerokosc,height:1000});
-  assert.equal((await strona.goto(adres+plik,{waitUntil:'networkidle'})).status(),200,plik);
+  assert.equal((await strona.goto(adres+plik,{waitUntil:szybki?'load':'networkidle'})).status(),200,plik);
   await strona.evaluate(()=>document.fonts.ready);
   await strona.evaluate(async()=>{
    // Szybkie przewijanie może ominąć próg leniwego ładowania obrazów w Chromium.
@@ -88,7 +89,7 @@ try{
    await strona.keyboard.press('Escape');
    assert.equal(await strona.locator('#otworz-menu').getAttribute('aria-expanded'),'false');
   }
-  await strona.screenshot({path:`${katalog}/${plik.replace('.html','')}-${szerokosc}.png`,animations:'disabled'});
+  if(!szybki)await strona.screenshot({path:`${katalog}/${plik.replace('.html','')}-${szerokosc}.png`,animations:'disabled'});
   wyniki.push({plik,szerokosc,status:'PASS'});
   console.log('PASS integracja:',plik,szerokosc);
  }
