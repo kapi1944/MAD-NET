@@ -153,9 +153,9 @@ body.tech-AIR{--active-tech:#2d9cff;--active-rgb:45,156,255;--shell-a:#438dca;--
 /* Prędkość zawsze NAD gniazdem: przewód wychodzi z dolnej krawędzi portu i nie może zasłaniać opisu. */
 .speed-port .signal-tag{order:-3}
 .speed-port .speed-label small{font-size:7px;margin-left:2px;color:#b6c4d4}
-.jack-rj{display:block;position:relative;width:50px;height:45px;max-width:100%;flex-shrink:0;border:3px solid #c1c9c9;border-bottom-color:#68757e;border-radius:3px;background:linear-gradient(140deg,#b7c4c8,#65727e 13%,#090e15 20%,#04070a 90%,#6d7b81);box-shadow:inset 0 4px 8px #000b,0 1px 3px #000b}
-.jack-rj:before{content:'';position:absolute;inset:4px 4px 3px;background:linear-gradient(#030507,#07111a);border:1px solid #283b49;clip-path:polygon(0 0,100% 0,100% 76%,80% 76%,80% 100%,20% 100%,20% 76%,0 76%)}
-.jack-rj:after{content:'';position:absolute;left:9px;right:9px;top:4px;height:6px;background:repeating-linear-gradient(90deg,#d6b475 0 2px,transparent 2px 4px)}
+.jack-rj{display:block;position:relative;width:50px;height:45px;max-width:100%;flex-shrink:0;border:3px solid #aeb4b5;border-right-color:#7c8586;border-bottom-color:#666e70;border-radius:3px;background:linear-gradient(140deg,#9a9f9e,#4a5051 14%,#1e2324 25%,#161a1b 90%,#555b5a);box-shadow:inset 0 3px 6px #000,0 1px 3px #000a}
+.jack-rj:before{content:'';position:absolute;inset:3px 3px 2px;background:#68706a;clip-path:polygon(0 0,100% 0,100% 73%,78% 73%,78% 100%,22% 100%,22% 73%,0 73%)}
+.jack-rj:after{content:'';position:absolute;z-index:4;inset:8px 15% auto;height:5px;background:repeating-linear-gradient(90deg,#c8a360 0 6.25%,transparent 6.25% 12.5%)}
 /* SC/APC simplex jest jednym modułem logicznym, fizycznie zawiera jedną tulejkę. */
 /* SC/APC Simplex: JEDEN kwadratowy adapter, JEDNO gniazdo i JEDNA zaślepka. */
 .sc-simplex{position:relative;width:45px;height:41px;display:block;border:2px solid #51bdff;border-radius:4px;background:linear-gradient(145deg,#92d9ff 0%,#258dd6 12%,#066db8 52%,#07365f 100%);box-shadow:inset 0 1px #c4f0ffa8,inset 0 -2px 5px #042d57,0 1px 5px #000b}
@@ -256,18 +256,12 @@ body.tech-AIR{--active-tech:#2d9cff;--active-rgb:45,156,255;--shell-a:#438dca;--
 #central-device{display:flex;justify-content:center;width:100%;min-width:0}
 .central-unit{width:100%}
 .device-shell{width:min(100%,760px)}
-/* MAD-NET V8 — RJ-45: osadzenie wtyku WEWNĄTRZ wycięcia portu. */
+/* Wgłębienie RJ-45 z wycięciem na zatrzask. */
 .jack-rj{isolation:isolate;overflow:hidden}
-.jack-rj:before{z-index:0;left:3px;right:3px;top:3px;bottom:2px}
-.jack-rj:after{z-index:5;top:8px;left:12%;right:12%;height:5px;opacity:.88;background:repeating-linear-gradient(90deg,#d6b475 0 6.25%,transparent 6.25% 12.5%)}
-.rj-mouth{position:absolute;z-index:2;left:5px;right:5px;top:8px;bottom:3px;overflow:hidden;background:linear-gradient(#01050a,#071421 90%);border-left:1px solid #304753;border-right:1px solid #304753;border-bottom:1px solid #2e404c;clip-path:polygon(0 0,100% 0,100% 72%,80% 72%,80% 100%,20% 100%,20% 72%,0 72%)}
-.rj-plug{position:absolute;z-index:2;left:50%;top:8px;width:83%;height:26px;transform:translate(-50%,35px);opacity:1;border:1px solid #86d6ff;border-top:3px solid #c9ecff;border-radius:3px 3px 1px 1px;background:linear-gradient(90deg,#134970 0%,#69c6e3 17%,#caeff2 43%,#4badd0 75%,#0d446b);box-shadow:inset 2px 0 2px #fff7,inset -2px 0 3px #063c6a,0 -1px 4px #8fdaf957}
-.rj-plug:before{content:'';position:absolute;top:1px;left:3px;right:3px;height:3px;background:repeating-linear-gradient(90deg,#d8af64 0 2px,#7a4a1d 2px 3px);opacity:.92}
-.rj-plug:after{content:'';position:absolute;bottom:2px;left:5px;right:5px;height:5px;border-top:1px solid #d3f8ff8f;border-bottom:1px solid #12486f;background:linear-gradient(90deg,#20648d,#bbf2fa,#287ca5)}
-.rj-plug-grip{position:absolute;left:32%;right:32%;bottom:-1px;height:10px;border:1px solid #f3ffff7e;background:#77c6e1a6;border-radius:2px 2px 0 0}
-.speed-port.is-selected .rj-plug,.plan.is-selected .rj-plug{transform:translate(-50%,0)}
-.speed-port.is-connecting .rj-plug,.plan.is-connecting .rj-plug{animation:rj-fully-in .77s cubic-bezier(.22,.82,.24,1) both}
-@keyframes rj-fully-in{0%{transform:translate(-50%,35px)}68%{transform:translate(-50%,-2px)}86%{transform:translate(-50%,1px)}100%{transform:translate(-50%,0)}}
+.rj-mouth{position:absolute;z-index:2;inset:4px 4px 3px;background:linear-gradient(#080a0b 15%,#111415 70%,#080a0b);clip-path:polygon(0 0,100% 0,100% 73%,78% 73%,78% 100%,22% 100%,22% 73%,0 73%)}
+.rj-plug{position:absolute;z-index:6;left:50%;bottom:-1px;width:min(23px,100% - 6px);height:auto;transform:translateX(-50%);visibility:hidden;pointer-events:none}
+.rj-plug[data-osadzony]{visibility:visible}
+.jack-rj:has(>.rj-plug[data-osadzony]):after{visibility:hidden}
 /* Dotychczasowa (zewnętrzna) końcówka V7 nie występuje przy LAN. */
 .speed-port--LAN .port-plug,.mini-interface--LAN .mini-plug{display:none!important}
 /* AIR: bez portów i migających diod ACT. Różnicujemy prędkość kolejnych emisji fal. */
@@ -289,7 +283,7 @@ body.tech-AIR .link-active.is-radio{stroke:#70c8ff;stroke-width:4;stroke-dasharr
 body.tech-AIR .link-hover{stroke:#6dd2ff;stroke-dasharray:1 13;stroke-width:3.5;animation-duration:var(--wifi-period,1700ms)}
 @keyframes air-stream-v8{from{stroke-dashoffset:0}to{stroke-dashoffset:-112}}
 .mot-off .air-virtual svg path,.mot-off .wifi-large path,.mot-off .link-active.is-radio,.mot-off .link-hover{animation:none!important;opacity:.73}
-@media(prefers-reduced-motion:reduce){.air-virtual svg path,.wifi-large path,body.tech-AIR .link-active.is-radio,body.tech-AIR .link-hover,.speed-port.is-connecting .rj-plug,.plan.is-connecting .rj-plug{animation:none!important;will-change:auto}.speed-port.is-selected .rj-plug,.plan.is-selected .rj-plug{transform:translate(-50%,0)}}
+@media(prefers-reduced-motion:reduce){.air-virtual svg path,.wifi-large path,body.tech-AIR .link-active.is-radio,body.tech-AIR .link-hover{animation:none!important;will-change:auto}}
 
 /* MAD-NET V10 — kolejne poprawki widoczności jednego adaptera SC/APC na małych ekranach. */
 .speed-port--FIBER .sc-simplex{flex-shrink:0}
@@ -351,33 +345,12 @@ body.tech-AIR .link-active.is-radio{stroke:#59caff;stroke-width:5;stroke-dasharr
 /* Kolorowe przewody z ciemną osłoną = jeden fizyczny kabel zamiast czerwonej krzywej. */
 .link-layer{z-index:8;overflow:visible}
 .link-casing{fill:none;stroke:#071018;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:0;filter:drop-shadow(0 2px 3px #000c)}
-body.tech-LAN .link-active{stroke:#30a5ec;stroke-width:4.8}
 body.tech-FIBER .link-active{stroke:#ffd04a;stroke-width:4.6}
 body.tech-AIR .link-casing{display:none}
 .connection-zone:has(.link-active.is-visible) .link-casing{opacity:.98}
 .connection-zone:has(.link-active.is-drawing) .link-casing{opacity:0}
 .link-active{stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px rgba(var(--active-rgb),.45))}
 .link-hover{stroke-width:2.5;stroke-dasharray:3 9;stroke-linecap:round}
-/* Gniazdo RJ: po podłączeniu nie może pozostać pustą ciemną dziurą. */
-.jack-rj{overflow:hidden;isolation:isolate}
-.rj-mouth{overflow:hidden;z-index:3;top:6px;bottom:2px}
-.rj-plug{
- box-sizing:border-box;left:50%;top:1px;width:94%;height:100%;
- border-top:3px solid #d4f0ff;transform:translate(-50%,40px);
- background:linear-gradient(90deg,#176087 0%,#7fd5ed 15%,#b6f1f9 40%,#65badb 72%,#1b628d);
-}
-.speed-port.is-selected .rj-plug,.plan.is-selected .rj-plug{transform:translate(-50%,0)}
-@keyframes rj-fully-in{
- 0%{transform:translate(-50%,42px)}
- 70%{transform:translate(-50%,-1px)}
- 88%{transform:translate(-50%,1px)}
- 100%{transform:translate(-50%,0)}
-}
-/* Linie styku kabli z portem pozostają widoczne do samego złącza. */
-.speed-port--LAN .jack-rj,.mini-interface--LAN .jack-rj{box-shadow:inset 0 3px 6px #000,0 1px 3px #000a}
-.speed-port--LAN.is-selected .rj-mouth,.plan.is-selected[data-technology="LAN"] .rj-mouth{
- background:linear-gradient(#1d6584,#164b73);border-color:#4c94ab;
-}
 /* FIBER — na obu końcach jedna zaślepka SC/APC Simplex. */
 .plan[data-technology="FIBER"] .sc-dustcap{opacity:1;transform:none;transition:opacity .2s}
 .plan.is-selected[data-technology="FIBER"] .sc-dustcap{opacity:0;transform:translate(11px,-23px) rotate(-13deg) scale(.75)}
@@ -396,7 +369,7 @@ body.tech-AIR .link-casing{display:none}
 @media(max-width:560px){.device-logo{width:96px;max-height:28px;padding:2px 4px}}
 .mot-off .link-active.is-radio, .mot-off .speed-port .air-virtual svg path{animation:none!important}
 @media(prefers-reduced-motion:reduce){
- .link-active.is-radio,.plan.is-connecting .sc-dustcap,.plan.is-connecting .mini-plug,.speed-port.is-connecting .rj-plug{animation:none!important}
+ .link-active.is-radio,.plan.is-connecting .sc-dustcap,.plan.is-connecting .mini-plug{animation:none!important}
 }
 
 
@@ -421,10 +394,14 @@ body.tech-LAN{--table-accent:#ff203e;--table-edge:rgba(255,32,62,.55)}body.tech-
 .device-tech-tabs button[data-technology="AIR"][aria-pressed="true"]{background:#165691;border-color:#3fa8ff;box-shadow:0 0 15px #3fa8ff40}
 /* Uporządkowana magistrala kabli: poziomy rząd 1 i ZEWNĘTRZNE obejście rzędów niższych. */
 .connection-zone .cards,.connection-zone .cards.cards-3{column-gap:13px;row-gap:38px;margin-top:34px;padding-inline:24px}
-body.tech-LAN .link-active{stroke:#f02a49!important;stroke-width:4.8;filter:drop-shadow(0 0 4px #ff203e80)}
+/* Przycięcie tła PCB bez poziomego przewijania sekcji po zmianie fokusu. */
+body.tech-LAN #cennik{overflow:clip}
+body.tech-LAN .link-active{stroke:#db304c;stroke-width:3.5;filter:none;transition:none}
+body.tech-LAN .link-casing{stroke:#631725;stroke-width:6;filter:none}
+body.tech-LAN .connection-zone:has(.link-active.is-drawing) .link-casing{opacity:.98}
 body.tech-FIBER .link-active{stroke:#ffd04a!important}
 /* Drugi koniec przewodu czeka na zakończenie animacji urządzenia i przewinięcie do pakietu. */
-.plan.is-selected.is-awaiting-cable .mini-plug,.plan.is-selected.is-awaiting-cable .rj-plug{opacity:0!important;animation:none!important}
+.plan.is-selected.is-awaiting-cable .mini-plug{opacity:0!important;animation:none!important}
 .plan.is-selected.is-awaiting-cable[data-technology="FIBER"] .sc-dustcap{opacity:1!important;transform:none!important;animation:none!important}
 /* Tabele i zakładki powiązane z technologią wybraną TYLKO w tabeli. */
 .compare-block[data-tech="LAN"]{--table-accent:#ff203e;--table-edge:rgba(255,32,62,.55)}
