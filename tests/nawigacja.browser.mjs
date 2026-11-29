@@ -32,6 +32,8 @@ try{
       assert.ok(!odnosnik.href.includes('kapi1944.github.io'),`${plik}: stary host w nawigacji`);
       const cel=new URL(odnosnik.href,`${adres}/${plik}`);
       if(cel.origin!==adres)continue;
+      // o-firmie.html dodaje etap 7 (allowlista w build.mjs); do scalenia link może prowadzić do strony w przygotowaniu.
+      if(cel.pathname==='/o-firmie.html'&&(await kontekst.request.get(`${adres}/o-firmie.html`)).status()===404){linki.push({zrodlo:plik,...odnosnik,cel:cel.pathname,status:'etap 7'});continue;}
       if(!pobrane.has(cel.pathname)){
         const odpowiedz=await kontekst.request.get(`${adres}${cel.pathname}`);
         assert.equal(odpowiedz.status(),200,`${plik}: martwy link ${cel.href}`);
@@ -43,7 +45,8 @@ try{
     assert.equal(await strona.locator('.wspolny-naglowek').count(),1);
     assert.equal(await strona.locator('.wspolna-stopka').count(),1);
     assert.equal(await strona.locator('.wspolne-logo img').first().getAttribute('src'),'./assets/img/mad-net-logo.png');
-    if(plik==='kontakt.html')assert.match(await strona.locator('.tymczasowa-informacja').innerText(),/Strona tymczasowa/i);
+    assert.equal(await strona.locator('.wspolna-stopka .stopka-kolumna').count(),4,`${plik}: cztery kolumny stopki`);
+    assert.ok(await strona.locator('.wspolny-naglowek .mn-ikona use').evaluateAll(ikony=>ikony.every(ikona=>ikona.getAttribute('href').startsWith('#nav-ik-')&&document.querySelector(ikona.getAttribute('href')))),`${plik}: ikony nagłówka`);
   }
   console.log(`PASS linki: ${linki.length} lokalnych odnośników, ${pobrane.size} celów HTTP 200 i istniejące fragmenty`);
   for(const szerokosc of [390,768,1440,1920])for(const plik of ['index.html','cennik.html','uslugi.html']){
@@ -83,11 +86,51 @@ try{
     await strona.keyboard.press('Tab');
     assert.equal(await strona.evaluate(()=>document.activeElement.closest('.lista-uslug')!==null),true);
     await strona.keyboard.press('Escape');await strona.keyboard.press('Tab');
-    assert.equal(await strona.evaluate(()=>document.activeElement.getAttribute('href')),'./index.html#o-nas','Brak pułapki fokusu');
+    assert.equal(await strona.evaluate(()=>document.activeElement.getAttribute('href')),'./o-firmie.html','Brak pułapki fokusu');
     if(mobilne){await strona.keyboard.press('Escape');assert.equal(await strona.locator('#otworz-menu').getAttribute('aria-expanded'),'false')}
     wyniki.push({plik,szerokosc,klawiatura:true,warstwy:true});
     console.log(`PASS menu ${plik} ${szerokosc}px: hover/focus/Tab/Enter/Space/Escape, bez overflow`);
   }
+  // Etap 1 — 1.1 przycisk akcji zależny od szerokości, 1.3 kompaktowy nagłówek, 1.4 układ stopki.
+  for(const [szerokosc,kolumny] of [[1440,4],[1024,4],[901,2],[768,2],[390,1]])for(const plik of ['index.html','cennik.html','kontakt.html']){
+    await strona.setViewportSize({width:szerokosc,height:900});
+    await strona.goto(`${adres}/${plik}`,{waitUntil:'networkidle'});
+    const widoczny=selektor=>strona.locator(selektor).first().evaluate(element=>getComputedStyle(element).display!=='none'&&element.getBoundingClientRect().width>0);
+    const mobilne=szerokosc<=900;
+    assert.equal(await widoczny('.naglowek-zadzwon'),mobilne,`${plik} ${szerokosc}: Zadzwoń`);
+    assert.equal(await widoczny('.naglowek-dostepnosc'),!mobilne,`${plik} ${szerokosc}: Sprawdź dostępność`);
+    assert.equal(await strona.locator('.naglowek-zadzwon').getAttribute('href'),'tel:+48608144747');
+    const wysokosc=()=>strona.locator('.wspolny-naglowek').evaluate(element=>element.getBoundingClientRect().height);
+    const pelna=await wysokosc();
+    assert.ok(pelna>=(mobilne?69:85),`${plik} ${szerokosc}: pełny nagłówek ${pelna}`);
+    await strona.evaluate(()=>scrollTo(0,600));
+    await strona.waitForFunction(()=>document.querySelector('.wspolny-naglowek').dataset.kompaktowy==='true');
+    const kompakt=await wysokosc();
+    assert.ok(kompakt<=62&&kompakt<pelna,`${plik} ${szerokosc}: kompaktowy nagłówek ${kompakt}`);
+    assert.equal(await strona.locator('.wspolny-naglowek').evaluate(element=>Math.round(element.getBoundingClientRect().top)),0,'Nagłówek przyklejony');
+    await strona.evaluate(()=>scrollTo(0,0));
+    await strona.waitForFunction(()=>document.querySelector('.wspolny-naglowek').dataset.kompaktowy==='false');
+    const pozycje=await strona.locator('.stopka-kolumna').evaluateAll(elementy=>new Set(elementy.map(element=>Math.round(element.getBoundingClientRect().left))).size);
+    assert.equal(pozycje,kolumny,`${plik} ${szerokosc}: kolumny stopki`);
+    assert.equal(await strona.evaluate(()=>document.documentElement.scrollWidth),szerokosc,`${plik} ${szerokosc}: overflow`);
+    const nachodzenie=await strona.evaluate(()=>{const elementy=[...document.querySelectorAll('.wspolny-pasek>*')].filter(element=>getComputedStyle(element).display!=='none'&&getComputedStyle(element).position!=='absolute').map(element=>element.getBoundingClientRect());
+      return elementy.some((a,i)=>elementy.some((b,j)=>j>i&&Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1))||elementy.some(r=>r.left<0||r.right>innerWidth);});
+    assert.equal(nachodzenie,false,`${plik} ${szerokosc}: elementy nagłówka nachodzą na siebie`);
+    if(!mobilne){
+      await strona.locator('.menu-uslugi>a').hover();
+      const r=await strona.locator('#lista-uslug').boundingBox();
+      assert.ok(r.x>=0&&r.x+r.width<=szerokosc,`${plik} ${szerokosc}: lista usług poza ekranem`);
+      await strona.mouse.move(5,600);
+    }else{
+      await strona.locator('#otworz-menu').click();
+      assert.equal(await widoczny('#otworz-menu .ikona-zamknij'),true,'Ikona zamknięcia');
+      assert.equal(await widoczny('.menu-akcje .mn-przycisk'),true,'Dostępność w menu mobilnym');
+      await strona.locator('#otworz-menu').click();
+      assert.equal(await widoczny('#otworz-menu .ikona-otworz'),true,'Ikona menu');
+    }
+    console.log(`PASS etap 1 ${plik} ${szerokosc}px: przycisk akcji, nagłówek ${Math.round(pelna)}→${Math.round(kompakt)} px, stopka ${kolumny} kol., bez overflow`);
+  }
+  await strona.setViewportSize({width:1440,height:1000});
   await strona.goto(`${adres}/uslugi.html`);
   await strona.emulateMedia({reducedMotion:'no-preference'});
   const impuls=strona.locator('.impuls-katalogu').first();
@@ -100,7 +143,7 @@ try{
   await strona.waitForURL(`${adres}/uslugi.html`);
   await strona.locator('.menu-glowne>a[href="./kontakt.html"]').click();
   await strona.waitForURL(`${adres}/kontakt.html`);
-  assert.match(await strona.locator('.tymczasowa-informacja').innerText(),/Strona tymczasowa/i);
+  assert.equal(await strona.locator('main h1').count(),1);
   for(const baza of ['/','/index.html','/MAD-NET/','/MAD-NET/index.html'])for(const fragment of ['cennik','oplaty','kontakt']){
     await strona.goto(`${adres}${baza}#${fragment}`,{waitUntil:'commit'});
     const cel=`${adres}${baza.startsWith('/MAD-NET/')?'/MAD-NET':''}/cennik.html#${fragment}`;
