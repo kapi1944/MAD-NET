@@ -12,6 +12,13 @@ npm run test:backend:e2e
 
 Testy SMTP używają wyłącznie loopback, tymczasowego certyfikatu i adresów example.invalid. Potrzebny OpenSSL z Git na Windows lub systemowy na Linux; własna ścieżka przez MADNET_OPENSSL. Nie instalują globalnych narzędzi ani nie wysyłają prawdziwych wiadomości.
 
+## Etap 4 UI — pola i wiadomości
+
+- Odpowiedź API bez zmian: `{ok,status:"accepted",requestId}` (plus dotychczasowe `confirmationStatus`).
+- Nowe **opcjonalne** pola zapytania (4.3/4.6, wielokrotny wybór): `contactMethods` — lista z `phone`, `sms`, `email`; `contactTimes` — lista z `morning`, `afternoon`, `evening`. Bez powtórzeń, inne wartości → 400 `invalid_contact_preferences`. Brak pól = pusta lista (starszy formularz nadal działa). Zapis w kolejności kanonicznej. Wybór telefonu/SMS wymaga numeru, wybór e-maila wymaga adresu (błąd pola `phone`/`email`).
+- Wstępna kwalifikacja (4.5): `api/zasieg.mjs` czyta tę samą listę co przeglądarka — `assets/js/zasieg.js` (jedno źródło, wykonywane w odizolowanym `node:vm`). Reguła: miejscowość z listy i co najmniej jedna wybrana technologia dostępna w tej miejscowości → „wstępnie w zasięgu, wymaga potwierdzenia”; inaczej (także sam punkt na mapie) → „do sprawdzenia”. Wynik nie jest zapisywany ani zwracany przez API — trafia tylko do treści wiadomości. Przy wdrożeniu `assets/js/zasieg.js` musi leżeć obok `api/` tak jak `assets/js/cennik.js`.
+- Wiadomość do firmy: preferowany kontakt i pora, wynik kwalifikacji z wersją listy, okres umowy (24 miesiące · 12 miesięcy · bez okresu umowy). Potwierdzenie dla klienta (nadal domyślnie wyłączone): podsumowanie wyboru, adresu, kontaktu i wstępna ocena bez nazw technologii; **bez imienia i komentarza**, żeby na podany adres nie wracał dowolny tekst z formularza.
+
 Konfiguracja: [.env.example](.env.example); prawdziwy plik poza repo i katalogiem publicznym. Nie kopiować api ani bazy do dist. GitHub Pages nie uruchamia Node ani PHP.
 
 [Kontrakt 09A](../docs/etap-09/09A-kontrakt-api.md) · [Architektura, testy i wdrożenie 09B](../docs/etap-09/09B-backend.md) · [Informacje od właściciela](../docs/etap-09/09B-decyzje-wlasciciela.md)

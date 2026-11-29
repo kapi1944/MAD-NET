@@ -120,7 +120,7 @@ async function sprawdzHero(strona, szerokosc) {
   const pomiary = await strona.locator('.sekcja-hero').evaluate(sekcja => {
     const prostokat = element => {const r=element.getBoundingClientRect();return {x:r.x,y:r.y,prawa:r.right,dol:r.bottom,szerokosc:r.width,wysokosc:r.height};};
     const tekst=sekcja.querySelector('.hero-glowne'),obraz=sekcja.querySelector('.hero-obraz'),zdjecie=sekcja.querySelector('.hero-latarnia');
-    const elementy=[...sekcja.querySelectorAll('h1,.hero-glowne>p,.hero-przyciski a,.zaleta')];
+    const elementy=[...sekcja.querySelectorAll('h1,.hero-glowne>p,.hero-sprawdz,.hero-przyciski a,.fakt')];
     return {tekst:prostokat(tekst),obraz:prostokat(obraz),zdjecie:{plik:zdjecie.getAttribute('src'),zaladowane:zdjecie.complete&&zdjecie.naturalWidth>0},
       elementy:elementy.map(element=>({...prostokat(element),przewija:element.scrollWidth>element.clientWidth+1})),
       animacja:getComputedStyle(sekcja.querySelector('.pcb-puls')).animationName};
@@ -132,8 +132,13 @@ async function sprawdzHero(strona, szerokosc) {
   for(const element of pomiary.elementy){assert.ok(element.x>=0&&element.prawa<=szerokosc+1,'HERO poza ekranem');assert.ok(!element.przewija,'Tekst/CTA przycięte');}
   for(let numer=1;numer<pomiary.elementy.length;numer++)assert.ok(!kolizja(pomiary.elementy[numer-1],pomiary.elementy[numer]),'Kolizja treści HERO');
   assert.equal(await strona.locator('.hero-boczny,.podpis-lokalny').count(),0);
-  assert.equal(await strona.locator('.zaleta').count(),5);
-  await strona.locator('.hero-przyciski a').first().focus();
+  // 2.2: krótki pasek faktów zamiast pięciu atutów (atuty są raz, w „Dlaczego MAD-NET”).
+  assert.equal(await strona.locator('.zaleta').count(),0);
+  assert.equal(await strona.locator('.pasek-faktow .fakt').count(),3);
+  // 2.1: pole miejscowości → „Sprawdź” → (ukryty wynik pomijany) → „Zobacz pakiety internetu”.
+  await strona.locator('#hero-miejscowosc').focus();
+  await strona.keyboard.press('Tab');
+  assert.equal(await strona.evaluate(()=>document.activeElement.getAttribute('type')),'submit');
   await strona.keyboard.press('Tab');
   assert.equal(await strona.evaluate(()=>document.activeElement.getAttribute('href')),'./cennik.html#cennik');
   await strona.emulateMedia({reducedMotion:'no-preference'});
@@ -217,10 +222,9 @@ try {
       return kolizje;
     });
     assert.deepEqual(kolizjePodpisow,[],'Brak kolizji podpisów mapy '+szerokosc);
-    assert.ok(await strona.locator('.mapa-gps-badge').evaluate(element=>{
-      const podpis=element.getBoundingClientRect(),kontrolki=document.querySelector('.mapa-kontrolki').getBoundingClientRect();
-      return podpis.right<=kontrolki.left||podpis.left>=kontrolki.right||podpis.bottom<=kontrolki.top||podpis.top>=kontrolki.bottom;
-    }),'Oznaczenie GPS poza przyciskami mapy');
+    // T.5: mapa bez odznaki GPS i bez współrzędnych.
+    assert.equal(await strona.locator('.mapa-gps-badge,#wybrane-wspolrzedne').count(),0,'Mapa bez odznaki GPS i współrzędnych');
+    assert.doesNotMatch(await strona.locator('.sekcja-obszar').innerText(),/°N|°E|GPS/,'Mapa bez współrzędnych w treści');
     await sprawdzHero(strona,szerokosc);
     await strona.evaluate(()=>document.activeElement?.blur());
     const geometriaPo=await geometriaHero(strona);
@@ -239,7 +243,7 @@ try {
     assert.deepEqual(kolizje,[],'Czytelne karty '+szerokosc);
     assert.equal(await strona.locator('.karta-uslugi').count(), 5);
     assert.equal(await strona.evaluate(() => document.documentElement.scrollWidth), szerokosc);
-    assert.equal(await strona.locator('.pcb-ornament').count(), 6);
+    assert.equal(await strona.locator('.pcb-ornament').count(), 5, 'Ornamenty PCB w 5 sekcjach (bez usuniętej sekcji kart-cytatów)');
     assert.ok(await strona.locator('.pcb-iskra').evaluateAll(elementy => elementy.every(element => getComputedStyle(element).animationName === 'none')));
     assert.ok(await strona.locator('.pcb-ornament').evaluateAll(elementy => elementy.every(element => getComputedStyle(element).pointerEvents === 'none')));
     if (szerokosc < 781) {
@@ -255,10 +259,10 @@ try {
       assert.equal(await karta.locator('.link-karty').getAttribute('href'), `./${celeKart[numer]}`);
     }
     assert.equal(await strona.locator('#modal-tlo').count(), 0);
-    assert.equal(await strona.locator('.hero-przyciski a').last().getAttribute('href'), './cennik.html#cennik');
+    assert.equal(await strona.locator('.hero-przyciski a').first().getAttribute('href'), './cennik.html#cennik');
     await strona.locator('.miejscowosci-przyciski [data-miasto="Rewal"]').click();
     assert.equal(await strona.locator('#wybrane-miasto').innerText(), 'Rewal');
-    assert.match(await strona.locator('#wybrane-wspolrzedne').innerText(), /54\.08207/);
+    assert.match(await strona.locator('#otworz-w-osm').getAttribute('href'), /54\.08207/);
     for(const miasto of ['Trzebiatów','Mrzeżyno','Rogowo','Rewal','Niechorze','Pogorzelica','Pobierowo']){
       const przycisk=strona.locator('.miejscowosci-przyciski [data-miasto="'+miasto+'"]');
       await przycisk.focus();await strona.keyboard.press('Enter');
@@ -300,7 +304,7 @@ try {
     const selektory = czyCennik ? ['#hero-rack-stage', '#cennik', '#oplaty', '#availability-form'] : ['#tytul-glowny', '#nawigacja', '#mapa-ramka', '.karta-uslugi'];
     for (const selektor of selektory) assert.ok(await strona.locator(selektor).count(), `${sciezka}: brak selektora ${selektor}`);
     const skrypty = await strona.locator('script[src]').evaluateAll(elementy => elementy.map(element => element.getAttribute('src')));
-    assert.deepEqual(skrypty, czyCennik ? ['./assets/js/sprzet-fiber.js', './assets/js/cennik.js', './assets/js/dostepnosc.js', './assets/js/hero-rack.js', './assets/js/nawigacja.js', './assets/js/wybor-technologii.js'] : ['./assets/js/stare-adresy.js', './assets/js/home.js', './assets/js/nawigacja.js']);
+    assert.deepEqual(skrypty, czyCennik ? ['./assets/js/sprzet-fiber.js', './assets/js/cennik.js', './assets/js/zasieg.js', './assets/js/dostepnosc.js', './assets/js/hero-rack.js', './assets/js/nawigacja.js', './assets/js/wybor-technologii.js'] : ['./assets/js/stare-adresy.js', './assets/js/zasieg.js', './assets/js/home.js', './assets/js/nawigacja.js']);
     assert.equal(await strona.locator(czyCennik ? 'link[href="./assets/css/home.css"]' : 'link[href="./assets/css/styles.css"]').count(), 0);
     assert.ok(zasoby.some(zasob => zasob.url.endsWith('.css')), `${sciezka}: nie pobrano CSS`);
     assert.ok(zasoby.some(zasob => zasob.url.endsWith('.js')), `${sciezka}: nie pobrano JS`);
@@ -310,14 +314,35 @@ try {
     strona.off('response', sledz);
     console.log(`PASS smoke ${sciezka}: selektory i ${zasoby.length} odpowiedzi HTTP 200, rozdzielone CSS/JS`);
   }
+  // 2.1 / 2.6: miejscowość z listy → zielony komunikat; spoza listy → pomarańczowy; puste pole → podpowiedź.
   await przygotuj(strona, adres+'/index.html');
-  await strona.locator('.hero-przyciski a').first().focus();await strona.keyboard.press('Enter');
-  await strona.waitForURL('**/cennik.html#kontakt');
-  assert.equal(await strona.locator('#availability-form').count(),1,'Pierwsze CTA prowadzi do formularza');
+  const wynikHero=strona.locator('#hero-wynik'),linkHero=strona.locator('#hero-wynik-link');
+  assert.equal(await wynikHero.isVisible(),false,'Wynik ukryty przed sprawdzeniem');
+  assert.equal(await strona.locator('#hero-miejscowosci option').count(),7,'Podpowiedzi z zasieg.js');
+  await strona.locator('#sprawdz-zasieg button[type=submit]').click();
+  assert.equal(await wynikHero.getAttribute('data-stan'),'pusto');
+  assert.equal(await strona.locator('#hero-miejscowosc').getAttribute('aria-invalid'),'true');
+  assert.equal(await linkHero.isVisible(),false,'Bez miejscowości brak przycisku do formularza');
+  await strona.locator('#hero-miejscowosc').fill('kolobrzeg');await strona.keyboard.press('Enter');
+  assert.equal(await wynikHero.getAttribute('data-stan'),'do-sprawdzenia');
+  assert.equal(await strona.locator('#hero-wynik-tekst').innerText(),'Ta miejscowość wymaga sprawdzenia — wyślij zapytanie, zweryfikujemy lokalizację.');
+  assert.equal(await linkHero.getAttribute('href'),'./cennik.html?miejscowosc=kolobrzeg#kontakt');
+  await strona.locator('#hero-miejscowosc').fill('rewal ');
+  assert.equal(await wynikHero.isVisible(),false,'Zmiana pola czyści poprzedni wynik');
+  await strona.locator('#sprawdz-zasieg button[type=submit]').click();
+  assert.equal(await wynikHero.getAttribute('data-stan'),'w-zasiegu');
+  assert.equal(await strona.locator('#hero-wynik-tekst').innerText(),'Działamy w Twojej okolicy — wyślij zapytanie, potwierdzimy adres.');
+  assert.equal(await linkHero.getAttribute('href'),'./cennik.html?miejscowosc=Rewal#kontakt');
+  await strona.locator('#hero-miejscowosc').fill('Mrzeżyno');await strona.keyboard.press('Enter');
+  assert.equal(await linkHero.getAttribute('href'),'./cennik.html?miejscowosc='+encodeURIComponent('Mrzeżyno')+'#kontakt');
+  await linkHero.focus();await strona.keyboard.press('Enter');
+  await strona.waitForURL('**/cennik.html?miejscowosc=*#kontakt');
+  assert.equal(new URL(strona.url()).searchParams.get('miejscowosc'),'Mrzeżyno');
+  assert.equal(await strona.locator('#availability-form').count(),1,'Przycisk wyniku prowadzi do formularza');
   await strona.waitForTimeout(900);
   assert.ok(await strona.locator('#kontakt').evaluate(element=>element.getBoundingClientRect().top>=document.querySelector('.wspolny-naglowek').getBoundingClientRect().bottom-1),'Hash kontaktu uwzględnia nagłówek');
   await przygotuj(strona, adres+'/index.html');
-  await strona.locator('.hero-przyciski a').last().click();await strona.waitForURL('**/cennik.html#cennik');
+  await strona.locator('.hero-przyciski a').first().click();await strona.waitForURL('**/cennik.html#cennik');
   assert.equal(await strona.locator('#cennik').count(),1,'Drugie CTA prowadzi do pakietów');
   await strona.waitForTimeout(900);
   assert.ok(await strona.locator('#cennik').evaluate(element=>element.getBoundingClientRect().top>=document.querySelector('.wspolny-naglowek').getBoundingClientRect().bottom-1),'Hash cennika uwzględnia nagłówek');
@@ -348,7 +373,7 @@ try {
   assert.ok(await telefon.evaluate(()=>scrollY)>przedPrzewijaniem);
   await sesjaDotyku.detach();
   await dotyk.close();
-  console.log('PASS CTA HERO: klawiatura → dostępność internetu; kliknięcie → pakiety');
+  console.log('PASS HERO miejscowość: zielony/pomarańczowy/pusty wynik, klawiatura → cennik.html?miejscowosc=…#kontakt; kliknięcie → pakiety');
   await assert.rejects(access('dist/docs/archiwum/MAD-NET_HOME_V3_JEDEN_PLIK_ORIGINAL.html'));
   await assert.rejects(access('dist/home.html'));
   assert.ok(kafelkiLokalne.ciemne > 0, 'Załadowano lokalne kafelki warstwy ciemnej');

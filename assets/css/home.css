@@ -7,13 +7,89 @@
 /* Services */
 .sekcja-uslugi{padding-top:62px;padding-bottom:65px;background:radial-gradient(ellipse at 56% 110%,rgba(100,12,25,.06),transparent 60%),#0b1016}.siatka-uslug{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:17px}.karta-uslugi{display:flex;flex-direction:column;border:1px solid #3c4651;border-radius:9px;overflow:hidden;background:linear-gradient(180deg,#161e27,#0a1119);transition:transform .2s,border-color .2s,box-shadow .2s;min-width:0}.karta-uslugi:hover,.karta-uslugi:focus-within{transform:translateY(-5px);border-color:#a33147;box-shadow:0 18px 35px #0007}.zdjecie-uslugi{display:block;width:100%;height:175px;border:0;padding:0;position:relative;background:#17222c;color:var(--red);overflow:hidden}.zdjecie-uslugi::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(0deg,#0c121aff,transparent)}.zdjecie-uslugi img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s,filter .25s;filter:saturate(.93) contrast(1.05)}.karta-uslugi:hover img{transform:scale(1.065)}.ikona-na-zdjeciu{position:absolute;bottom:2px;left:17px;z-index:1;display:grid;place-items:center;width:49px;height:49px;background:#0a1119dc;border:1px solid #ff314765;border-radius:13px;color:#f41f41}.ikona-na-zdjeciu .ikona{width:28px;height:28px;stroke-width:1.7}.tresc-uslugi{display:flex;flex-direction:column;flex:1;padding:13px 16px 15px}.tresc-uslugi h3{font-size:15.5px;margin:0 0 9px;line-height:1.18;letter-spacing:-.02em}.tresc-uslugi p{color:#b4bdc8;font-size:12px;line-height:1.54;margin:0 0 17px;flex:1}.link-karty{background:rgba(5,10,15,.5);color:#ff3954;display:flex;align-items:center;justify-content:space-between;gap:6px;border:0;border-top:1px solid #26313d;padding:12px 7px 2px;font-weight:800;font-size:11.5px;text-align:left;width:100%}.link-karty:hover{color:#fff}.link-karty .ikona{width:18px;height:18px}
 /* Map */
-.sekcja-obszar{padding-top:60px;padding-bottom:64px;overflow:hidden;min-height:516px;background:radial-gradient(ellipse at 76% 43%,rgba(15,54,73,.55),transparent 52%),#08111a}.obszar-uklad{display:grid;grid-template-columns:minmax(290px,.76fr) minmax(0,1.24fr);gap:38px;align-items:center}.obszar-tekst{position:relative;z-index:5}.obszar-tekst h2{margin-top:12px}.obszar-tekst>p{font-size:13.5px;line-height:1.65;color:#bdc7d1;max-width:460px;margin:17px 0 24px}.obszar-atuty{display:flex;flex-direction:column;gap:14px;margin-bottom:23px}.obszar-atuty>div{display:flex;gap:14px;align-items:center}.obszar-atuty>div>.ikona{width:32px;height:32px;color:var(--red)}.obszar-atuty p{display:flex;flex-direction:column;gap:3px;margin:0}.obszar-atuty strong{font-size:12px}.obszar-atuty span{font-size:11px;line-height:1.35;color:#a1afbd}.obszar-tekst .przycisk{max-width:100%}.mapa-otoczenie{min-height:426px;position:relative;z-index:2}.mapa-ramka{height:428px;position:absolute;inset:0 110px 0 -6px;border:1px solid #29404b80;overflow:hidden;background:#09151e;mask-image:linear-gradient(to right,transparent,#000 6%,#000 95%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,#000 6%,#000 95%,transparent)}.mapa-ramka::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 40% 50%,transparent,#070f17a8 83%),linear-gradient(0deg,#08131ac9,transparent 40%)}.mapa-grafika{position:absolute;width:100%;height:100%;inset:0}.mapa-trasy{filter:drop-shadow(0 0 4px #e30f37)}.punkty-mapy{position:absolute;inset:0;z-index:5}.punkt-mapy{position:absolute;left:var(--x);top:var(--y);padding:0 8px 0 0;border:0;background:none;display:flex;align-items:center;gap:5px;transform:translate(-4px,-12px);color:#d6dde6;text-align:left;isolation:isolate}.kropka-mapy{width:9px;height:9px;display:block;border:2px solid #fff;border-radius:50%;background:#df1540;box-shadow:0 0 0 3px #d71d4033,0 0 10px #ff2244;transition:transform .15s}.punkt-mapy:hover .kropka-mapy,.punkt-mapy.aktywny .kropka-mapy{transform:scale(1.45);background:#ff203e;box-shadow:0 0 0 5px #ff203e22,0 0 12px #ff203e}.napis-mapy{font-size:11px;font-weight:750;text-shadow:0 1px 4px #000}.punkt-mapy.aktywny .napis-mapy{color:#fff;font-size:12px}.etykieta-mapy{position:absolute;left:18px;bottom:20px;z-index:6;display:flex;flex-direction:column;gap:3px;max-width:235px;padding:12px 14px 13px;background:#09141ed9;border:1px solid #46505b;border-radius:7px;box-shadow:0 10px 25px #0008;backdrop-filter:blur(7px)}.etykieta-mapy small{font-size:8.5px;letter-spacing:.1em;color:#a1adba}.etykieta-mapy strong{font-size:19px}.etykieta-mapy span{font-size:10px;color:#adbbc5;line-height:1.4}.mapa-legenda{position:absolute;right:20px;bottom:12px;z-index:6;font-size:7.5px;letter-spacing:.07em;color:#758d99}.lista-miejscowosci{position:absolute;right:0;top:50%;transform:translateY(-50%);width:171px;z-index:9;background:linear-gradient(145deg,#0d1721f0,#081019f0);border:1px solid #374653;border-radius:8px;padding:14px 12px;box-shadow:0 15px 30px #0008}.lista-miejscowosci>strong{font-size:10px;display:flex;align-items:center;gap:7px;margin-bottom:10px}.lista-miejscowosci>strong>.ikona{color:var(--red);width:16px;height:16px}.miejscowosci-przyciski{display:flex;flex-direction:column;gap:1px}.miejscowosci-przyciski button{background:transparent;border:0;border-radius:4px;padding:6px 4px 6px 22px;text-align:left;position:relative;color:#b7c2cd;font-size:10.5px;line-height:1.3}.miejscowosci-przyciski button::before{content:"";position:absolute;top:9px;left:4px;width:6px;height:6px;border:1.5px solid var(--red);border-radius:50%}.miejscowosci-przyciski button:hover,.miejscowosci-przyciski button.wybrany{color:#fff;background:#49132266}.miejscowosci-przyciski button.wybrany::before{background:var(--red);box-shadow:0 0 7px var(--red)}.miejscowosci-przyciski>span{margin-top:9px;font-size:10px;color:#e4d9de}
+.sekcja-obszar{padding-top:60px;padding-bottom:64px;overflow:hidden;min-height:516px;background:radial-gradient(ellipse at 76% 43%,rgba(15,54,73,.55),transparent 52%),#08111a}.obszar-uklad{display:grid;grid-template-columns:minmax(290px,.76fr) minmax(0,1.24fr);gap:38px;align-items:center}.obszar-tekst{position:relative;z-index:5}.obszar-tekst h2{margin-top:12px}.obszar-tekst>p{font-size:13.5px;line-height:1.65;color:#bdc7d1;max-width:460px;margin:17px 0 24px}.obszar-tekst .przycisk{max-width:100%}.mapa-otoczenie{min-height:426px;position:relative;z-index:2}.mapa-ramka{height:428px;position:absolute;inset:0 110px 0 -6px;border:1px solid #29404b80;overflow:hidden;background:#09151e;mask-image:linear-gradient(to right,transparent,#000 6%,#000 95%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,#000 6%,#000 95%,transparent)}.mapa-ramka::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 40% 50%,transparent,#070f17a8 83%),linear-gradient(0deg,#08131ac9,transparent 40%)}.mapa-grafika{position:absolute;width:100%;height:100%;inset:0}.mapa-trasy{filter:drop-shadow(0 0 4px #e30f37)}.punkty-mapy{position:absolute;inset:0;z-index:5}.punkt-mapy{position:absolute;left:var(--x);top:var(--y);padding:0 8px 0 0;border:0;background:none;display:flex;align-items:center;gap:5px;transform:translate(-4px,-12px);color:#d6dde6;text-align:left;isolation:isolate}.kropka-mapy{width:9px;height:9px;display:block;border:2px solid #fff;border-radius:50%;background:#df1540;box-shadow:0 0 0 3px #d71d4033,0 0 10px #ff2244;transition:transform .15s}.punkt-mapy:hover .kropka-mapy,.punkt-mapy.aktywny .kropka-mapy{transform:scale(1.45);background:#ff203e;box-shadow:0 0 0 5px #ff203e22,0 0 12px #ff203e}.napis-mapy{font-size:11px;font-weight:750;text-shadow:0 1px 4px #000}.punkt-mapy.aktywny .napis-mapy{color:#fff;font-size:12px}.etykieta-mapy{position:absolute;left:18px;bottom:20px;z-index:6;display:flex;flex-direction:column;gap:3px;max-width:235px;padding:12px 14px 13px;background:#09141ed9;border:1px solid #46505b;border-radius:7px;box-shadow:0 10px 25px #0008;backdrop-filter:blur(7px)}.etykieta-mapy small{font-size:8.5px;letter-spacing:.1em;color:#a1adba}.etykieta-mapy strong{font-size:19px}.etykieta-mapy span{font-size:10px;color:#adbbc5;line-height:1.4}.mapa-legenda{position:absolute;right:20px;bottom:12px;z-index:6;font-size:7.5px;letter-spacing:.07em;color:#758d99}.lista-miejscowosci{position:absolute;right:0;top:50%;transform:translateY(-50%);width:171px;z-index:9;background:linear-gradient(145deg,#0d1721f0,#081019f0);border:1px solid #374653;border-radius:8px;padding:14px 12px;box-shadow:0 15px 30px #0008}.lista-miejscowosci>strong{font-size:10px;display:flex;align-items:center;gap:7px;margin-bottom:10px}.lista-miejscowosci>strong>.ikona{color:var(--red);width:16px;height:16px}.miejscowosci-przyciski{display:flex;flex-direction:column;gap:1px}.miejscowosci-przyciski button{background:transparent;border:0;border-radius:4px;padding:6px 4px 6px 22px;text-align:left;position:relative;color:#b7c2cd;font-size:10.5px;line-height:1.3}.miejscowosci-przyciski button::before{content:"";position:absolute;top:9px;left:4px;width:6px;height:6px;border:1.5px solid var(--red);border-radius:50%}.miejscowosci-przyciski button:hover,.miejscowosci-przyciski button.wybrany{color:#fff;background:#49132266}.miejscowosci-przyciski button.wybrany::before{background:var(--red);box-shadow:0 0 7px var(--red)}.miejscowosci-przyciski>span{margin-top:9px;font-size:10px;color:#e4d9de}
 /* Why us */
 .sekcja-powody{padding-top:54px;padding-bottom:57px;background:#0b1016}.siatka-powodow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.powod{padding:21px 18px;display:flex;gap:14px;align-items:flex-start;background:linear-gradient(150deg,#141b24,#0b1118);border:1px solid #34404d;border-radius:8px;min-height:132px;transition:border-color .2s}.powod:hover{border-color:#bb253e}.powod>.ikona{width:36px;height:36px;color:var(--red);stroke-width:1.5}.powod h3{font-size:13px;margin:3px 0 7px;line-height:1.25}.powod p{font-size:11.5px;color:#a9b4c0;line-height:1.53;margin:0}
 /* Process */
-.sekcja-proces{padding-top:53px;padding-bottom:55px;background:#0a0e14}.kroki{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;padding:0;margin:28px 0 0;gap:24px;counter-reset:kroki}.kroki li{display:flex;align-items:flex-start;gap:15px;position:relative}.kroki li:not(:last-child)::after{content:"›";font-size:30px;font-weight:200;position:absolute;right:-9px;top:8px;color:#77828d}.numer-kroku{width:47px;height:47px;display:grid;place-items:center;background:#e60031;border-radius:50%;font-size:22px;font-weight:780;box-shadow:0 4px 17px #a8062a44;flex-shrink:0}.kroki h3{font-size:13.5px;margin:4px 0 8px}.kroki p{font-size:11.5px;color:#aab5c1;line-height:1.45;margin:0}
-/* Trust / local relations */
-.sekcja-relacje{padding-top:55px;padding-bottom:64px;background:linear-gradient(145deg,#0b1016,#0a111b 58%,#0c0d12)}.relacje-uklad{display:grid;grid-template-columns:minmax(245px,.78fr) minmax(0,1.4fr);gap:36px;align-items:center}.relacje-lewa h2{font-size:clamp(27px,2.55vw,37px);line-height:1.12}.relacje-lewa p{font-size:12.5px;line-height:1.56;color:#b8c3ce;max-width:340px;margin:15px 0 17px}.relacje-karty{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.relacja{padding:17px 17px 18px;background:linear-gradient(135deg,#121921,#0c121a);border:1px solid #32404a;border-radius:8px;min-height:186px;display:flex;flex-direction:column}.cudzyslow{height:28px;color:var(--red);font-size:47px;line-height:1;font-weight:900;font-family:Georgia,serif}.relacja p{color:#c0c9d3;line-height:1.5;font-size:11.5px;margin:9px 0 auto}.relacja strong{font-size:11px;margin-top:15px;color:#fff}.relacja small{margin-top:3px;font-size:10px;color:#7f8d9d}
+.sekcja-proces {
+  padding-block: clamp(40px, 5vw, 72px);
+  background: #0c1118;
+}
+
+.kroki {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.krok-procesu {
+  position: relative;
+  min-width: 0;
+  padding: clamp(12px, 1.4vw, 18px);
+  border: 1px solid #2c3844;
+  border-radius: 10px;
+  background: linear-gradient(155deg, #18212a, #10161e 70%);
+}
+
+.numer-kroku {
+  position: absolute;
+  inset: 15px auto auto 17px;
+  z-index: 1;
+  pointer-events: none;
+  color: var(--madnet-czerwony);
+  font: 800 clamp(34px, 3vw, 46px)/1 var(--madnet-font-tekst);
+  font-variant-numeric: tabular-nums;
+}
+
+.ilustracja-kroku {
+  display: grid;
+  place-items: center;
+  height: clamp(130px, 14vw, 205px);
+}
+
+.ilustracja-kroku svg {
+  width: 100%;
+  height: 100%;
+  max-width: 328px;
+}
+
+.opis-kroku {
+  padding: 18px 0 2px;
+  border-top: 1px solid #303b46;
+}
+
+.opis-kroku h3 {
+  margin: 0 0 7px;
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+.opis-kroku p {
+  margin: 0;
+  color: var(--madnet-szary-jasny);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .kroki { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ilustracja-kroku { height: 180px; }
+}
+
+@media (max-width: 520px) {
+  .kroki { grid-template-columns: 1fr; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .ilustracja-kroku svg { transition: transform 450ms ease; }
+  .krok-procesu:hover .ilustracja-kroku svg { transform: scale(1.035); }
+  .mot-off .ilustracja-kroku svg { transition: none; }
+  .mot-off .krok-procesu:hover .ilustracja-kroku svg { transform: none; }
+}
 /* Contact + footer */
 .sekcja-kontakt{padding:48px 0 44px;position:relative;overflow:hidden;background:linear-gradient(90deg,#0b111b,#2b1722 60%,#0b151b);isolation:isolate}.kontakt-fotografia{position:absolute;inset:0;z-index:-1;opacity:.42;background:url("../img/home/latarnia-tlo.jpg") center 54%/cover no-repeat;filter:saturate(.9)}.sekcja-kontakt::before{z-index:0;opacity:1;background:linear-gradient(90deg,#091018 3%,#091018d9 41%,#09101877 73%,#091018a6 100%)}.kontakt-uklad{position:relative;z-index:3;display:flex;align-items:end;justify-content:space-between;gap:30px;flex-wrap:wrap}.sekcja-kontakt h2{font-size:clamp(29px,2.7vw,40px)}.sekcja-kontakt p{max-width:590px;margin:13px 0 0;color:#c9d0d8;font-size:13px;line-height:1.56}.kontakt-kafelki{display:flex;gap:9px;flex-wrap:wrap}.kontakt-kafelki>a{min-width:176px;min-height:66px;display:flex;align-items:center;gap:11px;background:#09121bcf;border:1px solid #6d3a48;border-radius:6px;padding:12px 14px;transition:border-color .2s,background .2s}.kontakt-kafelki>a:hover{border-color:var(--red);background:#3a1420}.kontakt-kafelki .ikona{color:var(--red);width:25px;height:25px}.kontakt-kafelki span{display:flex;flex-direction:column;gap:4px}.kontakt-kafelki strong{font-size:12px}.kontakt-kafelki small{font-size:10px;color:#aebac5}.stopka{background:#080c13}.stopka-glowna{display:flex;align-items:center;justify-content:space-between;gap:30px;min-height:90px;border-bottom:1px solid #28313c}.stopka-logo{width:185px;flex:0 0 auto}.stopka-logo img{width:100%;height:60px;object-fit:contain}.stopka nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap}.stopka nav a{font-size:11px;font-weight:650;color:#abb7c4}.stopka nav a:hover{color:#fff}.stopka-do-gory{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid #4a5360;color:#dfe5eb}.stopka-do-gory:hover{border-color:var(--red)}.stopka-dol{display:flex;justify-content:space-between;gap:14px;padding:15px 0 23px;color:#768391;font-size:10px}
 /* Accessible modal */
@@ -22,9 +98,9 @@
 body.bez-animacji .pcb-puls{animation:none!important;opacity:0!important}body.bez-animacji *,body.bez-animacji *::before,body.bez-animacji *::after{scroll-behavior:auto!important;animation-duration:.001ms!important;transition-duration:.001ms!important}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
 @media(max-width:1360px){.naglowek-kontakt{display:none}.nawigacja{gap:15px}.naglowek-z-opisem{gap:22px}.kontener{width:min(var(--kontener),100% - 62px)}}
-@media(max-width:1120px){.naglowek{height:74px}.logo{width:184px;min-width:154px}.nawigacja{gap:13px}.nawigacja a{font-size:11px}.przycisk-gora{padding:8px 9px;min-height:42px}.przycisk-gora span{display:none}.przycisk-gora>.ikona-mala{display:none}.przycisk-gora>.ikona{width:21px;height:21px}.siatka-uslug{grid-template-columns:repeat(3,minmax(0,1fr))}.zdjecie-uslugi{height:195px}.naglowek-z-opisem{grid-template-columns:1fr auto}.naglowek-z-opisem>p{grid-column:1;grid-row:2;max-width:510px}.naglowek-z-opisem>.link-tekstowy{grid-column:2;grid-row:1}.obszar-uklad{gap:16px}.siatka-powodow{grid-template-columns:repeat(2,1fr)}.relacje-uklad{grid-template-columns:1fr;gap:25px}.relacje-lewa h2 br{display:none}.relacje-lewa p{max-width:700px}.kontakt-kafelki{width:100%}}
-@media(max-width:780px){html{scroll-padding-top:80px}.kontener{width:calc(100% - 38px)}.naglowek{height:70px}.pasek-nawigacji{gap:10px}.logo{width:174px;margin-right:auto}.logo img{height:58px}.nawigacja{display:none;position:absolute;z-index:102;top:69px;left:0;right:0;background:#0b1119f8;backdrop-filter:blur(20px);border:1px solid #303946;border-top:0;box-shadow:0 25px 50px #000c;padding:12px 19px 20px;flex-direction:column;align-items:stretch;gap:0}.nawigacja.otwarte{display:flex}.nawigacja a{padding:13px 10px;font-size:13px;border-bottom:1px solid #303946}.nawigacja a.aktywny::after{left:10px;right:auto;width:35px;bottom:6px}.otworz-menu{display:flex}.przycisk-gora{order:0}.sekcja{padding:50px 0}.sekcja h2{font-size:clamp(28px,5vw,38px)}.naglowek-z-opisem{grid-template-columns:1fr}.naglowek-z-opisem>p{grid-column:1;grid-row:2}.naglowek-z-opisem>.link-tekstowy{grid-column:1;grid-row:3}.siatka-uslug{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.zdjecie-uslugi{height:190px}.tresc-uslugi{padding:12px}.tresc-uslugi h3{font-size:14px}.tresc-uslugi p{font-size:11px}.obszar-uklad{grid-template-columns:1fr}.obszar-tekst>p{max-width:610px}.obszar-atuty{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.mapa-otoczenie{min-height:420px}.mapa-ramka{inset:0 85px 0 -4px}.lista-miejscowosci{width:154px}.kroki{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}.kroki li:nth-child(2)::after{display:none}.kontakt-uklad{align-items:start;gap:22px}.kontakt-kafelki>a{flex:1;min-width:175px}.stopka-glowna{padding-top:19px;padding-bottom:15px;flex-wrap:wrap;gap:14px}.stopka nav{order:3;width:100%;gap:12px 18px}.stopka-dol{flex-wrap:wrap}}
-@media(max-width:520px){.kontener{width:calc(100% - 34px)}.logo{width:150px;min-width:130px}.przycisk-gora{width:42px;height:42px}.otworz-menu{width:42px;height:42px}.sekcja{padding:43px 0}.sekcja h2{font-size:30px}.naglowek-sekcji{margin-bottom:24px}.naglowek-z-opisem>p{padding-left:12px;font-size:12px}.siatka-uslug{gap:11px}.zdjecie-uslugi{height:130px}.ikona-na-zdjeciu{width:39px;height:39px;left:10px}.ikona-na-zdjeciu .ikona{width:24px;height:24px}.tresc-uslugi{padding:11px 10px 13px}.tresc-uslugi h3{font-size:12.7px;min-height:30px}.tresc-uslugi p{font-size:10.5px;line-height:1.48}.link-karty{font-size:10px;padding-left:0;padding-right:0}.karta-uslugi:last-child{grid-column:span 2;max-width:calc(50% - 6px)}.obszar-atuty{grid-template-columns:1fr}.obszar-tekst>.przycisk{width:100%;padding:12px 10px;font-size:11px}.mapa-otoczenie{min-height:375px}.mapa-ramka{height:375px;inset:0 0 0 -3px;mask-image:none;-webkit-mask-image:none}.lista-miejscowosci{position:relative;top:auto;right:auto;transform:none;width:100%;margin-top:9px;padding:9px 11px}.lista-miejscowosci>strong{margin:0 0 7px}.miejscowosci-przyciski{display:flex;flex-direction:row;gap:4px;flex-wrap:wrap}.miejscowosci-przyciski button{font-size:9px;padding:5px 6px 5px 17px;border:1px solid #25343e}.miejscowosci-przyciski button::before{top:8px;left:5px;width:5px;height:5px}.miejscowosci-przyciski>span{margin:5px 4px;font-size:9px}.napis-mapy{font-size:9px}.punkt-mapy.aktywny .napis-mapy{font-size:10px}.etykieta-mapy{bottom:8px;left:8px;padding:8px 10px;max-width:175px}.etykieta-mapy strong{font-size:14px}.etykieta-mapy span{font-size:9px}.mapa-legenda{font-size:6px;right:5px;bottom:2px}.mapa-otoczenie{min-height:467px}.siatka-powodow{grid-template-columns:1fr;gap:10px}.powod{min-height:0;padding:16px}.kroki{grid-template-columns:1fr;gap:20px}.kroki li::after{display:none!important}.relacje-karty{grid-template-columns:1fr;gap:10px}.relacja{min-height:0;padding:14px}.relacja p{margin-bottom:2px}.sekcja-kontakt{padding:38px 0}.kontakt-kafelki{flex-direction:column}.kontakt-kafelki>a{min-height:60px;min-width:0}.stopka nav{gap:9px 16px}.stopka nav a{font-size:10px}.stopka-dol{font-size:9px;line-height:1.4}.okno-modalne{padding:26px 20px}.modal-zakres{grid-template-columns:1fr}.modal-przyciski{flex-direction:column}.modal-przyciski .przycisk{width:100%}}
+@media(max-width:1120px){.naglowek{height:74px}.logo{width:184px;min-width:154px}.nawigacja{gap:13px}.nawigacja a{font-size:11px}.przycisk-gora{padding:8px 9px;min-height:42px}.przycisk-gora span{display:none}.przycisk-gora>.ikona-mala{display:none}.przycisk-gora>.ikona{width:21px;height:21px}.siatka-uslug{grid-template-columns:repeat(3,minmax(0,1fr))}.zdjecie-uslugi{height:195px}.naglowek-z-opisem{grid-template-columns:1fr auto}.naglowek-z-opisem>p{grid-column:1;grid-row:2;max-width:510px}.naglowek-z-opisem>.link-tekstowy{grid-column:2;grid-row:1}.obszar-uklad{gap:16px}.siatka-powodow{grid-template-columns:repeat(2,1fr)}.kontakt-kafelki{width:100%}}
+@media(max-width:780px){html{scroll-padding-top:80px}.kontener{width:calc(100% - 38px)}.naglowek{height:70px}.pasek-nawigacji{gap:10px}.logo{width:174px;margin-right:auto}.logo img{height:58px}.nawigacja{display:none;position:absolute;z-index:102;top:69px;left:0;right:0;background:#0b1119f8;backdrop-filter:blur(20px);border:1px solid #303946;border-top:0;box-shadow:0 25px 50px #000c;padding:12px 19px 20px;flex-direction:column;align-items:stretch;gap:0}.nawigacja.otwarte{display:flex}.nawigacja a{padding:13px 10px;font-size:13px;border-bottom:1px solid #303946}.nawigacja a.aktywny::after{left:10px;right:auto;width:35px;bottom:6px}.otworz-menu{display:flex}.przycisk-gora{order:0}.sekcja{padding:50px 0}.sekcja h2{font-size:clamp(28px,5vw,38px)}.naglowek-z-opisem{grid-template-columns:1fr}.naglowek-z-opisem>p{grid-column:1;grid-row:2}.naglowek-z-opisem>.link-tekstowy{grid-column:1;grid-row:3}.siatka-uslug{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.zdjecie-uslugi{height:190px}.tresc-uslugi{padding:12px}.tresc-uslugi h3{font-size:14px}.tresc-uslugi p{font-size:11px}.obszar-uklad{grid-template-columns:1fr}.obszar-tekst>p{max-width:610px}.mapa-otoczenie{min-height:420px}.mapa-ramka{inset:0 85px 0 -4px}.lista-miejscowosci{width:154px}.kontakt-uklad{align-items:start;gap:22px}.kontakt-kafelki>a{flex:1;min-width:175px}.stopka-glowna{padding-top:19px;padding-bottom:15px;flex-wrap:wrap;gap:14px}.stopka nav{order:3;width:100%;gap:12px 18px}.stopka-dol{flex-wrap:wrap}}
+@media(max-width:520px){.kontener{width:calc(100% - 34px)}.logo{width:150px;min-width:130px}.przycisk-gora{width:42px;height:42px}.otworz-menu{width:42px;height:42px}.sekcja{padding:43px 0}.sekcja h2{font-size:30px}.naglowek-sekcji{margin-bottom:24px}.naglowek-z-opisem>p{padding-left:12px;font-size:12px}.siatka-uslug{gap:11px}.zdjecie-uslugi{height:130px}.ikona-na-zdjeciu{width:39px;height:39px;left:10px}.ikona-na-zdjeciu .ikona{width:24px;height:24px}.tresc-uslugi{padding:11px 10px 13px}.tresc-uslugi h3{font-size:12.7px;min-height:30px}.tresc-uslugi p{font-size:10.5px;line-height:1.48}.link-karty{font-size:10px;padding-left:0;padding-right:0}.karta-uslugi:last-child{grid-column:span 2;max-width:calc(50% - 6px)}.obszar-tekst>.przycisk{width:100%;padding:12px 10px;font-size:11px}.mapa-otoczenie{min-height:375px}.mapa-ramka{height:375px;inset:0 0 0 -3px;mask-image:none;-webkit-mask-image:none}.lista-miejscowosci{position:relative;top:auto;right:auto;transform:none;width:100%;margin-top:9px;padding:9px 11px}.lista-miejscowosci>strong{margin:0 0 7px}.miejscowosci-przyciski{display:flex;flex-direction:row;gap:4px;flex-wrap:wrap}.miejscowosci-przyciski button{font-size:9px;padding:5px 6px 5px 17px;border:1px solid #25343e}.miejscowosci-przyciski button::before{top:8px;left:5px;width:5px;height:5px}.miejscowosci-przyciski>span{margin:5px 4px;font-size:9px}.napis-mapy{font-size:9px}.punkt-mapy.aktywny .napis-mapy{font-size:10px}.etykieta-mapy{bottom:8px;left:8px;padding:8px 10px;max-width:175px}.etykieta-mapy strong{font-size:14px}.etykieta-mapy span{font-size:9px}.mapa-legenda{font-size:6px;right:5px;bottom:2px}.mapa-otoczenie{min-height:467px}.siatka-powodow{grid-template-columns:1fr;gap:10px}.powod{min-height:0;padding:16px}.sekcja-kontakt{padding:38px 0}.kontakt-kafelki{flex-direction:column}.kontakt-kafelki>a{min-height:60px;min-width:0}.stopka nav{gap:9px 16px}.stopka nav a{font-size:10px}.stopka-dol{font-size:9px;line-height:1.4}.okno-modalne{padding:26px 20px}.modal-zakres{grid-template-columns:1fr}.modal-przyciski{flex-direction:column}.modal-przyciski .przycisk{width:100%}}
 
 /* ================================================================
    MAD-NET / REWORK 2.0 — większa wierność zaakceptowanej wizualizacji
@@ -78,7 +154,6 @@ body {background:#090e14;}
 .mapa-rzeczywista .etykieta-mapy {left:23px;bottom:26px;gap:4px;background:#09121ae8;border:1px solid #466073;max-width:238px;min-width:188px}
 .mapa-rzeczywista .etykieta-mapy strong {color:#fff;font-size:20px}
 .mapa-rzeczywista .etykieta-mapy span {font-size:10px}
-.mapa-rzeczywista .etykieta-mapy span#wybrane-wspolrzedne {font-size:9px;font-family:ui-monospace,Consolas,monospace;color:#ff7990}
 .mapa-rzeczywista .etykieta-mapy a {color:#fa5770;font-size:10px;font-weight:800;margin-top:6px}
 .mapa-rzeczywista .etykieta-mapy a:hover {color:#fff}
 .mapa-rzeczywista .mapa-legenda {right:8px;bottom:7px;color:#abbac5;background:#07121bc9;border-radius:3px;padding:3px 5px;font-size:8.5px;letter-spacing:0}
@@ -88,10 +163,8 @@ body {background:#090e14;}
 .miejscowosci-przyciski button {font-size:11px;padding-top:7px;padding-bottom:7px}
 /* zwartość sekcji i czytelniejsza struktura PCB */
 .sekcja-powody {padding-top:50px;padding-bottom:46px}
-.sekcja-proces {padding-top:48px;padding-bottom:47px}
-.sekcja-relacje {padding-top:48px;padding-bottom:46px}
 .sekcja-kontakt {padding-top:42px;padding-bottom:43px}
-.sekcja-relacje .relacja,.powod {border-color:#344655}
+.powod {border-color:#344655}
 @media (max-width:1360px) {
 
  .obszar-uklad{grid-template-columns:minmax(305px,.7fr) minmax(0,1.3fr)}
@@ -136,9 +209,6 @@ body {background:#090e14;}
 @media(max-width:520px){
  .mapa-pinezki .napis-mapy{font-size:9px!important;max-width:78px;overflow:hidden;text-overflow:ellipsis}
 }
-.mapa-gps-badge{position:absolute;z-index:8;top:15px;left:70px;padding:8px 11px;border:1px solid #3d5263;border-radius:4px;background:#0a1520c9;color:#d4e1eb;font-size:9px;font-weight:850;letter-spacing:.055em;pointer-events:none}
-.mapa-gps-badge::first-letter{color:#fa274a}
-@media(max-width:520px){.mapa-gps-badge{top:55px;left:9px;font-size:7px;letter-spacing:0;padding:6px 7px}}
 
 /* ===========================================================================
    MAD-NET / HOME V3: dekoracje zawsze POD treścią + pełen kadr HERO
@@ -239,7 +309,6 @@ body {background:#090e14;}
 @media(prefers-reduced-motion:reduce){.technologia-karta,.sekcja-uslugi .karta-uslugi,.sekcja-uslugi img{transition:none}}
 /* Podpisy nie zmieniają współrzędnych punktów; mała mapa wymaga osobnych odstępów. */
 @media(max-width:520px){
- .sekcja-obszar .mapa-gps-badge{left:60px;top:62px}
  .mapa-pinezki .punkt-mapy[data-mapa-miasto="Pobierowo"] .napis-mapy{transform:translate(-30px,13px)}
  .mapa-pinezki .punkt-mapy[data-mapa-miasto="Rewal"] .napis-mapy{transform:translate(-32px,-17px)}
  .mapa-pinezki .punkt-mapy[data-mapa-miasto="Niechorze"] .napis-mapy{transform:translate(-15px,18px)}
@@ -252,3 +321,122 @@ body {background:#090e14;}
  .mapa-pinezki .punkt-mapy[data-mapa-miasto="Pobierowo"] .napis-mapy{transform:translate(-40px,25px)}
  .mapa-pinezki .punkt-mapy[data-mapa-miasto="Mrzeżyno"] .napis-mapy{transform:translate(-25px,-42px)}
 }
+
+/* ===========================================================================
+   ETAP 2 — strona główna (docs/ui-redesign/WDROZENIE.md, ui/02-home)
+   Nadpisania po fundament.css: nagłówki 800 bez ujemnego odstępu (0.1–0.3),
+   opisy min. 14 px, etykiety min. 12 px, płaskie tła kart (T.5),
+   pole „Twoja miejscowość” (2.1/2.6), pasek faktów (2.2), chipy w bento (2.3),
+   prędkości w kartach technologii (2.4). hero.css ładuje się po tym pliku,
+   dlatego reguły HERO mają wyższą specyficzność (.sekcja-hero …).
+   =========================================================================== */
+.sekcja h2,.sekcja-kontakt h2{font-weight:800;letter-spacing:normal}
+.sekcja-hero .hero-glowne h1{max-width:none;font-weight:800;letter-spacing:normal}
+.technologia-karta h3,.sekcja-uslugi #internet h3,.tresc-uslugi h3{letter-spacing:normal}
+.sekcja-hero .hero-glowne .mikro-etykieta{font-size:12px;letter-spacing:.12em}
+.naglowek-sekcji .mn-etykieta,.obszar-tekst>.mn-etykieta,.sekcja-kontakt .mn-etykieta{max-width:none;margin:0;font-size:var(--madnet-fs-etykieta,12px);line-height:1.3;color:var(--madnet-szary-jasny,#c5ccd5)}
+.naglowek-z-opisem>p{font-size:14px}
+
+/* Link tekstowy w nagłówkach sekcji: komponent .mn-link, bez strzałki (U6). */
+.naglowek-z-opisem>.mn-link{font-size:14px;color:var(--madnet-tekst,#f5f6f8)}
+.naglowek-z-opisem>.mn-link:hover{color:#fff}
+
+/* 2.1 / 2.6 — HERO: „Twoja miejscowość” + wynik z madnetSprawdzZasieg(). */
+.sekcja-hero .hero-sprawdz{margin-top:26px;max-width:520px}
+.sekcja-hero .hero-sprawdz__etykieta{display:block;margin-bottom:8px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--madnet-szary-jasny,#c5ccd5)}
+.sekcja-hero .hero-sprawdz__wiersz{display:flex;gap:10px;align-items:stretch}
+.sekcja-hero .hero-sprawdz__pole{flex:1 1 auto;min-width:0;min-height:48px;padding:12px 14px;border:1px solid #5b6676;border-radius:10px;background:#0d131a;color:#f5f6f8;font:inherit;font-size:16px;line-height:1.2}
+.sekcja-hero .hero-sprawdz__pole::placeholder{color:#8f9aa7}
+.sekcja-hero .hero-sprawdz__pole:hover{border-color:#8d96a3}
+.sekcja-hero .hero-sprawdz__pole:focus{outline:2px solid #fff;outline-offset:2px;border-color:#fff}
+.sekcja-hero .hero-sprawdz__pole[aria-invalid="true"]{border-color:#ffb02e}
+.sekcja-hero .hero-sprawdz__wiersz>.mn-przycisk{flex:0 0 auto}
+.sekcja-hero .hero-wynik{display:none;margin-top:12px;padding:12px 14px;border:1px solid #3a4450;border-left:4px solid var(--kolor-wyniku,#8f9aa7);border-radius:10px;background:#0f151c}
+.sekcja-hero .hero-wynik[data-stan]{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.sekcja-hero .hero-wynik[data-stan="w-zasiegu"]{--kolor-wyniku:#35c46f}
+.sekcja-hero .hero-wynik[data-stan="do-sprawdzenia"]{--kolor-wyniku:#ffa53a}
+.sekcja-hero .hero-wynik[data-stan="pusto"]{--kolor-wyniku:#ffb02e}
+.sekcja-hero .hero-wynik__tekst{flex:1 1 240px;margin:0;color:#e5e8ed;font-size:14px;line-height:1.5}
+.sekcja-hero .hero-wynik[data-stan="w-zasiegu"] .hero-wynik__tekst{color:#9ff0bf}
+.sekcja-hero .hero-wynik[data-stan="do-sprawdzenia"] .hero-wynik__tekst{color:#ffd29c}
+.sekcja-hero .hero-wynik__przycisk[hidden]{display:none}
+.sekcja-hero .hero-przyciski{align-items:center;gap:12px 22px;margin-top:22px}
+.sekcja-hero .hero-przyciski .hero-kontakt{margin-top:0;font-size:14px}
+
+/* 2.2 — krótki pasek faktów zamiast pięciu atutów (atuty są raz, w „Dlaczego MAD-NET”). */
+.sekcja-hero .pasek-faktow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:0;margin-bottom:0;padding:25px 0 28px;border-top:1px solid #30343c;list-style:none}
+.sekcja-hero .fakt{display:flex;align-items:flex-start;gap:12px;min-width:0;padding-right:18px;border-right:1px solid #30343c}
+.sekcja-hero .fakt:last-child{border-right:0;padding-right:0}
+.sekcja-hero .fakt>.ikona{width:22px;height:22px;color:#c3808b;stroke-width:1.5}
+.sekcja-hero .fakt>span{display:flex;flex-direction:column;gap:5px;min-width:0}
+.sekcja-hero .fakt strong{font-size:14px;font-weight:700;line-height:1.35;color:#e5e8ed}
+.sekcja-hero .fakt span span{font-size:14px;line-height:1.5;color:var(--madnet-szary,#a3adb9)}
+
+/* 2.4 — karty technologii: tylko maksymalna prędkość z PLAN_DATA, bez cen. */
+.technologia-naglowek span{font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.technologia-karta p.technologia-predkosc{flex:0 0 auto;margin:6px 0 0;color:var(--kolor-technologii);font-size:15px;line-height:1.3;font-weight:700}
+.technologia-predkosc strong{font-family:var(--madnet-font-naglowki,inherit);font-size:30px;font-weight:800}
+.technologia-karta p{font-size:14px}
+.technologia-karta>a{font-size:14px}
+@media(max-width:780px){.technologia-karta p.technologia-predkosc{grid-column:1;margin-top:4px}}
+
+/* 2.3 — bento: karta Internet wypełniona chipami LAN / FIBER / AIR i przyciskiem dostępności. */
+.sekcja-uslugi .tresc-uslugi p{font-size:14px}
+.sekcja-uslugi .link-karty{font-size:14px}
+.usluga-wyroznienie{font-size:12px;text-transform:uppercase}
+.chipy-technologii{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.chip-technologii{--kolor-chipu:var(--madnet-lan,#ff203e);display:inline-flex;align-items:baseline;gap:6px;padding:7px 11px;border:1px solid color-mix(in srgb,var(--kolor-chipu) 55%,#2b3540);border-radius:999px;background:#10161e;color:#d9dee5;font-size:14px;line-height:1.2;white-space:nowrap}
+.chip-technologii>span{color:var(--kolor-chipu);font-weight:800;letter-spacing:.04em}
+.chip-technologii strong{color:#fff}
+.chip-fiber{--kolor-chipu:#FF7B19}
+.chip-air{--kolor-chipu:#3fa8ff}
+.sekcja-uslugi .karta-dostepnosc{margin-bottom:6px}
+
+/* T.5: płaskie tła kart i sekcji (bez gradientów i poświat). */
+.sekcja-uslugi{background:#10151c}
+.sekcja-obszar{background:#0c131b}
+.powod{background:#131a23}
+
+/* Mapa (układ bez zmian — 2.5 otwarte): bez współrzędnych i odznaki GPS, czytelne podpisy. */
+.mapa-rzeczywista .etykieta-mapy small{font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.mapa-rzeczywista .etykieta-mapy a{font-size:12px}
+.lista-miejscowosci>strong{font-size:12px}
+.miejscowosci-przyciski button{font-size:12px}
+.miejscowosci-przyciski>span{font-size:12px}
+.obszar-tekst>p{font-size:14px}
+.obszar-tekst>.mn-przycisk{max-width:100%;white-space:normal}
+
+/* „Dlaczego MAD-NET” i „Jak to działa”: opisy min. 14 px. */
+.powod h3{font-size:16px}
+.powod p{font-size:14px;line-height:1.55}
+
+/* Kontakt: telefon 608 144 747 (U4), adres z faktów. */
+.sekcja-kontakt p{font-size:14px}
+.kontakt-kafelki strong{font-size:14px}
+.kontakt-kafelki small{font-size:12px}
+
+@media(max-width:1120px){
+ .naglowek-z-opisem>.mn-link{grid-column:2;grid-row:1}
+ .sekcja-hero .pasek-faktow{gap:16px}
+ .sekcja-hero .fakt{gap:8px;padding-right:10px}
+}
+@media(max-width:780px){
+ .naglowek-z-opisem>.mn-link{grid-column:1;grid-row:3}
+ .sekcja-hero .pasek-faktow{grid-template-columns:1fr;gap:14px;padding-block:22px}
+ .sekcja-hero .fakt{border-right:0;padding-right:0}
+ .sekcja-hero .hero-sprawdz{max-width:none}
+}
+@media(max-width:520px){
+ .sekcja-hero .hero-sprawdz__wiersz{flex-direction:column}
+ .sekcja-hero .hero-sprawdz__wiersz>.mn-przycisk{width:100%}
+ .sekcja-hero .hero-wynik__przycisk{width:100%}
+ .sekcja-hero .hero-przyciski{flex-direction:column;align-items:stretch}
+ .sekcja-hero .hero-przyciski .mn-przycisk{width:100%}
+ .naglowek-z-opisem>p{font-size:14px}
+ .sekcja-uslugi .tresc-uslugi p{font-size:14px}
+ .obszar-tekst>.mn-przycisk{width:100%}
+ .mapa-rzeczywista .etykieta-mapy small{font-size:12px}
+ .miejscowosci-przyciski button{font-size:12px}
+ .miejscowosci-przyciski>span{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.sekcja-hero .hero-sprawdz__pole{transition:none}}

@@ -1,48 +1,106 @@
-/* Wspólne elementy strony; reguły nie obejmują specjalistycznego UI cennika. */
+/* Wspólne elementy strony; reguły nie obejmują specjalistycznego UI cennika.
+   Etap 1 (docs/ui-redesign/WDROZENIE.md): 1.1 „Zadzwoń” na telefonie, 1.2 lista usług z ikoną i opisem,
+   1.3 nagłówek przyklejony i kompaktowy po przewinięciu, 1.4 stopka w 4 kolumnach, U4, U6. */
 :root{--madnet-czerwien:#ff203e;--madnet-tlo:#090e14;--madnet-linia:#2d3946;--madnet-margines:clamp(18px,2.4vw,38px);--madnet-limit:clamp(1080px,calc(31.25vw + 640px),1440px);--madnet-szerokosc:min(var(--madnet-limit),calc(100% - 2 * var(--madnet-margines)))}
-.wspolny-naglowek,.wspolna-stopka{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#f5f6f8}
-.wspolny-naglowek{position:sticky;top:0;z-index:100;background:#080d13f5;border-bottom:1px solid #512132;isolation:isolate}
+.wspolny-naglowek,.wspolna-stopka{font-family:var(--madnet-font-tekst,Inter,"Segoe UI",system-ui,sans-serif);color:#f5f6f8}
 .wspolny-naglowek *,.wspolna-stopka *{box-sizing:border-box}
-.wspolny-pasek{width:min(1380px,calc(100% - 76px));min-height:85px;margin:auto;display:flex;align-items:center;gap:24px}
-.wspolne-logo{display:block;width:204px;flex-shrink:0}
-.wspolne-logo img{display:block;width:100%;height:60px;object-fit:contain;mix-blend-mode:normal}
+/* Ikony nagłówka i stopki (ścieżki z istniejącego sprite'u strony głównej, własne id nav-ik-*). */
+.nawigacja-ikony{position:absolute;width:0;height:0;overflow:hidden}
+
+/* 1.3: nagłówek przyklejony; po przewinięciu (data-kompaktowy) niższy ~60 px. */
+/* Różnicę wysokości oddaje margines dolny: miejsce nagłówka w przepływie się nie zmienia, więc treść
+   nie przeskakuje, a przewijanie i leniwe wczytywanie obrazów działają bez zakłóceń. */
+.wspolny-naglowek{--naglowek-pelny:85px;--naglowek-wysokosc:var(--naglowek-pelny);--naglowek-logo:60px;--naglowek-logo-szer:204px;position:sticky;top:0;z-index:100;margin-bottom:calc(var(--naglowek-pelny) - var(--naglowek-wysokosc));background:#080d13f5;border-bottom:1px solid #512132;isolation:isolate;transition:margin-bottom var(--madnet-czas-przejscia,.22s) ease}
+.wspolny-naglowek.nav{height:auto}
+.wspolny-naglowek[data-kompaktowy=true]{--naglowek-wysokosc:60px;--naglowek-logo:42px;--naglowek-logo-szer:150px}
+.wspolny-pasek{width:min(1380px,calc(100% - 76px));min-height:var(--naglowek-wysokosc);margin:auto;display:flex;align-items:center;gap:22px;transition:min-height var(--madnet-czas-przejscia,.22s) ease}
+.wspolny-naglowek .wspolne-logo{display:block;width:var(--naglowek-logo-szer);flex-shrink:0;transition:width var(--madnet-czas-przejscia,.22s) ease}
+.wspolny-naglowek .wspolne-logo img{display:block;width:100%;height:var(--naglowek-logo);object-fit:contain;object-position:left center;mix-blend-mode:normal;transition:height var(--madnet-czas-przejscia,.22s) ease}
+
+/* Menu główne. */
 .menu-glowne{display:flex;align-items:center;gap:24px;margin-left:auto}
-.menu-glowne a,.wspolna-stopka a{color:#b8c2ce;text-decoration:none}
-.menu-glowne>a,.menu-uslugi>a{font-size:12px;font-weight:750;white-space:nowrap;position:relative;padding:12px 0;line-height:1.4}
+.menu-glowne a,.wspolna-stopka a{color:#c5ccd5;text-decoration:none}
+.menu-glowne>a,.menu-uslugi>a{font-size:14px;font-weight:700;white-space:nowrap;position:relative;padding:12px 0;line-height:1.4}
 .menu-glowne a:hover,.menu-glowne a[aria-current],.wspolna-stopka a:hover{color:#fff}
 .menu-glowne>a[aria-current]:after,.menu-uslugi>a[aria-current]:after{content:"";position:absolute;left:0;right:0;bottom:3px;height:2px;background:var(--madnet-czerwien)}
 .menu-uslugi{position:relative;display:flex;align-items:center;gap:3px}
-.rozwijanie-uslug,.otwieranie-menu{font:inherit;color:#fff;border:1px solid #3c4856;background:#131c26;border-radius:5px;cursor:pointer;min-width:32px;min-height:32px;display:grid;place-items:center}
-.rozwijanie-uslug{position:relative;appearance:none;padding:0;border:0;border-radius:0;background:transparent;color:#b8c2ce;font-size:0}
-.rozwijanie-uslug::before{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:8.66px solid currentColor}
+.rozwijanie-uslug,.otwieranie-menu{font:inherit;color:#fff;border:1px solid #3c4856;background:#131c26;border-radius:8px;cursor:pointer;min-width:32px;min-height:32px;display:grid;place-items:center}
+.rozwijanie-uslug{position:relative;appearance:none;padding:0;border:0;border-radius:0;background:transparent;color:#c5ccd5;font-size:0}
+.rozwijanie-uslug::before{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:8.66px solid currentColor;transition:transform var(--madnet-czas-przejscia,.22s) ease}
 .rozwijanie-uslug:hover{color:#fff}
 .rozwijanie-uslug[aria-expanded=true]{color:var(--madnet-czerwien)}
-.lista-uslug{position:absolute;top:100%;left:-16px;width:300px;padding:10px;background:#101923;border:1px solid #4c3542;box-shadow:0 18px 40px #0009;z-index:2}
+.rozwijanie-uslug[aria-expanded=true]::before{transform:translate(-50%,-50%) rotate(180deg)}
+
+/* 1.2: lista „Usługi” — ikona, nazwa i jedno zdanie opisu, na dole „Wszystkie usługi”. */
+.lista-uslug{position:absolute;top:100%;left:-16px;width:370px;padding:8px;background:#101923;border:1px solid #4c3542;border-radius:10px;box-shadow:0 18px 40px #0009;z-index:2;display:grid;gap:2px}
 .lista-uslug[hidden]{display:none!important}
-.lista-uslug a{display:block;padding:12px 10px;font-size:12px;font-weight:650;line-height:1.4;border-left:2px solid transparent}
-.lista-uslug a:hover,.lista-uslug a:focus-visible{border-left-color:var(--madnet-czerwien);background:#2e1520}
-.wspolne-cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:44px;padding:10px 17px;background:var(--madnet-czerwien);border:1px solid #ff4059;border-radius:6px;color:#fff;text-decoration:none;font-size:11px;font-weight:800;white-space:nowrap}
-.wspolne-cta:hover{background:#db1232}
-.otwieranie-menu{display:none;width:42px;height:42px;font-size:21px}
+.lista-uslug>a{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;align-items:center;padding:10px 12px;border-radius:8px;line-height:1.35;white-space:normal}
+.lista-uslug>a>.mn-ikona{width:38px;height:38px;flex-basis:38px;padding:9px;border:1px solid #3a4655;border-radius:8px;background:#0b121a;color:var(--madnet-czerwien);stroke-width:1.8}
+.lista-uslug strong{display:block;font-size:15px;font-weight:700;color:#f5f6f8}
+.lista-uslug small{display:block;margin-top:2px;font-size:14px;font-weight:400;color:var(--madnet-szary,#a3adb9)}
+.lista-uslug>a:hover,.lista-uslug>a:focus-visible{background:#1b2531;box-shadow:inset 3px 0 0 var(--madnet-czerwien)}
+.lista-uslug>a[aria-current]{background:#1a121a;box-shadow:inset 3px 0 0 var(--madnet-czerwien)}
+.lista-uslug>a[aria-current]>.mn-ikona{border-color:#7a2a3b}
+.lista-uslug>.lista-uslug-wszystkie{display:flex;justify-content:flex-start;margin-top:4px;padding:12px;border-top:1px solid #27323e;border-radius:0 0 8px 8px;font-size:14px;font-weight:700;color:#f5f6f8;text-decoration:underline;text-decoration-color:var(--madnet-czerwien);text-decoration-thickness:2px;text-underline-offset:4px}
+
+/* Akcje w nagłówku: na komputerze „Sprawdź dostępność”, na telefonie „Zadzwoń” (1.1). */
+.wspolny-pasek>.mn-przycisk{flex-shrink:0}
+.naglowek-zadzwon,.menu-akcje{display:none}
+.otwieranie-menu{display:none;width:44px;height:44px;flex-shrink:0}
+.otwieranie-menu .mn-ikona{width:22px;height:22px;flex-basis:22px}
+.otwieranie-menu .ikona-zamknij,.otwieranie-menu[aria-expanded=true] .ikona-otworz{display:none}
+.otwieranie-menu[aria-expanded=true] .ikona-zamknij{display:block}
 .wspolny-naglowek :is(a,button):focus-visible,.wspolna-stopka a:focus-visible{outline:2px solid #fff;outline-offset:4px}
 .wspolny-naglowek .przelacznik-animacji{flex-shrink:0}
+
+/* Przycisk tekstowy w treści podstron (etap 6 może go zastąpić .mn-przycisk). */
+.wspolne-cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:44px;padding:10px 17px;background:var(--madnet-czerwien);border:1px solid #ff4059;border-radius:6px;color:#fff;text-decoration:none;font-size:11px;font-weight:800;white-space:nowrap}
+.wspolne-cta:hover{background:#db1232}
+
+/* 1.4: stopka w czterech kolumnach — Firma, Kontakt, Usługi, Informacje — i pasek z NIP/REGON. */
 .wspolna-stopka{background:#080d13;border-top:1px solid #2a3340}
-.stopka-wiersz{width:min(1380px,calc(100% - 76px));margin:auto;min-height:112px;display:flex;align-items:center;justify-content:space-between;gap:30px}
-.stopka-wiersz nav{display:flex;gap:22px;flex-wrap:wrap;font-size:11px;font-weight:650}
-.stopka-uwaga{width:min(1380px,calc(100% - 76px));margin:auto;padding:16px 0 24px;border-top:1px solid #27323e;font-size:10px;line-height:1.5;color:#8493a4}
-@media(max-width:1100px){.wspolny-pasek{gap:14px}.menu-glowne{gap:17px}.wspolne-logo{width:175px}.wspolne-cta{padding:10px}}
+.stopka-wiersz{width:min(1380px,calc(100% - 76px));margin:auto}
+.stopka-kolumny{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);padding:52px 0 40px;align-items:start}
+.stopka-kolumna{min-width:0}
+.wspolna-stopka .wspolne-logo{display:block;width:204px;max-width:100%}
+.wspolna-stopka .wspolne-logo img{display:block;width:100%;height:60px;object-fit:contain;object-position:left center;mix-blend-mode:normal}
+.stopka-firma p{margin:16px 0 0;max-width:320px;font-size:14px;line-height:1.6;color:var(--madnet-szary,#a3adb9)}
+.wspolna-stopka .stopka-tytul{margin:0 0 16px;font-family:var(--madnet-font-tekst,Inter,"Segoe UI",sans-serif);font-size:12px;line-height:1.3;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--madnet-szary-jasny,#c5ccd5)}
+.stopka-lista{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:14px;line-height:1.5;color:var(--madnet-szary,#a3adb9)}
+.stopka-lista a{display:inline-block;padding:2px 0}
+.stopka-lista a:hover{text-decoration:underline;text-decoration-color:var(--madnet-czerwien);text-underline-offset:4px}
+.stopka-dane li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;align-items:start}
+.stopka-dane .mn-ikona{margin-top:3px;color:var(--madnet-czerwien)}
+.stopka-dane a{padding:0;overflow-wrap:anywhere}
+.stopka-dane address{font-style:normal}
+.stopka-uwaga{width:min(1380px,calc(100% - 76px));margin:auto;padding:18px 0 26px;border-top:1px solid #27323e;font-size:13px;line-height:1.5;color:var(--madnet-szary-ciemny,#8f9aa7)}
+.stopka-spod{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.stopka-spod p{margin:0}
+
+@media(max-width:1100px){.wspolny-pasek{gap:14px}.menu-glowne{gap:16px}.menu-glowne>a,.menu-uslugi>a{font-size:13px}.wspolny-naglowek{--naglowek-logo-szer:175px}.wspolny-naglowek[data-kompaktowy=true]{--naglowek-logo-szer:140px}.lista-uslug{left:auto;right:-140px}}
+@media(max-width:1023px){.stopka-kolumny{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 32px}}
 @media(max-width:900px){
- .wspolny-pasek{min-height:69px;width:calc(100% - 34px);gap:10px}.wspolne-logo{width:156px;margin-right:auto}.wspolne-logo img{height:52px}
- .otwieranie-menu{display:grid}.wspolne-cta{width:42px;padding:0;font-size:20px}.wspolne-cta span{display:none}
- .menu-glowne{display:none;position:absolute;top:100%;left:0;right:0;margin:0;padding:18px 24px;background:#0b131d;border-bottom:1px solid #643344;max-height:calc(100dvh - 70px);overflow-y:auto;overscroll-behavior:contain;align-items:stretch;flex-direction:column;gap:5px}
- .menu-glowne[data-otwarte=true]{display:flex}.menu-glowne>a,.menu-uslugi>a{padding:12px 0;font-size:14px}.menu-uslugi{flex-wrap:wrap;justify-content:space-between}
- .wspolny-naglowek.nav .menu-glowne{max-height:calc(100dvh - 73px)}
- .lista-uslug{position:static;width:100%;padding:4px 8px;box-shadow:none;margin-bottom:8px}.lista-uslug a{padding:12px 8px}
- .stopka-wiersz{width:calc(100% - 34px);padding:24px 0;flex-wrap:wrap;gap:18px}.stopka-uwaga{width:calc(100% - 34px)}.stopka-wiersz nav{gap:16px}
+ .wspolny-naglowek{--naglowek-pelny:69px;--naglowek-logo:52px;--naglowek-logo-szer:156px}
+ .wspolny-naglowek[data-kompaktowy=true]{--naglowek-wysokosc:58px;--naglowek-logo:42px;--naglowek-logo-szer:128px}
+ .wspolny-pasek{width:calc(100% - 34px);gap:10px}.wspolny-naglowek .wspolne-logo{margin-right:auto}
+ .otwieranie-menu{display:grid}
+ .naglowek-dostepnosc{display:none}
+ .naglowek-zadzwon{display:inline-flex;padding:9px 14px}
+ .menu-glowne{display:none;position:absolute;top:100%;left:0;right:0;margin:0;padding:14px 24px 20px;background:#0b131d;border-bottom:1px solid #643344;max-height:calc(100dvh - var(--naglowek-wysokosc) - 2px);overflow-y:auto;overscroll-behavior:contain;align-items:stretch;flex-direction:column;gap:4px}
+ .menu-glowne[data-otwarte=true]{display:flex}.menu-glowne>a,.menu-uslugi>a{padding:12px 0;font-size:16px}.menu-uslugi{flex-wrap:wrap;justify-content:space-between}
+ .rozwijanie-uslug{min-width:44px;min-height:44px}
+ .lista-uslug{position:static;width:100%;padding:4px;box-shadow:none;margin-bottom:8px}.lista-uslug>a{padding:10px 8px}
+ .menu-akcje{display:block;margin-top:12px}
+ .stopka-wiersz{width:calc(100% - 34px)}.stopka-uwaga{width:calc(100% - 34px)}
+ .stopka-kolumny{padding:40px 0 32px}
  .wspolny-naglowek .przelacznik-animacji{font-size:8px;padding:5px}
 }
-@media(max-width:360px){.wspolny-pasek{gap:7px}.wspolne-logo{width:130px}}
-@media(prefers-reduced-motion:reduce){.wspolny-naglowek *,.wspolna-stopka *{transition:none!important;scroll-behavior:auto!important}}
+/* Do czasu przeniesienia przełącznika „Animacje” do stopki (1.5, etap 3) cennik ma w nagłówku o jeden element więcej —
+   na wąskim ekranie „Zadzwoń” zostaje samą słuchawką (z opisem w aria-label). */
+@media(max-width:480px){.wspolny-pasek:has(.przelacznik-animacji) .naglowek-zadzwon{padding:0;width:44px;min-height:44px}.wspolny-pasek:has(.przelacznik-animacji) .naglowek-zadzwon span{display:none}.wspolny-pasek:has(.przelacznik-animacji) .wspolne-logo{width:max(24vw,76px)}}
+@media(max-width:560px){.stopka-kolumny{grid-template-columns:minmax(0,1fr);gap:30px}}
+@media(max-width:360px){.wspolny-pasek{gap:7px}.wspolny-naglowek{--naglowek-logo-szer:128px}.naglowek-zadzwon{padding:9px 10px}}
+@media(prefers-reduced-motion:reduce){.wspolny-naglowek,.wspolny-naglowek *,.wspolna-stopka *{transition:none!important;scroll-behavior:auto!important}}
 /* Naturalna wysokość wierszy chroni opis i parametry przed kolizją z CTA.
    Rezerwa najdłuższego opisu utrzymuje geometrię trzech technologii. */
 @media(max-width:1230px){
@@ -79,7 +137,7 @@ body .hero--rack-3col .hero-in{max-width:var(--madnet-limit)}
  .hero--rack-3col h1{font-size:clamp(42px,calc(24px + 1.55vw),64px)}
  .hero--rack-3col .lead{font-size:15px}
  .hero--rack-3col .hero-actions a{font-size:11.5px;padding:12px 14px;min-height:46px}
- .hero-tech-link{min-height:54px}
+ .hero-tech-link{min-height:54px;line-height:1.1}
  .hero-tech-panel{min-height:max(440px,var(--panel-wysokosc,310px))}
  .hero-tech-panel-content{grid-template-columns:44px minmax(0,1fr)}
  .hero-tech-panel h2{font-size:31px}
@@ -88,4 +146,9 @@ body .hero--rack-3col .hero-in{max-width:var(--madnet-limit)}
  .hero-tech-facts small{font-size:8px}
  .hero-tech-facts strong{font-size:11px;min-height:4.2em}
 }
-@media(min-width:1500px){.hero-tech-panel{min-height:max(470px,var(--panel-wysokosc,310px))}}
+/* Przy progu układu desktopowego opis AIR może zająć dodatkowy wiersz. */
+@media(min-width:1231px) and (max-width:1280px){.hero-tech-panel-content{row-gap:14px}}
+@media(min-width:1500px){
+ .hero-tech-panel{min-height:max(470px,var(--panel-wysokosc,310px))}
+ .hero-tech-panel-content{row-gap:6px}
+}

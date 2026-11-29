@@ -72,3 +72,35 @@ test('poprawna składnia JavaScript we wszystkich trzech skryptach', () => {
     assert.equal(result.status, 0, `${file}: ${result.stderr}`);
   }
 });
+
+test('Kontakt i O firmie: pełne strony z potwierdzonymi faktami (etap 7)', async () => {
+  const { runInNewContext } = await import('node:vm');
+  const kontakt = text('kontakt.html');
+  const oFirmie = text('o-firmie.html');
+  for (const [plik, tresc] of [['kontakt.html', kontakt], ['o-firmie.html', oFirmie]]) {
+    // U3, U4: bez ramki „Strona tymczasowa”, jeden numer telefonu; 7.4: bez imienia osoby.
+    assert.doesNotMatch(tresc, /Strona tymczasowa|tymczasowa-informacja|91 387 45 00|\+48913874500|Madej|Grzegorz/, plik);
+    assert.match(tresc, /href="tel:\+48608144747"/, plik);
+    assert.match(tresc, /mailto:biuro@mad-net\.pl/, plik);
+    assert.match(tresc, /ul\. Kamieniecka 19B\/7, 72-320 Trzebiatów/, plik);
+    assert.match(tresc, /671-103-67-80/, plik);
+    assert.match(tresc, /321437754/, plik);
+    const main = tresc.match(/<main[\s\S]*<\/main>/)[0];
+    // U6: ikony znaczące zamiast strzałek; każdy użyty symbol jest zdefiniowany na tej stronie.
+    assert.doesNotMatch(main, /[↗↘→]|#ik-strzalka/, `${plik}: strzałki zamiast ikon`);
+    for (const [, id] of main.matchAll(/<use href="#([^"]+)"/g)) assert.ok(main.includes(`<symbol id="${id}"`), `${plik}: brak symbolu ${id}`);
+    for (const [, cel] of tresc.matchAll(/href="\.\/([^"#?]+)/g)) assert.ok(existsSync(join(root, cel)), `${plik}: martwy cel ${cel}`);
+  }
+  // 7.1: godziny jako [do uzupełnienia], mapa dojazdu jako link z adresem (bez współrzędnych), droga do formularza.
+  assert.match(kontakt, /do-uzupelnienia">\[do uzupełnienia: godziny pracy biura\]/);
+  assert.match(kontakt, /google\.com\/maps\/search\/\?api=1&amp;query=ul\.%20Kamieniecka%2019B/);
+  assert.doesNotMatch(kontakt, /\d{2}\.\d{4,},\s*\d{2}\.\d{4,}|@5\d\.\d+,1\d\./, 'Kontakt: wymyślone współrzędne');
+  assert.match(kontakt, /href="\.\/cennik\.html#kontakt"[^>]*>[\s\S]*?Sprawdź dostępność internetu/);
+  // 7.2: data założenia i obszar działania zgodny z assets/js/zasieg.js.
+  assert.match(oFirmie, /od 18 października 2013/);
+  const kontekst = {};
+  runInNewContext(text('assets/js/zasieg.js'), kontekst);
+  const lista = oFirmie.match(/<ul class="kt-lista" id="of-obszar"[^>]*>([\s\S]*?)<\/ul>/)[1];
+  assert.deepEqual([...lista.matchAll(/<li>([^<]+)<\/li>/g)].map(([, nazwa]) => nazwa), Array.from(kontekst.MADNET_ZASIEG.miejscowosci, wpis => wpis.nazwa));
+  assert.ok(oFirmie.indexOf('./assets/js/zasieg.js') < oFirmie.lastIndexOf('MADNET_ZASIEG'));
+});

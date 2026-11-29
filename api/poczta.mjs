@@ -1,20 +1,57 @@
 import {poprawnyEmail} from './walidacja.mjs';
+import {ocenZasieg} from './zasieg.mjs';
 
+// U8: jedna nazwa i kolejność okresów, jak w RACK i w formularzu.
+const OKRES={24:'24 miesiące',12:'12 miesięcy',none:'bez okresu umowy (cena do uzgodnienia)'};
+const SPOSOB={phone:'telefon',sms:'SMS',email:'e-mail'};
+const PORA={morning:'rano',afternoon:'po południu',evening:'wieczorem'};
+// Starsze rekordy w kolejce (sprzed etapu 4) nie mają preferencji — traktujemy je jak brak wyboru.
+function preferencje(dane){
+ const sposoby=(dane.contactMethods||[]).map(sposob=>SPOSOB[sposob]).filter(Boolean);
+ const pory=(dane.contactTimes||[]).map(pora=>PORA[pora]).filter(Boolean);
+ return (sposoby.length?sposoby.join(', '):'bez preferencji')+(pory.length?` · pora: ${pory.join(', ')}`:'');
+}
+const zainteresowanie=dane=>dane.interest.map(wybor=>`${wybor.tech}: ${wybor.packages.join(', ')||'dowolny pakiet'}`);
+function kwalifikacja(dane){
+ try{return ocenZasieg(dane);}catch{return null;}
+}
+// Treść dla klienta: bez nazw technologii przy miejscowości (lista technologii jest tymczasowa, F11).
+function wynikDlaKlienta(ocena,dane){
+ if(ocena?.status==='w-zasiegu')return `${ocena.miejscowosc}: wstępnie w zasięgu, wymaga potwierdzenia.`;
+ return dane.town?'Tę lokalizację musimy sprawdzić. Zweryfikujemy ją i odpowiemy.':'Lokalizację wskazaną na mapie musimy sprawdzić. Zweryfikujemy ją i odpowiemy.';
+}
+function wynikDlaFirmy(ocena){
+ if(!ocena)return 'brak — lista zasięgu niedostępna, sprawdź adres ręcznie';
+ const lista=`lista ${ocena.tymczasowe?'tymczasowa':'zatwierdzona'} ${ocena.wersja}`;
+ if(ocena.status==='w-zasiegu')return `wstępnie w zasięgu, wymaga potwierdzenia — ${ocena.miejscowosc} (${ocena.technologie.join(', ')}; ${lista})`;
+ return `do sprawdzenia — ${ocena.miejscowosc?`„${ocena.miejscowosc}” poza listą lub bez wybranej technologii`:'podano tylko punkt na mapie'} (${lista})`;
+}
 export function przygotujWiadomosc(zadanie,konfiguracja){
  const {dane,id,rodzaj}=zadanie,smtp=konfiguracja.smtp;
  const nadawca=konfiguracja.tryb==='test'?'nadawca@example.invalid':smtp.nadawca;
  const odbiorca=konfiguracja.tryb==='test'?'biuro@example.invalid':smtp.odbiorca;
  const podstawa={from:{name:'MAD-NET',address:nadawca},date:new Date(zadanie.utworzono),messageId:`<${id}.${rodzaj}@${nadawca.split('@')[1]}>`,disableFileAccess:true,disableUrlAccess:true,encoding:'utf-8'};
- if(rodzaj==='klient')return {...podstawa,to:{address:dane.email},replyTo:{address:smtp.odpowiedz||odbiorca},subject:`MAD-NET — przyjęcie zapytania ${id}`,text:`Przyjęliśmy Twoje zapytanie o dostępność.\nNumer zgłoszenia: ${id}.\nSprawdzimy możliwość podłączenia i skontaktujemy się z Tobą.\nTo potwierdzenie przyjęcia zapytania, nie zawarcia umowy ani wykonania usługi.\nMAD-NET`};
- const okres={24:'24 miesiące',12:'12 miesięcy',none:'Bezterminowo — do uzgodnienia'};
+ const ocena=kwalifikacja(dane);
+ const adres=[dane.street,dane.town].filter(Boolean).join(', ')||'nie podano';
+ if(rodzaj==='klient'){
+  // Podsumowanie (4.3) bez imienia i wolnego komentarza: potwierdzenie trafia na adres podany
+  // w formularzu, więc nie powtarzamy dowolnego tekstu wpisanego przez nadawcę.
+  return {...podstawa,to:{address:dane.email},replyTo:{address:smtp.odpowiedz||odbiorca},subject:`MAD-NET — przyjęcie zapytania ${id}`,
+   text:['Dzień dobry,','',`dziękujemy za zainteresowanie internetem MAD-NET. Przyjęliśmy Twoje zapytanie o dostępność (numer ${id}).`,'',
+    'PODSUMOWANIE',...zainteresowanie(dane),`Okres umowy: ${OKRES[dane.term]}`,`Adres: ${adres}`,`Punkt na mapie: ${dane.position?'wskazany':'nie wskazano'}`,
+    `Telefon: ${dane.phone||'nie podano'}`,`E-mail: ${dane.email}`,`Preferowany kontakt: ${preferencje(dane)}`,'',
+    'WSTĘPNA OCENA',wynikDlaKlienta(ocena,dane),'',
+    'Skontaktujemy się z Tobą w najbliższym czasie. Ta wiadomość potwierdza przyjęcie zapytania, nie zawarcie umowy.','',
+    'MAD-NET','tel. 608 144 747 · biuro@mad-net.pl'].join('\n')};
+ }
  const punkt=dane.position?`${dane.position.lat}, ${dane.position.lng} (${dane.mapSource})\nhttps://www.openstreetmap.org/?mlat=${dane.position.lat}&mlon=${dane.position.lng}`:'nie wskazano';
  return {...podstawa,to:{address:odbiorca},...(poprawnyEmail(dane.email)?{replyTo:{address:dane.email}}:smtp.odpowiedz?{replyTo:{address:smtp.odpowiedz}}:{}),
   subject:`MAD-NET — zapytanie o dostępność ${id}`,
   text:[`ZAPYTANIE O DOSTĘPNOŚĆ — ${id}`,`Przyjęto (UTC): ${new Date(zadanie.utworzono).toISOString()}`,'',
-   'KONTAKT',`Imię: ${dane.name||'nie podano'}`,`Telefon: ${dane.phone||'nie podano'}`,`E-mail: ${dane.email||'nie podano'}`,'',
-   'MIEJSCE INSTALACJI',`Miejscowość: ${dane.town||'nie podano'}`,`Adres: ${dane.street||'nie podano'}`,`Punkt: ${punkt}`,'',
-   'ZAINTERESOWANIE',...dane.interest.map(wybor=>`${wybor.tech}: ${wybor.packages.join(', ')||'dowolny pakiet'}`),`Preferowany okres: ${okres[dane.term]}`,'',
-   'WIADOMOŚĆ KLIENTA',dane.comment||'brak','', 'Prośba o kontakt: potwierdzona (treść formularza 09A). Cena i dostępność wymagają weryfikacji.'].join('\n')};
+   'KONTAKT',`Imię: ${dane.name||'nie podano'}`,`Telefon: ${dane.phone||'nie podano'}`,`E-mail: ${dane.email||'nie podano'}`,`Preferowany kontakt: ${preferencje(dane)}`,'',
+   'MIEJSCE INSTALACJI',`Miejscowość: ${dane.town||'nie podano'}`,`Adres: ${dane.street||'nie podano'}`,`Punkt: ${punkt}`,`Wstępna kwalifikacja: ${wynikDlaFirmy(ocena)}`,'',
+   'ZAINTERESOWANIE',...zainteresowanie(dane),`Okres umowy: ${OKRES[dane.term]}`,'',
+   'WIADOMOŚĆ KLIENTA',dane.comment||'brak','', 'Prośba o kontakt: potwierdzona w formularzu. Cena i dostępność wymagają weryfikacji.'].join('\n')};
 }
 export async function utworzTransportSMTP(konfiguracja,fabrykaTransportu){
  if(konfiguracja.tryb!=='smtp'||!konfiguracja.smtpWlaczone)throw new Error('smtp_disabled');

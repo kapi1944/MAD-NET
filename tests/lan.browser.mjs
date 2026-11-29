@@ -84,6 +84,17 @@ async function obserwujPolaczenie(strona,id){
 }
 
 async function sprawdzOsadzenie(strona,id){
+ // Przeglądarka może jeszcze kończyć przewijanie po osadzeniu wtyku. Pomiar
+ // klatek ruchu jest osobny, a końcowe kotwice mierzymy po ustabilizowaniu widoku.
+ await strona.evaluate(()=>new Promise(zakoncz=>{
+  let polozenie=scrollY,stabilneKlatki=0;
+  function zmierz(){
+   stabilneKlatki=scrollY===polozenie?stabilneKlatki+1:0;
+   polozenie=scrollY;
+   if(stabilneKlatki>=6)zakoncz();else requestAnimationFrame(zmierz);
+  }
+  requestAnimationFrame(zmierz);
+ }));
  const wynik=await strona.evaluate(id=>{
   const aktywna=document.querySelector('#link-active');
   const oslona=document.querySelector('#link-casing');

@@ -56,6 +56,19 @@ const liczbaPakietow=liczba=>liczba+' '+odmiana(liczba,'pakiet','pakiety','pakie
 const wskaznikPrecyzyjny=window.matchMedia('(hover:hover) and (pointer:fine)');
 const podpowiedzPortu=()=>wskaznikPrecyzyjny.matches?'Wskaż port':'Dotknij portu';
 let technology='FIBER';let term='24';let animations=true;
+// 1.5: przełącznik „Animacje” w stopce strony (nie w nagłówku). Tworzony tutaj, bo stopka jest wspólna dla 9 stron.
+(()=>{
+ if(document.getElementById('animation-toggle'))return;
+ const pas=document.createElement('div');pas.className='stopka-animacje';
+ pas.innerHTML='<button type="button" id="animation-toggle" class="przelacznik-animacji" role="switch" aria-checked="true" aria-label="Animacje urządzeń, połączeń i tła PCB"><span>Animacje</span><span class="suwak-animacji" aria-hidden="true"></span></button>';
+ (document.querySelector('.wspolna-stopka')||document.querySelector('main')||document.body).append(pas);
+})();
+try {
+ animations=localStorage.getItem('madnet-animacje')!=='wyłączone';
+} catch {
+ // Przełącznik działa także bez dostępu do pamięci przeglądarki.
+}
+document.getElementById('animation-toggle').setAttribute('aria-checked',String(animations));
 const plansRoot=document.getElementById('plans');
 const buttonsTech=[...document.querySelectorAll('[data-technology]')];
 const buttonsTerm=[...document.querySelectorAll('[data-term]')];
@@ -511,7 +524,11 @@ function updateLinks(){
 function scheduleLinks(){
  if(framePending)return;
  framePending=true;
- requestAnimationFrame(()=>{framePending=false;updateLinks();});
+ requestAnimationFrame(()=>{
+  framePending=false;updateLinks();
+  if(technology==='LAN'&&(selectedPlanId||hoveredPlanId)&&zone.getAnimations({subtree:true}).some(animacja=>
+   animacja.playState==='running'&&animacja.transitionProperty==='transform'&&animacja.effect?.target?.matches?.('.plan,.speed-port')))scheduleLinks();
+ });
 }
 function syncStates(){
  odswiezDiody();
@@ -550,6 +567,8 @@ const MOVE_TOLERANCE=10;
 let touchSession=null;
 let suppressNativeClickUntil=0;
 let lastTouchInteraction=-Infinity;
+let klikPoDotknieciu=null;
+const przyciskPakietu='.speed-port[data-port-plan-id],.plan-hit[data-select-plan]';
 function touchTarget(event){
  const port=event.target.closest('.speed-port[data-port-plan-id]');
  if(port)return port.dataset.portPlanId;
@@ -579,7 +598,8 @@ document.getElementById('cennik').addEventListener('pointerdown',e=>{
  const id=touchTarget(e);if(!id)return;
  lastTouchInteraction=performance.now();
  cancelTouch();
- const data={id,pointerId:e.pointerId,x:e.clientX,y:e.clientY,start:performance.now(),held:false,moved:false,timer:null};
+ const przycisk=e.target.closest(przyciskPakietu);
+ const data={id,przycisk,pointerId:e.pointerId,x:e.clientX,y:e.clientY,start:performance.now(),held:false,moved:false,timer:null};
  data.timer=setTimeout(()=>{
   if(touchSession===data&&!data.moved){data.held=true;setHover(id);}
  },HOLD_MS);
@@ -597,6 +617,10 @@ window.addEventListener('pointerup',e=>{
  lastTouchInteraction=performance.now();
  if(t.held||t.moved)suppressNativeClickUntil=performance.now()+550;
  cancelTouch();
+ if(t.held||t.moved||!t.przycisk||document.elementFromPoint(e.clientX,e.clientY)?.closest(przyciskPakietu)!==t.przycisk)return;
+ // Po przewijaniu Chromium może zakończyć poprawne dotknięcie bez zdarzenia click.
+ klikPoDotknieciu={przycisk:t.przycisk,doKiedy:performance.now()+550};
+ selectPlan(t.id,true,t.przycisk.matches('.speed-port')?'port':'card');
 },{passive:true});
 window.addEventListener('pointercancel',e=>{
  if(touchSession?.pointerId===e.pointerId){suppressNativeClickUntil=performance.now()+550;lastTouchInteraction=performance.now();cancelTouch();}
@@ -606,7 +630,9 @@ window.addEventListener('scroll',()=>{
  if(touchSession){touchSession.moved=true;clearTimeout(touchSession.timer);setHover(null);}
 },{passive:true});
 document.getElementById('cennik').addEventListener('click',e=>{
- if(e.detail!==0&&performance.now()<suppressNativeClickUntil){
+ const powtorzenieDotkniecia=klikPoDotknieciu&&performance.now()<klikPoDotknieciu.doKiedy&&
+  e.target.closest(przyciskPakietu)===klikPoDotknieciu.przycisk&&((!e.pointerType||e.pointerType==='touch')||e.sourceCapabilities?.firesTouchEvents);
+ if(e.detail!==0&&(powtorzenieDotkniecia||performance.now()<suppressNativeClickUntil)){
   e.preventDefault();e.stopImmediatePropagation();
  }
 },true);
@@ -631,6 +657,8 @@ async function scrollToSelectedCard(card,sequence,sygnal){
  window.scrollTo({top:destination,behavior:smooth?'smooth':'instant'});
  if(!smooth)return;
  await new Promise(resolve=>{
+  // FIBER rysuje trasę po zakończeniu przewijania; LAN prowadzi widok równolegle.
+  const tolerancja=technology==='FIBER'?1:4;
   let klatka=0,stabilneKlatki=0,poprzednie=window.scrollY,zamknieto=false;
   const zakoncz=(anulujPrzewijanie=false)=>{
    if(zamknieto)return;
@@ -645,7 +673,7 @@ async function scrollToSelectedCard(card,sequence,sygnal){
    const teraz=window.scrollY;
    stabilneKlatki=Math.abs(teraz-poprzednie)<.5?stabilneKlatki+1:0;
    poprzednie=teraz;
-   if(Math.abs(teraz-destination)<4||stabilneKlatki>=10)return zakoncz();
+   if(Math.abs(teraz-destination)<tolerancja||stabilneKlatki>=10)return zakoncz();
    klatka=requestAnimationFrame(sprawdz);
   }
   sygnal?.addEventListener('abort',anuluj,{once:true});
@@ -814,16 +842,14 @@ buttonsTech.forEach(b=>b.addEventListener('click',()=>{
  }render();
 }));
 buttonsTerm.forEach(b=>b.addEventListener('click',()=>{if(!b.disabled){term=b.dataset.term;render();}}));
-// 1.5: przełącznik „Animacje” w stopce strony (nie w nagłówku). Tworzony tutaj, bo stopka jest wspólna dla 9 stron.
-(()=>{
- if(document.getElementById('animation-toggle'))return;
- const pas=document.createElement('div');pas.className='stopka-animacje';
- pas.innerHTML='<button type="button" id="animation-toggle" class="przelacznik-animacji" role="switch" aria-checked="true" aria-label="Animacje urządzeń, połączeń i tła PCB"><span>Animacje</span><span class="suwak-animacji" aria-hidden="true"></span></button>';
- (document.querySelector('.wspolna-stopka')||document.querySelector('main')||document.body).append(pas);
-})();
 wskaznikPrecyzyjny.addEventListener('change',()=>syncStates());
 document.getElementById('animation-toggle').addEventListener('click',ev=>{
  animations=!animations;
+ try {
+  localStorage.setItem('madnet-animacje',animations?'włączone':'wyłączone');
+ } catch {
+  // Ustawienie obowiązuje na tej stronie także bez pamięci przeglądarki.
+ }
  const przelacznik=ev.currentTarget;
  przelacznik.setAttribute('aria-checked',String(animations));
  document.body.classList.toggle('mot-off',!animations);
@@ -842,9 +868,11 @@ window.addEventListener('scroll',scheduleLinks,{passive:true});
 for(const zdarzenie of ['wheel','touchmove'])window.addEventListener(zdarzenie,()=>{
  if(polaczenieLan)polaczenieLan.prowadzWidok=false;
 },{passive:true});
-zone.addEventListener('transitionend',zdarzenie=>{
- if(technology==='LAN'&&zdarzenie.propertyName==='transform'&&zdarzenie.target.matches('.plan,.speed-port'))scheduleLinks();
-});
+for(const nazwa of ['transitionrun','transitionend','transitioncancel']){
+ zone.addEventListener(nazwa,zdarzenie=>{
+  if(technology==='LAN'&&zdarzenie.propertyName==='transform'&&zdarzenie.target.matches('.plan,.speed-port'))scheduleLinks();
+ });
+}
 const obserwatorPolaczen=new ResizeObserver(scheduleLinks);
 obserwatorPolaczen.observe(zone);
 

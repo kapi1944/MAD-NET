@@ -432,8 +432,7 @@ try {
   assert.equal(miganie.length, 13);
   miganie.forEach(kanal => {
     if(kanal.technologia==='AIR')assert.ok(kanal.maksimum-kanal.minimum>.2,`Brak emisji: ${kanal.nazwa}`);
-    else {// Diody RACK migają z przygaszeniem do 18% (commit 60d0227 „Przywróć miganie diod RACK”).
-    assert.equal(kanal.minimum,.18,`Przygaszone ACT: ${kanal.nazwa}`);assert.equal(kanal.maksimum,1,`Impuls ACT: ${kanal.nazwa}`);}
+    else {assert.equal(kanal.minimum,.18,`Przygaszone ACT: ${kanal.nazwa}`);assert.equal(kanal.maksimum,1,`Impuls ACT: ${kanal.nazwa}`);}
     assert.equal(kanal.stan,'running',`Zatrzymana animacja: ${kanal.nazwa}`);
   });
   for (const technologia of ['LAN', 'FIBER', 'AIR']) {
