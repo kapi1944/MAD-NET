@@ -1,4 +1,4 @@
-/* Wspólna kontrola dziewięciu stron lokalnie i pod rzeczywistym adresem Pages. */
+/* Wspólna kontrola dziesięciu stron lokalnie i pod rzeczywistym adresem Pages. */
 import assert from 'node:assert/strict';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {spawn} from 'node:child_process';
@@ -7,8 +7,8 @@ import {wybierzPort,poczekajNaSerwer,uruchomPrzegladarke} from './srodowisko.mjs
 
 const publiczny=process.env.MADNET_ADRES;
 const katalog=`test-results/integracja/${publiczny?'produkcja':'lokalnie'}`;
-const strony=['index.html','cennik.html','uslugi.html','kontakt.html','internet.html','monitoring-alarmy.html','sieci-it.html','strony-www-hosting.html','instalacje-tv-sat.html'];
-const szerokosci=publiczny?[320,390,768,1366,1440,1920]:[320,390,768,1024,1366,1440,1920];
+const strony=['index.html','cennik.html','uslugi.html','kontakt.html','o-firmie.html','internet.html','monitoring-alarmy.html','sieci-it.html','strony-www-hosting.html','instalacje-tv-sat.html'];
+const szerokosci=publiczny?[320,390,768,1366,1440,1920]:[320,361,390,768,1024,1366,1440,1920];
 const port=publiczny?null:await wybierzPort('MADNET_PORT_INTEGRACJI');
 const adres=publiczny||`http://127.0.0.1:${port}/`;
 const serwer=publiczny?null:spawn(process.execPath,['scripts/serve.mjs','--root','dist','--no-live'],{env:{...process.env,PORT:port},stdio:['ignore','pipe','pipe']});
@@ -42,6 +42,8 @@ try{
   assert.equal((await strona.goto(adres+plik,{waitUntil:'networkidle'})).status(),200,plik);
   await strona.evaluate(()=>document.fonts.ready);
   await strona.evaluate(async()=>{
+   // Szybkie przewijanie może ominąć próg leniwego ładowania obrazów w Chromium.
+   for(const obraz of document.querySelectorAll('img[loading=lazy]'))obraz.loading='eager';
    for(let y=0;y<document.documentElement.scrollHeight;y+=800){
     scrollTo({top:y,behavior:'instant'});await new Promise(zakoncz=>setTimeout(zakoncz,30));
    }
@@ -51,6 +53,24 @@ try{
   assert.equal(await strona.locator('.wspolny-naglowek').count(),1,plik);
   assert.equal(await strona.locator('.wspolna-stopka').count(),1,plik);
   assert.equal(await strona.evaluate(()=>document.documentElement.scrollWidth),szerokosc,`${plik} ${szerokosc}: overflow`);
+  const krawedzie=await strona.evaluate(()=>{
+   const pobierz=selektor=>{
+    const {left,right}=document.querySelector(selektor).getBoundingClientRect();
+    return {lewa:left,prawa:right};
+   };
+   return {
+    naglowek:pobierz('.wspolny-pasek'),
+    tresc:pobierz('main .kontener,main .ramka-uslug,.hero-in'),
+    stopka:pobierz('.stopka-wiersz'),
+   };
+  });
+  assert.deepEqual(krawedzie.naglowek,krawedzie.tresc,`${plik} ${szerokosc}: krawędzie nagłówka i treści`);
+  assert.deepEqual(krawedzie.stopka,krawedzie.tresc,`${plik} ${szerokosc}: krawędzie stopki i treści`);
+  if(plik==='index.html'){
+   const proces=strona.locator('#jak-dzialamy');
+   assert.deepEqual(await proces.locator('.numer-kroku:visible').allTextContents(),['1','2','3','4']);
+   assert.equal(await proces.locator('.ilustracja-kroku svg:visible').count(),4);
+  }
   const wystajace=await strona.locator('main h1,main h2,main h3,main p').evaluateAll(elementy=>elementy.filter(element=>{
    const r=element.getBoundingClientRect();if(r.width<=1)return false;
    const zakres=document.createRange();zakres.selectNodeContents(element);
@@ -70,7 +90,7 @@ try{
   }
   await strona.screenshot({path:`${katalog}/${plik.replace('.html','')}-${szerokosc}.png`,animations:'disabled'});
   wyniki.push({plik,szerokosc,status:'PASS'});
-  console.log('PASS dziewięć stron:',plik,szerokosc);
+  console.log('PASS integracja:',plik,szerokosc);
  }
  await Promise.all(zadania);
  assert.deepEqual(bledy,[],'Błędy JS, sieci lub niezgodne zasoby');

@@ -94,6 +94,18 @@ try{
       assert.equal(await strona.locator('.wspolny-naglowek').count(),1);
       assert.equal(await strona.locator('.wspolna-stopka').count(),1);
       assert.equal(await strona.evaluate(()=>document.documentElement.scrollWidth),szerokosc,`${plik} ${szerokosc}: overflow`);
+      if(plik==='internet'&&szerokosc===320){
+        // Szersze glify systemowe zwiększają szerokość napisu „Zadzwoń”.
+        const szerszyNapis=await strona.addStyleTag({content:'.naglowek-zadzwon span{letter-spacing:.15em}'});
+        const granice=await strona.evaluate(()=>{
+          const pasek=document.querySelector('.wspolny-pasek').getBoundingClientRect();
+          const menu=document.querySelector('#otworz-menu').getBoundingClientRect();
+          return {dokument:document.documentElement.scrollWidth,pasek:pasek.right,menu:menu.right};
+        });
+        await szerszyNapis.evaluate(element=>element.remove());
+        assert.equal(granice.dokument,szerokosc,'Internet 320: dokument z szerszym napisem Zadzwoń');
+        assert.ok(granice.menu<=granice.pasek,'Internet 320: przycisk menu mieści się w nagłówku z szerszym napisem Zadzwoń');
+      }
       const wystajace=await strona.locator('main :is(h1,h2,h3,p,a,figure,svg,details)').evaluateAll(elementy=>elementy.filter(element=>{
         if(element.classList.contains('katalog-pcb'))return false;
         // Zagnieżdżony SVG przycina pełną bitmapę do własnego viewportu portu.

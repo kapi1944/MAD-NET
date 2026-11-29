@@ -3,16 +3,15 @@ import assert from 'node:assert/strict';
 import {readFileSync, existsSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
-const strony = ['index.html','cennik.html','uslugi.html','kontakt.html','internet.html','monitoring-alarmy.html','sieci-it.html','strony-www-hosting.html','instalacje-tv-sat.html'];
+const stronyOfert = ['internet.html','monitoring-alarmy.html','sieci-it.html','strony-www-hosting.html','instalacje-tv-sat.html'];
+const strony = ['index.html','cennik.html','uslugi.html','kontakt.html','o-firmie.html',...stronyOfert];
 const czytaj = plik => readFileSync(new URL(`../${plik}`,import.meta.url),'utf8');
-test('nawigacja: dziewięć stron ma wspólne elementy i istniejące względne cele',()=>{
+test('nawigacja: dziesięć stron ma wspólne elementy i istniejące względne cele',()=>{
   for(const plik of strony){
     const html = czytaj(plik);
     for(const znacznik of ['wspolny-naglowek','wspolna-stopka','./assets/img/mad-net-logo.png','./assets/css/nawigacja.css','./assets/js/nawigacja.js','aria-controls="lista-uslug"']) assert.ok(html.includes(znacznik),`${plik}: ${znacznik}`);
     assert.doesNotMatch(html,/href="#"|https:\/\/kapi1944\.github\.io/);
     for(const [,cel] of html.matchAll(/<a\b[^>]*href="(\.\/[^"#]+)(?:#[^"]*)?"/g)){
-      // o-firmie.html tworzy etap 7; do scalenia link w menu i stopce wskazuje stronę w przygotowaniu.
-      if(cel==='./o-firmie.html'&&!existsSync(new URL('../o-firmie.html',import.meta.url)))continue;
       assert.ok(existsSync(new URL(`../${cel.split('?')[0]}`,import.meta.url)),`${plik}: martwy cel ${cel}`);
     }
     for(const [,cel,fragment] of html.matchAll(/<a\b[^>]*href="(?:\.\/([^"#]+))?#([^"$]+)"/g)){
@@ -20,9 +19,9 @@ test('nawigacja: dziewięć stron ma wspólne elementy i istniejące względne c
     }
   }
   assert.equal((czytaj('uslugi.html').match(/class="baner-uslugi"/g)||[]).length,5);
-  for(const plik of strony.slice(4)) assert.match(czytaj(plik),/oferta-hero/);
+  for(const plik of stronyOfert) assert.match(czytaj(plik),/oferta-hero/);
 });
-test('nawigacja: nagłówek i stopka etapu 1 (1.1–1.4, U4, U6) są takie same na dziewięciu stronach',()=>{
+test('nawigacja: nagłówek i stopka etapu 1 (1.1–1.4, U4, U6) są takie same na dziesięciu stronach',()=>{
   const blok=(html,wzor)=>(html.match(wzor)||[''])[0];
   const bezBiezacej=tekst=>tekst.replace(/ aria-current="[^"]*"/g,'');
   let wzorzec;
@@ -43,7 +42,7 @@ test('nawigacja: nagłówek i stopka etapu 1 (1.1–1.4, U4, U6) są takie same 
     const lista=blok(naglowek,/<div class="lista-uslug"[\s\S]*?<\/div><\/div>/);
     assert.equal((lista.match(/<a href="[^"]+"[^>]*><svg class="mn-ikona"[^>]*><use href="#nav-ik-[a-z]+"\/><\/svg><span><strong>[^<]+<\/strong><small>[^<]+\.<\/small><\/span><\/a>/g)||[]).length,5,`${plik}: lista usług`);
     assert.match(lista,/class="lista-uslug-wszystkie" href="\.\/uslugi\.html">Wszystkie usługi</);
-    assert.match(naglowek,/<a href="\.\/o-firmie\.html">O firmie<\/a>/,`${plik}: O firmie → o-firmie.html`);
+    assert.match(bezBiezacej(naglowek),/<a href="\.\/o-firmie\.html">O firmie<\/a>/,`${plik}: O firmie → o-firmie.html`);
     for(const [,id] of wspolne.matchAll(/<use href="#(nav-ik-[a-z]+)"/g))assert.ok(naglowek.includes(`<symbol id="${id}"`),`${plik}: brak symbolu ${id}`);
     // 1.4: cztery kolumny, fakty potwierdzone z STYL_TEKSTOW.md, brakujące jako [do uzupełnienia].
     assert.equal((stopka.match(/class="stopka-kolumna/g)||[]).length,4,`${plik}: cztery kolumny stopki`);

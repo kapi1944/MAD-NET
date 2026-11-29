@@ -49,7 +49,7 @@ jobs:
         run: npm run test:browser
       - name: Regresja PCB
         run: npm run test:pcb
-      - name: Regresja dziewięciu stron
+      - name: Regresja dziesięciu stron
         run: npm run test:integracja
       - name: Formularz z lokalnym API i transportem testowym
         run: npm run test:backend:e2e

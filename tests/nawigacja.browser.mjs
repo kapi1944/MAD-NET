@@ -8,7 +8,7 @@ const katalog='test-results/integracja-home-v3/03/nawigacja';
 await mkdir(katalog,{recursive:true});
 const port=await wybierzPort('MADNET_PORT_NAWIGACJI');
 const adres=`http://127.0.0.1:${port}`;
-const strony=['index.html','cennik.html','uslugi.html','kontakt.html','internet.html','monitoring-alarmy.html','sieci-it.html','strony-www-hosting.html','instalacje-tv-sat.html'];
+const strony=['index.html','cennik.html','uslugi.html','kontakt.html','o-firmie.html','internet.html','monitoring-alarmy.html','sieci-it.html','strony-www-hosting.html','instalacje-tv-sat.html'];
 const wyniki=[],linki=[],przekierowania=[],bledy=[],konsola=[];
 const serwer=spawn(process.execPath,['scripts/serve.mjs','--root','dist','--no-live'],{env:{...process.env,PORT:port},stdio:['ignore','pipe','pipe']});
 let przegladarka;
@@ -23,7 +23,7 @@ try{
   await kontekst.route(`${adres}/MAD-NET/**`,async trasa=>trasa.fulfill({response:await trasa.fetch({url:trasa.request().url().replace('/MAD-NET/','/')})}));
   const strona=await kontekst.newPage();obserwuj(strona);
   const pobrane=new Map();
-  // Kontrola każdego lokalnego celu i fragmentu na dziewięciu zbudowanych stronach.
+  // Kontrola każdego lokalnego celu i fragmentu na zbudowanych stronach.
   for(const plik of strony){
     await strona.goto(`${adres}/${plik}`,{waitUntil:'networkidle'});
     const odnosniki=await strona.locator('a[href]').evaluateAll(elementy=>elementy.map(element=>({tekst:element.innerText.trim(),href:element.getAttribute('href')})));
@@ -32,8 +32,6 @@ try{
       assert.ok(!odnosnik.href.includes('kapi1944.github.io'),`${plik}: stary host w nawigacji`);
       const cel=new URL(odnosnik.href,`${adres}/${plik}`);
       if(cel.origin!==adres)continue;
-      // o-firmie.html dodaje etap 7 (allowlista w build.mjs); do scalenia link może prowadzić do strony w przygotowaniu.
-      if(cel.pathname==='/o-firmie.html'&&(await kontekst.request.get(`${adres}/o-firmie.html`)).status()===404){linki.push({zrodlo:plik,...odnosnik,cel:cel.pathname,status:'etap 7'});continue;}
       if(!pobrane.has(cel.pathname)){
         const odpowiedz=await kontekst.request.get(`${adres}${cel.pathname}`);
         assert.equal(odpowiedz.status(),200,`${plik}: martwy link ${cel.href}`);
