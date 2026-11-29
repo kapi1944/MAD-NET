@@ -270,7 +270,7 @@ function locate(id){
   if(!best||score<best.score)best={points,score};
  }
  // Światłowód prowadzimy łagodniejszym łukiem. Krótkie odcinki ograniczają promień przy gniazdach.
- const promien=technology==='FIBER'?12:technology==='LAN'?10:6;
+ const promien=technology==='FIBER'?14:technology==='LAN'?12:6;
  const prostyKoniec=wtykiLan?drogaWsuwaniaLan:polowaWtyku?10.2:0;
  return best?roundedCablePath(best.points,promien,polowaWtyku?10.2:0,prostyKoniec,technology!=='AIR'):'';
 }
