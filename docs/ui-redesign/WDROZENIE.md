@@ -90,3 +90,10 @@ Scalanie kolejno: 0 → 8 → 1 → 7 → 5 → 6 → 2 → 4 → 3 (od najmniej
 ## Prompt startowy dla agenta etapu N (do użycia ręcznie albo przez orkiestratora)
 
 > Pracujesz w repozytorium MAD-NET (`C:\GitHub\Projects\MAD-NET` albo jego worktree). Wykonaj **Etap N** z pliku `docs/ui-redesign/WDROZENIE.md`: przeczytaj „Zasady wspólne”, „Wspólne kontrakty” i sekcję swojego etapu, a także `AGENTS.md`, `docs/ui-redesign/PLAN.md` (sekcje 5–7) i `docs/ui-redesign/STYL_TEKSTOW.md`. Zmieniaj wyłącznie pliki i fragmenty przypisane do etapu. Wdrażaj tylko decyzje wymienione w sekcji etapu; otwarte pytania zostaw bez zmian. Po pracy uruchom testy z sekcji etapu, popraw błędy, zrób merytoryczne commity na bieżącej gałęzi (bez push i bez scalania do main). Zakończ raportem: zmiany z ID decyzji, wyniki testów, rzeczy niezrobione, ryzyka scalania.
+
+## Ustalenia po etapie 0 (obowiązują etapy 1–8)
+
+- Komponenty fundamentu są we **wspólnym `assets/css/fundament.css`** (podłączony do wszystkich 9 stron przed `nawigacja.css`). Nie edytuj go w etapach 1–8 — w razie potrzeby nadpisz w arkuszu swojego etapu i opisz w raporcie. Klasy: `.mn-przycisk` (`--obrys`, `--maly`, `--pelny`, `--lan`, `--fiber`, `--air`), `.mn-ikona`, `.mn-link`, `.mn-przyciski`, `.mn-etykieta` (+ `.mn-etykieta__numer`), `.do-uzupelnienia`; tokeny `--madnet-*`. Szczegóły i przykłady: `STYL_TEKSTOW.md`.
+- `assets/js/zasieg.js`: `window.MADNET_ZASIEG`, `window.madnetSprawdzZasieg(nazwa)` → `{status:'w-zasiegu'|'do-sprawdzenia', miejscowosc, technologie, tymczasowe}`; działa też w Node.
+- Zamrożone testy porównań pikselowych/sum kontrolnych z poprzednich etapów zostały wycofane; zostaje test danych handlowych: wszystko w `assets/js/cennik.js` **przed** `const TITLES=` musi pozostać bajt w bajt (etap 3: etykiety „dla kogo” i inne nowe dane umieszczaj **po** `const TITLES=`).
+- `tests/v20.browser.mjs` („Skok przycisk.y po wyborze FIBER: 612.25 → 606.25”) nie przechodził już przed etapem 0 — naprawia **etap 3**. Pozostałe testy przeglądarkowe przechodzą.
