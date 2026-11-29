@@ -53,7 +53,9 @@ test('nawigacja: nagłówek i stopka etapu 1 (1.1–1.4, U4, U6) są takie same 
     if(wzorzec===undefined)wzorzec=porownanie;
     else assert.equal(porownanie,wzorzec,`${plik}: nagłówek/stopka różnią się od index.html`);
   }
-  assert.equal((czytaj('cennik.html').match(/id="animation-toggle"/g)||[]).length,1,'Przełącznik animacji zostaje dla etapu 3');
+  // 1.5 (etap 3): przełącznik „Animacje” nie stoi w nagłówku cennika — cennik.js wstawia go do wspólnej stopki.
+  assert.equal((czytaj('cennik.html').match(/id="animation-toggle"/g)||[]).length,0,'Przełącznik animacji poza nagłówkiem cennika');
+  assert.match(czytaj('assets/js/cennik.js'),/stopka-animacje[\s\S]*id="animation-toggle"[\s\S]*wspolna-stopka/,'cennik.js wstawia przełącznik animacji do stopki');
 });
 test('nawigacja: nowe skrypty mają poprawną składnię',()=>{
   for(const plik of ['nawigacja.js','stare-adresy.js']) assert.equal(spawnSync(process.execPath,['--check',fileURLToPath(new URL(`../assets/js/${plik}`,import.meta.url))]).status,0);
