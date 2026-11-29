@@ -269,7 +269,10 @@ function locate(id){
   const score=points.slice(1).reduce((sum,p,i)=>sum+Math.abs(p.x-points[i].x)+Math.abs(p.y-points[i].y),0);
   if(!best||score<best.score)best={points,score};
  }
- return best?roundedCablePath(best.points,6,polowaWtyku?10.2:0,wtykiLan?drogaWsuwaniaLan:0):'';
+ // Światłowód prowadzimy łagodniejszym łukiem. Krótkie odcinki ograniczają promień przy gniazdach.
+ const promien=technology==='FIBER'?12:technology==='LAN'?10:6;
+ const prostyKoniec=wtykiLan?drogaWsuwaniaLan:polowaWtyku?10.2:0;
+ return best?roundedCablePath(best.points,promien,polowaWtyku?10.2:0,prostyKoniec,technology!=='AIR'):'';
 }
 function wyjsciePrzewodu(poczatek,korytarz,obszar,polowaWtyku,zapasLan){
  // Omijamy napisy, mierząc rzeczywiste wiersze tekstu zamiast całej obudowy.
@@ -314,7 +317,7 @@ function wyjsciePrzewodu(poczatek,korytarz,obszar,polowaWtyku,zapasLan){
 function odsunieciePrzewoduFiber(gniazdo){
  return gniazdo.querySelector('.sc-konektor').getBoundingClientRect().width;
 }
-function roundedCablePath(raw,radius,pionowyPoczatek=0,pionowyKoniec=0){
+function roundedCablePath(raw,radius,pionowyPoczatek=0,pionowyKoniec=0,lukiKolowe=false){
  const pts=[];
  for(const point of raw){
   if(!Number.isFinite(point.x)||!Number.isFinite(point.y))continue;
@@ -338,7 +341,14 @@ function roundedCablePath(raw,radius,pionowyPoczatek=0,pionowyKoniec=0){
    i===pts.length-2?Math.max(0,outgoing-pionowyKoniec):Infinity);
   const p1={x:p.x+(a.x-p.x)*corner/incoming,y:p.y+(a.y-p.y)*corner/incoming};
   const p2={x:p.x+(b.x-p.x)*corner/outgoing,y:p.y+(b.y-p.y)*corner/outgoing};
-  d+=` L ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} Q ${p.x} ${p.y} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+  d+=` L ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`;
+  const zwrot=(p.x-a.x)*(b.y-p.y)-(p.y-a.y)*(b.x-p.x);
+  if(lukiKolowe&&corner>0&&zwrot!==0){
+   const promien=corner.toFixed(1);
+   d+=` A ${promien} ${promien} 0 0 ${zwrot>0?1:0} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+  }else{
+   d+=` Q ${p.x} ${p.y} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+  }
  }
  d+=` L ${pts.at(-1).x} ${pts.at(-1).y}`;
  return d;
