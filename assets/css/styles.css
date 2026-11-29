@@ -1106,6 +1106,10 @@ body.tech-FIBER .link-active{stroke:#ffd04a!important}
  .hero-tech-link{min-height:44px;padding:8px 12px}
  .hero-rack-center{margin-top:0}
 }
+@media(max-width:360px){
+ /* Interfejs AIR może zająć dwa wiersze przy szerszym foncie systemowym. */
+ #hero-tech-socket{min-height:2lh}
+}
 #plans .specs>.spec{flex-wrap:wrap;max-width:100%;column-gap:5px;row-gap:0}
 /* FIBER: pod adapterem zostaje miejsce na wtyk SC/APC i zagięcie patchcordu (dawniej zapewniał je opis „1 × SC/APC SIMPLEX”). */
 #plans .plan[data-technology="FIBER"] .card-terminal{padding-bottom:46px}
