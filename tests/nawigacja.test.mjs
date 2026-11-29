@@ -16,7 +16,8 @@ test('nawigacja: dziewięć stron ma wspólne elementy i istniejące względne c
     }
   }
   assert.equal((czytaj('uslugi.html').match(/class="baner-uslugi"/g)||[]).length,5);
-  assert.match(czytaj('kontakt.html'),/Strona tymczasowa/);
+  assert.doesNotMatch(czytaj('kontakt.html'),/Strona tymczasowa/);
+  assert.match(czytaj('kontakt.html'),/href="tel:\+48608144747"/);
   for(const plik of strony.slice(4)) assert.match(czytaj(plik),/oferta-hero/);
 });
 test('nawigacja: nowe skrypty mają poprawną składnię',()=>{
