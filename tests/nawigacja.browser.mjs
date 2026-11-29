@@ -123,7 +123,12 @@ try{
   const sesja=await dotyk.newCDPSession(telefon);
   const punkt={x:prostokat.x+25,y:prostokat.y+15};
   await sesja.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[punkt]});
-  await sesja.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:punkt.x,y:punkt.y-65}]});
+  // Ruch palca trwa kilka klatek. Jednorazowy skok w CDP zostawia rozpoznawanie
+  // gestu Chromium w stanie, który może pochłonąć następne niezależne tapnięcie.
+  for(const przesuniecie of [15,30,45,65]){
+    await sesja.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:punkt.x,y:punkt.y-przesuniecie}]});
+    await telefon.waitForTimeout(90);
+  }
   await sesja.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
   assert.equal(await telefon.locator('.rozwijanie-uslug').getAttribute('aria-expanded'),'false','Scroll nie otwiera dropdownu');
   await telefon.locator('.rozwijanie-uslug').tap();
