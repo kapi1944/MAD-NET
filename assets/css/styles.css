@@ -996,3 +996,119 @@ body.tech-FIBER .link-active{stroke:#ffd04a!important}
 #plans .predkosc-wysylania strong{font-size:21px;line-height:1}
 #plans .predkosc-pobierania>span{font-size:16px;font-weight:900;-webkit-text-stroke:.35px currentColor;color:#e7edf4}
 #plans .predkosc-wysylania>span{display:inline;font-size:1.6em;color:inherit;margin:0}
+/* =========================================================
+   ETAP 3 — CENNIK I RACK (docs/ui-redesign/WDROZENIE.md) — POCZĄTEK
+   ========================================================= */
+
+/* 3.1: porządek w HERO — krótka etykieta, przyciski z fundamentu, bez liczników (R8, T.5). */
+.hero--rack-3col .hero-copy .mn-etykieta{white-space:nowrap}
+.hero--rack-3col .lead{margin-bottom:28px}
+.hero--rack-3col .hero-actions{gap:12px}
+.hero--rack-3col .hero-actions a{padding:12px 20px;font-size:15px;min-height:var(--madnet-wysokosc-przycisku,48px)}
+@media(max-width:480px){.hero--rack-3col .hero-actions a{flex:1;padding:12px 10px;font-size:14px}}
+
+/* R5: etykiety panelu technologii min. 12 px. */
+.hero-tech-panel-top,.hero-tech-status{font-size:var(--madnet-fs-etykieta,12px)}
+.hero-tech-facts small{font-size:var(--madnet-fs-etykieta,12px);font-weight:700;letter-spacing:.06em;color:var(--madnet-szary-jasny,#c5ccd5)}
+.hero-tech-facts strong{font-size:14px}
+.hero-tech-link{font-size:14px}
+
+/* R1 + R2: na szerokim ekranie trzy kolumny wyrównane do nagłówka strony.
+   Szafa ma stałą szerokość (nie mniejszą niż dotychczas), tekst nie wchodzi pod szafę,
+   a panel stoi OBOK bocznej ścianki (pozycję liczy hero-rack.js), więc mocowania są widoczne. */
+@media(min-width:1231px){
+ body .hero--rack-3col .hero-in{--szer-szafy:clamp(530px,calc(13.3vw + 342px),600px);--szer-panelu:clamp(256px,calc(4vw + 200px),320px);grid-template-columns:minmax(0,1fr) var(--szer-szafy) var(--szer-panelu);column-gap:0}
+ body .hero--rack-3col .hero-copy{padding-right:26px}
+ body .hero--rack-3col h1{font-size:clamp(40px,calc(1.4vw + 20px),54px)}
+ body .hero--rack-3col .hero-actions a{font-size:15px;padding:12px 18px;min-height:48px}
+ .hero-tech-panel{right:0;border-left:1px solid color-mix(in srgb,var(--panel-tech) 45%,#465868);border-radius:12px;padding:22px 20px;background:color-mix(in srgb,var(--panel-tech) 4%,#0b141d)}
+ body .hero-tech-panel .hero-tech-facts small{font-size:var(--madnet-fs-etykieta,12px)}
+ body .hero-tech-panel .hero-tech-facts strong{font-size:14px}
+}
+@media(min-width:1500px){.hero-tech-panel{padding:24px 22px}}
+
+/* 0.6 / 0.9: tło PCB za szafą — bardzo delikatne rozmycie (~0,6 px), jasność ok. 70 %,
+   lekka czarna winieta wzdłuż krawędzi HERO i miękki, szeroki cień pod szafą. Ścieżki PCB pozostają czytelne. */
+.hero--rack-3col{isolation:isolate;background:#07090c}
+.hero--rack-3col::after{content:"";position:absolute;inset:-3px;z-index:-1;background:url("../img/hero/plyta-pcb.webp") center center / cover no-repeat;filter:blur(.6px) brightness(.7);pointer-events:none}
+.hero--rack-3col::before{background:radial-gradient(ellipse 120% 105% at 50% 50%,transparent 58%,rgba(0,0,0,.5) 100%),linear-gradient(90deg,rgba(3,5,8,.78),rgba(3,5,8,.38) 26%,transparent 50%)}
+@media(max-width:800px){.hero--rack-3col::before{background:radial-gradient(ellipse 130% 110% at 50% 50%,transparent 60%,rgba(0,0,0,.5) 100%),linear-gradient(180deg,rgba(3,5,8,.72),rgba(3,5,8,.58) 22%,transparent 42%)}}
+.hero-rack-center::before{content:"";position:absolute;z-index:-1;left:2%;right:2%;bottom:2%;height:34%;border-radius:50%;background:radial-gradient(ellipse 50% 50% at 50% 55%,rgba(0,0,0,.82),rgba(0,0,0,.45) 55%,transparent 100%);pointer-events:none}
+
+/* 3.2: hierarchia karty pakietu — nazwa (bez zmian: LAN-80, FIBER-100…) jest jedynym dużym nagłówkiem,
+   prędkości w jednej mniejszej linii, cena wybranego okresu wyraźnie pod spodem, drugi okres drobnym tekstem.
+   Bez „1 × SC/APC SIMPLEX” nad złączem. */
+#plans .card-terminal{padding-top:14px}
+#plans .plan-name{display:flex;margin:0;font-size:var(--madnet-fs-etykieta,12px);letter-spacing:.06em}
+#plans .plan-dla-kogo{display:inline-flex;align-items:center;min-height:24px;padding:3px 9px;border:1px solid rgba(var(--tech-rgb),.5);border-radius:999px;background:rgba(var(--tech-rgb),.1);color:var(--madnet-tekst,#f5f6f8);font-size:12px;font-weight:700;letter-spacing:.02em;text-transform:none;line-height:1.2}
+#plans .plan-speed{font-size:clamp(30px,2.5vw,40px);line-height:1.05;margin:12px 0 8px;letter-spacing:normal}
+#plans .specs{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 6px}
+#plans .specs>.spec{flex:0 1 auto;min-width:0;border:0;padding:0;display:flex;align-items:baseline;gap:5px}
+#plans .specs>.spec:last-child{align-self:auto;display:flex;flex-direction:row;justify-content:flex-start}
+#plans .spec>b+span{margin:0;font-size:12px;letter-spacing:.04em;color:var(--madnet-szary,#a3adb9)}
+#plans .predkosc-pobierania,#plans .predkosc-wysylania{display:inline-flex;align-items:baseline;gap:3px;white-space:nowrap;color:var(--madnet-tekst,#f5f6f8);font-size:14px}
+#plans .predkosc-pobierania strong,#plans .predkosc-wysylania strong{font-size:18px;line-height:1.1;letter-spacing:normal}
+#plans .predkosc-pobierania>span,#plans .predkosc-wysylania>span{font-size:14px;-webkit-text-stroke:0;color:var(--madnet-szary-jasny,#c5ccd5)}
+#plans .predkosc-pobierania small{font-size:14px}
+#plans .price.price--dual{display:block}
+#plans .price-comparison{display:flex;flex-direction:column;gap:6px;border:0;padding:0;background:none}
+#plans .price-variant{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:0;padding:0;margin:0;min-width:0;background:none}
+#plans .price-variant.is-current{order:-1}
+#plans .price-variant.is-current .price-line strong{font-size:40px;line-height:1;letter-spacing:normal}
+#plans .price-variant.is-current .price-line span{font-size:15px}
+#plans .price-variant.is-current .price-contract{font-size:13px;color:var(--madnet-szary-jasny,#c5ccd5);text-transform:none;letter-spacing:normal}
+#plans .price-variant:not(.is-current){flex-direction:row-reverse;justify-content:flex-end;align-items:baseline;gap:6px;opacity:1}
+#plans .price-variant:not(.is-current) .price-line,#plans .price-variant:not(.is-current) .price-line *{font-size:13px;font-weight:600;color:var(--madnet-szary,#a3adb9);letter-spacing:normal}
+#plans .price-variant:not(.is-current) .price-contract{font-size:13px;color:var(--madnet-szary,#a3adb9);text-transform:none;letter-spacing:normal}
+#plans .price-variant .price-line{display:flex;align-items:baseline;gap:4px;white-space:nowrap}
+#plans .individual-label{font-size:22px;line-height:1.2;letter-spacing:normal}
+#plans .termline{font-size:13px;color:var(--madnet-szary-jasny,#c5ccd5)}
+#plans .ask{justify-content:center;min-height:44px;font-size:14px;font-weight:700;border-radius:var(--madnet-promien-przycisku,10px)}
+
+/* U9: kroki w urządzeniu jako etykiety z numerem bez zera. */
+.device-techbar-title.mn-etykieta{font-size:var(--madnet-fs-etykieta,12px)}
+.wybor-umowy button{white-space:nowrap}
+
+/* 3.5: opłaty od razu widoczne — dwie kolumny (pozycja · kwota) w grupach. */
+.fees-ramka{margin-top:22px;overflow-x:auto;border:1px solid #2c3642;border-radius:12px;background:#0d131b}
+.fees-ramka .fees{width:100%;margin:0;border-collapse:collapse}
+.fees-ramka .fees th,.fees-ramka .fees td{padding:11px 18px;text-align:left;border-bottom:1px solid #222b36;font-size:var(--madnet-fs-opis,14px)}
+.fees-ramka .fees thead th{font-size:var(--madnet-fs-etykieta,12px);letter-spacing:.08em;text-transform:uppercase;color:var(--madnet-szary-jasny,#c5ccd5);background:#111923}
+.fees-ramka .fees tbody th{font-weight:500;color:var(--madnet-tekst,#f5f6f8)}
+.fees-ramka .fees td{text-align:right;white-space:nowrap;font-weight:700;color:var(--madnet-tekst,#f5f6f8)}
+.fees-ramka .fees .fees-grupa th{padding-top:16px;font-size:var(--madnet-fs-etykieta,12px);font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--red,#ff203e);background:#0f1620}
+.fees-ramka .fees tr:last-child>*{border-bottom:0}
+@media(max-width:560px){.fees-ramka .fees th,.fees-ramka .fees td{padding:10px 12px}.fees-ramka .fees td{white-space:normal}}
+.fee-note a{color:#d8e0e8;text-decoration:underline}
+#plans .card-terminal{min-height:0;padding:12px 9px 26px}
+#plans .price-line{min-height:0}
+#plans .plan-bottom .price--dual{display:block;width:100%}
+/* R7/T.6: pusty komunikat stanu nie zostawia samej strzałki; region nadal ogłasza zmiany. */
+.connection-note:empty{min-height:0;margin:0;height:0;overflow:hidden}
+.connection-note:empty::before{content:none}
+.fees-ramka{max-width:820px}
+.fees-ramka .fees thead th:last-child{text-align:right}
+.fees-ramka .fees tbody th{letter-spacing:normal;text-transform:none}
+
+/* 1.5: przełącznik „Animacje” w stopce cennika. */
+.stopka-animacje{width:var(--madnet-szerokosc,calc(100% - 36px));max-width:var(--madnet-limit,1440px);margin:0 auto;padding:0 0 18px;display:flex;justify-content:flex-end}
+.stopka-animacje .przelacznik-animacji{font-size:var(--madnet-fs-etykieta,12px);color:var(--madnet-szary-jasny,#c5ccd5)}
+
+/* R6: na telefonie kompaktowy panel tuż pod szafą — widoczny razem z nią. */
+@media(max-width:800px){
+ body .hero-tech-panel{min-height:0;padding:14px 16px;gap:10px}
+ .hero-tech-panel-content{grid-template-columns:40px minmax(0,1fr);grid-template-rows:40px auto auto;gap:8px 12px}
+ .hero-tech-icon{width:40px;height:40px}
+ .hero-tech-panel h2{font-size:24px}
+ .hero-tech-panel p{font-size:14px;line-height:1.45}
+ .hero-tech-facts{padding-top:8px;gap:6px}
+ .hero-tech-facts>div{gap:2px}
+ .hero-tech-link{min-height:44px;padding:8px 12px}
+ .hero-rack-center{margin-top:0}
+}
+#plans .specs>.spec{flex-wrap:wrap;max-width:100%;column-gap:5px;row-gap:0}
+/* FIBER: pod adapterem zostaje miejsce na wtyk SC/APC i zagięcie patchcordu (dawniej zapewniał je opis „1 × SC/APC SIMPLEX”). */
+#plans .plan[data-technology="FIBER"] .card-terminal{padding-bottom:46px}
+#plans .price-variant:not(.is-current){flex-wrap:wrap;row-gap:0}
+#plans .price-variant:not(.is-current) .price-line{white-space:normal;flex-wrap:wrap}
+#plans .price-variant.is-current .price-line{flex-wrap:wrap}

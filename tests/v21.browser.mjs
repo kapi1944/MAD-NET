@@ -73,7 +73,7 @@ try{
    const {id,down,up,monthly24,monthly12}=dane[numer];
    assert.equal(pakiet.id,id);
    assert.equal(pakiet.nazwa,id.replace(/M$/,''));
-   assert.deepEqual(pakiet.wiersze,[`${down} Mbit/s`,`${up} Mbit/s`,...(monthly12===null?[]:[`${monthly12} zł`]),`${monthly24} zł`,'Wycena indywidualna']);
+   assert.deepEqual(pakiet.wiersze,[`${down} Mbit/s`,`${up} Mbit/s`,`${monthly24} zł`,...(monthly12===null?[]:[`${monthly12} zł`]),'Wycena indywidualna'] /* U8: kolejność 24 · 12 · bez okresu umowy */);
    assert.deepEqual(pakiet.okresy,Array(technologia==='AIR'?3:1).fill(pakiet.oczekiwany));
    assert.equal(pakiet.link,technologia==='AIR'?null:'rgb(41, 74, 52)');
    assert.equal(pakiet.jasnosc,technologia==='AIR'?null:'brightness(0.9)');

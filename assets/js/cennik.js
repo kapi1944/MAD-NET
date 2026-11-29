@@ -38,7 +38,31 @@ const FEES=[
  ['Zwiększenie prędkości wysyłania do 10 Mbit/s','26 zł','m-c']
 ];
 const TITLES={AIR:'Bezprzewodowy / AIR',LAN:'Kablowy / LAN',FIBER:'Światłowód / FIBER'};
+// 3.4: etykiety „dla kogo”. Pakiet może mieć własne pole dlaKogo; bez niego przypisanie TYMCZASOWE
+// (do akceptacji właściciela, STYL_TEKSTOW.md §11): najniższy „Na start”, najwyższy „Dla wymagających”,
+// pośrednie — niższa połowa „Dla rodziny”, wyższa „Praca i nauka zdalna”. Działa dla dowolnej liczby pakietów (3.6).
+const ETYKIETY_DLA_KOGO=Object.freeze({najnizszy:'Na start',najwyzszy:'Dla wymagających',posrednie:Object.freeze(['Dla rodziny','Praca i nauka zdalna'])});
+function etykietaDlaKogo(technologia,pakiet){
+ if(pakiet.dlaKogo)return pakiet.dlaKogo;
+ const lista=PLAN_DATA[technologia]||[],numer=lista.indexOf(pakiet);
+ if(numer<=0)return ETYKIETY_DLA_KOGO.najnizszy;
+ if(numer===lista.length-1)return ETYKIETY_DLA_KOGO.najwyzszy;
+ const posrednie=lista.length-2,pozycja=numer-1;
+ return ETYKIETY_DLA_KOGO.posrednie[pozycja<posrednie/2?0:1];
+}
+const odmiana=(liczba,jeden,dwa,piec)=>liczba===1?jeden:[2,3,4].includes(liczba%10)&&![12,13,14].includes(liczba%100)?dwa:piec;
+const liczbaPakietow=liczba=>liczba+' '+odmiana(liczba,'pakiet','pakiety','pakietów');
+// R7/T.6: jedyna podpowiedź przy urządzeniu, zależna od sposobu obsługi (mysz / dotyk).
+const wskaznikPrecyzyjny=window.matchMedia('(hover:hover) and (pointer:fine)');
+const podpowiedzPortu=()=>wskaznikPrecyzyjny.matches?'Wskaż port':'Dotknij portu';
 let technology='FIBER';let term='24';let animations=true;
+// 1.5: przełącznik „Animacje” w stopce strony (nie w nagłówku). Tworzony tutaj, bo stopka jest wspólna dla 9 stron.
+(()=>{
+ if(document.getElementById('animation-toggle'))return;
+ const pas=document.createElement('div');pas.className='stopka-animacje';
+ pas.innerHTML='<button type="button" id="animation-toggle" class="przelacznik-animacji" role="switch" aria-checked="true" aria-label="Animacje urządzeń, połączeń i tła PCB"><span>Animacje</span><span class="suwak-animacji" aria-hidden="true"></span></button>';
+ (document.querySelector('.wspolna-stopka')||document.querySelector('main')||document.body).append(pas);
+})();
 try {
  animations=localStorage.getItem('madnet-animacje')!=='wyłączone';
 } catch {
@@ -140,13 +164,13 @@ function makeCentralPort(p,i){
   </button>`;
 }
 function makeCentralDevice(plans){
- const descriptor=technology==='LAN'?'PORTY ETHERNET / RJ-45':technology==='FIBER'?'ADAPTERY SC/APC SIMPLEX': '5 WIRTUALNYCH KANAŁÓW · BEZ GNIAZD';
+ const descriptor=technology==='LAN'?'PORTY ETHERNET / RJ-45':technology==='FIBER'?'ADAPTERY SC/APC SIMPLEX': plans.length+' '+odmiana(plans.length,'WIRTUALNY KANAŁ','WIRTUALNE KANAŁY','WIRTUALNYCH KANAŁÓW')+' · BEZ GNIAZD';
 
  return `<div class="central-unit" style="--wifi-period:${radioPeriod(plans[0].down)}ms"><div class="device-shell" data-technology="${technology}">
   <div class="device-top"><img src="${logoSrc}" class="device-logo" alt="Logo Mad-Net"><div class="device-title">MAD-NET · SWITCH <strong>${technology} / ${String(plans.length).padStart(2,'0')} ${technology==='AIR'?'CH':'PORT'}</strong></div></div>
   <div class="device-mid"><div class="device-power"><i class="power-light" aria-hidden="true"></i><span>PWR</span></div><div class="device-ports" role="group" aria-label="Wybierz prędkość internetu">${plans.map(makeCentralPort).join('')}</div></div>
   <div class="device-foot"><span>${descriptor}</span><span>LINK / ACT · DEMO</span></div>
-  </div><div class="device-hint">${plans.length} ${technology==='AIR'?'kanałów do wyboru':plans.length===3?'porty do wyboru':'portów do wyboru'} • JEDNO URZĄDZENIE</div></div>`;
+  </div><div class="device-hint">${plans.length} ${technology==='AIR'?odmiana(plans.length,'kanał','kanały','kanałów'):odmiana(plans.length,'port','porty','portów')} do wyboru • JEDNO URZĄDZENIE</div></div>`;
 }
 function makePlan(p){
  const hz=blinkHz(p.down)*1.5;
@@ -158,26 +182,25 @@ function makePlan(p){
   ?'<span class="price-placeholder">Na zapytanie</span>'
   :`<strong>${p.monthly12}</strong><span>zł / mies.</span>`;
  const priceHtml=phone?'<strong class="individual-label">Wycena indywidualna</strong>':`
-  <div class="price-comparison" role="group" aria-label="Abonament miesięczny: dwa lata ${p.monthly24} zł; rok ${p.monthly12==null?'cena na zapytanie':p.monthly12+' zł'}">
+  <div class="price-comparison" role="group" aria-label="Abonament miesięczny: 24 miesiące ${p.monthly24} zł; 12 miesięcy ${p.monthly12==null?'cena na zapytanie':p.monthly12+' zł'}">
    <div class="price-variant price-variant--24${term==='24'?' is-current':''}">
     <div class="price-line"><strong>${p.monthly24}</strong><span>zł / mies.</span></div>
-    <span class="price-contract">Abonament · 2 lata</span>
+    <span class="price-contract">${term==='24'?'umowa 24 miesiące':'24 miesiące:'}</span>
    </div>
    <div class="price-variant price-variant--12${term==='12'?' is-current':''}${p.monthly12==null?' price-variant--unavailable':''}">
     <div class="price-line">${cenaRoczna}</div>
-    <span class="price-contract">${p.monthly12==null?'1 rok · cena na zapytanie':'Abonament · 1 rok'}</span>
+    <span class="price-contract">${term==='12'?'umowa 12 miesięcy':'12 miesięcy:'}</span>
    </div>
   </div>`;
- const termText=phone?'Abonament — bezterminowo':'';
+ const termText=phone?'bez okresu umowy':'';
  const selected=p.id===selectedPlanId;
- const etykietaPortu=technology==='AIR'?'<strong>WĘZEŁ RADIOWY</strong> <small>/ BEZ KABLA</small>':`<small>1 ×</small> <strong>${technology==='FIBER'?'SC/APC SIMPLEX':'RJ-45'}</strong>`;
  return `<article class="plan${selected?' is-selected':''}" data-plan-id="${escapeText(p.id)}" data-technology="${technology}" data-speed="${p.down}" data-port-count="1" data-blink-hz="${hz.toFixed(2)}" data-blink-ms="${interval}" aria-label="Pakiet ${escapeText(p.id)}: pobieranie ${p.down}, wysyłanie ${p.up} Mbit/s" style="--pulse-ms:${interval}ms;--wifi-period:${radioPeriod(p.down)}ms">
  <button class="plan-hit" type="button" data-select-plan="${escapeText(p.id)}" aria-pressed="${selected}" aria-label="Wybierz ${escapeText(p.id)}: ${p.down} Mbit/s, ${phone?'wycena indywidualna':cenaWybranegoOkresu+' zł miesięcznie'}"></button>
- <div class="card-terminal"><span class="card-terminal-label">${etykietaPortu}</span><div class="mini-interface mini-interface--${technology}" data-card-port="${escapeText(p.id)}">${socketHtml(technology,true)}</div></div>
- <div class="plan-body"><div class="plan-name"><span>● Pakiet MAD-NET</span></div>
+ <div class="card-terminal"><div class="mini-interface mini-interface--${technology}" data-card-port="${escapeText(p.id)}">${socketHtml(technology,true)}</div></div>
+ <div class="plan-body"><div class="plan-name"><span class="plan-dla-kogo">${escapeText(etykietaDlaKogo(technology,p))}</span></div>
  <div class="plan-speed"><span class="nazwa-technologii">${technology}</span>-${p.down}</div>
  <div class="specs"><div class="spec"><b class="predkosc-pobierania"><span aria-hidden="true">↓</span> <strong>${p.down}</strong> <small>Mbit/s</small></b><span>POBIERANIE</span></div><div class="spec"><b class="predkosc-wysylania"><span aria-hidden="true">↑</span> <strong>${p.up}</strong> Mbit/s</b><span>WYSYŁANIE</span></div></div></div>
- <div class="plan-bottom"><div class="price${phone?'':' price--dual'}">${priceHtml}</div>${phone?`<div class="termline">${termText}</div>`:''}<a class="ask" href="${emailLink(p.id)}">Zapytaj o dostępność <span aria-hidden="true">↗</span></a></div>
+ <div class="plan-bottom"><div class="price${phone?'':' price--dual'}">${priceHtml}</div>${phone?`<div class="termline">${termText}</div>`:''}<a class="ask" href="${emailLink(p.id)}">Zapytaj o dostępność</a></div>
  </article>`;
 }
 // MAD-NET V17 — dwa dopuszczalne wejścia na górnej krawędzi każdego kafelka.
@@ -529,7 +552,7 @@ function syncStates(){
   zone.style.setProperty('--wifi-period',ms+'ms');
   zone.dataset.radioPeriodMs=String(ms);
  }else{zone.style.removeProperty('--wifi-period');delete zone.dataset.radioPeriodMs;}
- document.getElementById('device-guide').innerHTML=hoveredPlanId?`<b>${escapeText(hoveredPlanId)}</b> — wskazany port i odpowiadająca mu karta`:selectedPlanId?`<b>${escapeText(selectedPlanId)}</b> — aktywne połączenie`:'Wskaż port kursorem lub przytrzymaj palcem, aby zobaczyć powiązanie ↓';
+ document.getElementById('device-guide').innerHTML=hoveredPlanId?`<b>${escapeText(hoveredPlanId)}</b> — wskazany port i odpowiadająca mu karta`:selectedPlanId?`<b>${escapeText(selectedPlanId)}</b> — aktywne połączenie`:podpowiedzPortu();
  scheduleLinks();
 }
 function setHover(id){
@@ -796,15 +819,15 @@ function render(){
  for(const b of buttonsTerm)b.setAttribute('aria-pressed',String(b.dataset.term===term));
  const plans=PLAN_DATA[technology];
  document.getElementById('selected-title').textContent=TITLES[technology];
- document.getElementById('selected-count').textContent=plans.length+(plans.length===3?' dostępne pakiety':' dostępnych pakietów');
- document.getElementById('central-count').textContent=plans.length+' WARIANTÓW';
+ document.getElementById('selected-count').textContent=liczbaPakietow(plans.length);
+ document.getElementById('central-count').textContent=plans.length+' '+odmiana(plans.length,'wariant','warianty','wariantów');
  centralRoot.innerHTML=makeCentralDevice(plans);
  plansRoot.className='cards'+(plans.length===3?' cards-3':'');
  plansRoot.innerHTML=plans.map(makePlan).join('');
- document.getElementById('disclaimer').innerHTML=term==='none'?
-  '<strong>Umowa bezterminowa:</strong> wycena indywidualna po kontakcie z MAD-NET. Dostępność zależy od adresu.':
-  (technology==='FIBER'?'<strong>Światłowód:</strong> brak opublikowanej ceny 12-miesięcznej; wybierz 24 miesiące albo zapytaj telefonicznie. ':'<strong>Warto wiedzieć:</strong> ')+
-  'Dostępność technologii i pakietu zależy od adresu. Urządzenie pokazuje warianty, a nie fizyczną specyfikację sprzętu. Pozostałe opłaty wymieniono poniżej.';
+ // T.2: jedno zastrzeżenie przy decyzji (STYL_TEKSTOW.md §4) + informacja o wybranym okresie.
+ document.getElementById('disclaimer').innerHTML=(term==='none'?'<strong>Bez okresu umowy:</strong> cenę ustalamy indywidualnie. ':
+  technology==='FIBER'?'<strong>Światłowód:</strong> cena przy umowie na 12 miesięcy na zapytanie. ':'')+
+  'Dostępność sprawdzamy pod Twoim adresem — odpowiadamy <span class="do-uzupelnienia">[do uzupełnienia: czas odpowiedzi, F8]</span>.';
  document.body.classList.toggle('mot-off',!animations);
  wireInteractiveHover();
  if(zachowanePolaczenieLan)wybierzPolaczenieLan(zachowanePolaczenieLan,false,'card');
@@ -815,10 +838,11 @@ function render(){
 buttonsTech.forEach(b=>b.addEventListener('click',()=>{
  if(technology!==b.dataset.technology){
   technology=b.dataset.technology;selectedPlanId=null;hoveredPlanId=null;
-  document.getElementById('connection-state').textContent='Przytrzymaj, aby podejrzeć połączenie; dotknij krótko, aby podłączyć.';
+  document.getElementById('connection-state').textContent='';
  }render();
 }));
 buttonsTerm.forEach(b=>b.addEventListener('click',()=>{if(!b.disabled){term=b.dataset.term;render();}}));
+wskaznikPrecyzyjny.addEventListener('change',()=>syncStates());
 document.getElementById('animation-toggle').addEventListener('click',ev=>{
  animations=!animations;
  try {
@@ -862,6 +886,10 @@ const opisyTabel={
  LAN:{name:'Kablowy',medium:'Ethernet RJ-45',symbol:'▣'},
  AIR:{name:'Bezprzewodowy',medium:'Sieć radiowa',symbol:'◉'}
 };
+przelacznikiTabel.forEach(przycisk=>{
+ const technologia=przycisk.dataset.tableTechnology,opis=przycisk.querySelector('.compare-filter-copy small');
+ if(opis&&PLAN_DATA[technologia])opis.textContent=liczbaPakietow(PLAN_DATA[technologia].length)+' · '+opisyTabel[technologia].medium;
+});
 function komorkaCeny(wartosc,pogrubiona=false){return wartosc==null?'<span class="muted">Brak ceny w cenniku</span>':pogrubiona?`<strong>${wartosc} zł</strong>`:`${wartosc} zł`;}
 function utworzMiniport(technologia,pakiet){
  const okres=Math.round(1000/(blinkHz(pakiet.down)*1.5));
@@ -874,17 +902,18 @@ function utworzTabele(technologia){
  const wiersze=[
   ['Prędkość pobierania',pakiety.map(pakiet=>`${pakiet.down} Mbit/s`)],
   ['Prędkość wysyłania',pakiety.map(pakiet=>`${pakiet.up} Mbit/s`)],
-  ...(technologia==='FIBER'?[]:[['Abonament — 1 rok',pakiety.map(pakiet=>komorkaCeny(pakiet.monthly12))]]),
-  ['Abonament — 2 lata',pakiety.map(pakiet=>komorkaCeny(pakiet.monthly24,true))],
-  ['Abonament — bezterminowo',pakiety.map(_=>'<span class="muted">Wycena indywidualna</span>')]
+  // U8: ta sama nazwa i kolejność okresów co w RACK i formularzu.
+  ['Abonament — 24 miesiące',pakiety.map(pakiet=>komorkaCeny(pakiet.monthly24,true))],
+  ...(technologia==='FIBER'?[]:[['Abonament — 12 miesięcy',pakiety.map(pakiet=>komorkaCeny(pakiet.monthly12))]]),
+  ['Abonament — bez okresu umowy',pakiety.map(_=>'<span class="muted">Wycena indywidualna</span>')]
  ];
  const zawartosc=wiersze.map(([etykieta,komorki])=>'<tr><th class="stub" scope="row">'+etykieta+'</th>'+komorki.map(komorka=>`<td>${komorka}</td>`).join('')+'</tr>').join('');
- return `<section class="compare-tech-panel" id="comparison-${technologia}" data-tech="${technologia}" aria-labelledby="compare-tech-title-${technologia}"><header class="compare-tech-header"><div><span class="compare-tech-kicker">${opis.symbol} ${technologia} / ${opis.medium}</span><h4 id="compare-tech-title-${technologia}">${opis.name} <small>· ${pakiety.length} ${pakiety.length===3?'pakiety':'pakietów'}</small></h4></div><span class="compare-tech-count">${pakiety.length} wariantów</span></header><div class="compare-scroll" role="region" tabindex="0" aria-label="Przewijalna tabela cen ${opis.name}"><table class="compare-table"><caption class="sr-only">MAD-NET: cennik technologii ${opis.name}; ceny za miesiąc w złotych</caption><thead>${naglowek}</thead><tbody>${zawartosc}</tbody></table></div></section>`;
+ return `<section class="compare-tech-panel" id="comparison-${technologia}" data-tech="${technologia}" aria-labelledby="compare-tech-title-${technologia}"><header class="compare-tech-header"><div><span class="compare-tech-kicker">${opis.symbol} ${technologia} / ${opis.medium}</span><h4 id="compare-tech-title-${technologia}">${opis.name} <small>· ${liczbaPakietow(pakiety.length)}</small></h4></div></header><div class="compare-scroll" role="region" tabindex="0" aria-label="Przewijalna tabela cen ${opis.name}"><table class="compare-table"><caption class="sr-only">MAD-NET: cennik technologii ${opis.name}; ceny za miesiąc w złotych</caption><thead>${naglowek}</thead><tbody>${zawartosc}</tbody></table></div></section>`;
 }
 function renderComparisonTable(){
  przelacznikiTabel.forEach(przycisk=>przycisk.setAttribute('aria-pressed',String(widoczneTechnologieTabel.has(przycisk.dataset.tableTechnology))));
  const wybrane=kolejnoscTabel.filter(technologia=>widoczneTechnologieTabel.has(technologia));
- licznikTabel.textContent=wybrane.length+' z 3 '+(wybrane.length===1?'technologii':'technologii');
+ licznikTabel.textContent=wybrane.length+' z '+kolejnoscTabel.length+' technologii';
  listaTabel.innerHTML=wybrane.length?
   wybrane.map(utworzTabele).join(''):
   '<div class="compare-empty" role="status"><span aria-hidden="true">▤</span><strong>Nie wybrano żadnego cennika</strong><p>Zaznacz powyżej jedną lub kilka technologii albo wybierz „Pokaż wszystkie”.</p></div>';
@@ -1103,6 +1132,18 @@ window.addEventListener('pagehide',zdarzenie=>{
  wyczyscPolaczenieLan();wyczyscPolaczenieFiber();cancelTouch();obserwatorPolaczen.disconnect();
 },{once:true});
 const feesBody=document.getElementById('fees-body');
-feesBody.innerHTML=FEES.map(row=>'<tr>'+row.map(t=>`<td>${escapeText(t)}</td>`).join('')+'</tr>').join('');
+const GRUPY_OPLAT=[
+ ['Aktywacja i zmiany umowy',['Aktywacja usługi','Zwiększenie pakietu','Zmniejszenie pakietu','Przeniesienie przyłącza','Cesja umowy']],
+ ['Sprzęt',['Konfiguracja routera klienta','Uszkodzenie lub nie zwrócenie sprzętu operatora','Uszkodzenie lub nie zwrócenie zasilacza']],
+ ['Serwis',['Nieuzasadnione wezwanie serwisanta']],
+ ['Usługi dodatkowe — co miesiąc',['Stały zewnętrzny adres IP','Zwiększenie prędkości wysyłania do 5 Mbit/s','Zwiększenie prędkości wysyłania do 10 Mbit/s']]
+];
+const kwotaOplaty=([,kwota,okres])=>okres==='m-c'?kwota+' / mies.':kwota;
+const pogrupowaneOplaty=GRUPY_OPLAT.map(([nazwa,pozycje])=>[nazwa,FEES.filter(wiersz=>pozycje.includes(wiersz[0]))]);
+const pozostaleOplaty=FEES.filter(wiersz=>!GRUPY_OPLAT.some(([,pozycje])=>pozycje.includes(wiersz[0])));
+if(pozostaleOplaty.length)pogrupowaneOplaty.push(['Pozostałe',pozostaleOplaty]);
+feesBody.innerHTML=pogrupowaneOplaty.filter(([,wiersze])=>wiersze.length).map(([nazwa,wiersze])=>
+ `<tr class="fees-grupa"><th colspan="2" scope="colgroup">${escapeText(nazwa)}</th></tr>`+
+ wiersze.map(wiersz=>`<tr><th scope="row">${escapeText(wiersz[0])}</th><td>${escapeText(kwotaOplaty(wiersz))}</td></tr>`).join('')).join('');
 render();
 renderComparisonTable();
