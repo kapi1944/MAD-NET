@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "madnet-dev",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["scripts/serve.mjs", "--no-live"],
+      "port": 4173
+    }
+  ]
+}
