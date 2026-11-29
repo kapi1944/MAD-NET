@@ -76,7 +76,10 @@ test('HOME etap 2: jeden telefon, bez strzałek, bez kart-cytatów i odznaki GPS
   assert.doesNotMatch(glowna, /potwierdzamy indywidualnie/, 'T.2: bez dopisków poza cennikiem i formularzem');
   assert.doesNotMatch(glowna, /class="zaleta"|obszar-atuty/, 'U12: każdy atut raz');
   assert.equal((glowna.match(/class="powod"/g) || []).length, 4);
-  assert.ok((glowna.match(/class="do-uzupelnienia"/g) || []).length >= 3, 'U16: brakujące fakty jako [do uzupełnienia]');
+  const proces = glowna.match(/id="jak-dzialamy"[\s\S]*?<\/section>/)[0];
+  assert.deepEqual([...proces.matchAll(/class="numer-kroku" aria-hidden="true">([0-9]+)</g)].map(wynik => wynik[1]), ['1', '2', '3', '4']);
+  assert.equal((proces.match(/<svg viewBox="0 0 320 200"/g) || []).length, 4);
+  assert.doesNotMatch(proces, /do-uzupelnienia|Dobieramy najlepsze|Sprawna instalacja/, 'U16: konkretne opisy bez deklarowania nieustalonych terminów');
 });
 
 test('HOME etap 2.1/2.6: pole miejscowości z zasieg.js i przejście do formularza', () => {

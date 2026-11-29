@@ -1,3 +1,19 @@
+// Sekcja procesu korzysta z ustawienia przełącznika „Animacje” z cennika.
+(function ustawRuchProcesu(){
+ const sekcja=document.getElementById('jak-dzialamy');
+ if(!sekcja)return;
+ try {
+  sekcja.classList.toggle('mot-off',localStorage.getItem('madnet-animacje')==='wyłączone');
+ } catch {
+  // Preferencja systemowa działa także bez dostępu do pamięci przeglądarki.
+ }
+ window.addEventListener('storage',zdarzenie=>{
+  if(zdarzenie.key==='madnet-animacje'||zdarzenie.key===null){
+   sekcja.classList.toggle('mot-off',zdarzenie.newValue==='wyłączone');
+  }
+ });
+})();
+
 // Boczne trasy PCB za treścią, aktywne impulsy bez nakładania na litery.
 // Trasy zaczynają się poza krawędzią i kończą w bezpiecznych strefach bocznych.
 (function dodajObwodyZImpulsami(){

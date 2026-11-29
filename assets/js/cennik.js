@@ -39,6 +39,12 @@ const FEES=[
 ];
 const TITLES={AIR:'Bezprzewodowy / AIR',LAN:'Kablowy / LAN',FIBER:'Światłowód / FIBER'};
 let technology='FIBER';let term='24';let animations=true;
+try {
+ animations=localStorage.getItem('madnet-animacje')!=='wyłączone';
+} catch {
+ // Przełącznik działa także bez dostępu do pamięci przeglądarki.
+}
+document.getElementById('animation-toggle').setAttribute('aria-checked',String(animations));
 const plansRoot=document.getElementById('plans');
 const buttonsTech=[...document.querySelectorAll('[data-technology]')];
 const buttonsTerm=[...document.querySelectorAll('[data-term]')];
@@ -800,6 +806,11 @@ buttonsTech.forEach(b=>b.addEventListener('click',()=>{
 buttonsTerm.forEach(b=>b.addEventListener('click',()=>{if(!b.disabled){term=b.dataset.term;render();}}));
 document.getElementById('animation-toggle').addEventListener('click',ev=>{
  animations=!animations;
+ try {
+  localStorage.setItem('madnet-animacje',animations?'włączone':'wyłączone');
+ } catch {
+  // Ustawienie obowiązuje na tej stronie także bez pamięci przeglądarki.
+ }
  const przelacznik=ev.currentTarget;
  przelacznik.setAttribute('aria-checked',String(animations));
  document.body.classList.toggle('mot-off',!animations);
