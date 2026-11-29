@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 516 420" width="516" height="420" role="img" aria-labelledby="t">
+<title id="t">Monitoring: kamera na elewacji budynku z zaznaczonym polem widzenia</title>
+<!-- MAD-NET etap 8.2 — ilustracja techniczna w stylu RACK. Kadr 516×420 jak zdjęcia usług; motyw w pasie y 90–330 (bezpieczny przy przycięciu 2.15:1). -->
+<defs>
+<radialGradient id="tlo" cx="45%" cy="45%" r="75%"><stop offset="0" stop-color="#121c27"/><stop offset="1" stop-color="#080c11"/></radialGradient>
+<pattern id="siatka" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 .5H.5V24" fill="none" stroke="#17222d"/></pattern>
+<pattern id="cegly" width="56" height="28" patternUnits="userSpaceOnUse" x="282"><path d="M0 .5H56M0 14.5H56M28 .5V14.5M.5 14.5V28" fill="none" stroke="#223040"/></pattern>
+<linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16202b"/><stop offset="1" stop-color="#0e151d"/></linearGradient>
+<linearGradient id="stozek" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#ff2848" stop-opacity=".22"/><stop offset="1" stop-color="#ff2848" stop-opacity="0"/></linearGradient>
+<style>.l{fill:none;stroke:#a4b4c4;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.l2{fill:none;stroke:#536576;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}.t{fill:none;stroke:#1d2a36;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}.a{fill:none;stroke:#ff2848;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.af{fill:#ff2848}.h{fill:#ff2848;opacity:.18}.p{fill:url(#panel);stroke:#a4b4c4;stroke-width:1.6;stroke-linejoin:round}</style>
+</defs>
+<rect width="516" height="420" fill="url(#tlo)"/>
+<rect width="516" height="420" fill="url(#siatka)" opacity=".6"/>
+<path class="t" d="M0 64h80l22-22h88M0 396h60l18-18h80"/>
+<circle class="t" cx="190" cy="42" r="3"/><circle class="t" cx="158" cy="378" r="3"/>
+<!-- elewacja -->
+<rect x="282" y="0" width="234" height="420" fill="url(#panel)"/>
+<rect x="282" y="0" width="234" height="420" fill="url(#cegly)" opacity=".9"/>
+<path class="l" d="M282 0V420"/>
+<path class="l2" d="M290 0V420"/>
+<!-- okno -->
+<rect x="384" y="214" width="92" height="104" rx="2" fill="#0b1118" stroke="#a4b4c4" stroke-width="1.6"/>
+<path class="l2" d="M430 214v104M384 266h92"/>
+<path class="l" d="M376 324h108"/>
+<path class="l2" d="M394 226l24 28M440 226l14 16" opacity=".7"/>
+<!-- pole widzenia -->
+<path d="M176 181L0 168V330Z" fill="url(#stozek)"/>
+<path class="a" d="M176 181L0 168M176 181L0 330" stroke-dasharray="2 6" opacity=".8"/>
+<path class="a" d="M116.2 176.6A60 60 0 0 0 130.2 219.8" opacity=".6"/>
+<path class="a" d="M56.3 172.2A120 120 0 0 0 84.4 258.5" opacity=".4"/><path class="a" d="M6.5 168.5A170 170 0 0 0 46.3 290.8" opacity=".22"/>
+<!-- grunt -->
+<path class="l2" d="M0 352H282"/>
+<path class="l2" d="M40 372h56M150 372h56" opacity=".6"/>
+<!-- uchwyt -->
+<rect class="p" x="318" y="118" width="26" height="40" rx="3"/>
+<circle class="l2" cx="331" cy="126" r="2"/><circle class="l2" cx="331" cy="150" r="2"/>
+<path class="l" d="M318 138H294q-8 0-12 6l-14 22"/>
+<!-- kamera (obrócona w dół o 18°) -->
+<g transform="rotate(-18 270 150)">
+<path class="p" d="M176 130H282q8 0 8 8V164q0 8-8 8H176z"/>
+<path class="l" d="M162 122H292M162 122l14 8"/>
+<rect class="p" x="166" y="134" width="12" height="34" rx="2"/>
+<circle cx="172" cy="151" r="10" fill="#0b1118" stroke="#a4b4c4" stroke-width="1.6"/>
+<circle class="l2" cx="172" cy="151" r="5.5"/>
+<circle class="af" cx="172" cy="151" r="2.4"/>
+<path class="l2" d="M200 160h40M200 165h40"/>
+<circle class="h" cx="270" cy="141" r="6.5"/>
+<circle class="af" cx="270" cy="141" r="2.6"/>
+<path class="l" d="M290 151h6"/>
+</g>
+<!-- przewód kamery -->
+<path class="l2" d="M300 156q6 20 6 44V260"/>
+</svg>
