@@ -17,6 +17,8 @@
 <rect width="516" height="420" fill="url(#siatka)" opacity=".6"/>
 <path class="t" d="M0 120h64l20 20h40M516 300h-70l-22 22h-40M0 330h52l18-18"/>
 <circle class="t" cx="124" cy="140" r="3"/><circle class="t" cx="384" cy="322" r="3"/>
+<!-- cała szafa lekko pomniejszona, by panel krosowy i UPS mieściły się w kadrze 2.15:1 -->
+<g transform="matrix(.86 0 0 .86 36.12 32.2)">
 <!-- korytko kablowe i przewody od góry -->
 <path class="l2" d="M108 14H408M108 24H408"/>
 <path class="l2" d="M222 24V46M232 24V46M300 24V40"/>
@@ -72,5 +74,6 @@
 <circle class="af" cx="312" cy="322" r="2"/>
 <!-- nóżki i podłoga -->
 <path class="l" d="M178 370v8h14v-8M324 370v8h14v-8"/>
-<path class="l2" d="M60 380H456"/>
+<path class="l2" d="M40 380H476"/>
+</g>
 </svg>
