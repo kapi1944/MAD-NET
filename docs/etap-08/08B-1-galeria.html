@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MAD-NET · Porównanie etapu 08B.1</title>
+  <style>
+    :root { color-scheme: dark; font: 100%/1.5 system-ui, sans-serif; color: #f5f6f8; background: #101318; }
+    body { max-width: 100rem; margin: auto; padding: clamp(1rem, 3vw, 3rem); }
+    h1 { margin: 0 0 .75rem; font-size: clamp(1.6rem, 3vw, 2.5rem); }
+    p { color: #bec7d1; }
+    form { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin-block: 1.5rem; }
+    label { display: inline-flex; align-items: center; gap: .65rem; }
+    select { min-height: 2.75rem; padding-inline: .65rem; border: 1px solid #687585; border-radius: .35rem; background: #151a21; color: inherit; font: inherit; }
+    .porownanie { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; margin-inline: auto; }
+    figure { margin: 0; border: 1px solid #39424e; border-radius: .4rem; background: #151a21; }
+    figcaption { padding: .6rem .8rem; }
+    figcaption a { color: #f5f6f8; text-underline-offset: .25em; }
+    img { display: block; width: 100%; height: auto; border-radius: 0 0 .4rem .4rem; }
+    a:focus-visible, select:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    @media (max-width: 600px) { .porownanie { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <h1>MAD-NET · Etap 08B.1</h1>
+  <p>Pełne zrzuty z Edge. Kliknij podpis, aby otworzyć obraz w pełnej rozdzielczości.</p>
+  <form aria-label="Wybór porównania">
+    <label>Strona
+      <select id="strona">
+        <option value="home">HOME</option>
+        <option value="internet">Internet</option>
+      </select>
+    </label>
+    <label>Szerokość
+      <select id="szerokosc">
+        <option value="320">320 px</option>
+        <option value="390">390 px</option>
+        <option value="768">768 px</option>
+        <option value="1366" selected>1366 px</option>
+        <option value="1920">1920 px</option>
+      </select>
+    </label>
+  </form>
+  <div class="porownanie">
+    <figure data-etap="przed">
+      <figcaption><a href="08B-1-zrzuty/przed-home-1366.jpg">Przed zmianami</a></figcaption>
+      <img src="08B-1-zrzuty/przed-home-1366.jpg" alt="HOME przed zmianami przy 1366 px">
+    </figure>
+    <figure data-etap="po">
+      <figcaption><a href="08B-1-zrzuty/po-home-1366.jpg">Po zmianach</a></figcaption>
+      <img src="08B-1-zrzuty/po-home-1366.jpg" alt="HOME po zmianach przy 1366 px">
+    </figure>
+  </div>
+  <script>
+    const strona = document.querySelector('#strona');
+    const szerokosc = document.querySelector('#szerokosc');
+    const porownanie = document.querySelector('.porownanie');
+
+    function ustawPorownanie() {
+      const nazwa = strona.selectedOptions[0].textContent;
+      porownanie.style.maxWidth = (szerokosc.value * 2 + 20) + 'px';
+      for (const ramka of porownanie.querySelectorAll('figure')) {
+        const podpis = ramka.querySelector('a');
+        const obraz = ramka.querySelector('img');
+        podpis.href = '08B-1-zrzuty/' + ramka.dataset.etap + '-' + strona.value + '-' + szerokosc.value + '.jpg';
+        obraz.src = podpis.href;
+        obraz.alt = nazwa + ' ' + podpis.textContent.toLowerCase() + ' przy ' + szerokosc.value + ' px';
+      }
+    }
+
+    document.querySelector('form').addEventListener('change', ustawPorownanie);
+  </script>
+</body>
+</html>

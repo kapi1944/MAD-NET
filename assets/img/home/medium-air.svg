@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120" width="360" height="120">
+  <title>Radiolinia między dwiema antenami kierunkowymi</title>
+  <defs>
+    <linearGradient id="reflektor" x2="1" y2="1">
+      <stop stop-color="#d2dce3"/>
+      <stop offset=".53" stop-color="#9dadba"/>
+      <stop offset="1" stop-color="#617482"/>
+    </linearGradient>
+    <linearGradient id="wnętrze" x2="1" y2="0">
+      <stop stop-color="#788d9e"/>
+      <stop offset=".48" stop-color="#b9c8d2"/>
+      <stop offset="1" stop-color="#e2e9ed"/>
+    </linearGradient>
+    <linearGradient id="maszt" x2="1" y2="0">
+      <stop stop-color="#7b8d9b"/>
+      <stop offset=".45" stop-color="#536574"/>
+      <stop offset="1" stop-color="#354551"/>
+    </linearGradient>
+    <g id="antena">
+      <path d="M47 26h8v71h-8z" fill="url(#maszt)" stroke="#708493"/>
+      <path d="M47 27h8m-8 69h8" stroke="#9daab4" opacity=".65"/>
+      <path d="M43 51h17v5H43zm0 17h17v5H43z" fill="#526675" stroke="#8294a1"/>
+      <path d="M57 53h15l10-9 3 6-10 12-18 9v-6l13-7H57z" fill="#5f7383" stroke="#8c9da9" stroke-linejoin="round"/>
+      <path d="M94 25c-19 4-29 16-29 35s10 31 29 35l9-5V30z" fill="url(#reflektor)" stroke="#8598a6" stroke-width="1.3"/>
+      <path d="M97 25c-7 0-12 16-12 35s5 35 12 35 12-16 12-35-5-35-12-35z" fill="url(#wnętrze)" stroke="#ccd8df" stroke-width="1.5"/>
+      <path d="M95 32c-6 10-7 40 0 55" fill="none" stroke="#6e8493" stroke-opacity=".6" stroke-width="1.2"/>
+      <path d="M91 59l25-4v10l-25-4z" fill="#5c7181"/>
+      <path d="M108 55h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-10z" fill="#b6c7d2" stroke="#e0e7eb"/>
+    </g>
+  </defs>
+
+  <use href="#antena"/>
+  <use href="#antena" transform="translate(360 0) scale(-1 1)"/>
+  <g fill="none" stroke="#70bafa" stroke-width="1.9" stroke-linecap="round">
+    <path d="M149 48q9 12 0 24"/>
+    <path d="M175 42q14 18 0 36" opacity=".8"/>
+    <path d="M202 37q18 23 0 46" opacity=".64"/>
+  </g>
+</svg>

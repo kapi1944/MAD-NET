@@ -1,3 +1,5 @@
+> Raport źródłowy zachowany z PR #3 (c36cfad). Aktualna izolacja i jej wyniki: [RECOVERY 01](../naprawa-ci/01-izolacja.md).
+
 # Etap 05 — sprzęt FIBER i LINK/ACT
 
 Data: 2026-11-01. Gałąź: codex/fiber-sc-apc-etap05. Implementacja podstawowa: 49c54f8; późniejsze zmiany właściciela pozostawiono w historii.

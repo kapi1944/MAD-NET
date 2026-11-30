@@ -45,41 +45,56 @@ document.body.prepend(definicjeSprzetuFiber);
 function rysunekSprzetuFiber(nazwa,klasa=''){
  return `<svg class="${klasa}" viewBox="0 0 ${nazwa==='konektor'?'48 112':'48 40'}" aria-hidden="true"><use href="#sc-apc-${nazwa}"/></svg>`;
 }
-function adapterFiber(zZaslepka=true){
- return `<span class="sc-simplex" data-stan-polaczenia="IDLE" aria-hidden="true">${rysunekSprzetuFiber('adapter','sc-adapter')}${zZaslepka?rysunekSprzetuFiber('zaslepka','sc-zaslepka'):''}<span class="sc-wtyk-tor"><span class="sc-konektor">${rysunekSprzetuFiber('konektor')}<i class="sc-kabel-punkt"></i></span></span></span>`;
+function adapterFiber(){
+ return `<span class="sc-simplex" data-stan-polaczenia="IDLE" aria-hidden="true">${rysunekSprzetuFiber('adapter','sc-adapter')}${rysunekSprzetuFiber('zaslepka','sc-zaslepka')}<span class="sc-wtyk-tor"><span class="sc-konektor">${rysunekSprzetuFiber('konektor')}<i class="sc-kabel-punkt"></i></span></span><span class="port-leds port-leds--fiber-case"><i></i><i></i></span></span>`;
 }
-function gniazdoScienneFiber(){
- return `<span class="gniazdo-sc" aria-hidden="true"><span class="gniazdo-sc-ramka"><span class="gniazdo-sc-wklad">${adapterFiber(false)}</span><span class="sc-zawias"></span><span class="sc-pokrywa"><span></span></span></span><span class="gniazdo-sc-opis">SC/APC</span></span>`;
+// MAD-NET UI PATCH 2026-11-12: bez dekoracyjnych poziomych listew ponad gniazdem.
+function adapterTabeliFiber(){
+ return `<span class="adapter-tabeli-fiber">${rysunekSprzetuFiber('adapter','sc-adapter')}<span class="port-leds port-leds--fiber-case" aria-hidden="true"><i></i><i></i></span></span>`;
 }
 
-// HERO zachowuje bitmapę i jej perspektywę; zmieniamy wyłącznie panel adapterów FIBER.
+// Lokalne wycinki RJ-45 zachowują metal, zagłębienie i osiem styków bitmapy RACK.
 const warstwaSzafyFiber=document.querySelector('.grafika-hybrydowa');
 if(warstwaSzafyFiber){
+ const portySzafyLan=document.createElementNS('http://www.w3.org/2000/svg','g');
+ portySzafyLan.setAttribute('class','porty-szafy-lan');
+ portySzafyLan.innerHTML=[559,638,718,798,878].map((polozenie,numer)=>`<svg x="${554+numer*82}" y="300" width="79" height="81" viewBox="${polozenie} 304 70 72"><use href="#grafika-szafy"/><path d="M${polozenie} 304h19v17h-19zM${polozenie+51} 304h19v17h-19z" fill="#18201b"/></svg>`).join('');
+ warstwaSzafyFiber.insertBefore(portySzafyLan,warstwaSzafyFiber.querySelector('[data-technologia-kanalu]'));
+ // R3 (etap 3): drobne napisy frontów (ETHERNET / RJ-45, SC/UPC SIMPLEX, RADIO / RF, „-PORT”, „-CH”, numery portów)
+ // miały na stronie 5–7 px. Zakrywamy je łatkami w kolorze blachy (próbki tła tuż nad i pod napisem, miękka krawędź).
+ // Zostają czytelne: nazwa LAN / FIBER / AIR i liczba portów; logo bez zmian (R4).
+ const latkiFrontow=document.createElementNS('http://www.w3.org/2000/svg','g');
+ latkiFrontow.setAttribute('class','latki-frontow');
+ latkiFrontow.setAttribute('filter','url(#miekka-latka)');
+ latkiFrontow.innerHTML=`<defs><filter id="miekka-latka" x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur stdDeviation="1.2"/></filter><linearGradient id="latka-frontu-0"><stop offset="0" stop-color="#c71120"/><stop offset="0.25" stop-color="#bc2631"/><stop offset="0.5" stop-color="#a3121e"/><stop offset="0.75" stop-color="#8f131e"/><stop offset="1" stop-color="#7d131d"/></linearGradient><linearGradient id="latka-frontu-1"><stop offset="0" stop-color="#17181d"/><stop offset="0.25" stop-color="#18181d"/><stop offset="0.5" stop-color="#18181d"/><stop offset="0.75" stop-color="#18181d"/><stop offset="1" stop-color="#1b1c20"/></linearGradient><linearGradient id="latka-frontu-2"><stop offset="0" stop-color="#d35e15"/><stop offset="0.25" stop-color="#c25d22"/><stop offset="0.5" stop-color="#a34b1b"/><stop offset="0.75" stop-color="#8a411d"/><stop offset="1" stop-color="#71381f"/></linearGradient><linearGradient id="latka-frontu-3"><stop offset="0" stop-color="#1b1e23"/><stop offset="0.25" stop-color="#16191e"/><stop offset="0.5" stop-color="#161a1e"/><stop offset="0.75" stop-color="#171a1f"/><stop offset="1" stop-color="#16191d"/></linearGradient><linearGradient id="latka-frontu-4"><stop offset="0" stop-color="#005399"/><stop offset="0.25" stop-color="#095291"/><stop offset="0.5" stop-color="#23629a"/><stop offset="0.75" stop-color="#004c8b"/><stop offset="1" stop-color="#014b8b"/></linearGradient><linearGradient id="latka-frontu-5"><stop offset="0" stop-color="#011b2e"/><stop offset="0.25" stop-color="#001c2f"/><stop offset="0.5" stop-color="#011c30"/><stop offset="0.75" stop-color="#011c2f"/><stop offset="1" stop-color="#021b2e"/></linearGradient><linearGradient id="latka-frontu-6"><stop offset="0" stop-color="#61141d"/><stop offset="0.25" stop-color="#5f121b"/><stop offset="0.5" stop-color="#5f131d"/><stop offset="0.75" stop-color="#5d141d"/><stop offset="1" stop-color="#5c151e"/></linearGradient><linearGradient id="latka-frontu-7"><stop offset="0" stop-color="#49171f"/><stop offset="0.25" stop-color="#491720"/><stop offset="0.5" stop-color="#45171f"/><stop offset="0.75" stop-color="#42161f"/><stop offset="1" stop-color="#41181f"/></linearGradient><linearGradient id="latka-frontu-8"><stop offset="0" stop-color="#321b20"/><stop offset="0.25" stop-color="#2e191e"/><stop offset="0.5" stop-color="#2b181d"/><stop offset="0.75" stop-color="#2c181e"/><stop offset="1" stop-color="#2e191f"/></linearGradient><linearGradient id="latka-frontu-9"><stop offset="0" stop-color="#281d22"/><stop offset="0.25" stop-color="#271c21"/><stop offset="0.5" stop-color="#241b20"/><stop offset="0.75" stop-color="#251c20"/><stop offset="1" stop-color="#281f23"/></linearGradient><linearGradient id="latka-frontu-10"><stop offset="0" stop-color="#221e21"/><stop offset="0.25" stop-color="#201c20"/><stop offset="0.5" stop-color="#1e1b1e"/><stop offset="0.75" stop-color="#211d22"/><stop offset="1" stop-color="#211d21"/></linearGradient><linearGradient id="latka-frontu-11"><stop offset="0" stop-color="#3e2a26"/><stop offset="0.25" stop-color="#3d2c29"/><stop offset="0.5" stop-color="#3f2e2d"/><stop offset="0.75" stop-color="#402e2c"/><stop offset="1" stop-color="#3b2d2c"/></linearGradient><linearGradient id="latka-frontu-12"><stop offset="0" stop-color="#2c2b31"/><stop offset="0.25" stop-color="#2c2c31"/><stop offset="0.5" stop-color="#2a2a30"/><stop offset="0.75" stop-color="#2d2e34"/><stop offset="1" stop-color="#303237"/></linearGradient><linearGradient id="latka-frontu-13"><stop offset="0" stop-color="#232c33"/><stop offset="0.25" stop-color="#20282f"/><stop offset="0.5" stop-color="#1f272f"/><stop offset="0.75" stop-color="#222b35"/><stop offset="1" stop-color="#222c35"/></linearGradient></defs><rect x="267" y="378" width="182" height="27" fill="url(#latka-frontu-0)"/><rect x="1012" y="329" width="72" height="29" fill="url(#latka-frontu-1)"/><rect x="266" y="559" width="211" height="32" fill="url(#latka-frontu-2)"/><rect x="1009" y="522" width="72" height="28" fill="url(#latka-frontu-3)"/><rect x="268" y="742" width="112" height="29" fill="url(#latka-frontu-4)"/><rect x="1026" y="721" width="54" height="28" fill="url(#latka-frontu-5)"/><rect x="578" y="277" width="24" height="23" fill="url(#latka-frontu-6)"/><rect x="655" y="274" width="26" height="24" fill="url(#latka-frontu-7)"/><rect x="735" y="272" width="26" height="24" fill="url(#latka-frontu-8)"/><rect x="815" y="271" width="27" height="24" fill="url(#latka-frontu-9)"/><rect x="895" y="269" width="28" height="24" fill="url(#latka-frontu-10)"/><rect x="640" y="465" width="26" height="24" fill="url(#latka-frontu-11)"/><rect x="717" y="465" width="26" height="24" fill="url(#latka-frontu-12)"/><rect x="797" y="465" width="26" height="24" fill="url(#latka-frontu-13)"/>`;
+ warstwaSzafyFiber.insertBefore(latkiFrontow,portySzafyLan);
  const panelFiber=document.createElementNS('http://www.w3.org/2000/svg','g');
  panelFiber.setAttribute('class','panel-sprzetu-fiber');
  panelFiber.innerHTML=`<path d="M603 492l250-3v78l-250 1z" fill="url(#sc-panel)" stroke="#4f5554"/>
   <path d="M610 498h236M610 563h236" stroke="#747e77" stroke-opacity=".25"/>
   ${[610,846].map(polozenie=>`<circle cx="${polozenie}" cy="530" r="3" fill="#121816" stroke="#67746b"/><path d="M${polozenie-1.5} 530h3" stroke="#9ca79b"/>`).join('')}
-  ${[620,698,776].map(polozenie=>`<g class="adapter-szafy-fiber" transform="translate(${polozenie} 501) scale(1.3)"><use href="#sc-apc-adapter" width="48" height="40"/><use href="#sc-apc-zaslepka" width="48" height="40"/></g>`).join('')}
-  <path d="M270 558h202v26H270z" fill="url(#sc-tlo-opisu)"/>
-  <text x="272" y="578" fill="#f4f1e8" font-family="Arial,sans-serif" font-size="18" font-weight="600">SC/APC SIMPLEX</text>`;
+  ${[616,694,772].map(polozenie=>`<g class="adapter-szafy-fiber" transform="translate(${polozenie} 498)"><use href="#sc-apc-adapter" width="70" height="58.333"/><use href="#sc-apc-zaslepka" width="70" height="58.333"/></g>`).join('')}
+`;
  warstwaSzafyFiber.append(panelFiber);
 }
 
-// LINK/ACT w istniejących narożnikach RJ-45 oraz na panelu FIBER, poza adapterami.
-for(const kanal of document.querySelectorAll('[data-technologia-kanalu="LAN"],[data-technologia-kanalu="FIBER"]')){
- const technologia=kanal.dataset.technologiaKanalu;
- kanal.dataset.ledPakiet=technologia+'-'+kanal.dataset.speed+'M';
- const numer=[...kanal.parentNode.querySelectorAll('[data-technologia-kanalu="'+technologia+'"]')].indexOf(kanal);
- const prawy=technologia==='LAN'?[615,692,772,852,933][numer]:[644,722,800][numer];
- const lewy=technologia==='LAN'?prawy-45:prawy-14;
- const gora=technologia==='LAN'?307:483;
- const tlo=document.createElementNS('http://www.w3.org/2000/svg','g');
- tlo.innerHTML='<rect x="'+(lewy-2)+'" y="'+(gora-2)+'" width="18" height="18" fill="#18201b"/><rect x="'+(prawy-2)+'" y="'+(gora-2)+'" width="18" height="18" fill="#18201b"/>';
- kanal.prepend(tlo);
- const aktywnosc=kanal.querySelector('.rj-link,.fiber-activity');
- aktywnosc.innerHTML='<rect x="'+prawy+'" y="'+gora+'" width="10" height="7" rx="1" fill="#e6a346"/>';
- const link=document.createElementNS('http://www.w3.org/2000/svg','rect');
- for(const [nazwa,wartosc] of Object.entries({x:lewy,y:gora,width:10,height:7,rx:1,class:'dioda-link-szafy'}))link.setAttribute(nazwa,wartosc);
- kanal.append(link);
+// Diody skalują się razem z grafiką portu we wspólnym układzie współrzędnych.
+for(const technologia of ['LAN','FIBER']){
+ const kanaly=[...warstwaSzafyFiber.querySelectorAll('[data-technologia-kanalu="'+technologia+'"]')];
+ kanaly.forEach((kanal,numer)=>{
+  kanal.dataset.ledPakiet=technologia+'-'+kanal.dataset.speed+'M';
+  const port=warstwaSzafyFiber.querySelectorAll(technologia==='LAN'?'.porty-szafy-lan svg':'.adapter-szafy-fiber')[numer];
+  const poczatek=technologia==='LAN'?[559,638,718,798,878][numer]:0;
+  const lewy=poczatek+(technologia==='LAN'?5:2);
+  const prawy=poczatek+(technologia==='LAN'?49:54.5);
+  const gora=technologia==='LAN'?313:2;
+  const szerokosc=technologia==='LAN'?11:13.5;
+  const wysokosc=technologia==='LAN'?7.5:9.5;
+  const aktywnosc=kanal.querySelector('.rj-link,.fiber-activity');
+  aktywnosc.innerHTML='<rect x="'+prawy+'" y="'+gora+'" width="'+szerokosc+'" height="'+wysokosc+'" rx="1.5" fill="#e6a346" stroke="#ffe0a5" stroke-opacity=".4"/>';
+  const link=document.createElementNS('http://www.w3.org/2000/svg','rect');
+  for(const [nazwa,wartosc] of Object.entries({x:lewy,y:gora,width:szerokosc,height:wysokosc,rx:1.5,class:'dioda-link-szafy'}))link.setAttribute(nazwa,wartosc);
+  kanal.append(link);
+  port.append(kanal);
+ });
 }

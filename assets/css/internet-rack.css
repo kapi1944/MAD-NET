@@ -1,0 +1,36 @@
+/* Internet — wizualizacja przeniesiona z HOME, bez stylów i mechaniki cennika. */
+.oferta-internet .rack-internetu{min-width:0;width:100%;max-width:620px;margin:auto}
+.rack-internetu .hero-fotografia{position:relative;aspect-ratio:1350/970;margin:0}
+.rack-internetu .hero-infrastruktura{display:block;width:100%;height:100%;filter:drop-shadow(0 16px 22px #0006)}
+.rack-internetu .hero-wybor{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.rack-internetu button{--kolor-technologii:#ff203e;min-height:44px;padding:10px;color:#d6dce4;background:#151a21;border:1px solid #39424e;border-radius:5px;font-family:inherit;font-size:13px;font-weight:750;cursor:pointer;touch-action:pan-y}
+.rack-internetu button[data-rack-technologia=FIBER]{--kolor-technologii:#FF7B19}
+.rack-internetu button[data-rack-technologia=AIR]{--kolor-technologii:#3fa8ff}
+.rack-internetu button[aria-pressed=true]{border-color:var(--kolor-technologii);color:#f5f6f8;background:color-mix(in srgb,var(--kolor-technologii) 13%,#151a21);box-shadow:inset 0 -2px var(--kolor-technologii)}
+.rack-internetu button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.rack-internetu .hero-panel{--kolor-technologii:#ff536a;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;gap:4px 18px;min-height:96px;padding:14px 16px;margin-top:8px;background:#151a21;border:1px solid #39424e;border-radius:5px}
+.rack-internetu .hero-panel[data-technologia=FIBER]{--kolor-technologii:#FF7B19}
+.rack-internetu .hero-panel[data-technologia=AIR]{--kolor-technologii:#3fa8ff}
+.rack-internetu .hero-panel strong{font-size:14px;color:var(--kolor-technologii)}
+.rack-internetu .hero-panel p{grid-column:1;grid-row:2;margin:0;font-size:13px;color:#bec7d1;line-height:1.55;text-wrap:pretty}
+.rack-internetu .hero-panel a{grid-column:2;grid-row:1/3;display:flex;align-items:center;align-self:center;justify-self:start;gap:8px;min-height:44px;font-size:12px;line-height:1.5;color:#f5f6f8;text-underline-offset:4px}
+.rack-internetu .hero-panel a span{color:var(--kolor-technologii)}
+.rack-internetu .hero-podpis{font-size:11px;line-height:1.6;color:#a6b0bc;margin:10px 0 0}
+.rack-internetu .dioda-link-szafy{fill:#607748;opacity:.45}
+.rack-internetu :is(.rj-link,.fiber-activity){animation:transmisja-rack var(--tempo) steps(2,end) infinite;animation-delay:var(--faza)}
+.rack-internetu .wi{animation:radio-rack var(--tempo) ease-in-out infinite;animation-delay:var(--faza)}
+.rack-internetu [data-luk="2"]{animation-delay:calc(var(--faza) + .1s)}
+.rack-internetu [data-luk="3"]{animation-delay:calc(var(--faza) + .2s)}
+@keyframes transmisja-rack{0%,42%,100%{opacity:.18}50%,82%{opacity:1}}
+@keyframes radio-rack{0%,12%,65%,100%{opacity:.14}30%,44%{opacity:1}}
+.oferta-internet .oferta-rozdzial>.scena-internetu{max-width:760px;margin:30px 0}
+@media(min-width:1051px){
+ .oferta-internet .oferta-rozdzial>.scena-internetu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;max-width:none}
+ .oferta-rozdzial>.scena-internetu :is(.naglowek-wizualizacji,.oferta-podpis){grid-column:1/-1}
+}
+@media(hover:hover) and (pointer:fine){.rack-internetu button:hover{border-color:var(--kolor-technologii)}}
+@media(max-width:1120px){
+ .rack-internetu .hero-panel{grid-template-columns:1fr;grid-template-rows:auto minmax(2lh,auto) auto;min-height:0;padding-block:12px 5px;font-size:13px;line-height:1.55}
+ .rack-internetu .hero-panel a{grid-row:3;grid-column:1}
+}
+@media(prefers-reduced-motion:reduce){.rack-internetu :is(.rj-link,.fiber-activity,.wi){animation:none;opacity:.85}}

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120" width="360" height="120">
+  <title>Wtyk światłowodowy SC/APC i adapter Simplex przed połączeniem</title>
+  <defs>
+    <linearGradient id="kabel" x2="0" y2="1">
+      <stop stop-color="#f2b878"/>
+      <stop offset=".45" stop-color="#c9773d"/>
+      <stop offset="1" stop-color="#8b4425"/>
+    </linearGradient>
+    <linearGradient id="obudowa" x2="0" y2="1">
+      <stop stop-color="#63995f"/>
+      <stop offset=".48" stop-color="#4a814c"/>
+      <stop offset="1" stop-color="#38683f"/>
+    </linearGradient>
+    <linearGradient id="czoło" x2="0" y2="1">
+      <stop stop-color="#8cb47c"/>
+      <stop offset="1" stop-color="#527f50"/>
+    </linearGradient>
+    <linearGradient id="ceramika" x2="0" y2="1">
+      <stop stop-color="#f7f6e9"/>
+      <stop offset="1" stop-color="#a9b4a8"/>
+    </linearGradient>
+  </defs>
+
+  <path d="M0 86h24c38 0 56-20 86-20" fill="none" stroke="url(#kabel)" stroke-width="9"/>
+  <path d="M0 83h25c39-1 56-20 85-20" fill="none" stroke="#ffd6a2" stroke-opacity=".55"/>
+  <path d="M95 62c17 0 22-9 41-9h17v26h-17c-19 0-24-9-41-9z" fill="url(#obudowa)" stroke="#638d5b" stroke-width="1.2"/>
+  <path d="M107 60v12m8-15v18m8-21v24m8-25v26" fill="none" stroke="#315b3a" stroke-width="1.6"/>
+
+  <!-- Obudowa push-pull, klucz prowadzący i ferrula -->
+  <path d="M139 46h55l13 9v28h-57l-11-9z" fill="url(#obudowa)" stroke="#8bac78" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M139 46h55l13 9h-57z" fill="#82ae74"/>
+  <path d="M150 55h57v28h-57z" fill="url(#obudowa)" stroke="#638b56"/>
+  <path d="M155 59v20m5-20v20m5-20v20" stroke="#284c32" stroke-width="1.4" opacity=".85"/>
+  <path d="M205 54l11 7v14l-9 3V55z" fill="#2d5636" stroke="#6b975f" stroke-width="1.15"/>
+  <path d="M187 47v-4h15l11 8v5h-6l-12-9z" fill="#83af75" stroke="#4e7949"/>
+  <path d="M214 63h11l2 1.5-1 7.5h-12a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2z" fill="url(#ceramika)" stroke="#8d9e8d"/>
+  <path d="M225 64.5l-1 6.5" stroke="#fff" opacity=".75"/>
+
+  <!-- Adapter simplex: pojedyncza komora z prowadnicą i kołnierzem -->
+  <g transform="translate(0 6)">
+    <path d="M245 42h53l16 12v32h-55l-14-11z" fill="url(#obudowa)" stroke="#78a16e" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M245 42h53l16 12h-55z" fill="#7fa670" stroke="#9aba85" stroke-linejoin="round"/>
+    <path d="M273 41v-6l25 18v38l-5-4V55z" fill="#76a16c" stroke="#4a744a" stroke-linejoin="round"/>
+    <path d="M245 42l14 12v32l-14-11z" fill="url(#czoło)" stroke="#a4be8f" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M247 49l3 2v-3l3 2v3l4 3v21l-10-7z" fill="#192c22" stroke="#476449" stroke-linejoin="round"/>
+    <path d="M249 53l6 5v11l-6-4z" fill="#31463a"/>
+    <path d="M249 58l3 2v4l-3-2z" fill="#afbdb1"/>
+  </g>
+</svg>

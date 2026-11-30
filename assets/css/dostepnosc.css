@@ -1,0 +1,102 @@
+/* Etap 09A: tylko formularz dostępności, bez zmian cennika i ilustracji. */
+#availability-form .blad-pola{margin:7px 0 12px;color:#ffadba;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+#availability-form .blad-pola[hidden]{display:none}
+#availability-form [aria-invalid="true"]{border-color:#ff8f9f;outline:2px solid #ff8f9f;outline-offset:2px}
+#availability-form .blad-pola:empty{display:none}
+#availability-interests:focus-visible,#availability-thanks:focus-visible,#availability-form fieldset:focus-visible{outline:3px solid #fff;outline-offset:4px}
+#availability-form .availability-submit:disabled{opacity:.65;cursor:default;transform:none;box-shadow:none}
+#availability-form .pulapka-formularza{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#availability-form .availability-feedback{overflow-wrap:anywhere}
+
+/* =========================================================
+   Etap 4 (docs/ui-redesign/WDROZENIE.md) — formularz i wysyłka.
+   Nadpisuje reguły formularza ze styles.css (plik etapu 3) tylko w obrębie #kontakt.
+   4.1 dwie kolumny, prawa (mapa + wybrany adres) przyklejona; 4.2 mapa od razu;
+   0.3 opisy ≥ 14 px, etykiety ≥ 12 px; T.5 płaskie tła, bez poświat.
+   ========================================================= */
+#kontakt.contact--with-map{background:#0c1118}
+#kontakt .availability-intro p{font-size:var(--madnet-fs-opis,14px);color:var(--madnet-szary,#a3adb9)}
+#kontakt .availability-intro .mn-etykieta{color:var(--madnet-szary-jasny,#c5ccd5)}
+#kontakt .availability-direct .mn-przycisk{white-space:nowrap}
+
+#availability-form.availability-layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);grid-template-areas:"wybor wybor" "adres mapa" "kontakt mapa";gap:16px 18px;align-items:start}
+#availability-form>.availability-interest{grid-area:wybor;margin:0}
+#availability-form>.availability-address{grid-area:adres}
+#availability-form>.availability-map-col{grid-area:mapa;position:sticky;top:var(--madnet-formularz-odstep,96px);align-self:start}
+#availability-form>.availability-fields{grid-area:kontakt}
+#availability-form>.availability-interest,#availability-form>.availability-address,#availability-form>.availability-map-col,#availability-form>.availability-fields{
+ min-width:0;border:1px solid #333e4c;border-radius:16px;background:#111821;box-shadow:none;padding:24px}
+#availability-form>.availability-fields{border-right:1px solid #333e4c;border-bottom:1px solid #333e4c}
+
+/* Typografia formularza (0.3). */
+#availability-form .availability-label{font-size:15px}
+#availability-form .availability-step{font:800 13px var(--madnet-font-tekst,system-ui);color:#ff6075}
+#availability-form .availability-mini{font-size:14px!important;color:var(--madnet-szary,#a3adb9)!important;margin:10px 0 18px!important}
+#availability-form .availability-tag,#availability-form .availability-map-pill{font:700 12px var(--madnet-font-tekst,system-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--madnet-szary-jasny,#c5ccd5)}
+#availability-form .availability-field label,#availability-form .availability-prefs legend{font-size:13px;letter-spacing:.02em;color:#dbe3ee}
+#availability-form .availability-field label small,#availability-form .availability-prefs legend small{font-size:12px;color:var(--madnet-szary-ciemny,#8f9aa7)}
+#availability-form .availability-field input,#availability-form .availability-field textarea{font-size:15px}
+#availability-form .availability-help{font-size:13px;color:var(--madnet-szary,#a3adb9)}
+#availability-form .availability-legal{margin:14px 0 0!important;font-size:14px!important;line-height:1.6!important;color:var(--madnet-szary,#a3adb9)!important}
+#availability-form .availability-feedback{font-size:14px!important;line-height:1.5}
+#availability-form .availability-choice-summary{font-size:14px;background:#0d141d}
+#availability-form .availability-consent{font-size:14px}
+#availability-form .availability-option{font-size:13px;min-height:40px}
+#availability-form .availability-tech-header small,#availability-form .availability-contract-options .availability-contract-copy small{font-size:12px}
+#availability-form .availability-location-summary{font-size:13px}
+#availability-form .availability-map-tools button{font-size:13px;min-height:40px}
+#availability-form .availability-map-attribution{font-size:12px!important}
+
+/* Technologie: kolorowy znacznik zamiast znaków Unicode, płaskie zaznaczenie (T.5). */
+#availability-form .availability-tech-header .tech-symbol{width:10px;height:10px;flex:0 0 10px;border-radius:2px;background:var(--tech)}
+#availability-form .availability-tech-item.is-checked{background:color-mix(in srgb,var(--tech) 10%,#0d1520)}
+#availability-form .availability-option:has(input:checked){box-shadow:none}
+#availability-form .availability-contract-options label:has(input:checked) .availability-contract-card{background:#2a121a;box-shadow:none}
+#availability-form .availability-contract-icon svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* 4.3 / 4.6: preferowany kontakt i pora — wielokrotny wybór. */
+#availability-form .availability-prefs{--tech:#ff203e;display:flex;flex-wrap:wrap;gap:8px;min-width:0;margin:0 0 16px;padding:0;border:0}
+#availability-form .availability-prefs legend{display:block;width:100%;margin:0 0 8px;padding:0;font-weight:800}
+#availability-form .availability-prefs+.blad-pola{margin-top:-8px}
+
+/* Przyciski: komponent .mn-przycisk z fundamentu, bez strzałek. */
+#availability-form .availability-actions{gap:10px}
+#availability-form .availability-submit{justify-content:center;flex:1 1 220px}
+#availability-form .availability-copy{flex:0 1 auto}
+#availability-form .availability-geo-search{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px}
+#availability-form .availability-geo{margin:14px 0 0}
+
+/* Prawa kolumna: wybrany adres + mapa widoczna od razu. */
+#availability-form .availability-picked{display:flex;flex-direction:column;gap:4px;margin:14px 0;padding:12px 14px;border:1px solid #384856;border-radius:10px;background:#0c131b}
+#availability-form .availability-picked-label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--madnet-szary-jasny,#c5ccd5)}
+#availability-form .availability-picked strong{font-size:15px;line-height:1.4;color:var(--madnet-szary,#a3adb9);font-weight:600;overflow-wrap:anywhere}
+#availability-form .availability-picked.has-address strong{color:#f4f6f9}
+#availability-form .availability-map-shell{height:clamp(240px,calc(100vh - 560px),420px);min-height:240px;background:#0d151f}
+#availability-form .availability-map-loading{background:#0d151f;gap:10px}
+#availability-form .availability-map-loading>span{font-size:14px}
+#availability-form .availability-map-preview-icon{width:44px;height:44px;border:0;border-radius:0;background:none;box-shadow:none;fill:none;stroke:#ff4664;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#availability-form #availability-map-load{font-size:14px;min-height:44px}
+#availability-form .availability-location-summary{margin:12px 0}
+
+/* Potwierdzenie i wstępna kwalifikacja (4.5). */
+#availability-form .availability-thanks{background:#10201b}
+#availability-form .availability-thanks p{font-size:14px}
+#availability-form .availability-thanks-check svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#availability-form .availability-thanks-zasieg{padding:8px 12px;border-left:3px solid #8f9aa7;border-radius:0 8px 8px 0;background:#0c1716;color:#e8f2ee!important}
+#availability-form .availability-thanks-zasieg[data-status="w-zasiegu"]{border-left-color:#2fd38a}
+#availability-form .availability-thanks-zasieg[data-status="do-sprawdzenia"]{border-left-color:#ff9f43}
+#availability-form .availability-thanks-zasieg[hidden]{display:none}
+#availability-form .availability-thanks .mn-przycisk{background:transparent;border-color:#68c59b;color:#e7fff2}
+
+@media(max-width:980px){
+ #availability-form.availability-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"wybor" "adres" "mapa" "kontakt"}
+ #availability-form>.availability-map-col{position:static}
+ #availability-form .availability-map-shell{height:340px;min-height:340px}
+}
+@media(max-width:560px){
+ #availability-form>.availability-interest,#availability-form>.availability-address,#availability-form>.availability-map-col,#availability-form>.availability-fields{padding:20px 14px}
+ #availability-form .availability-map-shell{height:300px;min-height:300px}
+ #availability-form .availability-copy{flex:1 1 100%}
+ #kontakt .availability-direct .mn-przycisk{flex:1 1 100%}
+}
+@media(prefers-reduced-motion:reduce){#availability-form .availability-tech-item,#availability-form .availability-option{transition:none}}

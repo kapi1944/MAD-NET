@@ -140,22 +140,24 @@ body.tech-AIR{--active-tech:#2d9cff;--active-rgb:45,156,255;--shell-a:#438dca;--
 .device-title strong{font-size:15px;display:block;letter-spacing:.05em}
 .device-mid{display:flex;align-items:stretch;gap:13px;padding-top:12px}
 .device-power{width:49px;min-width:49px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-right:1px solid #0005;font:800 8px ui-monospace,Consolas,monospace;color:#e5edf4}
-.power-light{width:15px;height:10px;display:block;border:2px solid #205b34;border-radius:2px;background:radial-gradient(circle at 38% 28%,#d5ffb4,#59fc74 65%,#328b43);box-shadow:0 0 12px #76ff83e0}
+.power-light{width:15px;height:10px;display:block;border:2px solid #205b34;border-radius:2px;background:radial-gradient(circle at 38% 28%,#d5ffb4,#59fc74 65%,#328b43);box-shadow:0 0 12px #76ff83e0;filter:brightness(1.15)}
 .device-ports{flex:1;min-width:0;display:flex;align-items:stretch;justify-content:center;gap:10px}
 .speed-port{appearance:none;position:relative;flex:1 1 0;min-width:0;max-width:122px;min-height:91px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;border:1px solid #ffffff38;border-radius:7px;padding:5px 4px 7px;background:linear-gradient(155deg,#202a33c5,#10151db5);color:#d5e2ed;box-shadow:inset 0 2px 5px #0009,0 1px 0 #ffffff15;cursor:pointer;transition:transform .2s,background .2s,border-color .2s,box-shadow .2s;transform-origin:center}
 .speed-port:hover,.speed-port.is-hovered,.speed-port:focus-visible{transform:scale(1.08);z-index:3;border-color:var(--active-tech);background:linear-gradient(145deg,#243547,#0b1825);box-shadow:0 0 0 2px rgba(var(--active-rgb),.26),0 4px 18px #000a,0 0 18px rgba(var(--active-rgb),.28);color:#fff}
 .speed-port.is-selected{border-color:var(--active-tech);box-shadow:0 0 0 2px rgba(var(--active-rgb),.48),inset 0 0 14px rgba(var(--active-rgb),.1),0 0 15px rgba(var(--active-rgb),.26);background:#101c27}
 .speed-port .port-leds{display:flex;gap:6px;align-items:center;position:relative}
-.port-leds i{width:8px;height:6px;border:1px solid #23653f;border-radius:2px;background:#6fff80;box-shadow:0 0 7px #64ff81b8}
+.port-leds i{width:10.5px;height:8px;border:1px solid #23653f;border-radius:2px;background:#6fff80;box-shadow:0 0 7px #64ff81b8}
 .port-leds i:last-child{animation:rj45-activity var(--pulse-ms) linear infinite}
-@keyframes rj45-activity{0%,32%{opacity:1;filter:brightness(1.1)}33%,100%{opacity:.35;filter:brightness(.75)}}
-.speed-port .speed-label{font:900 12px ui-monospace,Consolas,monospace;white-space:nowrap;color:#fff;text-shadow:0 1px 2px #000}
+@keyframes rj45-activity{0%,32%{opacity:1;filter:brightness(1.2)}33%,100%{opacity:.85;filter:brightness(1)}}
+.speed-port .speed-label{order:-2;font:900 12px ui-monospace,Consolas,monospace;white-space:nowrap;color:#fff;text-shadow:0 1px 2px #000}
+/* Prędkość zawsze NAD gniazdem: przewód wychodzi z dolnej krawędzi portu i nie może zasłaniać opisu. */
+.speed-port .signal-tag{order:-3}
 .speed-port .speed-label small{font-size:7px;margin-left:2px;color:#b6c4d4}
-.jack-rj{display:block;position:relative;width:44px;height:40px;border:3px solid #c1c9c9;border-bottom-color:#68757e;border-radius:3px;background:linear-gradient(140deg,#b7c4c8,#65727e 13%,#090e15 20%,#04070a 90%,#6d7b81);box-shadow:inset 0 4px 8px #000b,0 1px 3px #000b}
-.jack-rj:before{content:'';position:absolute;inset:4px 4px 3px;background:linear-gradient(#030507,#07111a);border:1px solid #283b49;clip-path:polygon(0 0,100% 0,100% 76%,80% 76%,80% 100%,20% 100%,20% 76%,0 76%)}
-.jack-rj:after{content:'';position:absolute;left:9px;right:9px;top:4px;height:6px;background:repeating-linear-gradient(90deg,#d6b475 0 2px,transparent 2px 4px)}
-/* SC/UPC simplex jest jednym modułem logicznym, fizycznie zawiera dwie tulejki. */
-/* SC/UPC Simplex: JEDEN kwadratowy adapter, JEDNO gniazdo i JEDNA zaślepka. */
+.jack-rj{display:block;position:relative;width:50px;height:45px;max-width:100%;flex-shrink:0;border:3px solid #aeb4b5;border-right-color:#7c8586;border-bottom-color:#666e70;border-radius:3px;background:linear-gradient(140deg,#9a9f9e,#4a5051 14%,#1e2324 25%,#161a1b 90%,#555b5a);box-shadow:inset 0 3px 6px #000,0 1px 3px #000a}
+.jack-rj:before{content:'';position:absolute;inset:3px 3px 2px;background:#68706a;clip-path:polygon(0 0,100% 0,100% 73%,78% 73%,78% 100%,22% 100%,22% 73%,0 73%)}
+.jack-rj:after{content:'';position:absolute;z-index:4;inset:8px 15% auto;height:5px;background:repeating-linear-gradient(90deg,#c8a360 0 6.25%,transparent 6.25% 12.5%)}
+/* SC/APC simplex jest jednym modułem logicznym, fizycznie zawiera jedną tulejkę. */
+/* SC/APC Simplex: JEDEN kwadratowy adapter, JEDNO gniazdo i JEDNA zaślepka. */
 .sc-simplex{position:relative;width:45px;height:41px;display:block;border:2px solid #51bdff;border-radius:4px;background:linear-gradient(145deg,#92d9ff 0%,#258dd6 12%,#066db8 52%,#07365f 100%);box-shadow:inset 0 1px #c4f0ffa8,inset 0 -2px 5px #042d57,0 1px 5px #000b}
 .sc-simplex:before{content:"";position:absolute;inset:2px;border:1px solid #b9e5ff71;border-radius:2px;pointer-events:none}
 .sc-bays{position:absolute;inset:5px 7px 5px;display:grid;grid-template-columns:1fr}
@@ -164,7 +166,7 @@ body.tech-AIR{--active-tech:#2d9cff;--active-rgb:45,156,255;--shell-a:#438dca;--
 .sc-dustcaps{position:absolute;inset:5px 7px 5px;display:grid;grid-template-columns:1fr;pointer-events:none}
 .sc-dustcap{position:relative;background:linear-gradient(115deg,#4bb7fd,#0c77c5 54%,#003a76);border:1px solid #b8e9ff;border-radius:2px;box-shadow:0 2px 5px #0009,inset 0 1px #c8efffa6}
 .sc-dustcap:after{content:"";display:block;position:absolute;left:34%;right:34%;top:26%;bottom:26%;border:2px solid #0d4c90;border-radius:1px;background:linear-gradient(#1a87d0,#0a519b)}
-/* FIBER: zdejmij jedną niebieską zaślepkę, dopiero potem wsuwaj pojedynczy SC/UPC. */
+/* FIBER: zdejmij jedną zieloną zaślepkę, dopiero potem wsuwaj pojedynczy SC/APC. */
 .speed-port.is-selected .sc-dustcap{opacity:0;transform:translate(14px,31px) rotate(18deg) scale(.7)}
 .speed-port.is-connecting .sc-dustcap{animation:remove-cap-simplex .58s ease-in both}
 @keyframes remove-cap-simplex{0%{opacity:1;transform:none}24%{opacity:1;transform:translateY(-7px)}100%{opacity:0;transform:translate(15px,31px) rotate(19deg) scale(.7)}}
@@ -213,13 +215,13 @@ body.tech-AIR{--active-tech:#2d9cff;--active-rgb:45,156,255;--shell-a:#438dca;--
 .card-terminal{position:relative;display:flex;align-items:center;flex-direction:column;justify-content:center;min-height:80px;padding:10px 9px 7px;border-bottom:1px solid #35414c;background:linear-gradient(180deg,#202b37,#151d27);border-radius:9px 9px 0 0}
 .card-terminal-label{display:block;font:800 8px ui-monospace,Consolas,monospace;letter-spacing:.06em;color:#aebccc;text-align:center;white-space:nowrap;margin-bottom:4px}
 .mini-interface{position:relative;width:90px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:6px;background:linear-gradient(160deg,#333d48,#0c121a);border:1px solid #596675;box-shadow:inset 0 1px 0 #c0c8d340,0 3px 7px #0006}
-.mini-interface .jack-rj{width:37px;height:35px;transform:scale(.82)}
+.mini-interface .jack-rj{width:42px;height:39px;transform:none}
 .mini-interface .sc-simplex{transform:scale(.78)}
 .mini-interface .air-virtual{transform:scale(.79)}
 .mini-interface.is-live,.plan.is-selected .mini-interface{border-color:var(--active-tech);box-shadow:inset 0 0 0 1px rgba(var(--active-rgb),.65),0 0 12px rgba(var(--active-rgb),.3)}
 .mini-plug{position:absolute;z-index:4;top:-17px;left:50%;transform:translate(-50%,-23px) scale(.6);opacity:0;border:2px solid #b0d9f2;border-top:4px solid #e0f7ff;border-radius:4px;width:22px;height:24px;background:linear-gradient(90deg,#18558c,#76bff4,#24669a);box-shadow:0 1px 7px #0009;pointer-events:none}
 .mini-plug:after{content:'';display:block;position:absolute;left:5px;top:-9px;width:7px;height:8px;background:#8bd0fa;border:1px solid #266fa7;border-radius:2px}
-/* Pojedyncza końcówka patchcordu SC/UPC przy karcie cenowej. */
+/* Pojedyncza końcówka patchcordu SC/APC przy karcie cenowej. */
 .mini-interface--FIBER .mini-plug{width:24px;height:26px;top:-10px;border:2px solid #4cb9f3;border-top:4px solid #a0e4ff;background:linear-gradient(90deg,#07579d,#4cb8ee 42%,#116db4 70%,#024d8e);box-shadow:inset 0 1px #ceefff,0 2px 6px #0009}
 .mini-interface--FIBER .mini-plug:after{display:none}
 .plan.is-selected .mini-plug{opacity:1;transform:translate(-50%,0) scale(.9)}
@@ -231,7 +233,7 @@ body.tech-AIR{--active-tech:#2d9cff;--active-rgb:45,156,255;--shell-a:#438dca;--
 @keyframes radio-halo{0%,100%{box-shadow:0 0 5px #2d9cff4d}50%{box-shadow:0 0 19px #2d9cffaa}}
 /* Selected port connection animation: optical caps -> simplex plug, RJ -> plug. */
 .speed-port .port-plug{position:absolute;z-index:4;top:24px;left:50%;width:20px;height:25px;border-radius:2px;border:2px solid #9ed6ff;background:linear-gradient(90deg,#175b9a,#85caf6,#236ca4);box-shadow:0 2px 7px #0008;opacity:0;pointer-events:none;transform:translate(-50%,33px)}
-/* Jedno złącze SC/UPC: poprawne gabaryty względem pojedynczego gniazda. */
+/* Jedno złącze SC/APC: poprawne gabaryty względem pojedynczego gniazda. */
 .speed-port--FIBER .port-plug{width:25px;height:27px;top:27px;border:2px solid #5dc5ff;border-top:4px solid #d6f4ff;border-radius:3px 3px 2px 2px;background:linear-gradient(90deg,#07538d,#67c8f4 36%,#1578c5 65%,#00437d);box-shadow:inset 0 1px 0 #ffffff6b,0 1px 4px #0009}
 .speed-port--FIBER .port-plug:before{content:"";position:absolute;top:-10px;left:5px;width:10px;height:10px;background:linear-gradient(#f3f5f2,#cfd8da);border-radius:2px 2px 0 0;border:1px solid #8fbbc6}
 .speed-port--FIBER .port-plug:after{content:"";position:absolute;bottom:2px;left:5px;right:5px;height:8px;background:#1a81c9;border:1px solid #76d2ff;border-radius:2px}
@@ -246,27 +248,20 @@ body.tech-AIR{--active-tech:#2d9cff;--active-rgb:45,156,255;--shell-a:#438dca;--
 .mot-off .link-active,.mot-off .link-hover{transition:none!important}
 @media(prefers-reduced-motion:reduce){.port-leds i:last-child,.wifi-large path,.link-hover,.speed-port.is-connecting .sc-dustcap,.speed-port.is-connecting .port-plug,.plan.is-connecting .mini-plug,.plan.is-selected[data-technology="AIR"] .mini-interface{animation:none!important}.link-active,.link-hover{transition:none!important}.plan:hover,.plan.is-hovered{transform:none!important}}
 @media(max-width:900px){.device-shell{width:min(100%,730px)}.device-ports{gap:6px}.cards>.plan,.cards.cards-3>.plan{flex-basis:184px;max-width:225px}}
-@media(max-width:560px){.central-area{padding:12px 6px 16px}.central-badge{font-size:8px;letter-spacing:.06em}.device-shell{padding:11px 6px 9px}.device-top{padding:0 5px 7px}.device-logo{width:86px;max-height:27px}.device-title{font-size:8px}.device-title strong{font-size:11px}.device-mid{gap:5px;padding-top:9px}.device-power{width:26px;min-width:26px;gap:4px;font-size:6px}.power-light{width:10px;height:8px}.device-ports{gap:3px}.speed-port{min-height:82px;padding:5px 1px 6px;gap:3px}.speed-port .speed-label{font-size:9px}.speed-port .speed-label small{font-size:5.5px;margin-left:0}.speed-port .port-leds i{width:5px;height:4px}.speed-port .port-leds{gap:3px}.speed-port .jack-rj{transform:scale(.77)}.speed-port .sc-simplex{transform:scale(.7)}.speed-port .air-virtual{transform:scale(.78)}.device-foot{font-size:7px;letter-spacing:0}.device-guide{font-size:10px}.cards,.cards.cards-3{margin-top:22px;gap:14px}.cards>.plan,.cards.cards-3>.plan{flex-basis:158px;max-width:224px}.plan-body{padding:11px 12px 5px}.plan-speed,.cards-3 .plan-speed{font-size:38px}.mini-interface{height:40px}.card-terminal{min-height:75px}.specs{gap:5px}.device-hint{font-size:8px}}
-@media(max-width:390px){.cards>.plan,.cards.cards-3>.plan{flex-basis:190px;max-width:268px}.device-title{font-size:7px}.device-shell{padding-left:5px;padding-right:5px}.speed-port .sc-simplex{transform:scale(.63)}.speed-port .air-virtual{transform:scale(.68)}.speed-port .jack-rj{transform:scale(.68)}}
+@media(max-width:560px){.central-area{padding:12px 6px 16px}.central-badge{font-size:8px;letter-spacing:.06em}.device-shell{padding:11px 6px 9px}.device-top{padding:0 5px 7px}.device-logo{width:86px;max-height:27px}.device-title{font-size:8px}.device-title strong{font-size:11px}.device-mid{gap:5px;padding-top:9px}.device-power{width:26px;min-width:26px;gap:4px;font-size:6px}.power-light{width:10px;height:8px}.device-ports{gap:3px}.speed-port{min-height:82px;padding:5px 1px 6px;gap:3px}.speed-port .speed-label{font-size:9px}.speed-port .speed-label small{font-size:5.5px;margin-left:0}.speed-port .port-leds i{width:5px;height:4px}.speed-port .port-leds{gap:3px}.speed-port .jack-rj{width:min(40px,100%);height:36px;transform:none}.speed-port .air-virtual{transform:scale(.78)}.device-foot{font-size:7px;letter-spacing:0}.device-guide{font-size:10px}.cards,.cards.cards-3{margin-top:22px;gap:14px}.cards>.plan,.cards.cards-3>.plan{flex-basis:158px;max-width:224px}.plan-body{padding:11px 12px 5px}.plan-speed,.cards-3 .plan-speed{font-size:38px}.mini-interface{height:40px}.card-terminal{min-height:75px}.specs{gap:5px}.device-hint{font-size:8px}}
+@media(max-width:390px){.cards>.plan,.cards.cards-3>.plan{flex-basis:190px;max-width:268px}.device-title{font-size:7px}.device-shell{padding-left:5px;padding-right:5px}.speed-port .air-virtual{transform:scale(.68)}.speed-port .jack-rj{width:min(36px,100%);height:32px;transform:none}}
 
 
 /* Centralny model jest główną, dużą wizualizacją, nie miniaturą. */
 #central-device{display:flex;justify-content:center;width:100%;min-width:0}
 .central-unit{width:100%}
 .device-shell{width:min(100%,760px)}
-.device-shell[data-technology="FIBER"]{width:min(100%,570px)}
-/* MAD-NET V8 — RJ-45: osadzenie wtyku WEWNĄTRZ wycięcia portu. */
+/* Wgłębienie RJ-45 z wycięciem na zatrzask. */
 .jack-rj{isolation:isolate;overflow:hidden}
-.jack-rj:before{z-index:0;left:3px;right:3px;top:3px;bottom:2px}
-.jack-rj:after{z-index:5;top:3px;left:7px;right:7px;height:5px;opacity:.88}
-.rj-mouth{position:absolute;z-index:2;left:5px;right:5px;top:8px;bottom:3px;overflow:hidden;background:linear-gradient(#01050a,#071421 90%);border-left:1px solid #304753;border-right:1px solid #304753;border-bottom:1px solid #2e404c;clip-path:polygon(0 0,100% 0,100% 72%,80% 72%,80% 100%,20% 100%,20% 72%,0 72%)}
-.rj-plug{position:absolute;z-index:2;left:50%;top:8px;width:83%;height:26px;transform:translate(-50%,35px);opacity:1;border:1px solid #86d6ff;border-top:3px solid #c9ecff;border-radius:3px 3px 1px 1px;background:linear-gradient(90deg,#134970 0%,#69c6e3 17%,#caeff2 43%,#4badd0 75%,#0d446b);box-shadow:inset 2px 0 2px #fff7,inset -2px 0 3px #063c6a,0 -1px 4px #8fdaf957}
-.rj-plug:before{content:'';position:absolute;top:1px;left:3px;right:3px;height:3px;background:repeating-linear-gradient(90deg,#d8af64 0 2px,#7a4a1d 2px 3px);opacity:.92}
-.rj-plug:after{content:'';position:absolute;bottom:2px;left:5px;right:5px;height:5px;border-top:1px solid #d3f8ff8f;border-bottom:1px solid #12486f;background:linear-gradient(90deg,#20648d,#bbf2fa,#287ca5)}
-.rj-plug-grip{position:absolute;left:32%;right:32%;bottom:-1px;height:10px;border:1px solid #f3ffff7e;background:#77c6e1a6;border-radius:2px 2px 0 0}
-.speed-port.is-selected .rj-plug,.plan.is-selected .rj-plug{transform:translate(-50%,0)}
-.speed-port.is-connecting .rj-plug,.plan.is-connecting .rj-plug{animation:rj-fully-in .77s cubic-bezier(.22,.82,.24,1) both}
-@keyframes rj-fully-in{0%{transform:translate(-50%,35px)}68%{transform:translate(-50%,-2px)}86%{transform:translate(-50%,1px)}100%{transform:translate(-50%,0)}}
+.rj-mouth{position:absolute;z-index:2;inset:4px 4px 3px;background:linear-gradient(#080a0b 15%,#111415 70%,#080a0b);clip-path:polygon(0 0,100% 0,100% 73%,78% 73%,78% 100%,22% 100%,22% 73%,0 73%)}
+.rj-plug{position:absolute;z-index:6;left:50%;bottom:-1px;width:min(23px,100% - 6px);height:auto;transform:translateX(-50%);visibility:hidden;pointer-events:none}
+.rj-plug[data-osadzony]{visibility:visible}
+.jack-rj:has(>.rj-plug[data-osadzony]):after{visibility:hidden}
 /* Dotychczasowa (zewnętrzna) końcówka V7 nie występuje przy LAN. */
 .speed-port--LAN .port-plug,.mini-interface--LAN .mini-plug{display:none!important}
 /* AIR: bez portów i migających diod ACT. Różnicujemy prędkość kolejnych emisji fal. */
@@ -288,17 +283,17 @@ body.tech-AIR .link-active.is-radio{stroke:#70c8ff;stroke-width:4;stroke-dasharr
 body.tech-AIR .link-hover{stroke:#6dd2ff;stroke-dasharray:1 13;stroke-width:3.5;animation-duration:var(--wifi-period,1700ms)}
 @keyframes air-stream-v8{from{stroke-dashoffset:0}to{stroke-dashoffset:-112}}
 .mot-off .air-virtual svg path,.mot-off .wifi-large path,.mot-off .link-active.is-radio,.mot-off .link-hover{animation:none!important;opacity:.73}
-@media(prefers-reduced-motion:reduce){.air-virtual svg path,.wifi-large path,body.tech-AIR .link-active.is-radio,body.tech-AIR .link-hover,.speed-port.is-connecting .rj-plug,.plan.is-connecting .rj-plug{animation:none!important;will-change:auto}.speed-port.is-selected .rj-plug,.plan.is-selected .rj-plug{transform:translate(-50%,0)}}
+@media(prefers-reduced-motion:reduce){.air-virtual svg path,.wifi-large path,body.tech-AIR .link-active.is-radio,body.tech-AIR .link-hover{animation:none!important;will-change:auto}}
 
-/* MAD-NET V10 — kolejne poprawki widoczności jednego adaptera SC/UPC na małych ekranach. */
+/* MAD-NET V10 — kolejne poprawki widoczności jednego adaptera SC/APC na małych ekranach. */
 .speed-port--FIBER .sc-simplex{flex-shrink:0}
 .speed-port--FIBER .port-plug{z-index:5;pointer-events:none}
 .mini-interface--FIBER .sc-simplex{transform:scale(.78);transform-origin:center}
 .mini-interface--FIBER .mini-plug{z-index:5}
 /* Światłowodowe wtyki są stałe po animacji, także przy zmianie okresu umowy. */
 .mot-off .speed-port.is-selected .sc-dustcap{opacity:0}
-@media(max-width:560px){.speed-port--FIBER .sc-simplex{transform:scale(.78)}}
-@media(max-width:390px){.speed-port--FIBER .sc-simplex{transform:scale(.75)}}
+
+
 @media(prefers-reduced-motion:reduce){.speed-port.is-selected .sc-dustcap{opacity:0}.speed-port.is-selected .port-plug{opacity:1;transform:translate(-50%,0)}}
 
 
@@ -350,34 +345,13 @@ body.tech-AIR .link-active.is-radio{stroke:#59caff;stroke-width:5;stroke-dasharr
 /* Kolorowe przewody z ciemną osłoną = jeden fizyczny kabel zamiast czerwonej krzywej. */
 .link-layer{z-index:8;overflow:visible}
 .link-casing{fill:none;stroke:#071018;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:0;filter:drop-shadow(0 2px 3px #000c)}
-body.tech-LAN .link-active{stroke:#30a5ec;stroke-width:4.8}
 body.tech-FIBER .link-active{stroke:#ffd04a;stroke-width:4.6}
 body.tech-AIR .link-casing{display:none}
 .connection-zone:has(.link-active.is-visible) .link-casing{opacity:.98}
 .connection-zone:has(.link-active.is-drawing) .link-casing{opacity:0}
 .link-active{stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px rgba(var(--active-rgb),.45))}
 .link-hover{stroke-width:2.5;stroke-dasharray:3 9;stroke-linecap:round}
-/* Gniazdo RJ: po podłączeniu nie może pozostać pustą ciemną dziurą. */
-.jack-rj{overflow:hidden;isolation:isolate}
-.rj-mouth{overflow:hidden;z-index:3;top:6px;bottom:2px}
-.rj-plug{
- box-sizing:border-box;left:50%;top:1px;width:94%;height:26px;
- border-top:3px solid #d4f0ff;transform:translate(-50%,40px);
- background:linear-gradient(90deg,#176087 0%,#7fd5ed 15%,#b6f1f9 40%,#65badb 72%,#1b628d);
-}
-.speed-port.is-selected .rj-plug,.plan.is-selected .rj-plug{transform:translate(-50%,0)}
-@keyframes rj-fully-in{
- 0%{transform:translate(-50%,42px)}
- 70%{transform:translate(-50%,-1px)}
- 88%{transform:translate(-50%,1px)}
- 100%{transform:translate(-50%,0)}
-}
-/* Linie styku kabli z portem pozostają widoczne do samego złącza. */
-.speed-port--LAN .jack-rj,.mini-interface--LAN .jack-rj{box-shadow:inset 0 3px 6px #000,0 1px 3px #000a}
-.speed-port--LAN.is-selected .rj-mouth,.plan.is-selected[data-technology="LAN"] .rj-mouth{
- background:linear-gradient(#1d6584,#164b73);border-color:#4c94ab;
-}
-/* FIBER — na obu końcach jedna zaślepka SC/UPC Simplex. */
+/* FIBER — na obu końcach jedna zaślepka SC/APC Simplex. */
 .plan[data-technology="FIBER"] .sc-dustcap{opacity:1;transform:none;transition:opacity .2s}
 .plan.is-selected[data-technology="FIBER"] .sc-dustcap{opacity:0;transform:translate(11px,-23px) rotate(-13deg) scale(.75)}
 .plan.is-connecting[data-technology="FIBER"] .sc-dustcap{animation:cap-card-out .57s ease-in both}
@@ -395,7 +369,7 @@ body.tech-AIR .link-casing{display:none}
 @media(max-width:560px){.device-logo{width:96px;max-height:28px;padding:2px 4px}}
 .mot-off .link-active.is-radio, .mot-off .speed-port .air-virtual svg path{animation:none!important}
 @media(prefers-reduced-motion:reduce){
- .link-active.is-radio,.plan.is-connecting .sc-dustcap,.plan.is-connecting .mini-plug,.speed-port.is-connecting .rj-plug{animation:none!important}
+ .link-active.is-radio,.plan.is-connecting .sc-dustcap,.plan.is-connecting .mini-plug{animation:none!important}
 }
 
 
@@ -420,10 +394,14 @@ body.tech-LAN{--table-accent:#ff203e;--table-edge:rgba(255,32,62,.55)}body.tech-
 .device-tech-tabs button[data-technology="AIR"][aria-pressed="true"]{background:#165691;border-color:#3fa8ff;box-shadow:0 0 15px #3fa8ff40}
 /* Uporządkowana magistrala kabli: poziomy rząd 1 i ZEWNĘTRZNE obejście rzędów niższych. */
 .connection-zone .cards,.connection-zone .cards.cards-3{column-gap:13px;row-gap:38px;margin-top:34px;padding-inline:24px}
-body.tech-LAN .link-active{stroke:#f02a49!important;stroke-width:4.8;filter:drop-shadow(0 0 4px #ff203e80)}
+/* Przycięcie tła PCB bez poziomego przewijania sekcji po zmianie fokusu. */
+body.tech-LAN #cennik{overflow:clip}
+body.tech-LAN .link-active{stroke:#db304c;stroke-width:3.5;filter:none;transition:none}
+body.tech-LAN .link-casing{stroke:#631725;stroke-width:6;filter:none}
+body.tech-LAN .connection-zone:has(.link-active.is-drawing) .link-casing{opacity:.98}
 body.tech-FIBER .link-active{stroke:#ffd04a!important}
 /* Drugi koniec przewodu czeka na zakończenie animacji urządzenia i przewinięcie do pakietu. */
-.plan.is-selected.is-awaiting-cable .mini-plug,.plan.is-selected.is-awaiting-cable .rj-plug{opacity:0!important;animation:none!important}
+.plan.is-selected.is-awaiting-cable .mini-plug{opacity:0!important;animation:none!important}
 .plan.is-selected.is-awaiting-cable[data-technology="FIBER"] .sc-dustcap{opacity:1!important;transform:none!important;animation:none!important}
 /* Tabele i zakładki powiązane z technologią wybraną TYLKO w tabeli. */
 .compare-block[data-tech="LAN"]{--table-accent:#ff203e;--table-edge:rgba(255,32,62,.55)}
@@ -838,6 +816,10 @@ body.tech-FIBER .link-active{stroke:#ffd04a!important}
 .pricing .connection-note{margin-bottom:8px}
 .device-techbar{display:flex;justify-content:space-between;gap:12px 24px;max-width:none;margin:12px 0;padding:12px 0;border:0;border-top:1px solid #ffffff16;border-bottom:1px solid #ffffff16;border-radius:0;background:none}
 .wybor-cennika{display:flex;align-items:center;gap:12px;min-width:0}
+.device-techbar{flex-direction:column;align-items:stretch;gap:8px}
+.wybor-cennika{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px}
+.wybor-cennika>.device-techbar-title{grid-column:1;justify-self:start;white-space:normal;font-size:11px;letter-spacing:.06em;text-transform:none;color:#c3ccd7}
+.wybor-cennika>.segmented{grid-column:2;justify-self:center}
 .device-techbar .segmented{gap:5px}
 .device-techbar .segmented button{min-width:0;min-height:44px;padding:10px 14px;font-size:12px;flex-direction:row}
 .naglowek-urzadzenia{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;flex-wrap:wrap}
@@ -853,10 +835,13 @@ body.tech-FIBER .link-active{stroke:#ffd04a!important}
 .compare-note a{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:1100px){
  .device-techbar{justify-content:center}
+ .wybor-cennika{grid-template-columns:1fr;justify-items:center;gap:6px}
+ .wybor-cennika>.device-techbar-title,.wybor-cennika>.segmented{grid-column:1;justify-self:center;text-align:center}
 }
 @media(max-width:600px){
  .device-techbar{gap:10px;padding:12px 0}
- .wybor-cennika{width:100%;flex-direction:column;align-items:stretch;gap:6px}
+ .wybor-cennika{width:100%;display:flex;flex-direction:column;align-items:stretch;gap:6px}
+ .wybor-cennika>.device-techbar-title{font-size:11px}
  .device-techbar-title{font-size:9px}
  .device-techbar .segmented{width:100%;flex-wrap:nowrap}
  .device-techbar .segmented button{flex:1;padding:9px 6px;font-size:11px;justify-content:center}
@@ -950,22 +935,21 @@ body.tech-FIBER .link-active{stroke:#ffd04a!important}
   pointer-events:none;user-select:none;
 }
 .compare-head-port .port-leds{display:flex;align-items:center;justify-content:center;gap:5px;height:7px;min-height:7px}
-.compare-head-port .port-leds i{width:7px;height:6px;border:1px solid #23653f;border-radius:2px;background:#6fff80;box-shadow:0 0 7px #64ff81b8}
+.compare-head-port .port-leds i{width:9.5px;height:8px;border:1px solid #23653f;border-radius:2px;background:#6fff80;box-shadow:0 0 7px #64ff81b8}
 .compare-head-port .port-leds i:last-child{animation:rj45-activity var(--pulse-ms,900ms) linear infinite}
-.compare-head-port .jack-rj{width:38px;height:33px;border-width:2px;flex:0 0 auto}
-.compare-head-port .jack-rj:after{left:5px;right:5px}
+.compare-head-port .jack-rj{width:43px;height:37px;border-width:2px;flex:0 0 auto}
+.compare-head-port .jack-rj:after{left:12%;right:12%}
 .compare-head-port .rj-mouth{left:4px;right:4px;top:6px;bottom:2px}
-.compare-head-port .sc-simplex{width:38px;height:34px;flex:0 0 auto;border-width:2px}
-.compare-head-port .sc-bays,.compare-head-port .sc-dustcaps{inset:4px 6px}
 .compare-head-port--AIR{justify-content:center;box-shadow:inset 0 1px 0 #83c8ff42,0 2px 7px #001322a0}
 .compare-head-port--AIR .air-virtual{width:44px;height:38px;flex:0 0 auto}
 .compare-head-port--AIR .air-virtual svg{width:43px;height:38px}
 @media(max-width:350px){.nav-in{gap:5px}.brand{width:136px}.nav-cta{font-size:9px;padding:9px 7px}}
 /* Ruch zawsze zgodny z globalnym przełącznikiem animacji i preferencjami systemowymi. */
-.mot-off .compare-head-port .port-leds i:last-child{animation:none!important;opacity:.6!important;filter:none!important}
-.mot-off .compare-head-port--AIR svg path{animation:none!important;opacity:.7!important}
+.mot-off .compare-head-port .port-leds i:last-child{animation:none!important;opacity:.85!important;filter:none!important}
+.mot-off .compare-head-port--AIR .air-virtual svg path{animation:none!important;opacity:.7!important}
 @media(prefers-reduced-motion:reduce){
- .compare-head-port .port-leds i:last-child,.compare-head-port--AIR svg path{animation:none!important;opacity:.7!important}
+ .compare-head-port .port-leds i:last-child{animation:none!important;opacity:.85!important}
+ .compare-head-port--AIR .air-virtual svg path{animation:none!important;opacity:.7!important}
 }
 /* Przy >= 1100px szerokości kontenera tabela ma miejsce na port obok nazwy.
    Gdy CSS container queries nie są wspierane, zostaje bezpieczny układ pionowy. */
@@ -973,6 +957,9 @@ body.tech-FIBER .link-active{stroke:#ffd04a!important}
  .compare-package-inner{flex-direction:row;gap:8px;min-height:58px}
  .compare-table .plan-head{padding:8px 5px}
  .compare-table .compare-package-name,.compare-block[data-tech="FIBER"] .compare-package-name{font-size:17px}
+}
+@container (min-width:730px){
+ .compare-tech-panel[data-tech="FIBER"] .compare-package-inner{flex-direction:row;gap:8px;min-height:58px}
 }
 @media(max-width:760px){
  .compare-table .plan-head{height:auto;padding:8px 5px}
@@ -1009,3 +996,123 @@ body.tech-FIBER .link-active{stroke:#ffd04a!important}
 #plans .predkosc-wysylania strong{font-size:21px;line-height:1}
 #plans .predkosc-pobierania>span{font-size:16px;font-weight:900;-webkit-text-stroke:.35px currentColor;color:#e7edf4}
 #plans .predkosc-wysylania>span{display:inline;font-size:1.6em;color:inherit;margin:0}
+/* =========================================================
+   ETAP 3 — CENNIK I RACK (docs/ui-redesign/WDROZENIE.md) — POCZĄTEK
+   ========================================================= */
+
+/* 3.1: porządek w HERO — krótka etykieta, przyciski z fundamentu, bez liczników (R8, T.5). */
+.hero--rack-3col .hero-copy .mn-etykieta{white-space:nowrap}
+.hero--rack-3col .lead{margin-bottom:28px}
+.hero--rack-3col .hero-actions{gap:12px}
+.hero--rack-3col .hero-actions a{padding:12px 20px;font-size:15px;min-height:var(--madnet-wysokosc-przycisku,48px)}
+@media(max-width:480px){.hero--rack-3col .hero-actions a{flex:1;padding:12px 10px;font-size:14px}}
+
+/* R5: etykiety panelu technologii min. 12 px. */
+.hero-tech-panel-top,.hero-tech-status{font-size:var(--madnet-fs-etykieta,12px)}
+.hero-tech-facts small{font-size:var(--madnet-fs-etykieta,12px);font-weight:700;letter-spacing:.06em;color:var(--madnet-szary-jasny,#c5ccd5)}
+.hero-tech-facts strong{font-size:14px}
+.hero-tech-link{font-size:14px}
+
+/* R1 + R2: na szerokim ekranie trzy kolumny wyrównane do nagłówka strony.
+   Szafa ma stałą szerokość (nie mniejszą niż dotychczas), tekst nie wchodzi pod szafę,
+   a panel stoi OBOK bocznej ścianki (pozycję liczy hero-rack.js), więc mocowania są widoczne. */
+@media(min-width:1231px){
+ body .hero--rack-3col .hero-in{--szer-szafy:clamp(530px,calc(13.3vw + 342px),600px);--szer-panelu:clamp(256px,calc(4vw + 200px),320px);grid-template-columns:minmax(0,1fr) var(--szer-szafy) var(--szer-panelu);column-gap:0}
+ body .hero--rack-3col .hero-copy{padding-right:26px}
+ body .hero--rack-3col h1{font-size:clamp(40px,calc(1.4vw + 20px),54px)}
+ body .hero--rack-3col .hero-actions a{font-size:15px;padding:12px 18px;min-height:48px}
+ .hero-tech-panel{right:0;border-left:1px solid color-mix(in srgb,var(--panel-tech) 45%,#465868);border-radius:12px;padding:22px 20px;background:color-mix(in srgb,var(--panel-tech) 4%,#0b141d)}
+ body .hero-tech-panel .hero-tech-facts small{font-size:var(--madnet-fs-etykieta,12px)}
+ body .hero-tech-panel .hero-tech-facts strong{font-size:14px}
+}
+@media(min-width:1500px){.hero-tech-panel{padding:24px 22px}}
+
+/* 0.6 / 0.9: tło PCB za szafą — bardzo delikatne rozmycie (~0,6 px), jasność ok. 70 %,
+   lekka czarna winieta wzdłuż krawędzi HERO i miękki, szeroki cień pod szafą. Ścieżki PCB pozostają czytelne. */
+.hero--rack-3col{isolation:isolate;background:#07090c}
+.hero--rack-3col::after{content:"";position:absolute;inset:-3px;z-index:-1;background:url("../img/hero/plyta-pcb.webp") center center / cover no-repeat;filter:blur(.6px) brightness(.7);pointer-events:none}
+.hero--rack-3col::before{background:radial-gradient(ellipse 120% 105% at 50% 50%,transparent 58%,rgba(0,0,0,.5) 100%),linear-gradient(90deg,rgba(3,5,8,.78),rgba(3,5,8,.38) 26%,transparent 50%)}
+@media(max-width:800px){.hero--rack-3col::before{background:radial-gradient(ellipse 130% 110% at 50% 50%,transparent 60%,rgba(0,0,0,.5) 100%),linear-gradient(180deg,rgba(3,5,8,.72),rgba(3,5,8,.58) 22%,transparent 42%)}}
+.hero-rack-center::before{content:"";position:absolute;z-index:-1;left:2%;right:2%;bottom:2%;height:34%;border-radius:50%;background:radial-gradient(ellipse 50% 50% at 50% 55%,rgba(0,0,0,.82),rgba(0,0,0,.45) 55%,transparent 100%);pointer-events:none}
+
+/* 3.2: hierarchia karty pakietu — nazwa (bez zmian: LAN-80, FIBER-100…) jest jedynym dużym nagłówkiem,
+   prędkości w jednej mniejszej linii, cena wybranego okresu wyraźnie pod spodem, drugi okres drobnym tekstem.
+   Bez „1 × SC/APC SIMPLEX” nad złączem. */
+#plans .card-terminal{padding-top:14px}
+#plans .plan-name{display:flex;margin:0;font-size:var(--madnet-fs-etykieta,12px);letter-spacing:.06em}
+#plans .plan-dla-kogo{display:inline-flex;align-items:center;min-height:24px;padding:3px 9px;border:1px solid rgba(var(--tech-rgb),.5);border-radius:999px;background:rgba(var(--tech-rgb),.1);color:var(--madnet-tekst,#f5f6f8);font-size:12px;font-weight:700;letter-spacing:.02em;text-transform:none;line-height:1.2}
+#plans .plan-speed{font-size:clamp(22px,15cqi,40px);line-height:1.05;margin:12px 0 8px;letter-spacing:normal}
+#plans .specs{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 6px}
+#plans .specs>.spec{flex:0 1 auto;min-width:0;border:0;padding:0;display:flex;align-items:baseline;gap:5px}
+#plans .specs>.spec:last-child{align-self:auto;display:flex;flex-direction:row;justify-content:flex-start}
+#plans .spec>b+span{margin:0;font-size:12px;letter-spacing:.04em;color:var(--madnet-szary,#a3adb9)}
+#plans .predkosc-pobierania,#plans .predkosc-wysylania{display:inline-flex;align-items:baseline;gap:3px;white-space:nowrap;color:var(--madnet-tekst,#f5f6f8);font-size:14px}
+#plans .predkosc-pobierania strong,#plans .predkosc-wysylania strong{font-size:18px;line-height:1.1;letter-spacing:normal}
+#plans .predkosc-pobierania>span,#plans .predkosc-wysylania>span{font-size:14px;-webkit-text-stroke:0;color:var(--madnet-szary-jasny,#c5ccd5)}
+#plans .predkosc-pobierania small{font-size:14px}
+#plans .price.price--dual{display:block}
+#plans .price-comparison{display:flex;flex-direction:column;gap:6px;border:0;padding:0;background:none}
+#plans .price-variant{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:0;padding:0;margin:0;min-width:0;background:none}
+#plans .price-variant.is-current{order:-1}
+#plans .price-variant.is-current .price-line strong{font-size:40px;line-height:1;letter-spacing:normal}
+#plans .price-variant.is-current .price-line span{font-size:15px}
+#plans .price-variant.is-current .price-contract{font-size:13px;color:var(--madnet-szary-jasny,#c5ccd5);text-transform:none;letter-spacing:normal}
+#plans .price-variant:not(.is-current){flex-direction:row-reverse;justify-content:flex-end;align-items:baseline;gap:6px;opacity:1}
+#plans .price-variant:not(.is-current) .price-line,#plans .price-variant:not(.is-current) .price-line *{font-size:13px;font-weight:600;color:var(--madnet-szary,#a3adb9);letter-spacing:normal}
+#plans .price-variant:not(.is-current) .price-contract{font-size:13px;color:var(--madnet-szary,#a3adb9);text-transform:none;letter-spacing:normal}
+#plans .price-variant .price-line{display:flex;align-items:baseline;gap:4px;white-space:nowrap}
+#plans .individual-label{font-size:22px;line-height:1.2;letter-spacing:normal}
+#plans .termline{font-size:13px;color:var(--madnet-szary-jasny,#c5ccd5)}
+#plans .ask{justify-content:center;min-height:44px;font-size:14px;font-weight:700;border-radius:var(--madnet-promien-przycisku,10px)}
+
+/* U9: kroki w urządzeniu jako etykiety z numerem bez zera. */
+.device-techbar-title.mn-etykieta{font-size:var(--madnet-fs-etykieta,12px)}
+.wybor-umowy button{white-space:nowrap}
+
+/* 3.5: opłaty od razu widoczne — dwie kolumny (pozycja · kwota) w grupach. */
+.fees-ramka{margin-top:22px;overflow-x:auto;border:1px solid #2c3642;border-radius:12px;background:#0d131b}
+.fees-ramka .fees{width:100%;margin:0;border-collapse:collapse}
+.fees-ramka .fees th,.fees-ramka .fees td{padding:11px 18px;text-align:left;border-bottom:1px solid #222b36;font-size:var(--madnet-fs-opis,14px)}
+.fees-ramka .fees thead th{font-size:var(--madnet-fs-etykieta,12px);letter-spacing:.08em;text-transform:uppercase;color:var(--madnet-szary-jasny,#c5ccd5);background:#111923}
+.fees-ramka .fees tbody th{font-weight:500;color:var(--madnet-tekst,#f5f6f8)}
+.fees-ramka .fees td{text-align:right;white-space:nowrap;font-weight:700;color:var(--madnet-tekst,#f5f6f8)}
+.fees-ramka .fees .fees-grupa th{padding-top:16px;font-size:var(--madnet-fs-etykieta,12px);font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--red,#ff203e);background:#0f1620}
+.fees-ramka .fees tr:last-child>*{border-bottom:0}
+@media(max-width:560px){.fees-ramka .fees th,.fees-ramka .fees td{padding:10px 12px}.fees-ramka .fees td{white-space:normal}}
+.fee-note a{color:#d8e0e8;text-decoration:underline}
+#plans .card-terminal{min-height:0;padding:12px 9px 26px}
+#plans .price-line{min-height:0}
+#plans .plan-bottom .price--dual{display:block;width:100%}
+/* R7/T.6: pusty komunikat stanu nie zostawia samej strzałki; region nadal ogłasza zmiany. */
+.connection-note:empty{min-height:0;margin:0;height:0;overflow:hidden}
+.connection-note:empty::before{content:none}
+.fees-ramka{max-width:820px}
+.fees-ramka .fees thead th:last-child{text-align:right}
+.fees-ramka .fees tbody th{letter-spacing:normal;text-transform:none}
+
+/* 1.5: przełącznik „Animacje” w stopce cennika. */
+.stopka-animacje{width:var(--madnet-szerokosc,calc(100% - 36px));max-width:var(--madnet-limit,1440px);margin:0 auto;padding:0 0 18px;display:flex;justify-content:flex-end}
+.stopka-animacje .przelacznik-animacji{font-size:var(--madnet-fs-etykieta,12px);color:var(--madnet-szary-jasny,#c5ccd5)}
+
+/* R6: na telefonie kompaktowy panel tuż pod szafą — widoczny razem z nią. */
+@media(max-width:800px){
+ body .hero-tech-panel{min-height:0;padding:14px 16px;gap:10px}
+ .hero-tech-panel-content{grid-template-columns:40px minmax(0,1fr);grid-template-rows:40px auto auto;gap:8px 12px}
+ .hero-tech-icon{width:40px;height:40px}
+ .hero-tech-panel h2{font-size:24px}
+ .hero-tech-panel p{font-size:14px;line-height:1.45}
+ .hero-tech-facts{padding-top:8px;gap:6px}
+ .hero-tech-facts>div{gap:2px}
+ .hero-tech-link{min-height:44px;padding:8px 12px}
+ .hero-rack-center{margin-top:0}
+}
+@media(max-width:360px){
+ /* Interfejs AIR może zająć dwa wiersze przy szerszym foncie systemowym. */
+ #hero-tech-socket{min-height:2lh}
+}
+#plans .specs>.spec{flex-wrap:wrap;max-width:100%;column-gap:5px;row-gap:0}
+/* FIBER: pod adapterem zostaje miejsce na wtyk SC/APC i zagięcie patchcordu (dawniej zapewniał je opis „1 × SC/APC SIMPLEX”). */
+#plans .plan[data-technology="FIBER"] .card-terminal{padding-bottom:46px}
+#plans .price-variant:not(.is-current){flex-wrap:wrap;row-gap:0}
+#plans .price-variant:not(.is-current) .price-line{white-space:normal;flex-wrap:wrap}
+#plans .price-variant.is-current .price-line{flex-wrap:wrap}

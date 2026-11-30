@@ -6,6 +6,8 @@ Projekt strony lokalnego operatora MAD-NET (internet LAN, FIBER i AIR). Początk
 
 > **Stan:** repozytorium rozwojowe, nie publikować jako ukończonej witryny. Formularz zawiera interfejs API, ale w repo **nie ma jeszcze działającego serwera SMTP**. Wysyłka e-mail wymaga osobnego wdrożenia backendu.
 
+Etap 09B dodaje [lokalny backend i instrukcję wdrożenia](docs/etap-09/09B-backend.md): trwałe przyjmowanie w SQLite, adapter SMTP i testy bez prawdziwej poczty. Backend i pełne testy wymagają Node.js **24.17+**, `npm ci --prefix api --ignore-scripts` oraz OpenSSL do lokalnego testu TLS. Hosting i firmowe SMTP pozostają niepotwierdzone; GitHub Pages nie uruchamia backendu. `npm run test:backend` i `npm run test:backend:e2e` sprawdzają nowy zakres.
+
 ## Szybkie uruchomienie na Windows
 
 Wymagany **Node.js 22+** (zalecany 24). Zainstalowany Node 24 nie wymaga żadnych dodatkowych pakietów npm.
@@ -17,23 +19,29 @@ npm run dev
 
 Otwórz **http://127.0.0.1:4173**. Serwer odświeża stronę po zmianach HTML/CSS/JS. Zatrzymanie: `Ctrl+C`.
 
-Strona główna HOME V3: **http://127.0.0.1:4173/** (`index.html`). Cennik: **http://127.0.0.1:4173/cennik.html**. Dawny `home.html` usunięto; HOME ma jedno źródło. Test obu stron i porównanie z oryginałami: `npm run test:home`; raport migracji: [etap 02](docs/integracja-home-v3/02-raport-migracji.md).
+Strona główna HOME V5: **http://127.0.0.1:4173/** (`index.html`). Cennik: **http://127.0.0.1:4173/cennik.html**. Dawny `home.html` usunięto; HOME ma jedno źródło. Test obu stron i porównanie z oryginałami: `npm run test:home`; raport migracji: [etap 02](docs/integracja-home-v3/02-raport-migracji.md). Kompozycja, zakres regresji i zrzuty PRZED/PO: [HOME V5](docs/home-v5/README.md); poprzedni etap: [HERO V4](docs/hero-v4/README.md).
 
-Katalog: **http://127.0.0.1:4173/uslugi.html**. Pięć podstron usług i Kontakt są jawnie oznaczonymi stronami tymczasowymi. Wspólne menu, linki i stare hashe sprawdza `npm run test:nawigacja`. [Raport etapu 03](docs/integracja-home-v3/03-raport-nawigacji.md) zawiera mapę nawigacji, wyniki i screenshoty. Jeśli port jest zajęty, ustaw wolny `PORT`; nie zatrzymuj innych projektów.
+Katalog: **http://127.0.0.1:4173/uslugi.html**. Pięć podstron usług ma indywidualne kompozycje, ilustracyjne schematy, FAQ i drogi kontaktu: [raport etapu 07](docs/etap-07/README.md). Kontakt pozostaje stroną tymczasową. Wspólne menu, linki i stare hashe sprawdza `npm run test:nawigacja`. [Raport etapu 03](docs/integracja-home-v3/03-raport-nawigacji.md) zawiera mapę nawigacji. Jeśli port jest zajęty, ustaw wolny `PORT`; nie zatrzymuj innych projektów.
 
 ```powershell
-npm test            # testy struktury + sprawdzenie składni JS
+npm test            # składnia, struktura, testy jednostkowe, build i szybka kontrola w przeglądarce
+npm run test:obszar -- LAN # testy wybranego obszaru
+npm run test:pelny  # pełna walidacja przed publikacją, jeden build strony
 npm run build       # gotowa statyczna strona w dist/
 npm run preview     # podgląd dist/ na http://127.0.0.1:4173
-npm run verify      # testy + build
-npm run test:fiber  # SC/APC: mechanika, geometria, dotyk i 8 szerokości
-npm ci              # zależności do testów przeglądarkowych
-npm run test:browser # Chromium: geometria, 9 szerokości, obsługa i 117 tras
+npm run verify      # składnia, struktura, testy jednostkowe i build
+npm run test:fiber  # SC/APC: mechanika, geometria, dotyk i 9 szerokości
+npm run test:led    # LINK/ACT: urządzenie, karty, RACK i tabele
+npm run test:integracja # dziesięć stron, 80 układów i zgodność zasobów
+npm run test:browser # dotychczasowa regresja V20/V21 i witryny
+npm run test:oferta:diagnostyka -- 3 # ręczna diagnostyka z zapisem logu każdej próby
 ```
+
+Obszary to `HOME`, `NAV`, `LAN`, `FIBER`, `AIR`, `RACK`, `PCB`, `FORMULARZ`, `BACKEND` i `USŁUGI` (także `USLUGI`). Przed szybkim lub pełnym zestawem wykonaj `npm ci` oraz instalację zależności backendu opisaną wyżej. `npm run test:home:mapa-online` sprawdza dostawców kafelków na żywo. Zestaw wymagany do publikacji sprawdza mapę na kontrolowanych danych.
 
 **Bez instalowania Electrona, frameworków i płatnych API.** To świadoma decyzja na pierwszy etap: najpierw stabilizujemy i dokumentujemy aktualny projekt. Dopiero później ocenimy korzyści Vite/React.
 
-Testy przeglądarkowe na Windows korzystają z zainstalowanego Microsoft Edge. Na Linux/macOS najpierw uruchom `npx playwright-core install chromium` (na CI także `--with-deps`). Własną ścieżkę przeglądarki można wskazać przez `MADNET_PRZEGLADARKA`. Testy uruchamiają tymczasowy podgląd `dist/` na porcie 4181 (`MADNET_PORT_TESTOW` zmienia port), zapisują zrzuty i pomiary w `test-results/v20/po/`, po czym zamykają przeglądarkę i serwer. Szczegóły wdrożenia: [raport V20](docs/RAPORT_V20.md).
+Testy przeglądarkowe korzystają ze wspólnego tests/srodowisko.mjs: na Windows wybierają Microsoft Edge, a gdy go brak — Chromium Playwright. Na Linux/macOS najpierw uruchom `npx playwright-core install chromium` (na CI także `--with-deps`). Własną ścieżkę przeglądarki można wskazać przez `MADNET_PRZEGLADARKA`. Testy uruchamiają tymczasowy podgląd `dist/` na wolnym porcie wybranym przez system (jawny `MADNET_PORT_TESTOW` dla V20 oraz `MADNET_PORT_LED` dla LED jest sprawdzany przed startem), zapisują zrzuty i pomiary w `test-results/v20/po/`, po czym zamykają przeglądarkę i serwer. Szczegóły wdrożenia: [raport V20](docs/RAPORT_V20.md).
 
 ## Struktura
 

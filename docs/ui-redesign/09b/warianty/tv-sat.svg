@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 516 420" width="516" height="420" role="img" aria-labelledby="t">
+<title id="t">TV/SAT: czasza satelitarna na dachu odbierająca sygnał z satelity</title>
+<!-- Etap 09B: niżej położony satelita i uproszczone wskazanie połączenia z czaszą. -->
+<defs>
+<radialGradient id="tlo" cx="55%" cy="40%" r="75%"><stop offset="0" stop-color="#121c27"/><stop offset="1" stop-color="#080c11"/></radialGradient>
+<pattern id="siatka" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 .5H.5V24" fill="none" stroke="#17222d"/></pattern>
+<linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16202b"/><stop offset="1" stop-color="#0e151d"/></linearGradient>
+<linearGradient id="czasza" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c2833"/><stop offset="1" stop-color="#0e151d"/></linearGradient>
+<clipPath id="dach"><path d="M0 334L360 204L516 266V420H0Z"/></clipPath>
+<style>.l{fill:none;stroke:#a4b4c4;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.l2{fill:none;stroke:#536576;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}.t{fill:none;stroke:#1d2a36;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}.a{fill:none;stroke:#ff2848;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.af{fill:#ff2848}.h{fill:#ff2848;opacity:.18}.p{fill:url(#panel);stroke:#a4b4c4;stroke-width:1.6;stroke-linejoin:round}</style>
+</defs>
+<rect width="516" height="420" fill="url(#tlo)"/>
+<rect width="516" height="420" fill="url(#siatka)" opacity=".6"/>
+<path class="t" d="M516 70h-70l-22 22h-60M516 150h-40l-16-16"/>
+<circle class="t" cx="364" cy="92" r="3"/>
+<!-- satelita -->
+<g transform="translate(33 72) rotate(-24 76 66)">
+<rect class="p" x="64" y="58" width="24" height="16" rx="2"/>
+<rect x="24" y="60" width="34" height="12" fill="#101820" stroke="#a4b4c4" stroke-width="1.2"/>
+<rect x="94" y="60" width="34" height="12" fill="#101820" stroke="#a4b4c4" stroke-width="1.2"/>
+<path class="l2" d="M35 60v12M47 60v12M105 60v12M117 60v12M58 66h6M88 66h6"/>
+<path class="l" d="M76 74v6"/>
+<circle class="af" cx="76" cy="82" r="2.4"/>
+</g>
+<!-- Kierunek sygnału -->
+<path class="a" d="M124 150L237 130" stroke-dasharray="2 6" opacity=".75"/>
+<g transform="translate(0 16)">
+<!-- dach -->
+<path d="M0 334L360 204L516 266V420H0Z" fill="url(#panel)"/>
+<g clip-path="url(#dach)">
+<path class="l2" d="M0 356L360 226M0 378L360 248M0 400L360 270M0 422L360 292M360 226L516 288M360 248L516 310M360 270L516 332"/>
+<path class="l2" d="M60 312v22M120 290v22M180 268v22M240 246v22M300 224v22M90 323v22M150 301v22M210 279v22M270 257v22M330 235v22M400 242v22M440 258v22M480 274v22" opacity=".55"/>
+</g>
+<path class="l" d="M-4 335.5L360 204L520 268"/>
+<!-- komin -->
+<path class="p" d="M432 233V188h28v55.6"/>
+<path class="l" d="M426 188h40"/>
+<!-- maszt i uchwyt -->
+<path class="l" d="M350 207.6V146"/>
+<path class="l" d="M338 212l12-4.4 12 4.4"/>
+<path class="l" d="M326 170h24M330 160l20 4"/>
+<circle class="l2" cx="350" cy="170" r="2.4"/>
+<!-- czasza (zwrócona ku satelicie) -->
+<path d="M336 102Q352 190 264 198Z" fill="url(#czasza)" stroke="#a4b4c4" stroke-width="1.6" stroke-linejoin="round"/>
+<ellipse cx="300" cy="150" rx="60" ry="15" transform="rotate(-53.13 300 150)" fill="#121b25" stroke="#a4b4c4" stroke-width="1.6"/>
+<ellipse class="l2" cx="300" cy="150" rx="46" ry="10" transform="rotate(-53.13 300 150)" opacity=".6"/>
+<!-- ramię i konwerter LNB w ognisku -->
+<path class="l" d="M282 176L246 112"/>
+<g transform="rotate(-53.13 243 108)">
+<rect x="233" y="102" width="20" height="12" rx="3" fill="#ff2848"/>
+<path d="M233 104.5h-5v7h5" fill="none" stroke="#ff2848" stroke-width="1.6" stroke-linejoin="round"/>
+</g>
+<circle class="h" cx="243" cy="108" r="11"/>
+<!-- przewód od konwertera wzdłuż ramienia i masztu -->
+<path class="l2" d="M284 182q30 8 60 8h2v17"/>
+</g>
+</svg>

@@ -1,4 +1,20 @@
-// MAD-NET V3 — boczne trasy PCB za treścią, aktywne impulsy bez nakładania na litery.
+// Sekcja procesu korzysta z ustawienia przełącznika „Animacje” z cennika.
+(function ustawRuchProcesu(){
+ const sekcja=document.getElementById('jak-dzialamy');
+ if(!sekcja)return;
+ try {
+  sekcja.classList.toggle('mot-off',localStorage.getItem('madnet-animacje')==='wyłączone');
+ } catch {
+  // Preferencja systemowa działa także bez dostępu do pamięci przeglądarki.
+ }
+ window.addEventListener('storage',zdarzenie=>{
+  if(zdarzenie.key==='madnet-animacje'||zdarzenie.key===null){
+   sekcja.classList.toggle('mot-off',zdarzenie.newValue==='wyłączone');
+  }
+ });
+})();
+
+// Boczne trasy PCB za treścią, aktywne impulsy bez nakładania na litery.
 // Trasy zaczynają się poza krawędzią i kończą w bezpiecznych strefach bocznych.
 (function dodajObwodyZImpulsami(){
  const sciezki = [
@@ -9,7 +25,7 @@
   'M 1636 35 H 1509 L 1483 62 H 1409 L 1380 89 V 118 L 1352 143 H 1240',
   'M 1636 52 H 1516 L 1494 76 H 1428 L 1397 109 V 136 L 1372 156 H 1288'
  ];
- document.querySelectorAll('.sekcja-uslugi,.sekcja-obszar,.sekcja-powody,.sekcja-proces,.sekcja-relacje,.sekcja-kontakt').forEach((sekcja,index)=>{
+ document.querySelectorAll('.sekcja-uslugi,.sekcja-obszar,.sekcja-powody,.sekcja-proces,.sekcja-kontakt').forEach((sekcja,index)=>{
    const ns='http://www.w3.org/2000/svg';
    const svg=document.createElementNS(ns,'svg');
    svg.setAttribute('viewBox','0 0 1600 170');svg.setAttribute('preserveAspectRatio','none');
@@ -51,7 +67,6 @@
   const znaczniki = document.getElementById('mapa-pinezki');
   let status = document.getElementById('mapa-status');
   const przypis=document.querySelector('.mapa-legenda');
-  const wspolrzedne = document.getElementById('wybrane-wspolrzedne');
   const osmLink = document.getElementById('otworz-w-osm');
   const stan = { lat:54.1058,lon:15.139,z:10,tryb:'satelita', wybrane:'Trzebiatów',renderowane:0,drag:null, blokadaKlikniecia:false };
   const tileSize = 256;
@@ -96,7 +111,7 @@
         img.loading='eager';img.src=urlTile(stan.z,x,y);
         img.addEventListener('load',()=>{status.textContent=stan.tryb==='satelita'?'Źródło: Esri World Imagery':'Źródło: CARTO / OpenStreetMap';element.classList.add('mapa-zaladowana')});
         img.addEventListener('error',()=>{
-          status.textContent='Podkład wymaga internetu — punkty GPS są poprawne';
+          status.textContent='Podkład mapy wymaga internetu';
           if(stan.tryb==='satelita'&&!stan.autoFallback){
             stan.autoFallback=true;stan.tryb='dark';element.classList.remove('mapa-satelitarna');
             document.getElementById('mapa-dark').setAttribute('aria-pressed','true');
@@ -122,7 +137,7 @@
       if(!marker){
         marker=document.createElement('button');marker.type='button';marker.className='punkt-mapy punkt-prawdziwy';
         marker.dataset.mapaMiasto=p.nazwa;marker.dataset.miasto=p.nazwa;
-        marker.setAttribute('aria-label',`${p.nazwa} — ${p.lat.toFixed(5)}°N, ${p.lon.toFixed(5)}°E`);
+        marker.setAttribute('aria-label',p.nazwa);
         marker.innerHTML=`<span class="kropka-mapy"></span><span class="napis-mapy">${bezpieczna(p.nazwa)}</span>`;
         marker.addEventListener('click',()=>wybierzMiasto(p.nazwa));
         znaczniki.appendChild(marker);
@@ -139,7 +154,6 @@
     if(!p)return;
     stan.wybrane=nazwa;
     document.getElementById('wybrane-miasto').textContent=nazwa;
-    wspolrzedne.textContent=`${p.lat.toFixed(5)}°N · ${p.lon.toFixed(5)}°E`;
     osmLink.href=`https://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lon}#map=13/${p.lat}/${p.lon}`;
     document.querySelectorAll('.miejscowosci-przyciski [data-miasto]').forEach(b=>{
       b.classList.toggle('wybrany',b.dataset.miasto===nazwa);
@@ -190,4 +204,75 @@
   if('ResizeObserver' in window){new ResizeObserver(()=>pokazCalyRegion()).observe(element)}
   else window.addEventListener('resize',pokazCalyRegion);
   requestAnimationFrame(pokazCalyRegion);
+})();
+
+/*
+ * HERO — „Twoja miejscowość” (decyzje 2.1 i 2.6, kontrakt assets/js/zasieg.js).
+ * Wynik jest zawsze wstępny: zielony „działamy w okolicy” albo pomarańczowy „wymaga sprawdzenia”,
+ * a przycisk prowadzi do formularza z wpisaną miejscowością: cennik.html?miejscowosc=<nazwa>#kontakt.
+ * Bez JS formularz GET wysyła to samo (action z #kontakt, pole name="miejscowosc").
+ */
+(() => {
+  const formularz = document.getElementById('sprawdz-zasieg');
+  if (!formularz) return;
+  const pole = document.getElementById('hero-miejscowosc');
+  const wynik = document.getElementById('hero-wynik');
+  const tekst = document.getElementById('hero-wynik-tekst');
+  const przycisk = document.getElementById('hero-wynik-link');
+  const lista = document.getElementById('hero-miejscowosci');
+  const zasieg = window.MADNET_ZASIEG;
+  const sprawdz = window.madnetSprawdzZasieg;
+  const KOMUNIKATY = {
+    'w-zasiegu': 'Działamy w Twojej okolicy — wyślij zapytanie, potwierdzimy adres.',
+    'do-sprawdzenia': 'Ta miejscowość wymaga sprawdzenia — wyślij zapytanie, zweryfikujemy lokalizację.',
+    pusto: 'Wpisz nazwę miejscowości.',
+  };
+
+  if (lista && zasieg && Array.isArray(zasieg.miejscowosci)) {
+    for (const wpis of zasieg.miejscowosci) {
+      const opcja = document.createElement('option');
+      opcja.value = wpis.nazwa;
+      lista.append(opcja);
+    }
+  }
+
+  const adresFormularza = nazwa => `./cennik.html?miejscowosc=${encodeURIComponent(nazwa)}#kontakt`;
+
+  function wyczysc() {
+    delete wynik.dataset.stan;
+    tekst.textContent = '';
+    przycisk.hidden = true;
+    przycisk.setAttribute('href', './cennik.html#kontakt');
+    pole.removeAttribute('aria-invalid');
+  }
+
+  function pokaz(stan, komunikat, nazwa) {
+    wynik.dataset.stan = stan;
+    tekst.textContent = komunikat;
+    if (nazwa) {
+      przycisk.setAttribute('href', adresFormularza(nazwa));
+      przycisk.hidden = false;
+    } else {
+      przycisk.hidden = true;
+    }
+  }
+
+  formularz.addEventListener('submit', zdarzenie => {
+    zdarzenie.preventDefault();
+    const wpisana = pole.value.trim().replace(/\s+/g, ' ');
+    if (!wpisana) {
+      wyczysc();
+      pole.setAttribute('aria-invalid', 'true');
+      pokaz('pusto', KOMUNIKATY.pusto, null);
+      pole.focus();
+      return;
+    }
+    pole.removeAttribute('aria-invalid');
+    // Gdy zasieg.js się nie wczytał, każda miejscowość trafia do sprawdzenia (bez obietnic).
+    const odpowiedz = typeof sprawdz === 'function' ? sprawdz(wpisana) : {status:'do-sprawdzenia', miejscowosc:wpisana};
+    const stan = odpowiedz.status === 'w-zasiegu' ? 'w-zasiegu' : 'do-sprawdzenia';
+    pokaz(stan, KOMUNIKATY[stan], odpowiedz.miejscowosc || wpisana);
+  });
+
+  pole.addEventListener('input', () => { if (wynik.dataset.stan) wyczysc(); });
 })();

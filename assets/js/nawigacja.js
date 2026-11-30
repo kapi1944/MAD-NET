@@ -38,6 +38,22 @@
   });
   menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => ustawMenu(false)));
   window.addEventListener('resize', () => { if (innerWidth > 900) ustawMenu(false); });
+  /* 1.3: po przewinięciu nagłówek staje się niższy (CSS kompensuje różnicę marginesem, treść nie skacze).
+     Histereza (w dół od 80 px, w górę poniżej 20 px) zapobiega miganiu przy granicy.
+     Krótkie strony zostają z pełnym nagłówkiem. */
+  let kompaktowy = false, zaplanowane = false;
+  const ustawKompaktowy = () => {
+    zaplanowane = false;
+    const zapas = document.documentElement.scrollHeight - innerHeight;
+    const nowy = zapas > 160 && (kompaktowy ? scrollY > 20 : scrollY > 80);
+    if (nowy === kompaktowy) return;
+    kompaktowy = nowy;
+    naglowek.dataset.kompaktowy = String(nowy);
+  };
+  const planuj = () => { if (!zaplanowane) { zaplanowane = true; requestAnimationFrame(ustawKompaktowy); } };
+  window.addEventListener('scroll', planuj, {passive: true});
+  window.addEventListener('resize', planuj, {passive: true});
+  ustawKompaktowy();
   const rok = document.querySelector('#rok');
   if (rok) rok.textContent = String(new Date().getFullYear());
 })();

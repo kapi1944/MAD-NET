@@ -12,7 +12,7 @@ test('build waliduje obie strony i zasoby przed zastąpieniem dist; kopiuje tylk
   await mkdir(join(katalog, 'scripts')); await mkdir(join(katalog, 'dist'));
   await copyFile(join(korzen, 'scripts/build.mjs'), join(katalog, 'scripts/build.mjs'));
   await copyFile(join(korzen, 'index.html'), join(katalog, 'index.html'));
-  const dodatkoweStrony = ['uslugi.html', 'kontakt.html', 'internet.html', 'monitoring-alarmy.html', 'sieci-it.html', 'strony-www-hosting.html', 'instalacje-tv-sat.html'];
+  const dodatkoweStrony = ['uslugi.html', 'kontakt.html', 'o-firmie.html', 'internet.html', 'monitoring-alarmy.html', 'sieci-it.html', 'strony-www-hosting.html', 'instalacje-tv-sat.html'];
   for (const plik of dodatkoweStrony) await copyFile(join(korzen, plik), join(katalog, plik));
   await cp(join(korzen, 'assets'), join(katalog, 'assets'), {recursive:true});
   await writeFile(join(katalog, 'dist/zachowaj.txt'), 'poprzedni build');
@@ -27,10 +27,18 @@ test('build waliduje obie strony i zasoby przed zastąpieniem dist; kopiuje tylk
   assert.notEqual(uruchom().status, 0, 'Niepełny HOME musi zatrzymać build');
   await writeFile(join(katalog, 'index.html'), home.replace('./assets/img/mad-net-logo.png', './assets/img/brak.png'));
   assert.notEqual(uruchom().status, 0, 'Brak zasobu musi zatrzymać build');
-  assert.equal(await readFile(join(katalog, 'dist/zachowaj.txt'), 'utf8'), 'poprzedni build');
   await writeFile(join(katalog, 'index.html'), home);
+  const oFirmie = await readFile(join(korzen, 'o-firmie.html'), 'utf8');
+  await writeFile(join(katalog, 'o-firmie.html'), oFirmie.replace('./assets/js/zasieg.js', './assets/js/brak-zasiegu.js'));
+  assert.notEqual(uruchom().status, 0, 'O firmie bez listy zasięgu musi zatrzymać build');
+  await writeFile(join(katalog, 'o-firmie.html'), oFirmie);
+  assert.equal(await readFile(join(katalog, 'dist/zachowaj.txt'), 'utf8'), 'poprzedni build');
   await mkdir(join(katalog, 'docs/archiwum'), {recursive:true});
   await writeFile(join(katalog, 'docs/archiwum/oryginal.html'), 'nie do publikacji');
+  await mkdir(join(katalog, 'api/private'), {recursive:true});
+  await writeFile(join(katalog, 'api/serwer.mjs'), 'wyłącznie backend');
+  await writeFile(join(katalog, 'api/private/zapytania.sqlite'), 'syntetyczny znacznik prywatnego magazynu');
+  await writeFile(join(katalog, '.env'), 'syntetyczny znacznik konfiguracji');
   await writeFile(join(katalog, 'MAD-NET_HOME_V3_JEDEN_PLIK.html'), 'źródło');
   const wynik = uruchom(); assert.equal(wynik.status, 0, wynik.stderr);
   assert.deepEqual((await readdir(join(katalog, 'dist'))).sort(), ['assets', 'cennik.html', 'index.html', ...dodatkoweStrony].sort());

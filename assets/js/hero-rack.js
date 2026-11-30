@@ -6,10 +6,20 @@
  const tresc=document.getElementById('hero-tech-panel-content');
  if(!szafa||!panel||!tresc)return;
  const warianty={
-  LAN:{index:'01',icon:'▣',title:'LAN',subtitle:'kablowy',text:'Stabilne łącze Ethernet przez RJ-45. Prędkości od 10 do 80 Mbit/s.',count:'5 wariantów',socket:'RJ-45 / Ethernet'},
-  FIBER:{index:'02',icon:'✦',title:'FIBER',subtitle:'światłowód',text:'Łącze światłowodowe SC/APC Simplex. Prędkości 50, 100 i 300 Mbit/s.',count:'3 warianty',socket:'SC/APC Simplex'},
-  AIR:{index:'03',icon:'◉',title:'AIR',subtitle:'bezprzewodowy',text:'Internet radiowy bez przewodu do budynku. Od 10 do 80 Mbit/s, zależnie od lokalnych warunków.',count:'5 wariantów',socket:'Radio / bez gniazda'}
+  LAN:{index:'1',icon:'▣',title:'LAN',subtitle:'kablowy',text:'Stabilne łącze Ethernet przez RJ-45.',socket:'RJ-45 / Ethernet'},
+  FIBER:{index:'2',icon:'✦',title:'FIBER',subtitle:'światłowód',text:'Łącze światłowodowe SC/APC SIMPLEX.',socket:'SC/APC SIMPLEX'},
+  AIR:{index:'3',icon:'◉',title:'AIR',subtitle:'bezprzewodowy',text:'Internet radiowy, bez przewodu do budynku.',socket:'Radio / bez gniazda'}
  };
+ // 3.6: liczba pakietów i prędkości wynikają z PLAN_DATA (cennik.js) — bez drugiej kopii danych.
+ const pakiety=typeof PLAN_DATA==='object'?PLAN_DATA:{};
+ const odmiana=liczba=>liczba===1?'wariant':[2,3,4].includes(liczba%10)&&![12,13,14].includes(liczba%100)?'warianty':'wariantów';
+ for(const [technologia,wariant] of Object.entries(warianty)){
+  const lista=(pakiety[technologia]||[]).map(pakiet=>pakiet.down);
+  if(!lista.length){wariant.count='';continue;}
+  const predkosci=lista.length<=3?(lista.length===1?String(lista[0]):lista.slice(0,-1).join(', ')+' i '+lista.at(-1)):'od '+Math.min(...lista)+' do '+Math.max(...lista);
+  wariant.text+=' Prędkości '+predkosci+' Mbit/s.';
+  wariant.count=lista.length+' '+odmiana(lista.length);
+ }
  const ograniczonyRuch=window.matchMedia('(prefers-reduced-motion:reduce)');
  let aktualna='LAN',zegar=0,numerZmiany=0;
  document.querySelectorAll('[data-hero-rack-logo]').forEach(obraz=>{
@@ -30,6 +40,13 @@
   szafa.querySelectorAll('.rack-device').forEach(urzadzenie=>{const aktywny=urzadzenie.dataset.rackTech===technologia;urzadzenie.classList.toggle('is-active',aktywny);urzadzenie.setAttribute('aria-pressed',String(aktywny));});
   tresc.classList.remove('is-switching');
  }
+ function pokazPanelNaTelefonie(){
+  if(window.matchMedia('(min-width:801px)').matches)return;
+  const ramka=panel.getBoundingClientRect(),gora=(document.querySelector('.wspolny-naglowek')?.getBoundingClientRect().bottom||0)+8;
+  if(ramka.bottom<=innerHeight-8&&ramka.top>=gora)return;
+  const cel=scrollY+ramka.bottom-innerHeight+12;
+  window.scrollTo({top:Math.max(0,Math.min(cel,scrollY+ramka.top-gora)),behavior:ograniczonyRuch.matches||document.body.classList.contains('mot-off')?'auto':'smooth'});
+ }
  function pokaz(technologia){
   if(!Object.prototype.hasOwnProperty.call(warianty,technologia))return;
   if(technologia===aktualna)return;
@@ -43,7 +60,7 @@
   urzadzenie.addEventListener('pointerenter',zdarzenie=>{if(zdarzenie.pointerType==='mouse'||zdarzenie.pointerType==='pen')pokaz(urzadzenie.dataset.rackTech)});
   let poczatekDotyku=null;
   urzadzenie.addEventListener('pointerdown',zdarzenie=>{if(zdarzenie.pointerType==='touch')poczatekDotyku={x:zdarzenie.clientX,y:zdarzenie.clientY}});
-  urzadzenie.addEventListener('pointerup',zdarzenie=>{if(zdarzenie.pointerType!=='touch'||!poczatekDotyku)return; const roznicaX=zdarzenie.clientX-poczatekDotyku.x,roznicaY=zdarzenie.clientY-poczatekDotyku.y;poczatekDotyku=null;if(Math.hypot(roznicaX,roznicaY)<12)pokaz(urzadzenie.dataset.rackTech)});
+  urzadzenie.addEventListener('pointerup',zdarzenie=>{if(zdarzenie.pointerType!=='touch'||!poczatekDotyku)return; const roznicaX=zdarzenie.clientX-poczatekDotyku.x,roznicaY=zdarzenie.clientY-poczatekDotyku.y;poczatekDotyku=null;if(Math.hypot(roznicaX,roznicaY)<12){pokaz(urzadzenie.dataset.rackTech);pokazPanelNaTelefonie();}});
   urzadzenie.addEventListener('pointercancel',()=>{poczatekDotyku=null});
   urzadzenie.addEventListener('focus',()=>pokaz(urzadzenie.dataset.rackTech));
   urzadzenie.addEventListener('click',()=>pokaz(urzadzenie.dataset.rackTech));
@@ -67,13 +84,15 @@
  const obudowa=szafa.querySelector('.rack-box');
  const sciana=szafa.querySelector('.tylna-krawedz')||szafa.querySelector('.rack-sidewall');
  let klatkaPomiaru=0;
+ const ODSTEP_PANELU=12;
  function dopasujPanel(){
   klatkaPomiaru=0;
   if(!window.matchMedia('(min-width:1231px)').matches)return;
   const granice=uklad.getBoundingClientRect();
   const tyl=sciana.getBoundingClientRect();
   const wymiary={
-   '--panel-lewo':tyl.right-granice.left-34,
+   // R1: panel stoi obok szafy i nie zasłania bocznej ścianki ani jej mocowań.
+   '--panel-lewo':tyl.right-granice.left+ODSTEP_PANELU,
    '--panel-gora':tyl.top-granice.top+8,
    '--panel-wysokosc':tyl.height-16
   };

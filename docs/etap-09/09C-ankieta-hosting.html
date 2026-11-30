@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>MAD-NET — ustalenia przed uruchomieniem formularza</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #14171c; color: #f1f3f7; line-height: 1.6; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 960px; margin: auto; padding: 36px 20px 64px; }
+    .marka { font-size: 1.3rem; font-weight: 850; letter-spacing: .06em; }
+    .marka span { color: #ff7b19; }
+    .pasek { height: 4px; background: linear-gradient(90deg, #eb5454 0 33%, #ff7b19 33% 66%, #55a9ff 66%); margin: 16px 0 28px; }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.2; margin-bottom: 16px; }
+    h2 { font-size: 1.3rem; margin-top: 0; }
+    p { margin: 12px 0; }
+    .wstep, .wskazowka { color: #c2cbd7; }
+    .informacja { border-left: 3px solid #ff7b19; padding: 12px 16px; background: #212730; }
+    fieldset, .panel { margin: 24px 0; padding: 24px; border: 1px solid #465364; border-radius: 14px; background: #1c2129; min-width: 0; }
+    legend { padding: 0 10px; font-weight: 750; font-size: 1.25rem; }
+    .pytania { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .pole { min-width: 0; }
+    label { display: block; font-weight: 650; margin-bottom: 7px; }
+    input, select, textarea { width: 100%; background: #12171e; border: 1px solid #65768c; border-radius: 8px; padding: 12px; color: #f1f3f7; font: inherit; }
+    textarea { resize: vertical; min-height: 100px; }
+    #podsumowanie { min-height: 350px; }
+    .wskazowka { display: block; font-size: .9rem; margin-top: 6px; }
+    .przyciski { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+    button, .wybor-pliku { border: 1px solid #65768c; border-radius: 8px; padding: 12px 16px; font: inherit; font-weight: 650; cursor: pointer; color: #f1f3f7; background: #293342; min-height: 48px; }
+    button.glowny { color: #16191e; background: #ff963f; border-color: #ff963f; }
+    button:hover { filter: brightness(1.12); }
+    :focus-visible { outline: 3px solid #80c1ff; outline-offset: 4px; }
+    #komunikat { min-height: 3.2em; padding: 12px 0; color: #b8dcff; overflow-wrap: anywhere; }
+    #komunikat[data-blad="true"] { color: #ffb8b8; }
+    .plik { margin-top: 18px; }
+    @media (max-width: 620px) { .pytania { grid-template-columns: 1fr; } fieldset, .panel { padding: 18px; } main { padding: 24px 14px 40px; } .przyciski > button { width: 100%; } }
+    @media print { :root { color-scheme: light; color: #111; background: #fff; } fieldset, .panel { background: #fff; } .przyciski, .plik, #komunikat { display: none; } input, select, textarea { color: #111; background: #fff; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="marka">MAD<span>-NET</span> / USTALENIA</div>
+    <div class="pasek" aria-hidden="true"></div>
+    <h1>Co ustalić przed uruchomieniem formularza?</h1>
+    <p class="wstep">Ta ankieta pomoże przygotować odbieranie zapytań ze strony MAD-NET. Nie musisz znać się na serwerach. Możesz zostawić puste pole lub wybrać „Nie wiem” albo „Do ustalenia”.</p>
+    <p class="informacja">Odpowiedzi pozostają na tym urządzeniu. Ten plik niczego nie wysyła i działa bez internetu. Nie wpisuj haseł, tokenów, kluczy SMTP ani danych klientów.</p>
+  </header>
+  <noscript><p class="informacja">Włącz JavaScript w przeglądarce, aby zapisać i wyeksportować odpowiedzi. Ankieta nie wymaga instalacji aplikacji.</p></noscript>
+  <form id="ankieta">
+    <fieldset>
+      <legend>1. Strona i hosting</legend>
+      <div class="pytania">
+        <div class="pole"><label for="opiekun-strony">Kto obsługuje stronę internetową?</label><input id="opiekun-strony" name="opiekunStrony" maxlength="300" placeholder="Osoba lub firma, ewentualnie: do ustalenia"></div>
+        <div class="pole"><label for="znany-hosting">Czy znasz nazwę firmy hostingowej?</label><select id="znany-hosting" name="znanyHosting" data-odpowiedzi></select></div>
+        <div class="pole"><label for="firma-hostingowa">Nazwa firmy hostingowej</label><input id="firma-hostingowa" name="firmaHostingowa" maxlength="300" placeholder="Jeśli znasz"></div>
+        <div class="pole"><label for="kontakt-administrator">Czy masz kontakt do administratora?</label><select id="kontakt-administrator" name="kontaktAdministrator" data-odpowiedzi></select></div>
+        <div class="pole"><label for="administrator">Kontakt do administratora</label><input id="administrator" name="administrator" maxlength="300" placeholder="E-mail służbowy lub telefon"><small class="wskazowka">Osoba, która może sprawdzić ustawienia strony i serwera.</small></div>
+        <div class="pole"><label for="wlasny-serwer">Czy firma korzysta z własnego serwera?</label><select id="wlasny-serwer" name="wlasnySerwer" data-odpowiedzi></select></div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>2. Poczta</legend>
+      <div class="pytania">
+        <div class="pole"><label for="adres-odbiorczy">Na jaki adres mają trafiać zapytania?</label><input id="adres-odbiorczy" name="adresOdbiorczy" maxlength="300" placeholder="Adres firmowy lub: do ustalenia"></div>
+        <div class="pole"><label for="adres-nadawczy">Z jakiego adresu mają być wysyłane?</label><input id="adres-nadawczy" name="adresNadawczy" maxlength="300" placeholder="Adres firmowy lub: do ustalenia"><small class="wskazowka">Adres widoczny jako nadawca wiadomości ze strony.</small></div>
+        <div class="pole"><label for="potwierdzenie-klienta">Czy klient ma otrzymywać potwierdzenie?</label><select id="potwierdzenie-klienta" name="potwierdzenieKlienta" data-odpowiedzi></select></div>
+        <div class="pole"><label for="opiekun-poczty">Kto obsługuje firmową pocztę?</label><input id="opiekun-poczty" name="opiekunPoczty" maxlength="300" placeholder="Osoba lub firma, ewentualnie: nie wiem"></div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>3. Obsługa zgłoszeń</legend>
+      <div class="pytania">
+        <div class="pole"><label for="odpowiedzialny">Kto odpowiada klientom?</label><input id="odpowiedzialny" name="odpowiedzialny" maxlength="300" placeholder="Osoba lub zespół"></div>
+        <div class="pole"><label for="liczba-odbiorcow">Do ilu osób mają trafiać powiadomienia?</label><select id="liczba-odbiorcow" name="liczbaOdbiorcow"><option value="">Wybierz odpowiedź</option><option>Do jednej osoby</option><option>Do kilku osób</option><option>Nie wiem</option><option>Do ustalenia</option></select></div>
+        <div class="pole"><label for="odbiorcy">Kto ma otrzymywać powiadomienia?</label><textarea id="odbiorcy" name="odbiorcy" maxlength="1000" placeholder="Role lub firmowe adresy e-mail"></textarea></div>
+        <div class="pole"><label for="kontakt-awaryjny">Kto reaguje, gdy formularz lub poczta nie działają?</label><input id="kontakt-awaryjny" name="kontaktAwaryjny" maxlength="300" placeholder="Osoba i kontakt służbowy"></div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>4. Dane klientów</legend>
+      <div class="pytania">
+        <div class="pole"><label for="opiekun-danych">Kto odpowiada za przechowywanie danych klientów?</label><input id="opiekun-danych" name="opiekunDanych" maxlength="300" placeholder="Osoba lub firma"></div>
+        <div class="pole"><label for="polityka-prywatnosci">Czy firma posiada aktualną politykę prywatności?</label><select id="polityka-prywatnosci" name="politykaPrywatnosci" data-odpowiedzi></select></div>
+        <div class="pole"><label for="dokument-prywatnosci">Gdzie można znaleźć politykę prywatności?</label><input id="dokument-prywatnosci" name="dokumentPrywatnosci" maxlength="300" placeholder="Adres strony, nazwa dokumentu lub: do ustalenia"></div>
+        <div class="pole"><label for="uwagi">Co jeszcze powinniśmy wiedzieć?</label><textarea id="uwagi" name="uwagi" maxlength="2000" placeholder="Np. kto może uzgodnić czas przechowywania danych i kopie bezpieczeństwa"></textarea></div>
+      </div>
+    </fieldset>
+  </form>
+  <section class="panel" aria-labelledby="zapis-tytul">
+    <h2 id="zapis-tytul">Zapisz odpowiedzi i przekaż je dalej</h2>
+    <p>„Zapisz na tym urządzeniu” pozwoli wrócić do ankiety w tej samej przeglądarce. Na wspólnym komputerze skorzystaj z eksportu i nie zapisuj odpowiedzi w przeglądarce.</p>
+    <p>Aby przekazać odpowiedzi, pobierz plik JSON i samodzielnie przekaż go osobie przygotowującej stronę albo skopiuj podsumowanie do wiadomości. Sam pusty plik HTML nie zawiera Twoich odpowiedzi.</p>
+    <div class="przyciski">
+      <button class="glowny" id="eksportuj" type="button">Pobierz odpowiedzi JSON</button>
+      <button id="zapisz" type="button">Zapisz na tym urządzeniu</button>
+      <button id="kopiuj" type="button">Kopiuj podsumowanie</button>
+      <button id="usun-zapis" type="button">Usuń zapis z urządzenia</button>
+    </div>
+    <div class="plik"><label for="importuj">Wczytaj wcześniej wyeksportowane odpowiedzi JSON</label><input id="importuj" type="file" accept=".json,application/json"><small class="wskazowka">Wczytanie zastępuje odpowiedzi na ekranie. Zapis na urządzeniu wymaga osobnego kliknięcia.</small></div>
+    <p id="komunikat" role="status" aria-live="polite"></p>
+    <label for="podsumowanie">Podsumowanie do przekazania</label>
+    <textarea id="podsumowanie" readonly spellcheck="false"></textarea>
+    <small class="wskazowka">Jeżeli kopiowanie jest zablokowane, zaznacz tekst i skopiuj go ręcznie. Usunięcie zapisu z urządzenia nie usuwa pobranych plików ani aktualnych odpowiedzi z ekranu.</small>
+  </section>
+</main>
+<script>
+(() => {
+  'use strict';
+  const formularz = document.getElementById('ankieta');
+  const komunikat = document.getElementById('komunikat');
+  const podsumowanie = document.getElementById('podsumowanie');
+  const kluczZapisu = 'madnet-09c-ankieta-v1';
+  const odpowiedzi = ['Tak', 'Nie', 'Nie wiem', 'Do ustalenia'];
+  for (const wybor of formularz.querySelectorAll('[data-odpowiedzi]')) {
+    for (const tekst of ['', ...odpowiedzi]) wybor.add(new Option(tekst || 'Wybierz odpowiedź', tekst));
+  }
+  const pola = [...formularz.querySelectorAll('[name]')];
+  function powiadom(tekst, blad = false) {
+    komunikat.textContent = tekst;
+    komunikat.dataset.blad = String(blad);
+  }
+  function zbierzOdpowiedzi() {
+    return { wersja: 1, zapisano: new Date().toISOString(), odpowiedzi: Object.fromEntries(pola.map(pole => [pole.name, pole.value.trim()])) };
+  }
+  function odswiezPodsumowanie() {
+    podsumowanie.value = ['MAD-NET — ustalenia przed uruchomieniem formularza', '', ...pola.map(pole => `${formularz.querySelector(`label[for="${pole.id}"]`).textContent}\n${pole.value.trim() || 'Nie podano'}\n`)].join('\n');
+  }
+  function wczytajOdpowiedzi(dane) {
+    if (!dane || dane.wersja !== 1 || !dane.odpowiedzi || typeof dane.odpowiedzi !== 'object' || Array.isArray(dane.odpowiedzi)) throw new Error('Niepoprawny format ankiety.');
+    for (const pole of pola) {
+      const wartosc = dane.odpowiedzi[pole.name];
+      if (typeof wartosc !== 'string' || wartosc.length > (pole.maxLength > 0 ? pole.maxLength : 100)) throw new Error('Niepoprawna lub zbyt długa odpowiedź.');
+      if (pole.tagName === 'SELECT' && ![...pole.options].some(opcja => opcja.value === wartosc)) throw new Error('Nieznana odpowiedź wyboru.');
+    }
+    for (const pole of pola) pole.value = dane.odpowiedzi[pole.name];
+    odswiezPodsumowanie();
+  }
+  formularz.addEventListener('submit', zdarzenie => zdarzenie.preventDefault());
+  formularz.addEventListener('input', () => {
+    odswiezPodsumowanie();
+    powiadom('Zmieniono odpowiedzi. Zapisz je na urządzeniu lub pobierz JSON, aby ich nie utracić.');
+  });
+  document.getElementById('zapisz').addEventListener('click', () => {
+    try { localStorage.setItem(kluczZapisu, JSON.stringify(zbierzOdpowiedzi())); powiadom('Zapisano odpowiedzi w tej przeglądarce. Nie wysłano ich przez internet.'); }
+    catch { powiadom('Przeglądarka nie pozwala na lokalny zapis. Pobierz odpowiedzi JSON.', true); }
+  });
+  document.getElementById('usun-zapis').addEventListener('click', () => {
+    try { localStorage.removeItem(kluczZapisu); powiadom('Usunięto zapis z przeglądarki. Odpowiedzi na ekranie i pobrane pliki pozostają.'); }
+    catch { powiadom('Nie można usunąć zapisu w tej przeglądarce.', true); }
+  });
+  document.getElementById('eksportuj').addEventListener('click', () => {
+    const adres = URL.createObjectURL(new Blob([JSON.stringify(zbierzOdpowiedzi(), null, 2)], { type: 'application/json' }));
+    const odnosnik = document.createElement('a');
+    odnosnik.href = adres;
+    odnosnik.download = 'mad-net-odpowiedzi-hosting.json';
+    document.body.append(odnosnik);
+    odnosnik.click();
+    odnosnik.remove();
+    setTimeout(() => URL.revokeObjectURL(adres), 1000);
+    powiadom('Rozpoczęto pobieranie JSON. Sprawdź folder pobranych plików i przekaż plik osobie przygotowującej stronę.');
+  });
+  document.getElementById('importuj').addEventListener('change', async zdarzenie => {
+    const plik = zdarzenie.target.files[0];
+    if (!plik) return;
+    try {
+      if (plik.size > 50000) throw new Error('Plik jest za duży.');
+      wczytajOdpowiedzi(JSON.parse(await plik.text()));
+      powiadom('Wczytano odpowiedzi z pliku. Możesz je zmienić i zapisać.');
+    } catch { powiadom('Nie wczytano pliku. Wybierz poprawny JSON wyeksportowany z tej ankiety (do 50 kB).', true); }
+    finally { zdarzenie.target.value = ''; }
+  });
+  document.getElementById('kopiuj').addEventListener('click', async () => {
+    try {
+      if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(podsumowanie.value);
+      else { podsumowanie.focus(); podsumowanie.select(); if (!document.execCommand('copy')) throw new Error('Brak schowka.'); }
+      powiadom('Skopiowano podsumowanie. Możesz wkleić je do wiadomości.');
+    } catch { podsumowanie.focus(); podsumowanie.select(); powiadom('Kopiowanie jest zablokowane. Tekst zaznaczono — skopiuj go ręcznie.', true); }
+  });
+  odswiezPodsumowanie();
+  try {
+    const zapis = localStorage.getItem(kluczZapisu);
+    if (zapis) { wczytajOdpowiedzi(JSON.parse(zapis)); powiadom('Przywrócono odpowiedzi zapisane w tej przeglądarce.'); }
+  } catch { powiadom('Lokalny zapis jest niedostępny lub niepoprawny. Możesz wypełnić ankietę i pobrać JSON.', true); }
+})();
+</script>
+</body>
+</html>
