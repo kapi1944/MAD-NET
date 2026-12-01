@@ -66,7 +66,7 @@
     {nazwa:'Rogowo', lat:54.15045, lon:15.33734, podpis:10},
     {nazwa:'Pustkowo', lat:54.06828, lon:14.97158, podpis:12},
     {nazwa:'Ninikowo', lat:54.05822, lon:15.02694, podpis:12},
-    {nazwa:'Dreżewo', lat:54.04654, lon:14.99208, podpis:12},
+    {nazwa:'Darżewo', lat:54.04654, lon:14.99208, podpis:12},
     {nazwa:'Gostyń', lat:54.02801, lon:14.95313, podpis:12},
     {nazwa:'Gostyniec', lat:53.99495, lon:14.97226, podpis:12},
     {nazwa:'Świerzno', lat:53.96510, lon:14.96953, podpis:12},
