@@ -440,3 +440,22 @@ body {background:#090e14;}
  .miejscowosci-przyciski>span{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){.sekcja-hero .hero-sprawdz__pole{transition:none}}
+/* Obszar działania na mapie: obrys + półprzezroczyste wypełnienie, bez znaczników w narożnikach. */
+.mapa-obszar{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;overflow:visible}
+.mapa-obszar-ksztalt{fill:#ed15402e;stroke:#ff2d55;stroke-width:2.5;stroke-linejoin:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 5px #ff1f4a88)}
+.mapa-pinezki .punkt-drugorzedny .kropka-mapy{width:8px;height:8px;border-width:1.5px;box-shadow:0 0 0 3px #ed154026,0 0 8px #ed1540}
+.mapa-pinezki .punkt-drugorzedny{padding:8px 4px 8px 0;transform:translate(-4px,-50%)}
+.mapa-pinezki .punkt-drugorzedny .napis-mapy{font-size:10.5px;font-weight:700}
+.mapa-pinezki .punkt-mapy.bez-podpisu .napis-mapy{opacity:0;pointer-events:none;transition:opacity .15s}
+.mapa-pinezki .punkt-mapy.bez-podpisu:hover,.mapa-pinezki .punkt-mapy.bez-podpisu:focus-visible{z-index:8}
+.mapa-pinezki .punkt-mapy.bez-podpisu:hover .napis-mapy,.mapa-pinezki .punkt-mapy.bez-podpisu:focus-visible .napis-mapy{opacity:1;background:#07111bd9;border-radius:3px;padding:1px 4px}
+.mapa-pinezki .punkt-mapy.aktywny{z-index:7}
+.miejscowosci-przyciski{position:relative;max-height:300px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#5a2030 transparent;padding-right:2px}
+@media(max-width:780px){.miejscowosci-przyciski{max-height:340px}}
+@media(max-width:520px){.miejscowosci-przyciski{max-height:92px}.lista-miejscowosci{min-height:0}}
+@media(prefers-reduced-motion:reduce){.mapa-pinezki .punkt-mapy.bez-podpisu .napis-mapy{transition:none}}
+@media(min-width:521px){
+ .mapa-pinezki .punkt-mapy[data-mapa-miasto="Pobierowo"] .napis-mapy{transform:translate(-28px,15px)}
+ .mapa-pinezki .punkt-mapy[data-mapa-miasto="Rewal"] .napis-mapy{transform:translate(-26px,-16px)}
+ .mapa-pinezki .punkt-mapy[data-mapa-miasto="Mrzeżyno"] .napis-mapy{transform:translate(-40px,-17px)}
+}

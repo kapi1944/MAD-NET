@@ -14,7 +14,10 @@ test('zasięg: poprawna składnia i struktura danych', async () => {
   assert.equal(typeof sprawdz, 'function');
   assert.ok(zasieg.wersja && zasieg.uwaga);
   assert.equal(zasieg.tymczasowe, true, 'technologie per miejscowość czekają na potwierdzenie (F11)');
-  assert.deepEqual(zasieg.miejscowosci.map(wpis => wpis.nazwa), ['Trzebiatów', 'Mrzeżyno', 'Rogowo', 'Rewal', 'Niechorze', 'Pogorzelica', 'Pobierowo']);
+  const nazwy = zasieg.miejscowosci.map(wpis => wpis.nazwa);
+  assert.equal(nazwy.length, 38);
+  assert.deepEqual(nazwy, [...nazwy].sort((a, b) => a.localeCompare(b, 'pl')), 'lista alfabetycznie');
+  for (const nazwa of ['Trzebiatów', 'Mrzeżyno', 'Rogowo', 'Rewal', 'Niechorze', 'Pogorzelica', 'Pobierowo', 'Kołobrzeg', 'Gryfice']) assert.ok(nazwy.includes(nazwa), nazwa);
   for (const wpis of zasieg.miejscowosci) {
     assert.ok(wpis.technologie.length > 0);
     assert.ok(wpis.technologie.every(technologia => ['LAN', 'FIBER', 'AIR'].includes(technologia)), wpis.nazwa);
@@ -33,10 +36,12 @@ test('zasięg: porównanie bez wielkości liter, polskich znaków i zbędnych od
   }
   assert.equal(sprawdz('mrzezyno').miejscowosc, 'Mrzeżyno');
   assert.equal(sprawdz('POBIEROWO').status, 'w-zasiegu');
+  assert.equal(sprawdz('kolobrzeg').miejscowosc, 'Kołobrzeg');
+  assert.equal(zasieg.miejscowosci.length, 38);
 });
 
 test('zasięg: nieznana lub pusta miejscowość wymaga sprawdzenia', () => {
-  assert.deepEqual(sprawdz('Kołobrzeg'), { status: 'do-sprawdzenia', miejscowosc: 'Kołobrzeg', technologie: [], tymczasowe: true });
+  assert.deepEqual(sprawdz('Szczecin'), { status: 'do-sprawdzenia', miejscowosc: 'Szczecin', technologie: [], tymczasowe: true });
   assert.equal(sprawdz('').status, 'do-sprawdzenia');
   assert.equal(sprawdz(null).miejscowosc, null);
   assert.equal(sprawdz('Rewal Pogorzelica').status, 'do-sprawdzenia');
