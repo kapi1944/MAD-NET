@@ -28,7 +28,7 @@
       { nazwa: 'Budzistowo', technologie: ['LAN', 'FIBER', 'AIR'] },
       { nazwa: 'Cerkwica', technologie: ['LAN', 'FIBER', 'AIR'] },
       { nazwa: 'Czaplin Mały', technologie: ['LAN', 'FIBER', 'AIR'] },
-      { nazwa: 'Dreżewo', technologie: ['LAN', 'FIBER', 'AIR'] },
+      { nazwa: 'Darżewo', technologie: ['LAN', 'FIBER', 'AIR'] },
       { nazwa: 'Drzonowo', technologie: ['LAN', 'FIBER', 'AIR'] },
       { nazwa: 'Dźwirzyno', technologie: ['LAN', 'FIBER', 'AIR'] },
       { nazwa: 'Głąb', technologie: ['LAN', 'FIBER', 'AIR'] },
