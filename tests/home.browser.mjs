@@ -167,7 +167,8 @@ try {
   await sesjaPrzegladarki.detach();
   const kontekst = await przegladarka.newContext({deviceScaleFactor:1, reducedMotion:'reduce'});
   // Regresja używa lokalnych obrazów mapy, niezależnych od dostępności dostawców.
-  await kontekst.route(/https:\/\/(server\.arcgisonline\.com|a\.basemaps\.cartocdn\.com)\//, async trasa => {
+  const kafelkiMapy=/https:\/\/(server\.arcgisonline\.com|a\.basemaps\.cartocdn\.com)\//;
+  const podstawKafelek = async trasa => {
     const url = trasa.request().url();
     const jestWarstwaSatelitarna = url.includes('server.arcgisonline.com');
     kafelkiLokalne[jestWarstwaSatelitarna ? 'satelitarne' : 'ciemne']++;
@@ -185,7 +186,8 @@ try {
       }
       bledy.push(`Obsługa kafelka ${url}: ${komunikat}`);
     }
-  });
+  };
+  await kontekst.route(kafelkiMapy, podstawKafelek);
   await kontekst.route(`${adres}/assets/css/oryginal-hero.css`, trasa => trasa.fulfill({body:execFileSync('git',['show',bazaHero+':assets/css/hero.css'],{encoding:'utf8'}),contentType:'text/css'}));
   await kontekst.route(`${adres}/assets/css/oryginal-home.css`, trasa => trasa.fulfill({body:oryginalnyCss, contentType:'text/css'}));
   await kontekst.route(`${adres}/oryginal-home-v3.html`, trasa => trasa.fulfill({body:oryginal, contentType:'text/html; charset=utf-8'}));
@@ -213,7 +215,8 @@ try {
     await strona.screenshot({path:katalog+'/przed-'+szerokosc+'.png',fullPage:true,animations:'disabled'});
     await przygotuj(strona,adres+'/index.html');
     const kolizjePodpisow=await strona.locator('.napis-mapy').evaluateAll(elementy=>{
-      const podpisy=elementy.map(element=>({nazwa:element.textContent,r:element.getBoundingClientRect()}));
+      // Ukryte podpisy mniejszych miejscowości (pokazywane po najechaniu) nie biorą udziału w kolizjach.
+      const podpisy=elementy.filter(element=>!element.closest('.punkt-mapy').hidden&&getComputedStyle(element).opacity!=='0').map(element=>({nazwa:element.textContent,r:element.getBoundingClientRect()}));
       const kolizje=[];
       for(let a=0;a<podpisy.length;a++)for(let b=a+1;b<podpisy.length;b++){
         const pierwszy=podpisy[a].r,drugi=podpisy[b].r;
@@ -318,15 +321,15 @@ try {
   await przygotuj(strona, adres+'/index.html');
   const wynikHero=strona.locator('#hero-wynik'),linkHero=strona.locator('#hero-wynik-link');
   assert.equal(await wynikHero.isVisible(),false,'Wynik ukryty przed sprawdzeniem');
-  assert.equal(await strona.locator('#hero-miejscowosci option').count(),7,'Podpowiedzi z zasieg.js');
+  assert.equal(await strona.locator('#hero-miejscowosci option').count(),38,'Podpowiedzi z zasieg.js');
   await strona.locator('#sprawdz-zasieg button[type=submit]').click();
   assert.equal(await wynikHero.getAttribute('data-stan'),'pusto');
   assert.equal(await strona.locator('#hero-miejscowosc').getAttribute('aria-invalid'),'true');
   assert.equal(await linkHero.isVisible(),false,'Bez miejscowości brak przycisku do formularza');
-  await strona.locator('#hero-miejscowosc').fill('kolobrzeg');await strona.keyboard.press('Enter');
+  await strona.locator('#hero-miejscowosc').fill('szczecin');await strona.keyboard.press('Enter');
   assert.equal(await wynikHero.getAttribute('data-stan'),'do-sprawdzenia');
   assert.equal(await strona.locator('#hero-wynik-tekst').innerText(),'Ta miejscowość wymaga sprawdzenia — wyślij zapytanie, zweryfikujemy lokalizację.');
-  assert.equal(await linkHero.getAttribute('href'),'./cennik.html?miejscowosc=kolobrzeg#kontakt');
+  assert.equal(await linkHero.getAttribute('href'),'./cennik.html?miejscowosc=szczecin#kontakt');
   await strona.locator('#hero-miejscowosc').fill('rewal ');
   assert.equal(await wynikHero.isVisible(),false,'Zmiana pola czyści poprzedni wynik');
   await strona.locator('#sprawdz-zasieg button[type=submit]').click();
@@ -353,6 +356,7 @@ try {
     assert.equal(await strona.locator('.device-tech-tabs [data-technology='+technologia+']').getAttribute('aria-pressed'),'true');
   }
   const dotyk=await przegladarka.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
+  await dotyk.route(kafelkiMapy, podstawKafelek);
   const telefon=await dotyk.newPage();
   telefon.on('pageerror',blad=>bledy.push(blad.message));
   await przygotuj(telefon,adres+'/index.html');

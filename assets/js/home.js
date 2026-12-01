@@ -48,23 +48,68 @@
 /**
  * MAD-NET / mapa rzeczywista bez frameworków i kluczy API.
  * Geolokalizacje pochodzą z punktów miejscowości OSM (dostęp przez Mapcarta).
- * Podkład: tiles OpenStreetMap/CARTO lub Esri. To NIE jest mapa zasięgu usług.
+ * Podkład: tiles OpenStreetMap/CARTO lub Esri. Czerwony obrys to orientacyjny obszar działania —
+ * dostępność pod konkretnym adresem zawsze potwierdzamy indywidualnie.
  * Pozycja każdego punktu jest rzutowana matematycznie (Web Mercator / EPSG:3857).
  */
 (() => {
+  // podpis = od którego zoomu nazwa jest stale widoczna (0 = zawsze); pozostałe pokazują się
+  // po najechaniu, fokusie lub wybraniu. Pierwsze 7 punktów: OSM; reszta: kalibracja z mapy
+  // właściciela (dokładność ok. 0,5 km — wystarcza do orientacji, nie do adresu).
   const dane = [
-    {nazwa:'Pobierowo', lat:54.05708, lon:14.93326},
-    {nazwa:'Rewal', lat:54.08207, lon:15.01419},
-    {nazwa:'Niechorze', lat:54.09537, lon:15.08200},
-    {nazwa:'Pogorzelica', lat:54.10189, lon:15.12119},
-    {nazwa:'Trzebiatów', lat:54.06263, lon:15.26566},
-    {nazwa:'Mrzeżyno', lat:54.14350, lon:15.29055},
-    {nazwa:'Rogowo', lat:54.15045, lon:15.33734}
+    {nazwa:'Pobierowo', lat:54.05708, lon:14.93326, podpis:0},
+    {nazwa:'Rewal', lat:54.08207, lon:15.01419, podpis:0},
+    {nazwa:'Niechorze', lat:54.09537, lon:15.08200, podpis:10},
+    {nazwa:'Pogorzelica', lat:54.10189, lon:15.12119, podpis:10},
+    {nazwa:'Trzebiatów', lat:54.06263, lon:15.26566, podpis:0},
+    {nazwa:'Mrzeżyno', lat:54.14350, lon:15.29055, podpis:0},
+    {nazwa:'Rogowo', lat:54.15045, lon:15.33734, podpis:10},
+    {nazwa:'Pustkowo', lat:54.06828, lon:14.97158, podpis:12},
+    {nazwa:'Ninikowo', lat:54.05822, lon:15.02694, podpis:12},
+    {nazwa:'Dreżewo', lat:54.04654, lon:14.99208, podpis:12},
+    {nazwa:'Gostyń', lat:54.02801, lon:14.95313, podpis:12},
+    {nazwa:'Gostyniec', lat:53.99495, lon:14.97226, podpis:12},
+    {nazwa:'Świerzno', lat:53.96510, lon:14.96953, podpis:12},
+    {nazwa:'Lędzin', lat:54.06909, lon:15.07478, podpis:12},
+    {nazwa:'Karnice', lat:54.02922, lon:15.05564, podpis:12},
+    {nazwa:'Konarzewo', lat:54.07392, lon:15.12126, podpis:12},
+    {nazwa:'Czaplin Mały', lat:54.03929, lon:15.15064, podpis:12},
+    {nazwa:'Cerkwica', lat:54.00745, lon:15.11032, podpis:12},
+    {nazwa:'Trzeszyn', lat:53.99939, lon:15.14996, podpis:12},
+    {nazwa:'Otok', lat:53.98043, lon:15.20874, podpis:12},
+    {nazwa:'Skalin', lat:53.95622, lon:15.25248, podpis:12},
+    {nazwa:'Niekładź', lat:53.93280, lon:15.19097, podpis:12},
+    {nazwa:'Gryfice', lat:53.91624, lon:15.20190, podpis:0},
+    {nazwa:'Nowielice', lat:54.07593, lon:15.25726, podpis:12},
+    {nazwa:'Jaromin', lat:54.05218, lon:15.30852, podpis:12},
+    {nazwa:'Mirosławice', lat:54.04412, lon:15.28255, podpis:12},
+    {nazwa:'Roby', lat:54.11978, lon:15.31809, podpis:12},
+    {nazwa:'Karcino', lat:54.12139, lon:15.38780, podpis:12},
+    {nazwa:'Dźwirzyno', lat:54.15916, lon:15.39874, podpis:12},
+    {nazwa:'Grzybowo', lat:54.16278, lon:15.49305, podpis:12},
+    {nazwa:'Głowaczewo', lat:54.12943, lon:15.43974, podpis:12},
+    {nazwa:'Drzonowo', lat:54.09605, lon:15.43496, podpis:12},
+    {nazwa:'Głąb', lat:54.07754, lon:15.43018, podpis:12},
+    {nazwa:'Mołstowo', lat:53.98810, lon:15.34680, podpis:12},
+    {nazwa:'Kołobrzeg', lat:54.17563, lon:15.58190, podpis:0},
+    {nazwa:'Budzistowo', lat:54.15796, lon:15.57985, podpis:12},
+    {nazwa:'Zieleniewo', lat:54.14591, lon:15.55935, podpis:12},
+    {nazwa:'Niekanin', lat:54.14992, lon:15.61539, podpis:12}
   ];
+  // Obszar działania: obrys wokół wszystkich miejscowości z buforem ok. 2 km (lat, lon).
+  // Wyliczony raz offline (bufor wielokąta w metrach, uproszczenie 60 m); bez znaczników w narożnikach.
+  const obszar = [[54.0496,14.9020],[54.0569,14.8996],[54.0642,14.9018],[54.0675,14.9046],[54.0730,14.9130],[54.0995,14.9980],[54.1143,15.0714],[54.1207,15.1101],[54.1619,15.2776],[54.1785,15.3909],[54.1825,15.4879],[54.1950,15.5739],[54.1953,15.5868],[54.1928,15.5989],[54.1878,15.6086],[54.1621,15.6421],[54.1553,15.6478],[54.1477,15.6489],[54.1405,15.6450],[54.1346,15.6369],[54.1310,15.6257],[54.1263,15.5652],[54.1133,15.4712],[54.0930,15.4682],[54.0711,15.4621],[53.9755,15.3728],[53.9708,15.3635],[53.9410,15.2753],[53.9043,15.2289],[53.8992,15.2193],[53.8966,15.2071],[53.8969,15.1942],[53.9000,15.1824],[53.9056,15.1735],[53.9160,15.1660],[53.9458,14.9615],[53.9491,14.9495],[53.9549,14.9406],[53.9623,14.9362],[53.9922,14.9383],[54.0211,14.9216]];
   const element = document.getElementById('mapa-ramka');
   if (!element) return;
   const podklad = document.getElementById('mapa-podklad');
   const znaczniki = document.getElementById('mapa-pinezki');
+  const SVG='http://www.w3.org/2000/svg';
+  const warstwaObszaru=document.createElementNS(SVG,'svg');
+  warstwaObszaru.setAttribute('class','mapa-obszar');warstwaObszaru.setAttribute('aria-hidden','true');
+  const sciezkaObszaru=document.createElementNS(SVG,'path');
+  sciezkaObszaru.setAttribute('class','mapa-obszar-ksztalt');
+  warstwaObszaru.appendChild(sciezkaObszaru);
+  znaczniki.before(warstwaObszaru);
   let status = document.getElementById('mapa-status');
   const przypis=document.querySelector('.mapa-legenda');
   const osmLink = document.getElementById('otworz-w-osm');
@@ -97,18 +142,20 @@
   function renderuj() {
     if (!element.clientWidth || !element.clientHeight)return;
     const {w,h,ox,oy}=wyliczWidok();
-    const firstX=Math.floor(ox/tileSize),lastX=Math.floor((ox+w)/tileSize);
-    const firstY=Math.floor(oy/tileSize),lastY=Math.floor((oy+h)/tileSize);
+    // Zoom może być ułamkowy (dopasowanie obszaru): kafelki z najbliższego wyższego poziomu, przeskalowane.
+    const zt=Math.min(zoomMax,Math.ceil(stan.z-1e-6)),ts=tileSize*2**(stan.z-zt);
+    const firstX=Math.floor(ox/ts),lastX=Math.floor((ox+w)/ts);
+    const firstY=Math.floor(oy/ts),lastY=Math.floor((oy+h)/ts);
     const potrzebne=new Set();
     for(let x=firstX;x<=lastX;x++)for(let y=firstY;y<=lastY;y++) {
-      if(x<0||x>=2**stan.z||y<0||y>=2**stan.z)continue;
-      const key=`${stan.tryb}/${stan.z}/${x}/${y}`;
+      if(x<0||x>=2**zt||y<0||y>=2**zt)continue;
+      const key=`${stan.tryb}/${zt}/${x}/${y}`;
       potrzebne.add(key);
       let img=tiles.get(key);
       if(!img){
         img=document.createElement('img');img.className='mapa-kafelek';
         img.alt='';img.draggable=false;img.decoding='async';img.referrerPolicy='no-referrer';
-        img.loading='eager';img.src=urlTile(stan.z,x,y);
+        img.loading='eager';img.src=urlTile(zt,x,y);
         img.addEventListener('load',()=>{status.textContent=stan.tryb==='satelita'?'Źródło: Esri World Imagery':'Źródło: CARTO / OpenStreetMap';element.classList.add('mapa-zaladowana')});
         img.addEventListener('error',()=>{
           status.textContent='Podkład mapy wymaga internetu';
@@ -121,8 +168,9 @@
         });
         podklad.appendChild(img);tiles.set(key,img);
       }
-      img.style.left=`${x*tileSize-ox}px`;
-      img.style.top=`${y*tileSize-oy}px`;
+      img.style.left=`${x*ts-ox}px`;
+      img.style.top=`${y*ts-oy}px`;
+      img.style.width=img.style.height=`${ts+.5}px`;
     }
     for(const [key,img] of tiles){ if(!potrzebne.has(key)){img.remove();tiles.delete(key);} }
     if(kluczPodkladu!==stan.tryb){
@@ -132,10 +180,12 @@
       status=document.getElementById('mapa-status');
       kluczPodkladu=stan.tryb;
     }
+    warstwaObszaru.setAttribute('viewBox',`0 0 ${w} ${h}`);
+    sciezkaObszaru.setAttribute('d','M'+obszar.map(([la,lo])=>{const p=xy(la,lo,stan.z);return `${(p[0]-ox).toFixed(1)} ${(p[1]-oy).toFixed(1)}`}).join('L')+'Z');
     for(const p of dane) {
       let marker=znaczniki.querySelector(`[data-mapa-miasto="${p.nazwa}"]`);
       if(!marker){
-        marker=document.createElement('button');marker.type='button';marker.className='punkt-mapy punkt-prawdziwy';
+        marker=document.createElement('button');marker.type='button';marker.className='punkt-mapy punkt-prawdziwy'+(p.podpis>10?' punkt-drugorzedny':'');
         marker.dataset.mapaMiasto=p.nazwa;marker.dataset.miasto=p.nazwa;
         marker.setAttribute('aria-label',p.nazwa);
         marker.innerHTML=`<span class="kropka-mapy"></span><span class="napis-mapy">${bezpieczna(p.nazwa)}</span>`;
@@ -146,8 +196,18 @@
       marker.style.left=`${pt[0]-ox}px`;marker.style.top=`${pt[1]-oy}px`;
       marker.hidden=(pt[0]-ox<-100||pt[0]-ox>w+100||pt[1]-oy<-30||pt[1]-oy>h+30);
       marker.classList.toggle('aktywny',stan.wybrane===p.nazwa);
+      marker.classList.toggle('bez-podpisu',stan.z<p.podpis&&stan.wybrane!==p.nazwa);
       marker.setAttribute('aria-pressed',String(stan.wybrane===p.nazwa));
     }
+  }
+  // Długa lista przewija się wewnątrz panelu — bez scrollIntoView, żeby nie ruszać strony.
+  function przewinListe(nazwa){
+    const lista=document.querySelector('.miejscowosci-przyciski');
+    const b=lista&&[...lista.querySelectorAll('[data-miasto]')].find(x=>x.dataset.miasto===nazwa);
+    if(!b||lista.scrollHeight<=lista.clientHeight)return;
+    const gora=b.offsetTop,dol=gora+b.offsetHeight;
+    if(gora<lista.scrollTop)lista.scrollTop=gora-4;
+    else if(dol>lista.scrollTop+lista.clientHeight)lista.scrollTop=dol-lista.clientHeight+4;
   }
   function wybierzMiasto(nazwa) {
     const p = dane.find(d=>d.nazwa===nazwa);
@@ -159,33 +219,33 @@
       b.classList.toggle('wybrany',b.dataset.miasto===nazwa);
       b.setAttribute('aria-pressed',String(b.dataset.miasto===nazwa));
     });
+    przewinListe(nazwa);
     // Gdy punkt jest poza widokiem, przesuń do niego mapę, zachowując skale.
     const {w,h,ox,oy}=wyliczWidok(),pt=xy(p.lat,p.lon,stan.z);
     const px=pt[0]-ox,py=pt[1]-oy;
     if(px<45||px>w-55||py<38||py>h-60){stan.lat=(stan.lat+p.lat)/2;stan.lon=(stan.lon+p.lon)/2;}
     renderuj();
   }
-  // Fit do faktycznego bounding boxa GPS siedmiu miejscowości.
+  // Fit do faktycznego bounding boxa GPS wszystkich miejscowości z obszaru działania.
+  // Dopasowanie (ułamkowy zoom) do obrysu obszaru działania; marginesy omijają kontrolki i etykietę.
   function pokazCalyRegion(){
-    const minLat=Math.min(...dane.map(p=>p.lat)),maxLat=Math.max(...dane.map(p=>p.lat));
-    const minLon=Math.min(...dane.map(p=>p.lon)),maxLon=Math.max(...dane.map(p=>p.lon));
+    const lat=obszar.map(p=>p[0]),lon=obszar.map(p=>p[1]);
+    const minLat=Math.min(...lat),maxLat=Math.max(...lat),minLon=Math.min(...lon),maxLon=Math.max(...lon);
     const w=element.clientWidth,h=element.clientHeight;
-    let dopasowanie=10;
-    for(let z=12;z>=8;z--){
-      const p1=xy(maxLat,minLon,z),p2=xy(minLat,maxLon,z);
-      if(Math.abs(p2[0]-p1[0])<=w-145 && Math.abs(p2[1]-p1[1])<=h-155){dopasowanie=z;break;}
-    }
-    stan.z=dopasowanie;
-    const pt1=xy(maxLat,minLon,stan.z),pt2=xy(minLat,maxLon,stan.z);
-    const center=odwroc((pt1[0]+pt2[0])/2,(pt1[1]+pt2[1])/2,stan.z);
+    const m=w<520?{l:12,r:56,t:58,b:112}:{l:60,r:24,t:56,b:96};
+    const p1=xy(maxLat,minLon,0),p2=xy(minLat,maxLon,0);
+    const z=Math.log2(Math.min((w-m.l-m.r)/(p2[0]-p1[0]),(h-m.t-m.b)/(p2[1]-p1[1])));
+    stan.z=Math.max(zoomMin,Math.min(zoomMax,Math.floor(z*20)/20));
+    const s=2**stan.z,cx=(p1[0]+p2[0])/2*s+(m.r-m.l)/2,cy=(p1[1]+p2[1])/2*s+(m.b-m.t)/2;
+    const center=odwroc(cx,cy,stan.z);
     stan.lat=center.lat;stan.lon=center.lon;
     renderuj();
   }
   document.querySelectorAll('.miejscowosci-przyciski [data-miasto]').forEach(button=>{
     button.addEventListener('click',()=>wybierzMiasto(button.dataset.miasto));
   });
-  document.getElementById('mapa-przybliz').addEventListener('click',()=>{stan.z=Math.min(zoomMax,stan.z+1);renderuj()});
-  document.getElementById('mapa-oddal').addEventListener('click',()=>{stan.z=Math.max(zoomMin,stan.z-1);renderuj()});
+  document.getElementById('mapa-przybliz').addEventListener('click',()=>{stan.z=Math.min(zoomMax,Math.floor(stan.z+1));renderuj()});
+  document.getElementById('mapa-oddal').addEventListener('click',()=>{stan.z=Math.max(zoomMin,Math.ceil(stan.z-1));renderuj()});
   document.getElementById('mapa-widok').addEventListener('click',pokazCalyRegion);
   for(const [id,tryb] of [['mapa-dark','dark'],['mapa-satelita','satelita']]) {
     document.getElementById(id).addEventListener('click',()=>{
