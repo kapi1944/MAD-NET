@@ -16,12 +16,23 @@ export function poprawnyEmail(wartosc){
  return typeof wartosc==='string'&&wartosc.length<=150&&/^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)*$/.test(wartosc)&&!wartosc.includes('..');
 }
 const obiekt=wartosc=>wartosc!==null&&typeof wartosc==='object'&&!Array.isArray(wartosc);
-const tylkoPola=(wartosc,pola)=>obiekt(wartosc)&&Object.keys(wartosc).length===pola.length&&pola.every(pole=>Object.hasOwn(wartosc,pole));
+const tylkoPola=(wartosc,pola,opcjonalne=[])=>obiekt(wartosc)&&pola.every(pole=>Object.hasOwn(wartosc,pole))&&Object.keys(wartosc).every(pole=>pola.includes(pole)||opcjonalne.includes(pole));
+// 4.3 / 4.6: preferowany kontakt (wielokrotny wybór) i opcjonalna pora. Kolejność kanoniczna.
+export const SPOSOBY_KONTAKTU=Object.freeze(['phone','sms','email']);
+export const PORY_KONTAKTU=Object.freeze(['morning','afternoon','evening']);
+// Pola opcjonalne: starszy formularz (bez preferencji) nadal jest przyjmowany; brak = pusta lista.
+function zwalidujListe(wartosc,dozwolone){
+ if(wartosc===undefined)return [];
+ if(!Array.isArray(wartosc)||wartosc.length>dozwolone.length||wartosc.some(element=>typeof element!=='string'||!dozwolone.includes(element))||new Set(wartosc).size!==wartosc.length)return null;
+ return dozwolone.filter(element=>wartosc.includes(element));
+}
 export function zwaliduj(dane,katalog=odczytajKatalog()){
  const bledy={};
  const limity={name:100,town:90,street:130,phone:25,email:150,comment:600,website:200};
  const pola=[...Object.keys(limity),'term','interest','position','mapSource','consent'];
- if(!tylkoPola(dane,pola))return {bledy:{},kod:'invalid_structure'};
+ if(!tylkoPola(dane,pola,['contactMethods','contactTimes']))return {bledy:{},kod:'invalid_structure'};
+ const sposoby=zwalidujListe(dane.contactMethods,SPOSOBY_KONTAKTU),pory=zwalidujListe(dane.contactTimes,PORY_KONTAKTU);
+ if(!sposoby||!pory)return {bledy:{},kod:'invalid_contact_preferences'};
  const wynik={};
  for(const [pole,limit] of Object.entries(limity)){
   if(typeof dane[pole]!=='string')return {bledy:{},kod:'invalid_type'};
@@ -51,9 +62,13 @@ export function zwaliduj(dane,katalog=odczytajKatalog()){
   if(!/\d/.test(wynik.street))bledy.street='Podaj ulicę i numer albo sam numer budynku.';
  }
  if(!wynik.phone&&!wynik.email){bledy.phone='Podaj telefon lub e-mail.';bledy.email='Podaj e-mail lub telefon.';}
+ else{
+  if(!wynik.phone&&sposoby.some(sposob=>sposob==='phone'||sposob==='sms'))bledy.phone='Podaj telefon, żebyśmy mogli zadzwonić lub wysłać SMS.';
+  if(!wynik.email&&sposoby.includes('email'))bledy.email='Podaj e-mail, żebyśmy mogli odpisać.';
+ }
  if(wynik.phone&&(!/^\+?[\d\s().-]+$/.test(wynik.phone)||wynik.phone.replace(/\D/g,'').length<7||wynik.phone.replace(/\D/g,'').length>15))bledy.phone='Podaj prawidłowy numer telefonu (7–15 cyfr).';
  if(wynik.email&&!poprawnyEmail(wynik.email))bledy.email='Podaj poprawny adres e-mail.';
  if(dane.consent!==true)bledy.consent='Potwierdź prośbę o kontakt.';
  if(Object.keys(bledy).length)return {bledy,kod:'validation_error'};
- return {dane:{...wynik,term:dane.term,interest:dane.interest.map(wybor=>({tech:wybor.tech,packages:[...wybor.packages].sort()})).sort((a,b)=>a.tech.localeCompare(b.tech)),position:dane.position?{lat:dane.position.lat,lng:dane.position.lng}:null,mapSource:dane.mapSource,consent:true}};
+ return {dane:{...wynik,term:dane.term,interest:dane.interest.map(wybor=>({tech:wybor.tech,packages:[...wybor.packages].sort()})).sort((a,b)=>a.tech.localeCompare(b.tech)),position:dane.position?{lat:dane.position.lat,lng:dane.position.lng}:null,mapSource:dane.mapSource,contactMethods:sposoby,contactTimes:pory,consent:true}};
 }

@@ -1,11 +1,11 @@
 /* HOME V5 — lokalny operator i nadmorski region. */
 .sekcja-hero{isolation:isolate;position:relative;background:#101318;border-bottom:1px solid #2c3037}
 .sekcja-hero::before,.sekcja-hero::after{content:none}
-.hero-zawartosc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:50px;align-items:center;padding-block:58px 44px}
+.hero-zawartosc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:clamp(30px,2.4vw,60px);align-items:center;padding-block:clamp(44px,2.3vw,58px) clamp(36px,1.8vw,46px)}
 .hero-glowne{min-width:0}
 .hero-glowne .mikro-etykieta{font-size:10px;font-weight:650;letter-spacing:.13em;color:#bbc1ca;line-height:1.6}
 .hero-glowne .mikro-pin .ikona{color:#ee3d55}
-.hero-glowne h1{margin:26px 0;font-size:clamp(54px,5.7vw,83px);font-weight:750;letter-spacing:-.055em;line-height:1.08;color:#f5f6f8}
+.hero-glowne h1{max-width:10ch;margin:clamp(20px,1.1vw,28px) 0;font-size:clamp(54px,calc(28px + 2.15vw),83px);font-weight:750;letter-spacing:-.055em;line-height:1.08;color:#f5f6f8}
 .hero-glowne h1 span{color:#ed465d}
 .hero-glowne>p{max-width:510px;margin:0;color:#b8bec7;font-size:15px;line-height:1.8;text-wrap:pretty}
 .hero-przyciski{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}

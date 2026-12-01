@@ -6,9 +6,13 @@ on:
     branches: [main, 'feat/**']
   pull_request:
     branches: [main]
+
 jobs:
   static-checks:
     runs-on: ubuntu-latest
+    concurrency:
+      group: mad-net-przygotowanie-${{ github.ref }}
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@v4
         with:
@@ -18,68 +22,70 @@ jobs:
         with:
           node-version: '24'
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            api/package-lock.json
       - name: Zależności testowe
-        run: npm ci
-      - name: Zależność backendu do kontrolowanych testów SMTP
-        run: npm ci --prefix api --ignore-scripts
-      - name: Testy projektu
-        run: npm test
-      - name: Budowanie strony
-        run: npm run build
-      - name: Sprawdzenie artefaktów
-        run: test -s dist/index.html && test -s dist/cennik.html && test -s dist/assets/js/home.js && test -s dist/assets/js/hero-rack.js
-      - name: Chromium do testów V20
-        run: npx playwright-core install --with-deps chromium
-      - name: Diagnostyka sieci ofert — trzy próby
-        env:
-          MADNET_DEBUG_NETWORK: '1'
         run: |
-          mkdir -p test-results/finalizacja
-          wynik=0
-          for proba in 1 2 3; do
-            kod=0
-            node tests/oferta.browser.mjs > "test-results/finalizacja/oferta-linux-${proba}.log" 2>&1 || kod=$?
-            cp test-results/finalizacja/oferta-network.json "test-results/finalizacja/oferta-linux-${proba}.json"
-            cat "test-results/finalizacja/oferta-linux-${proba}.log"
-            echo "Próba ${proba}: exit=${kod} HEAD=$(git rev-parse HEAD)"
-            if [ "$kod" -ne 0 ]; then wynik=1; fi
-          done
-          exit "$wynik"
-      - name: Regresja geometrii i interakcji V20
-        run: npm run test:browser
-      - name: Regresja PCB
-        run: npm run test:pcb
-      - name: Regresja dziewięciu stron
-        run: npm run test:integracja
-      - name: Formularz z lokalnym API i transportem testowym
-        run: npm run test:backend:e2e
-      - name: Artefakt witryny po pełnej walidacji
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-      - name: Zrzuty i pomiary V20
-        if: always()
+          npm ci
+          npm ci --prefix api --ignore-scripts
+      - name: Składnia, struktura, testy jednostkowe i jedyny build
+        run: |
+          npm run verify
+          test -s dist/index.html && test -s dist/cennik.html && test -s dist/assets/js/home.js && test -s dist/assets/js/hero-rack.js
+      - name: Artefakt dla testów i publikacji
         uses: actions/upload-artifact@v4
         with:
-          name: mad-net-v20-przegladarka
-          path: |
-            test-results/finalizacja
-            test-results/integracja
-            test-results/home-v5
-            test-results/fiber
-            test-results/pcb-4-1
-            test-results/v20/po
-            test-results/panel
-            test-results/integracja-home-v3/04
-            test-results/v21
-            test-results/integracja-home-v3/02
-            test-results/integracja-home-v3/03
-  publikacja:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+          name: mad-net-dist
+          path: dist/
+          if-no-files-found: error
+
+  przegladarka:
     needs: static-checks
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        grupa: [geometria, strony]
+    concurrency:
+      group: mad-net-${{ matrix.grupa }}-${{ github.ref }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            api/package-lock.json
+      - run: npm ci
+      - if: matrix.grupa == 'strony'
+        run: npm ci --prefix api --ignore-scripts
+      - name: Chromium i biblioteki systemowe
+        run: npx playwright-core install --with-deps --only-shell chromium
+      - uses: actions/download-artifact@v4
+        with:
+          name: mad-net-dist
+          path: dist/
+      - name: Regresja przeglądarkowa
+        run: node scripts/testy.mjs "${{ matrix.grupa }}"
+      - name: Zrzuty i pomiary
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: mad-net-przegladarka-${{ matrix.grupa }}
+          path: test-results/
+
+  publikacja:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [static-checks, przegladarka]
+    runs-on: ubuntu-latest
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
@@ -89,6 +95,27 @@ jobs:
       group: github-pages
       cancel-in-progress: false
     steps:
+      - name: Przygotowanie zweryfikowanego dist
+        uses: actions/download-artifact@v4
+        with:
+          name: mad-net-dist
+          path: dist/
+      - name: Pakowanie artefaktu GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/
+      - name: Sprawdzenie aktualności commita przed wdrożeniem
+        id: aktualnosc
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          aktualny=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')
+          if [[ "$aktualny" == "$GITHUB_SHA" ]]; then
+            echo 'wdrazaj=true' >> "$GITHUB_OUTPUT"
+          else
+            echo "Pominięto publikację $GITHUB_SHA. Aktualny main: $aktualny."
+          fi
       - name: Publikacja wyłącznie zweryfikowanego dist
+        if: steps.aktualnosc.outputs.wdrazaj == 'true'
         id: wdrozenie
         uses: actions/deploy-pages@v4

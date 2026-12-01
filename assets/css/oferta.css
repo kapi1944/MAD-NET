@@ -2,7 +2,7 @@
 .oferta{--akcent:#ff203e}.oferta main{overflow:hidden}.oferta .katalog-hero{padding-bottom:0}.oferta .okruszki{margin-bottom:35px}.oferta figure{margin:0}
 .oferta main .wspolne-cta{width:auto;max-width:100%;height:auto;min-height:44px;padding:14px 18px;font-size:12px;line-height:1.4;white-space:normal;text-align:center;flex-shrink:0}
 .oferta .makieta-www{padding-bottom:125px}.oferta .tablet-www{bottom:0}.tablet-www .ekran-tresc{padding:12px 8px}.tablet-www .ekran-tresc b{font-size:18px}
-.oferta-hero{display:grid;grid-template-columns:1.05fr 1fr;gap:60px;align-items:center;padding:0 0 60px}.oferta-hero h1{font-size:clamp(42px,4.7vw,70px);line-height:1.04;margin:24px 0}.oferta-wstep{color:#b6c3d0;font-size:16px;line-height:1.75;max-width:560px}.oferta-akcje{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-top:28px}.oferta-akcje>a:not(.wspolne-cta){font-size:12px;text-underline-offset:6px}
+.oferta-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(30px,2.4vw,60px);align-items:center;padding:0 0 60px}.oferta-hero h1{font-size:clamp(42px,calc(28px + 1.65vw),70px);line-height:1.04;margin:24px 0}.oferta-wstep{color:#b6c3d0;font-size:16px;line-height:1.75;max-width:560px}.oferta-akcje{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-top:28px}.oferta-akcje>a:not(.wspolne-cta):not(.mn-przycisk):not(.mn-link){font-size:12px;text-underline-offset:6px}
 .oferta-obraz{position:relative;min-width:0}.oferta-obraz>img{display:block;width:100%;height:400px;object-fit:cover;filter:saturate(.72)}.oferta-podpis{display:block;color:#95a6b8;font-size:10px;line-height:1.6;margin-top:12px;letter-spacing:.04em}.oferta-obraz .celownik{position:absolute;inset:30px;border:1px solid #ff405a66;pointer-events:none}.celownik:before,.celownik:after{content:"";position:absolute;width:22px;height:22px;border-color:#ff405a;border-style:solid}.celownik:before{left:-1px;top:-1px;border-width:2px 0 0 2px}.celownik:after{right:-1px;bottom:-1px;border-width:0 2px 2px 0}
 .schemat-oferty{display:block;width:100%;height:auto;fill:none;stroke:#64788d;stroke-width:1.5}.schemat-oferty text{fill:#c1cddd;stroke:none;font:13px ui-monospace,monospace}.schemat-oferty .urzadzenie{fill:#121e2a;stroke:#3c5065}.schemat-oferty .sygnal{stroke:var(--akcent);stroke-dasharray:9 10;animation:przeplyw-oferty 6s linear infinite}.schemat-oferty .lan{stroke:#ff203e}.schemat-oferty .fiber{stroke:#ff7b19}.schemat-oferty .air{stroke:#3fa8ff}.schemat-oferty .etykieta-lan{fill:#ff5069}.schemat-oferty .etykieta-fiber{fill:#ff9c50}.schemat-oferty .etykieta-air{fill:#70c0ff}@keyframes przeplyw-oferty{to{stroke-dashoffset:-114}}
 .oferta-rozdzial{padding:65px 0;border-top:1px solid #2b3744;position:relative;isolation:isolate}.oferta-rozdzial h2{font-size:clamp(28px,3vw,42px);line-height:1.13;letter-spacing:-.035em;margin:0 0 24px;max-width:760px}.oferta-rozdzial p{font-size:14px;line-height:1.8;color:#aebdcd}.oferta-dwie-kolumny{display:grid;grid-template-columns:.75fr 1.25fr;gap:85px;align-items:start}.oferta-numer{color:#ff5069;font:11px ui-monospace,monospace;letter-spacing:.13em;display:block;margin-bottom:20px}.zakres-oferty{list-style:none;margin:0;padding:0}.zakres-oferty li{display:grid;grid-template-columns:45px 1fr;gap:15px;padding:22px 0;border-bottom:1px solid #2e3b49}.zakres-oferty li:first-child{padding-top:0}.zakres-oferty b{font-size:19px;display:block;font-weight:700}.zakres-oferty p{margin:7px 0 0}.zakres-oferty .numer{color:#768a9e;font:12px ui-monospace,monospace;padding-top:5px}
@@ -29,7 +29,7 @@
 .oferta-wstep{font-size:15px;line-height:1.8;color:#b8c1cc;max-width:490px;text-wrap:pretty}
 .oferta .oferta-akcje{gap:16px 24px}
 .oferta main .wspolne-cta{background:#df2541;border-color:#e73c55;box-shadow:none;border-radius:5px;font-weight:650;transform:none}
-.oferta .oferta-akcje>a:not(.wspolne-cta){min-height:44px;display:inline-flex;align-items:center;line-height:1.6}
+.oferta .oferta-akcje>a:not(.wspolne-cta):not(.mn-przycisk):not(.mn-link){min-height:44px;display:inline-flex;align-items:center;line-height:1.6}
 .oferta-rozdzial{padding-block:58px}.oferta-rozdzial h2{font-size:clamp(28px,2.8vw,39px);font-weight:700;max-width:900px}
 .oferta-rozdzial p{line-height:1.8;max-width:760px}.oferta-dwie-kolumny{gap:60px}
 .oferta-rozdzial .oferta-obraz>img{height:auto;aspect-ratio:1.45;filter:saturate(.6);border:1px solid #35414d;border-radius:7px}
@@ -60,15 +60,11 @@
 .scena-zabezpieczen{padding:24px;background:#141c25;border:1px solid #3b4650;border-radius:8px}
 .plan-obiektu{display:block;width:100%;height:auto;margin-block:12px;filter:drop-shadow(0 14px 14px #0004)}
 .tor-alarmu{fill:none;stroke:#b79c70;stroke-width:2;stroke-dasharray:4 5}
-.legenda-zabezpieczen{display:flex;gap:12px 25px;flex-wrap:wrap;border-top:1px solid #35404a;padding-top:16px}
-.legenda-zabezpieczen span{display:flex;gap:8px;align-items:center;font-size:11px;line-height:1.7;color:#bdc7d2}
-.legenda-zabezpieczen i{display:block;width:9px;height:9px;border-radius:2px;flex-shrink:0}
-.znacznik-kamery{background:#83aebb}.znacznik-alarmu{background:#b79c70}
 
 /* Sieci: układ poziomy ma własne korytarze przewodów, na telefonie biegnie pionowo. */
 .oferta-it .oferta-hero{grid-template-columns:1fr;gap:30px}
 .oferta-it .oferta-hero>div:first-child{display:grid;grid-template-columns:1.1fr 1fr;gap:0 60px;align-items:center}
-.oferta-it .etykieta-uslug{grid-column:1/-1}.oferta-it .oferta-hero h1{grid-column:1;grid-row:2/4}
+.oferta-it .oferta-hero .mn-etykieta{grid-column:1/-1}.oferta-it .oferta-hero h1{grid-column:1;grid-row:2/4}
 .oferta-it .oferta-wstep{grid-column:2;grid-row:2;margin-bottom:0}.oferta-it .oferta-akcje{grid-column:2;grid-row:3;margin-top:15px}
 .oferta-it .scena-sieci{max-width:none;padding:25px 30px;background:#141c25;border:1px solid #35424e;border-radius:8px}
 .topologia-sieci{display:grid;grid-template-columns:1fr 50px 1fr 50px 1.4fr;align-items:center;padding-block:30px}
@@ -127,7 +123,6 @@
 .scena-telewizji>figcaption{grid-column:1/-1;margin:0}
 .scena-telewizji .kadr-anteny{min-height:115px}.scena-telewizji .kadr-anteny img{object-position:center 45%}.scena-telewizji .kadr-anteny>span{max-width:240px;font-size:10px}
 .scena-telewizji .tory-telewizji .naglowek-wizualizacji{flex-direction:row}
-.kolejnosc-instalacji{display:grid;gap:15px}.kolejnosc-instalacji>div{padding:20px 24px;background:#151f29;border:1px solid #35414d;border-radius:5px}.kolejnosc-instalacji span{display:block;color:#ba8390;font-size:11px;margin-bottom:9px}.kolejnosc-instalacji b{font-size:18px}.kolejnosc-instalacji p{margin-bottom:0}
 
 @media(hover:hover) and (pointer:fine){.oferta main .wspolne-cta:hover{background:#bd1e37;border-color:#ef667c}.technologia-oferty:hover{border-color:var(--akcent)}.oferta-faq summary:hover{color:#e89aab}}
 @media(max-width:1100px){
@@ -232,3 +227,125 @@
  .topologia-sieci>.wezel-sieci{grid-template-columns:70px 1fr;gap:12px;padding:14px 12px}.topologia-sieci>.wezel-sieci .sprzet-oferty{width:70px}
  .oferta-www .makieta-www{gap:22px 12px}.scena-telewizji{padding:15px}.opis-toru{font-size:10px;gap:7px}.opis-toru small{font-size:9px}
 }
+
+/* =========================================================
+   Etap 6 — podstrony usług (docs/ui-redesign/WDROZENIE.md).
+   6.1 wspólny szablon: HERO + schemat → Co robimy → Jak współpracujemy → FAQ → pasek kontaktu;
+   6.2 FAQ w kartach z „+”/„−”; 6.3 jeden pasek kontaktu; typografia fundamentu (0.1–0.3), bez ozdobników (T.5).
+   ========================================================= */
+.ikony-oferty{position:absolute;width:0;height:0;overflow:hidden}
+
+/* 0.1–0.3: nagłówki 800 bez ujemnego odstępu liter; opisy min. 14 px, etykiety min. 12 px. */
+.oferta-hero h1,.oferta-rozdzial h2,.oferta-final h2,.technologia-oferty h3,.potrzeby-oferty h3{font-weight:var(--madnet-waga-naglowka);letter-spacing:normal}
+.droga-internetu b,.oferta-www .projekt-uklad strong{letter-spacing:normal}
+.oferta .okruszki{font-size:13px}
+.oferta-wstep{font-size:16px}
+.oferta-rozdzial p,.oferta-final p{font-size:15px}
+.oferta .naglowek-wizualizacji{font-size:12px;letter-spacing:.04em}
+.oferta .oferta-podpis{font-size:13px}
+.oferta .urzadzenia-alarmu{font-size:13px}
+.oferta .opis-toru{font-size:12px}
+.oferta .opis-toru small{font-size:12px}
+.oferta .droga-internetu span,.oferta .droga-internetu small{font-size:13px}
+.oferta .nazwa-ekranu{font-size:12px}
+.oferta .wezel-sieci span{font-size:12px}
+.technologia-oferty p{font-size:14px}
+.rack-internetu .hero-panel p{font-size:14px}
+.rack-internetu .hero-panel a{font-size:14px}
+
+/* Etykiety sekcji (U7) i przyciski z fundamentu (0.5/0.7, U6). */
+.oferta-hero .mn-etykieta{margin:0}
+.oferta-rozdzial>.mn-etykieta,.pasek-kontaktu .mn-etykieta{margin:0 0 16px}
+.oferta .oferta-akcje{gap:14px 26px}
+.oferta .mn-link{min-height:44px;font-size:15px}
+.oferta .mn-przycisk{color:#fff;white-space:normal}
+.technologia-oferty .mn-link{color:var(--madnet-tekst);text-decoration-color:var(--akcent);white-space:nowrap}
+.technologia-oferty.air .port{font-size:0;color:#9fd0ff}
+.technologia-oferty.air .port .mn-ikona{width:30px;height:30px;flex-basis:30px}
+.oferta-wprowadzenie{max-width:760px;margin:0 0 30px;font-size:16px!important;color:#c5ccd5!important}
+
+/* Co robimy: 3–4 karty, opcjonalnie obok ilustracji (etap 9 podmieni ją na SVG z etapu 8). */
+.karty-uslugi{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.karta-uslugi{display:flex;flex-direction:column;gap:10px;min-width:0;padding:22px 22px 24px;background:#131b24;border:1px solid #2f3a46;border-top:3px solid var(--madnet-czerwony);border-radius:10px}
+.karta-uslugi h3{margin:0;font-size:19px;line-height:1.3}
+.karta-uslugi p{margin:0;font-size:15px;line-height:1.7}
+.karta-uslugi .mn-link{margin-top:auto;align-self:flex-start}
+.co-robimy--z-obrazem{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px;align-items:start}
+.co-robimy--z-obrazem .karty-uslugi{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.co-robimy .oferta-obraz>img{filter:none}
+.co-robimy--z-obrazem .karty-uslugi:has(>:nth-child(3):last-child){grid-template-columns:1fr}
+.oferta-www .oferta-hero .mn-etykieta{justify-content:center}
+@media(max-width:760px){.oferta-www .oferta-hero .mn-etykieta{justify-content:flex-start}}
+
+/* Jak współpracujemy: 4 kroki, numer bez zera (U9). */
+.kroki-wspolpracy{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:none}
+.kroki-wspolpracy li{min-width:0;padding:22px;background:#111820;border:1px solid #2f3a46;border-radius:10px}
+.krok-numer{display:inline-grid;place-items:center;width:38px;height:38px;border:1px solid var(--madnet-czerwony);border-radius:10px;color:#fff;font-family:var(--madnet-font-naglowki);font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
+.kroki-wspolpracy h3{margin:16px 0 8px;font-size:18px;line-height:1.3}
+.kroki-wspolpracy p{margin:0;font-size:15px;line-height:1.7}
+
+/* 6.2: FAQ w kartach — „+” zmienia się w „−”. */
+.oferta-faq{display:grid;gap:12px;max-width:1000px}
+.oferta-faq details,.oferta-faq details[open]{padding:0;border:1px solid #2f3a46;border-radius:10px;background:#121a23}
+.oferta-faq details[open]{border-color:#5c2733;background:#151e28}
+.oferta-faq summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;padding:16px 18px 16px 20px;font-size:16px;line-height:1.5;border-radius:9px}
+.oferta-faq summary::-webkit-details-marker{display:none}
+.oferta-faq summary::after{content:"+";flex:0 0 34px;height:34px;display:grid;place-items:center;border:1px solid #4a5563;border-radius:8px;color:var(--madnet-czerwony);font-size:22px;font-weight:500;line-height:1}
+.oferta-faq details[open] summary::after{content:"−";border-color:var(--madnet-czerwony)}
+.oferta .oferta-faq summary:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.oferta-faq details>p{max-width:none;margin:0;padding:0 20px 20px;font-size:15px}
+
+/* 6.3: jeden pasek kontaktu — ciemnoczerwone tło, trzy kafle: telefon, e-mail, przycisk. */
+.oferta-final.pasek-kontaktu{padding-block:56px;background:#260c13;border-top:1px solid #5c1f2c;border-bottom:1px solid #5c1f2c}
+.pasek-kontaktu__tekst{max-width:760px}
+.pasek-kontaktu h2{margin:0 0 12px}
+.pasek-kontaktu__tekst p{margin:0;color:#e2cdd2}
+.kafle-kontaktu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:30px}
+.kafel-kontaktu{display:flex;align-items:center;gap:14px;min-width:0;min-height:78px;padding:16px 18px;border-radius:10px;text-decoration:none}
+.kafel-kontaktu:not(.mn-przycisk){border:1px solid #7a2c3b;background:#16080c;color:#fff}
+.kafel-kontaktu:not(.mn-przycisk){transition:border-color var(--madnet-czas-przejscia) ease,background-color var(--madnet-czas-przejscia) ease}
+.kafel-kontaktu>.mn-ikona{width:26px;height:26px;flex-basis:26px;color:var(--madnet-czerwony)}
+.kafel-kontaktu>span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.kafel-kontaktu small{font-size:12px;font-weight:700;letter-spacing:var(--madnet-odstep-etykiety);text-transform:uppercase;color:#e2cdd2}
+.kafel-kontaktu strong{font-size:17px;line-height:1.3;overflow-wrap:anywhere}
+.kafel-kontaktu:not(.mn-przycisk):hover{border-color:var(--madnet-czerwony);background:#33101a}
+.kafel-kontaktu--glowny.mn-przycisk{min-height:78px;font-size:16px;justify-content:center}
+.kafel-kontaktu--glowny>.mn-ikona{color:#fff;width:20px;height:20px;flex-basis:20px}
+.pasek-kontaktu .powiazane-uslugi{align-items:center;gap:6px 24px;border-top-color:#5c1f2c;font-size:14px;color:#e2cdd2}
+
+/* U14: makieta WWW pokazuje stronę MAD-NET (ciemne tło, czerwony akcent jak na stronie). */
+.oferta-www .ekran-pasek{background:#1b232e;color:#c5ccd5}
+.kropki-okna{display:inline-flex;gap:.7cqw}
+.kropki-okna i{display:block;width:.9cqw;height:.9cqw;border-radius:50%;background:#5b6676}
+.oferta-www .projekt-www{background:#0b1016;color:#f4f6f8;font-family:var(--madnet-font-tekst)}
+.oferta-www .projekt-menu{border-bottom-color:#26313d}
+.oferta-www .projekt-menu b{font-family:var(--madnet-font-naglowki);font-weight:800}
+.oferta-www .projekt-menu span{color:#c5ccd5}
+.ikona-menu-projektu{display:block;width:5cqw;height:5cqw;fill:none;stroke:#f4f6f8;stroke-width:2;stroke-linecap:round}
+.oferta-www .projekt-uklad small{color:#ff5069}
+.oferta-www .projekt-uklad strong{font-family:var(--madnet-font-naglowki);font-weight:800}
+.oferta-www .projekt-uklad strong em{font-style:normal;color:#ff203e}
+.oferta-www .projekt-uklad p{color:#a3adb9}
+.oferta-www .projekt-przycisk{background:#dd1535;color:#fff;border-radius:3px}
+.oferta-www .projekt-grafika{background:#1b232e}
+.oferta-www .projekt-stopka{border-top-color:#26313d;color:#a3adb9}
+
+@media(hover:hover) and (pointer:fine){.oferta-faq summary:hover{color:#ffd0d8}}
+@media(max-width:1100px){
+ .kroki-wspolpracy{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:900px){
+ .co-robimy--z-obrazem{grid-template-columns:1fr}
+ .co-robimy--z-obrazem .oferta-obraz{max-width:600px}
+ .kafle-kontaktu{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .kafel-kontaktu--glowny{grid-column:1/-1}
+}
+@media(max-width:600px){
+ .kroki-wspolpracy,.kafle-kontaktu{grid-template-columns:1fr}
+ .oferta-final.pasek-kontaktu{padding-block:40px}
+ .karta-uslugi,.kroki-wspolpracy li{padding:18px}
+ .oferta-faq summary{padding-left:16px;font-size:15px}
+ .oferta-faq details>p{padding:0 16px 18px}
+}
+@media(prefers-reduced-motion:reduce){.kafel-kontaktu:not(.mn-przycisk){transition:none}}
+/* Etap 6 — KONIEC */

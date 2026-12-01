@@ -1,0 +1,1718 @@
+<!doctype html>
+<html lang="pl" data-theme="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arkusz decyzji</title>
+<link rel="icon" href="data:,">
+<script>try{const m=localStorage.getItem('ankieta_abcd_motyw');if(m==='light'||m==='dark')document.documentElement.dataset.theme=m;}catch{}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Inter:wght@400;600;700&family=Manrope:wght@500;700;800&display=swap">
+<style>
+:root{
+ --bg:#f2eee6;--grid:#e7e0d3;--hd:#f2eee6ee;--card:#fffdf9;--card2:#fbf9f5;--hover:#ebe4d7;--field:#fff;
+ --ink:#16181d;--ink2:#3a3e46;--mute:#686c74;--rule:#dcd4c6;--rule2:#c9bfae;
+ --red:var(--akcent,#d21f3a);--red-soft:#fbe3e6;--red-ink:#5d1420;--rec:#0c9a6a;--rec-soft:#e1f4ec;--rec-ink:#174a37;
+ --skip:#d9730d;--skip-soft:#fdecd8;--kon:#7c4dd6;--kon-soft:#efe7fd;--dot:#d3cabb;
+ --on:#16181d;--on-ink:#fff;--shadow:0 24px 60px -36px #4a3a1a66;--plate:#0b0d10;
+ --red-site:#ff2848;--fiber:#ff7b19;--air:#3aa0ff;--green:#80e5b2;
+ --head:"Barlow","Bahnschrift","Segoe UI",sans-serif;--body:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+ color-scheme:light}
+:root[data-theme="dark"]{
+ --bg:#0e1014;--grid:#171a20;--hd:#0e1014ee;--card:#15181e;--card2:#1b1f26;--hover:#232832;--field:#0f1217;
+ --ink:#eceef2;--ink2:#b9bec8;--mute:#8a909b;--rule:#262b33;--rule2:#3a404b;
+ --red:color-mix(in srgb,var(--akcent,#d21f3a) 70%,#fff);--red-soft:#35161d;--red-ink:#ffc2cb;--rec:#2bd08f;--rec-soft:#0f2a20;--rec-ink:#a6f0cf;
+ --skip:#ff9b38;--skip-soft:#35240f;--kon:#b48cff;--kon-soft:#271d3d;--dot:#2f3540;
+ --on:#eceef2;--on-ink:#0e1014;--shadow:0 24px 60px -30px #000c;--plate:transparent;color-scheme:dark}
+@media(prefers-color-scheme:dark){:root[data-theme="system"]{
+ --bg:#0e1014;--grid:#171a20;--hd:#0e1014ee;--card:#15181e;--card2:#1b1f26;--hover:#232832;--field:#0f1217;
+ --ink:#eceef2;--ink2:#b9bec8;--mute:#8a909b;--rule:#262b33;--rule2:#3a404b;
+ --red:color-mix(in srgb,var(--akcent,#d21f3a) 70%,#fff);--red-soft:#35161d;--red-ink:#ffc2cb;--rec:#2bd08f;--rec-soft:#0f2a20;--rec-ink:#a6f0cf;
+ --skip:#ff9b38;--skip-soft:#35240f;--kon:#b48cff;--kon-soft:#271d3d;--dot:#2f3540;
+ --on:#eceef2;--on-ink:#0e1014;--shadow:0 24px 60px -30px #000c;--plate:transparent;color-scheme:dark}}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:170px}
+body{margin:0;min-width:320px;color:var(--ink);font:15px/1.6 var(--body);background-color:var(--bg);
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;background-position:-1px -1px}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+[hidden]{display:none!important}
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:-1px}
+.wrap{width:min(1240px,calc(100% - 40px));margin-inline:auto}
+code{font:13px var(--mono);background:var(--hover);border-radius:4px;padding:1px 5px}
+h1,h2,h3{font-family:var(--head);margin:0;line-height:1.15}
+
+/* ---------- Nagłówek ---------- */
+.hd{position:sticky;top:0;z-index:30;background:var(--hd);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule2)}
+.hd .wrap{width:min(1440px,calc(100% - 28px))}
+.hd-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0 8px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;min-width:0}
+.brand-logo{display:block;height:40px;width:auto;max-width:240px;object-fit:contain;border-radius:9px}
+.brand-name{font:800 22px/1 var(--head);color:var(--ink);white-space:nowrap}
+.logo-czarne-tlo,.logo-jasne{background:#0b0d10;padding:3px 8px}
+:root[data-theme="dark"] .logo-czarne-tlo{filter:url(#bez-czerni);background:none;padding:0}
+:root[data-theme="dark"] .logo-jasne{background:none;padding:0}
+:root[data-theme="dark"] .logo-ciemne{background:#f2eee6;padding:3px 8px}
+@media(prefers-color-scheme:dark){:root[data-theme="system"] .logo-czarne-tlo{filter:url(#bez-czerni);background:none;padding:0}:root[data-theme="system"] .logo-jasne{background:none;padding:0}:root[data-theme="system"] .logo-ciemne{background:#f2eee6;padding:3px 8px}}
+.lg-pc{flex:0 0 64px;text-align:center;font:800 18px var(--mono)}
+.brand small{font:12px var(--mono);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd-right{display:flex;align-items:center;gap:16px}
+.tally{display:flex;align-items:center;gap:12px;font:13px var(--mono);color:var(--ink2);white-space:nowrap}
+.tally b{font:700 20px var(--head);color:var(--ink)}
+.theme{display:flex;border:1px solid var(--rule2);border-radius:9px;overflow:hidden}
+.theme button{border:0;background:transparent;padding:5px 9px;font-size:12.5px;font-weight:600;color:var(--ink2);display:flex;gap:5px;align-items:center}
+.theme button+button{border-left:1px solid var(--rule2)}
+.theme button[aria-pressed="true"]{background:var(--on);color:var(--on-ink)}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:10px;align-items:flex-start}
+.tabs::-webkit-scrollbar{display:none}
+@media(min-width:861px){.tabs{flex-wrap:wrap;row-gap:4px}}
+.tab{flex:0 0 auto;display:flex;flex-direction:column;gap:4px;border-radius:9px;padding:5px 8px 7px}
+.tab.on{background:var(--hover)}
+.tab-l{border:0;background:transparent;padding:0;font-size:12.5px;font-weight:600;color:var(--ink2);display:inline-flex;gap:7px;align-items:baseline;white-space:nowrap}
+.tab.on .tab-l{color:var(--ink)}
+.tab-l small{font:10.5px var(--mono);color:var(--mute)}
+.tab.full .tab-l small{color:var(--rec);font-weight:700}
+.tab-dots{display:flex;gap:3px;min-height:8px}
+.tab-end{display:flex;gap:4px;margin-left:auto;flex:0 0 auto}
+.dot{display:inline-block;width:16px;height:7px;border-radius:2px;border:0;padding:0;background:var(--dot)}
+.dot:hover{filter:brightness(1.25)}
+.dot.done{background:var(--rec)}
+.dot.skip{background:var(--skip)}
+.dot.kon{background:var(--kon)}
+.dot.part{background:repeating-linear-gradient(90deg,var(--rec) 0 3px,var(--dot) 3px 6px)}
+.dot.cur{box-shadow:0 0 0 2px var(--red);transform:scaleY(1.45)}
+.dot.cur:not(.done):not(.skip):not(.kon):not(.part){background:var(--red)}
+
+/* ---------- Ogólne ---------- */
+main{padding:28px 0 40px}
+.sheet{background:var(--card);border:1px solid var(--rule);border-radius:18px;box-shadow:var(--shadow)}
+.kick{font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:10px;border:1.5px solid var(--ink);background:var(--card);font-weight:700;font-size:14px;text-decoration:none}
+.btn:hover{background:var(--hover)}
+.btn.main{background:var(--on);color:var(--on-ink);border-color:var(--on)}.btn.main:hover{filter:brightness(1.15)}
+.btn.quiet{border-color:var(--rule2);color:var(--ink2)}
+.link{border:0;background:none;padding:4px 0;text-decoration:underline;text-underline-offset:3px;font-size:14px;color:var(--ink2)}
+.link.danger{color:var(--red)}
+textarea{display:block;width:100%;min-height:90px;resize:vertical;border:1.5px solid var(--rule2);border-radius:10px;background:var(--field);padding:11px 13px;font-size:15px;line-height:1.55}
+textarea:focus{border-color:var(--ink);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--ink) 15%,transparent)}
+textarea::placeholder{color:var(--mute)}
+.keys{font:12px var(--mono);color:var(--mute);text-align:center}
+.keys kbd{font:700 11px var(--mono);border:1px solid var(--rule2);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--field);color:var(--ink)}
+
+/* ---------- Pytanie ---------- */
+.q{padding:34px 36px 30px}
+.q-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:start;margin-bottom:30px}
+.q-head.solo{grid-template-columns:minmax(0,860px)}
+.q-kick{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.q-no{font:800 46px/1 var(--head);color:var(--red)}
+.q-where{font:12px/1.45 var(--mono);color:var(--mute);border-left:2px solid var(--rule2);padding-left:12px}
+.q h1{font-size:clamp(25px,2.6vw,34px);font-weight:700}
+.q-why{margin:12px 0 0;color:var(--ink2);font-size:15.5px}
+.q-flags{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.flag{border:1.5px dashed var(--rule2);background:transparent;border-radius:99px;padding:6px 14px;font-size:13px;font-weight:600;color:var(--ink2);display:inline-flex;gap:8px;align-items:center}
+.flag kbd{font:700 10.5px var(--mono);border:1px solid currentColor;border-radius:4px;padding:0 4px;opacity:.75}
+.flag.skip:hover,.flag.skip[aria-pressed="true"]{border-color:var(--skip);color:var(--skip)}
+.flag.skip[aria-pressed="true"]{border-style:solid;background:var(--skip-soft)}
+.flag.kon:hover,.flag.kon[aria-pressed="true"]{border-color:var(--kon);color:var(--kon)}
+.flag.kon[aria-pressed="true"]{border-style:solid;background:var(--kon-soft)}
+.flag.ask:hover,.flag.ask[aria-pressed="true"]{border-color:var(--kon);color:var(--kon)}
+.flag.ask[aria-pressed="true"]{border-style:solid;background:var(--kon-soft)}
+.state{font:12px var(--mono);color:var(--mute)}.state.ok{color:var(--rec);font-weight:700}.state.warn{color:var(--skip);font-weight:700}.state.skip{color:var(--skip);font-weight:700}.state.kon{color:var(--kon);font-weight:700}
+.before{margin:0}
+.before-btn{display:block;width:100%;padding:0;border:1px solid #1c242d;border-radius:12px;overflow:hidden;background:#0b1016;cursor:zoom-in;position:relative}
+.before-btn img{display:block;width:100%;height:290px;object-fit:cover;object-position:top center}
+.before-btn img.narrow{object-fit:contain}
+.before-btn::after{content:"⤢ powiększ";position:absolute;right:10px;bottom:10px;font:12px var(--mono);color:#fff;background:#000a;border-radius:6px;padding:3px 8px}
+.before figcaption{display:flex;align-items:center;gap:10px;margin-top:9px;font:12px var(--mono);color:var(--mute)}
+.tag-przed{font:700 11px var(--mono);letter-spacing:.08em;color:var(--red);border:1.5px solid var(--red);border-radius:5px;padding:1px 7px}
+.opts-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:24px;border-top:1px solid var(--rule);padding-top:22px;flex-wrap:wrap}
+.opts-head h2{font-size:20px;font-weight:700}.opts-head span{font:12px var(--mono);color:var(--mute)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 26px;align-items:stretch}
+@media(min-width:1180px){.opts.n3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.opt{position:relative;display:flex;flex-direction:column;background:var(--card2);border:2px solid var(--rule2);border-radius:16px;cursor:pointer;transition:transform .15s,border-color .15s}
+.opt:hover{transform:translateY(-2px);border-color:var(--ink2)}
+.opt.rec{border:3px solid var(--skip)}
+.opt.rec:hover{border-color:var(--skip)}
+.opt.sel,.opt.rec.sel{border:4px solid var(--rec);box-shadow:0 0 0 6px color-mix(in srgb,var(--rec) 12%,transparent),0 0 34px 2px color-mix(in srgb,var(--rec) 38%,transparent)}
+.opt.sel:hover{border-color:var(--rec)}
+.opt:has(input:focus-visible){outline:3px dashed var(--red);outline-offset:6px}
+.opt-badge{position:absolute;z-index:2;top:-15px;left:18px;background:var(--skip);color:#fff;font:700 12px/1 var(--mono);letter-spacing:.06em;padding:7px 12px;border-radius:99px;box-shadow:none}
+.opt-stamp{display:none;position:absolute;z-index:2;top:14px;right:14px;background:var(--rec);color:#fff;font:700 12px/1 var(--mono);letter-spacing:.06em;padding:7px 11px;border-radius:7px;box-shadow:0 6px 16px -4px #0008;transform:rotate(-3deg)}
+.opt.sel .opt-stamp{display:block}
+.opt-screen{display:block;padding:12px;background:#0b1016;border-radius:13px 13px 0 0}
+.opt.rec .opt-screen{border-radius:11px 11px 0 0}
+.opt-body{display:flex;flex-direction:column;gap:8px;padding:16px 18px 18px;flex:1}
+.opt-top{display:flex;gap:12px;align-items:flex-start}
+.opt-key{flex:0 0 30px;height:30px;border:2px solid var(--ink);border-radius:8px;display:grid;place-items:center;font:800 15px var(--head)}
+.opt.sel .opt-key,.optc.on .opt-key{background:var(--rec);border-color:var(--rec);color:#fff}
+.opt-title{font:700 17px/1.3 var(--head);padding-top:3px}
+.opt-desc{color:var(--ink2);font-size:14.5px}
+.opt-why{display:block;margin-top:auto;background:var(--skip-soft);border-left:4px solid var(--skip);border-radius:4px 10px 10px 4px;padding:10px 13px;font-size:14px;color:var(--ink)}
+.opt-why b{display:block;font:700 12px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--skip);margin-bottom:2px}
+.optc{margin-top:30px;border:2px dashed var(--rule2);border-radius:14px;background:var(--card2)}
+.optc.on{border:4px solid var(--rec);box-shadow:0 0 0 6px color-mix(in srgb,var(--rec) 12%,transparent),0 0 30px 2px color-mix(in srgb,var(--rec) 32%,transparent)}
+.optc label{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;font-size:15px}
+.optc label:has(input:focus-visible){outline:3px dashed var(--red);outline-offset:2px;border-radius:12px}
+.optc .c-area{padding:0 18px 18px}
+.optc small{display:block;margin-top:6px;font:12px var(--mono);color:var(--mute)}
+.extra{margin-top:18px}
+.extra summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--ink2);padding:6px 0;list-style:none;display:inline-flex;gap:8px}
+.extra summary::-webkit-details-marker{display:none}
+.extra summary::before{content:"+";font:700 15px var(--mono);color:var(--red)}
+.extra[open] summary::before{content:"−"}
+.extra summary small{font-weight:400;color:var(--mute)}
+.extra textarea{margin-top:8px;min-height:70px}
+.q-nav{position:sticky;bottom:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 36px;background:color-mix(in srgb,var(--card2) 94%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--rule);border-radius:0 0 18px 18px}
+
+/* ---------- Plan ---------- */
+.pl{padding:40px 40px 36px}
+.pl-intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:34px;align-items:start}
+.pl h1{font-size:clamp(30px,3.6vw,44px);font-weight:800;margin-top:10px}
+.pl-intro p{color:var(--ink2);font-size:16px;margin:14px 0 0}
+.legend{border:1px solid var(--rule);border-radius:14px;background:var(--card2);padding:18px 20px}
+.legend h3{font-size:16px;margin-bottom:6px}
+.lg-row{display:flex;align-items:center;gap:14px;margin-top:11px;font-size:14px;color:var(--ink2)}
+.lg-chip{flex:0 0 64px;height:38px;border-radius:10px;background:var(--card2);border:2px solid var(--rule2)}
+.lg-chip.rec{border:3px solid var(--skip)}
+.lg-chip.sel{border:4px solid var(--rec);box-shadow:0 0 16px color-mix(in srgb,var(--rec) 50%,transparent)}
+.lg-dots{flex:0 0 64px;display:flex;gap:3px;justify-content:center}
+.r1{margin-top:30px;border:1px solid var(--rule);border-radius:14px;background:var(--card2);padding:18px 20px}
+.r1 h2{font-size:18px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}.r1 h2 small{font:12px var(--mono);color:var(--mute);font-weight:400}
+.r1-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.r1-i{display:inline-flex;gap:7px;align-items:baseline;border:1px solid color-mix(in srgb,var(--rec) 35%,transparent);background:var(--rec-soft);color:var(--rec-ink);border-radius:8px;padding:4px 10px;font-size:13px}
+.r1-i b{font:700 11.5px var(--mono);color:var(--rec)}
+.stl{border-top:1px solid var(--rule);margin-top:30px}
+.st{display:grid;grid-template-columns:70px minmax(0,1fr) 220px;gap:22px;align-items:center;padding:18px 0;border-bottom:1px solid var(--rule)}
+.st-n{font:800 40px/1 var(--head);color:var(--red)}
+.st h3{font-size:19px}.st p{margin:5px 0 6px;color:var(--ink2);font-size:14.5px}
+.st-meta{font:12px var(--mono);color:var(--mute)}
+.st-tag{display:inline-block;font:700 11px var(--mono);letter-spacing:.05em;border:1px solid var(--ink);border-radius:5px;padding:0 6px;margin-left:8px;vertical-align:3px}
+.st-tag.cross{border-color:var(--red);color:var(--red)}
+.st-go{display:grid;gap:8px;justify-items:end}
+.st-go .tab-dots{justify-content:flex-end}
+.st-go small{font:12px var(--mono);color:var(--mute)}
+.keep{margin-top:26px;border-left:4px solid var(--red);background:var(--red-soft);border-radius:4px 12px 12px 4px;padding:14px 18px;font-size:14.5px;color:var(--red-ink)}
+
+/* ---------- RACK i fakty ---------- */
+.fx{padding:36px 40px}
+.fx h1{font-size:clamp(28px,3.2vw,40px);font-weight:800;margin-top:10px}
+.fx-intro{color:var(--ink2);max-width:860px;margin:12px 0 26px}
+.fx-list{display:grid;gap:12px}
+.fx-item{display:grid;grid-template-columns:56px minmax(0,1fr) 270px;gap:18px;align-items:start;border:1px solid var(--rule);border-radius:14px;background:var(--card2);padding:16px 18px}
+.fx-item.d-fix{border-color:color-mix(in srgb,var(--rec) 55%,transparent)}
+.fx-item.d-keep{border-color:var(--rule2);opacity:.85}
+.fx-id{font:800 20px var(--head);color:var(--red)}
+.fx-where{font:12px var(--mono);color:var(--mute);margin-bottom:4px}
+.fx-what{font-size:15px}
+.fx-fix{margin-top:6px;font-size:14px;color:var(--ink2)}.fx-fix b{color:var(--ink)}
+.fx-sug{margin-top:8px;font-size:13.5px;color:var(--rec-ink);background:var(--rec-soft);border-left:3px solid var(--rec);border-radius:3px 8px 8px 3px;padding:6px 10px}
+.fx-sug b{color:var(--rec)}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;position:relative;border:1.5px solid var(--rule2);border-radius:10px;background:var(--card);padding:9px 6px;font-size:13px;font-weight:700;color:var(--ink2)}
+.seg button.sug{border:2px dashed var(--rec);color:var(--ink)}
+.seg button.sug::after{content:"sugeruję";position:absolute;top:-9px;right:8px;background:var(--rec);color:#fff;font:700 10px/1 var(--mono);padding:3px 6px;border-radius:99px}
+.seg button[aria-pressed="true"]{background:var(--on);color:var(--on-ink);border:2px solid var(--on)}
+.seg button[aria-pressed="true"]::after{display:none}
+.fx-note{margin-top:8px;min-height:44px;font-size:13.5px;padding:7px 10px}
+.fa-g{margin-top:26px}.fa-g h2{font:700 15px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--red);border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:12px}
+.fa-item{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) auto;gap:14px;align-items:start;border:1px solid var(--rule);border-radius:14px;background:var(--card2);padding:14px 16px;margin-top:10px}
+.fa-item.asked{border-color:var(--kon);background:var(--kon-soft)}
+.fa-t{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;align-items:start}
+.fa-t b{display:block;font-size:15px}.fa-t small{display:block;font:12px var(--mono);color:var(--mute);margin-top:3px}
+.fa-item textarea{min-height:46px;font-size:14px;padding:8px 10px}
+.gen{margin-top:30px}.gen h2{font-size:20px}.gen p{color:var(--ink2);font-size:14px;margin:4px 0 10px}
+
+/* ---------- Podsumowanie ---------- */
+.sm{padding:36px 40px}
+.sm h1{font-size:clamp(28px,3.2vw,40px);font-weight:800;margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0}
+.stat{border:1px solid var(--rule);border-radius:12px;background:var(--card2);padding:14px 16px}
+.stat b{display:block;font:800 30px/1.1 var(--head)}.stat span{font-size:13px;color:var(--ink2)}
+.stat.ok b{color:var(--rec)}.stat.skip b{color:var(--skip)}.stat.kon b{color:var(--kon)}
+.sm-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.sm-g{margin-top:22px}
+.sm-g h2{font:700 15px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--red);border-bottom:2px solid var(--ink);padding-bottom:6px}
+.sm-g.skip h2{color:var(--skip)}.sm-g.kon h2{color:var(--kon)}
+.sm-r{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--rule)}
+.sm-r .id{font:700 13px var(--mono);color:var(--mute)}
+.sm-r .t{font-weight:600;font-size:14.5px}.sm-r .d{display:block;font-size:13.5px;color:var(--ink2);font-weight:400}
+.sm-r .d i{color:var(--kon);font-style:normal}
+.pick{display:flex;gap:6px;align-items:center}
+.pk{min-width:30px;text-align:center;font:800 13px var(--head);border:1.5px solid var(--rule2);border-radius:7px;padding:2px 7px;color:var(--mute)}
+.pk.rec{border-color:var(--rec);background:var(--rec-soft);color:var(--rec)}
+.pk.own{border-color:var(--ink);background:var(--ink);color:var(--card)}
+.pk.part{border-color:var(--skip);color:var(--skip)}
+.pk.skip{border-color:var(--skip);background:var(--skip-soft);color:var(--skip)}
+.pk-kon{font:700 11px var(--mono);color:var(--kon)}
+.sm-edit{border:0;background:none;font-size:13px;text-decoration:underline;color:var(--ink2);padding:4px}
+.exp{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.exp .main{flex:1 1 280px}
+.live{min-height:24px;margin-top:10px;font:13px var(--mono);color:var(--rec)}
+.more{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--rule);margin-top:20px;padding-top:12px}
+footer.ft{font:12px var(--mono);color:var(--mute);padding:0 0 30px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+dialog.lb{border:0;padding:0;background:transparent;width:96vw;height:94vh;max-width:none;max-height:none;overflow:hidden}
+dialog.lb::backdrop{background:#0b0d10ee}
+dialog.lb .lb-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff;font:13px var(--mono);height:44px;flex-wrap:wrap}
+dialog.lb .lb-tools{display:flex;align-items:center;gap:6px}
+dialog.lb button{background:#fff;color:#16181d;border:0;border-radius:8px;padding:6px 12px;font-weight:700;min-width:36px}
+#lb-pct{min-width:52px;text-align:center}
+.lb-view{height:calc(94vh - 52px);overflow:auto;border-radius:10px;background:#07090c;display:flex;cursor:grab;user-select:none}
+.lb-view.drag{cursor:grabbing}
+.lb-view img{margin:auto;max-width:none;flex:0 0 auto;display:block}
+
+/* ====== Makiety wariantów (zawsze ciemne, jak strona MAD-NET) ====== */
+.mk{--red:var(--red-site);font-family:Inter,"Segoe UI",sans-serif}
+.mk .tag{font:700 9px var(--mono);border-radius:4px;padding:2px 6px}.mk .tag.przed{background:#2a3340;color:#b8c4cf}.mk .tag.po{background:#173a2c;color:#93f0bf}
+/* ====== Zestaw do makiet (podglądy wariantów) ====== */
+.mk{position:relative;background:#0b1016;border:1px solid #233140;border-radius:8px;padding:14px;min-height:170px;overflow:hidden;font-size:11px;line-height:1.45;color:#e9eef3}
+.mk *{box-sizing:border-box}
+.mk .r{color:var(--red)}.mk .o{color:var(--fiber)}.mk .b{color:var(--air)}.mk .g{color:#93a4b3}
+.mk-h{font-weight:900;font-size:22px;line-height:1.05;letter-spacing:-.02em;margin:0}
+.mk-h2{font-weight:800;font-size:15px;line-height:1.15;margin:0}
+.mk-t{font-size:10.5px;color:#aebccb;margin:6px 0 0}
+.mk-btn{display:inline-flex;align-items:center;gap:5px;background:var(--red);color:#fff;border-radius:6px;padding:6px 10px;font-weight:800;font-size:10px;border:1px solid var(--red)}
+.mk-btn2{display:inline-flex;align-items:center;gap:5px;background:transparent;color:#fff;border-radius:6px;padding:6px 10px;font-weight:800;font-size:10px;border:1px solid #5a6876}
+.mk-link{color:#ff6b80;font-weight:800;font-size:10px;text-decoration:underline;text-underline-offset:3px}
+.mk-pill{border-radius:99px!important}
+.mk-card{background:#141d27;border:1px solid #2d3b49;border-radius:7px;padding:9px}
+.mk-img{border-radius:6px;background:linear-gradient(135deg,#3a1f28,#1b2532 55%,#0e151d);position:relative;overflow:hidden}
+.mk-img.photo{background:linear-gradient(170deg,#4a2533 0%,#8a3a3a 35%,#c9603b 48%,#2a2730 52%,#111821 100%)}
+.mk-line{height:5px;border-radius:3px;background:#2c3a48;margin-top:5px}
+.mk-line.s{width:60%}.mk-line.xs{width:35%}
+.mk-row{display:flex;gap:6px;align-items:center}
+.mk-grid{display:grid;gap:6px}
+.mk-chip{display:inline-block;border:1px solid #3d4c5a;border-radius:99px;padding:2px 8px;font-size:9.5px;font-weight:700;color:#d6dee6;background:#131c26}
+.mk-eyebrow{font-size:9px;letter-spacing:.16em;font-weight:800;text-transform:uppercase;color:#cfd8e0;display:flex;align-items:center;gap:6px}
+.mk-bar{width:3px;height:11px;background:var(--red);display:inline-block}
+.mk-mono{font-family:ui-monospace,Consolas,monospace;font-size:9.5px;letter-spacing:.06em;color:var(--red)}
+.mk-phone{width:150px;margin:auto;border:2px solid #3a4756;border-radius:16px;padding:8px 7px;background:#0a0f15;min-height:200px}
+.mk-hdr{display:flex;align-items:center;justify-content:space-between;gap:6px;border-bottom:1px solid #2b3946;padding-bottom:6px;margin-bottom:8px}
+.mk-logo{font-weight:900;font-style:italic;letter-spacing:-.05em;font-size:13px}.mk-logo span{color:var(--red)}
+.mk-burger{width:20px;height:18px;border:1px solid #485665;border-radius:4px;display:grid;place-items:center;font-size:9px}
+.mk-strike{position:relative;opacity:.45}.mk-strike::after{content:"";position:absolute;left:4px;right:4px;top:50%;border-top:2px solid var(--red);transform:rotate(-4deg)}
+.mk-cap{position:absolute;right:8px;bottom:6px;font-size:9px;color:#7f93a4}
+.mk-pcb{position:absolute;inset:0;opacity:.55;pointer-events:none}
+.mk-table{width:100%;border-collapse:collapse;font-size:9.5px}.mk-table td,.mk-table th{border:1px solid #2d3b49;padding:4px 6px;text-align:left}.mk-table th{background:#1a2430;color:#cfd8e0}
+.mk-hand{font-size:9px;color:#9fb0be;text-align:center;margin-top:6px}
+.mk-ico{width:22px;height:22px;border-radius:6px;border:1px solid #6b2a3a;background:#2a141c;display:grid;place-items:center;color:var(--red);font-size:11px;flex:0 0 22px}
+.f-manrope{font-family:Manrope,"Segoe UI",sans-serif}.f-barlow{font-family:Barlow,"Bahnschrift","Segoe UI",sans-serif}.f-inter{font-family:Inter,"Segoe UI",sans-serif}
+.logo-real{display:block;height:34px;width:auto}
+.logo-blend{filter:url(#bez-czerni)}
+
+
+.mk.big-ico svg{width:44px;height:44px}
+.pc{display:grid;gap:5px;margin:2px 0 4px;cursor:text}
+.pc-i{display:grid;grid-template-columns:18px minmax(0,1fr);gap:4px;font-size:14px;line-height:1.45}
+.pc-i b{font:800 15px/1.3 var(--mono)}
+.pc-i.plus{color:var(--rec-ink)}.pc-i.plus b{color:var(--rec)}
+.pc-i.minus{color:var(--red-ink)}.pc-i.minus b{color:var(--red)}
+:root:not([data-theme="dark"]) .pc-i.plus{color:#15553c}:root:not([data-theme="dark"]) .pc-i.minus{color:#8c1f30}
+@media(prefers-color-scheme:dark){:root[data-theme="system"] .pc-i.plus{color:var(--rec-ink)}:root[data-theme="system"] .pc-i.minus{color:var(--red-ink)}}
+.pc-copy{justify-self:start;margin-top:4px;border:1px dashed var(--rule2);background:transparent;border-radius:7px;padding:3px 9px;font:12px var(--mono);color:var(--mute)}
+.drop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;border:1.5px dashed var(--rule2);border-radius:10px;padding:8px 10px;transition:background .15s,border-color .15s}
+.drop.over{border-color:var(--rec);background:var(--rec-soft)}
+.thumbs{display:contents}
+.thumb-w{position:relative}
+.thumb{display:block;width:92px;height:68px;padding:0;border:1px solid var(--rule2);border-radius:7px;overflow:hidden;background:#0b1016;cursor:zoom-in}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb-x{position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:11px;line-height:22px;padding:0}
+.add-img{border:1.5px solid var(--rule2);background:var(--card);border-radius:8px;padding:6px 11px;font-size:13px;font-weight:700;color:var(--ink)}
+.add-img:hover{border-color:var(--ink2)}
+.drop-hint{font:12px var(--mono);color:var(--mute)}
+.drop-msg{font:12px var(--mono);color:var(--red);width:100%}
+.pc-copy:hover{border-color:var(--ink2);color:var(--ink)}
+
+@media(max-width:1040px){.q-head{grid-template-columns:1fr;gap:22px}.before-btn img{height:240px}.pl-intro{grid-template-columns:1fr}}
+@media(max-width:860px){
+ .opts{grid-template-columns:1fr;gap:34px}
+ .st{grid-template-columns:52px minmax(0,1fr)}.st-go{grid-column:1/-1;justify-items:stretch}.st-n{font-size:32px}
+ .fx-item{grid-template-columns:44px minmax(0,1fr)}.fx-item .fx-ctl{grid-column:1/-1}
+ .fa-item{grid-template-columns:1fr}.fa-item .flag{justify-self:start}
+}
+@media(max-width:640px){
+ .wrap{width:calc(100% - 20px)}
+ .brand small,.tally .lbl{display:none}.brand-logo{height:32px}.tally{font-size:12px}
+ .theme button span{display:none}
+ main{padding-top:14px}
+ .q{padding:22px 16px}.q-nav{padding:10px 12px;border-radius:0}.keys{display:none}.q-nav .btn{flex:1;padding:10px 12px}
+ .q-no{font-size:36px}.before-btn img{height:200px}
+ .pl,.fx,.sm{padding:24px 16px}
+ .sm-r{grid-template-columns:38px minmax(0,1fr)}.sm-r .pick{grid-column:2}
+ .opt-badge{left:12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.opt:hover{transform:none}}
+@media print{.hd,.q-nav,.exp,.more,.sm-actions,footer.ft{display:none!important}body{background:#fff}.sheet{box-shadow:none;border:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="bez-czerni" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  1.25 1.25 1.25 0 -0.42"/></filter></svg>
+<header class="hd">
+ <div class="wrap">
+  <div class="hd-top">
+   <a class="brand" href="#plan" id="brand"></a>
+   <div class="hd-right">
+    <div class="tally" aria-live="polite"><span><b id="count">0</b>/<span id="total">0</span> <span class="lbl">decyzji</span></span></div>
+    <div class="theme" role="group" aria-label="Motyw wyglądu"><button type="button" data-m="light" title="Jasny" aria-label="Motyw jasny">☀<span>Jasny</span></button><button type="button" data-m="system" title="Systemowy" aria-label="Motyw systemowy">◐<span>System</span></button><button type="button" data-m="dark" title="Ciemny" aria-label="Motyw ciemny">☾<span>Ciemny</span></button></div>
+   </div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Części arkusza"></nav>
+ </div>
+</header>
+<main class="wrap"><div class="sheet" id="view"></div></main>
+<footer class="ft wrap" id="ft"></footer>
+<dialog class="lb" id="lb" aria-label="Podgląd grafiki"><div class="lb-bar"><span id="lb-cap">PRZED</span><span class="lb-tools"><button type="button" id="lb-out" aria-label="Pomniejsz">−</button><span id="lb-pct">100%</span><button type="button" id="lb-in" aria-label="Powiększ">+</button><button type="button" id="lb-fit">Dopasuj</button><button type="button" id="lb-1">1:1</button><button type="button" id="lb-close">Zamknij ✕</button></span></div><div class="lb-view" id="lb-view"><img id="lb-img" alt="" draggable="false"></div></dialog>
+<script>
+/* MAD-NET · dane ankiety UI, runda 4 — format skilla generuj-ankiete-abcd (FORMAT_DANYCH.md).
+   Wygenerowane z rundy 3 + nowe pytania. Budowanie:
+   node ~/.claude/skills/generuj-ankiete-abcd/zbuduj.mjs docs/ui-redesign/dane-ankiety-r4.js docs/ui-redesign/ANKIETA_UI_R4.html */
+const ANKIETA={
+ "projekt": "MAD-NET",
+ "podtytul": "arkusz decyzji · runda 4",
+ "runda": 4,
+ "klucz": "madnet_ankieta_ui_r4",
+ "logo": "../../assets/img/mad-net-logo.png",
+ "logoTryb": "czarne-tlo",
+ "akcent": "#d21f3a",
+ "konsultacja": {
+  "etykieta": "Do omówienia z Tatą",
+  "krotko": "Tata",
+  "pytaj": "zapytam Tatę"
+ },
+ "przedKatalog": "./przed/",
+ "stopka": [
+  "Rundy 1–3: docs/ui-redesign/decyzje/ · plan: docs/ui-redesign/PLAN.md",
+  "Odpowiedzi zapisują się tylko w tej przeglądarce"
+ ],
+ "wstep": {
+  "tytul": "Runda 4: ostatnie otwarte decyzje przed startem etapów.",
+  "tekst": "Zostało 12 pytań: 11 bez odpowiedzi z poprzednich rund i jedno nowe (6.5, sekcje specjalne podstron) z Twojej uwagi. Pytania zależne od Taty (4.4 serwer, 4.7 mail, 7.4 zdjęcie) najlepiej oznaczyć <b>T</b> i pokazać mu ekran. Jeśli przy którymś pytaniu nie masz zdania, w podsumowaniu kliknij „Uzupełnij puste rekomendacjami”. Klawisze: <b>1–5</b> wybór, <b>0</b> pomija, <b>T</b> Tata, <b>+</b> uwagi; do własnej odpowiedzi i uwag można dodać grafiki."
+ },
+ "ustalone": {
+  "tytul": "Ustalone w rundach 1–3",
+  "zrodlo": "docs/ui-redesign/decyzje/ i PLAN.md",
+  "lista": [
+   [
+    "0.1–0.3",
+    "Barlow + Inter, nagłówki 800, min. 14/12 px"
+   ],
+   [
+    "0.4/0.8",
+    "Etykieta z kreską; numery tylko przy krokach"
+   ],
+   [
+    "0.5",
+    "Przyciski z zaokrągleniem 10 px"
+   ],
+   [
+    "0.6/0.9",
+    "PCB zostaje: bardzo delikatne rozmycie, ~70% jasności, cień pod szafą + winieta"
+   ],
+   [
+    "0.7",
+    "Ikony znaczące zamiast strzałek; hover +5% i lekka poświata"
+   ],
+   [
+    "T.2–T.6",
+    "Jedno zastrzeżenie, „my”, własne ikony do akceptacji, bez ozdobników, jedna podpowiedź przy RACK"
+   ],
+   [
+    "1.x",
+    "Menu usług z ikonami, stopka 4 kolumny, „Zadzwoń”, niższy nagłówek, animacje w stopce"
+   ],
+   [
+    "2.x",
+    "Bez powtórzeń, bento, „do X Mbit/s”, pole miejscowości + zielony/pomarańczowy komunikat"
+   ],
+   [
+    "3.x",
+    "Etykiety „dla kogo”, gotowość na 4 pakiety, tabela opłat, poprawki RACK R1–R9 (bez zmniejszania szafy)"
+   ],
+   [
+    "4.x",
+    "Dwie kolumny, mapa od razu, prawdziwa wysyłka, kontakt wielokrotnego wyboru, lista miejscowości; mapa orientacyjna"
+   ],
+   [
+    "5–9",
+    "Skróty w katalogu, FAQ w kartach, wspólny pasek kontaktu, wspólny szablon podstron, Kontakt + O firmie, jeden numer 608 144 747, logo SVG, własne ilustracje, akceptacja PRZED/PO"
+   ]
+  ]
+ },
+ "bezZmian": "<b>Bez zmian, dopóki nie zdecydujesz inaczej:</b> ceny i obecne 13 pakietów (nowa oferta po danych od Taty), kolory technologii, szafa RACK poza ustalonymi poprawkami, trasy przewodów.",
+ "czesci": [
+  {
+   "n": "T",
+   "tytul": "Teksty i autentyczność",
+   "krotko": "Teksty",
+   "opis": "Nagłówki i sposób pokazania prawdziwej firmy.",
+   "meta": "STYL_TEKSTOW.md, wdrożenie w etapach 2–7"
+  },
+  {
+   "n": "2",
+   "tytul": "Strona główna",
+   "krotko": "Home",
+   "opis": "Mapa regionu z orientacyjnymi obszarami.",
+   "meta": "ui/02-home"
+  },
+  {
+   "n": "3",
+   "tytul": "Cennik i RACK",
+   "krotko": "Cennik",
+   "opis": "Pakiety na telefonie i wygląd logo na urządzeniach.",
+   "meta": "ui/03-cennik"
+  },
+  {
+   "n": "4",
+   "tytul": "Formularz i wysyłka",
+   "krotko": "Formularz",
+   "opis": "Serwer wysyłki i mail do klienta — oba zależą od Taty.",
+   "meta": "ui/04-formularz, api/"
+  },
+  {
+   "n": "5",
+   "tytul": "Katalog usług",
+   "krotko": "Katalog",
+   "opis": "Układ katalogu.",
+   "meta": "ui/05-katalog"
+  },
+  {
+   "n": "6",
+   "tytul": "Podstrony usług",
+   "krotko": "Podstrony",
+   "opis": "Strona Internet i sekcje specjalne.",
+   "meta": "ui/06-podstrony"
+  },
+  {
+   "n": "7",
+   "tytul": "O firmie",
+   "krotko": "O firmie",
+   "opis": "Czy pokazać Tatę.",
+   "meta": "ui/07-kontakt-o-firmie"
+  },
+  {
+   "n": "8",
+   "tytul": "Grafika",
+   "krotko": "Grafika",
+   "opis": "HERO strony głównej.",
+   "meta": "ui/08-grafika"
+  }
+ ],
+ "pytania": [
+  {
+   "id": "T.1",
+   "cz": "T",
+   "nav": "Nagłówki — połączenie",
+   "tytul": "Jak połączyć hasłowe i rzeczowe nagłówki?",
+   "dlaczego": "Bez odpowiedzi w rundach 2 i 3. Jeśli nie masz zdania — oznacz T (Tata) albo w podsumowaniu kliknij „Uzupełnij puste rekomendacjami”. Przypomnienie: chciałeś połączyć hasłowe nagłówki z rzeczowymi. Bez tej decyzji nie da się napisać STYL_TEKSTOW.md, od którego zależą etapy 2–7.",
+   "przed": "home-powody.jpg",
+   "przedPodpis": "tak wygląda to dziś · ekran 1440 px",
+   "A": [
+    "Hasło tylko na otwarcie, dalej rzeczowo z czerwonym słowem",
+    "Dwuczęściowe hasło zostaje w 3 miejscach (HERO strony głównej, HERO cennika, pasek kontaktu). W pozostałych sekcjach zwykły nagłówek, a na czerwono jedno słowo, które niesie treść.",
+    "<div class=\"mk\" style=\"display:grid;gap:9px;align-content:center\"><p class=\"mk-h2\" style=\"font-size:16px\">Internet. <span class=\"r\">Po sąsiedzku.</span></p><span class=\"g\" style=\"font-size:9px\">— dalej na stronie —</span><p class=\"mk-h2\" style=\"font-size:13px\">Internet <span class=\"r\">kablem, światłowodem</span> lub radiem</p><p class=\"mk-h2\" style=\"font-size:13px\">Gdzie <span class=\"r\">działamy</span></p><p class=\"mk-h2\" style=\"font-size:13px\">Opłaty <span class=\"r\">jednorazowe</span></p></div>"
+   ],
+   "B": [
+    "Forma dwóch zdań zostaje, ale czerwona część zawsze podaje fakt",
+    "„Pakiety LAN. 10–80 Mbit/s.”, „Gdzie działamy. Trzebiatów, Rewal i okolice.” Najwyżej jeden taki nagłówek w sekcji; krótkie sekcje dostają zwykły nagłówek.",
+    "<div class=\"mk\" style=\"display:grid;gap:9px;align-content:center\"><p class=\"mk-h2\" style=\"font-size:16px\">Internet. <span class=\"r\">Po sąsiedzku.</span></p><span class=\"g\" style=\"font-size:9px\">— dalej na stronie —</span><p class=\"mk-h2\" style=\"font-size:13px\">Pakiety LAN. <span class=\"r\">10–80 Mbit/s.</span></p><p class=\"mk-h2\" style=\"font-size:13px\">Gdzie działamy. <span class=\"r\">Trzebiatów, Rewal i okolice.</span></p><p class=\"mk-h2\" style=\"font-size:13px\">Podłączenie. <span class=\"r\">Zwykle w [X] dni.</span></p></div>"
+   ],
+   "C": [
+    "Wszystkie nagłówki rzeczowe, bez formułek",
+    "Także w HERO: „Internet w Trzebiatowie i okolicy”. Najprościej i najbardziej „po ludzku”, ale strona traci charakterystyczny rytm.",
+    "<div class=\"mk\" style=\"display:grid;align-content:center;gap:9px;\"><p class=\"mk-h2\" style=\"font-size:15px\">Internet w Trzebiatowie i okolicy</p><p class=\"mk-h2\" style=\"font-size:13px\">Pakiety i ceny</p><p class=\"mk-h2\" style=\"font-size:13px\">Gdzie działamy</p><p class=\"mk-h2\" style=\"font-size:13px\">Opłaty jednorazowe</p></div>"
+   ],
+   "D": [
+    "Formułki wszędzie, ale każda napisana od nowa",
+    "Rytm „Krótko. Na czerwono.” w każdej sekcji, z nowymi, lokalnymi hasłami. Trudne do utrzymania przy ok. 20 sekcjach — łatwo wrócić do szablonu.",
+    "<div class=\"mk\" style=\"display:grid;align-content:center;gap:9px;\"><p class=\"mk-h2\" style=\"font-size:14px\">Od Mrzeżyna. <span class=\"r\">Po Pobierowo.</span></p><p class=\"mk-h2\" style=\"font-size:14px\">Kabel, światło, radio. <span class=\"r\">Ty wybierasz.</span></p><p class=\"mk-h2\" style=\"font-size:14px\">Montaż. <span class=\"r\">I spokój.</span></p></div>"
+   ],
+   "pc": {
+    "A": [
+     "+ rytm haseł zostaje tam, gdzie robi wrażenie",
+     "+ reszta strony czyta się szybko",
+     "- pojedyncze czerwone słowo źle dobrane wygląda przypadkowo"
+    ],
+    "B": [
+     "+ zostaje styl, który Ci się podoba",
+     "+ każda czerwona część niesie fakt (od 2013, 10–80 Mbit/s)",
+     "- część faktów musi podać Tata (czasy, zasięg)",
+     "- nadal ok. 8 nagłówków dwuczęściowych"
+    ],
+    "C": [
+     "+ najbardziej naturalne",
+     "+ najłatwiejsze w utrzymaniu",
+     "- strona traci charakter",
+     "- HERO słabiej zapada w pamięć"
+    ],
+    "D": [
+     "+ mocny, spójny styl marki",
+     "- ok. 20 haseł do napisania",
+     "- największe ryzyko brzmienia „jak z generatora”"
+    ]
+   },
+   "rec": "B",
+   "uzasadnienie": "Zachowuje rozpoznawalny rytm, który Ci się podoba, ale każde czerwone zdanie coś mówi: liczbę, miejsce, czas. Szablon pisze „Bez zgadywania.”, człowiek pisze „10–80 Mbit/s.”. Fakty w [nawiasach] uzupełni Tata."
+  },
+  {
+   "id": "T.7",
+   "cz": "T",
+   "nav": "Prawdziwe dowody",
+   "tytul": "Czym pokazać prawdziwą firmę, skoro na razie nie ma zdjęć?",
+   "dlaczego": "Bez odpowiedzi w rundach 2 i 3. Jeśli nie masz zdania — oznacz T (Tata) albo w podsumowaniu kliknij „Uzupełnij puste rekomendacjami”. Znane fakty: firma od 18.10.2013, ul. Kamieniecka 19B/7, NIP i REGON. Realizacje (1) i opinie (4) wymagają danych od Taty (F12, F16) — wtedy najlepiej oznaczyć T.",
+   "A": [
+    "Realizacje w formie krótkich wpisów na mapie regionu",
+    "3–6 wpisów: miejscowość · co zrobiliśmy · rok, np. „Pogorzelica · światłowód do 12 domków · 2025”. Pinezki na mapie, którą i tak pokazujemy. Zdjęcia dojdą później.",
+    "<div class=\"mk\" style=\"display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center\"><div class=\"mk-img\" style=\"height:130px;background:linear-gradient(160deg,#0c1a24,#16242c 60%,#1b2a26)\"><span style=\"position:absolute;left:30%;top:40%;width:9px;height:9px;border-radius:50%;border:2px solid #fff;background:#ff2848\"></span><span style=\"position:absolute;left:62%;top:28%;width:9px;height:9px;border-radius:50%;border:2px solid #fff;background:#ff2848\"></span><span style=\"position:absolute;left:48%;top:66%;width:9px;height:9px;border-radius:50%;border:2px solid #fff;background:#ff2848\"></span></div><div style=\"display:grid;gap:6px\"><div class=\"mk-card\" style=\"padding:6px 8px\"><b style=\"font-size:9.5px\">[miejscowość] · 2025</b><div class=\"g\" style=\"font-size:9px\">światłowód do 12 domków</div></div><div class=\"mk-card\" style=\"padding:6px 8px\"><b style=\"font-size:9.5px\">[miejscowość] · 2024</b><div class=\"g\" style=\"font-size:9px\">monitoring hali, 8 kamer</div></div><div class=\"mk-card\" style=\"padding:6px 8px\"><b style=\"font-size:9.5px\">[miejscowość] · 2024</b><div class=\"g\" style=\"font-size:9px\">Wi-Fi w pensjonacie</div></div></div></div>"
+   ],
+   "B": [
+    "Na razie tylko dane firmy: od 2013, adres, NIP",
+    "„MAD-NET od 2013 · ul. Kamieniecka 19B/7, Trzebiatów · NIP 671-103-67-80”. W stopce i w „O firmie”. Realizacje dodamy później.",
+    "<div class=\"mk\" style=\"display:grid;align-content:center;gap:9px;\"><b style=\"font-size:13px\">MAD-NET od 2013</b><span style=\"font-size:11px\">ul. Kamieniecka 19B/7, 72-320 Trzebiatów</span><span style=\"font-size:11px\">NIP 671-103-67-80 · REGON 321437754</span><span style=\"font-size:11px\">608 144 747</span></div>"
+   ],
+   "C": [
+    "Liczby, które da się sprawdzić",
+    "„[X] lat w regionie · [Y] miejscowości · [Z] podłączonych domów”. Tylko prawdziwe liczby od Taty — bez nich sekcja nie powstaje.",
+    "<div class=\"mk\" style=\"display:grid;align-content:center;gap:9px;\"><div class=\"mk-grid\" style=\"grid-template-columns:repeat(3,1fr);text-align:center\"><div><b style=\"font-size:20px\" class=\"r\">[X]</b><div class=\"g\" style=\"font-size:9px\">lat w regionie</div></div><div><b style=\"font-size:20px\" class=\"r\">[Y]</b><div class=\"g\" style=\"font-size:9px\">miejscowości</div></div><div><b style=\"font-size:20px\" class=\"r\">[Z]</b><div class=\"g\" style=\"font-size:9px\">domów w sieci</div></div></div></div>"
+   ],
+   "D": [
+    "Opinie klientów z Google",
+    "Prawdziwe cytaty z wizytówki Google: imię, miejscowość, ocena — za zgodą. Działa tylko, jeśli wizytówka ma opinie.",
+    "<div class=\"mk\" style=\"display:grid;align-content:center;gap:9px;\"><div class=\"mk-card\" style=\"padding:7px 9px\"><span style=\"color:#ffc23d;font-size:9px\">★★★★★</span><div style=\"font-size:10px\">„Szybko podłączyli, polecam.”</div><div class=\"g\" style=\"font-size:8.5px\">Anna, Mrzeżyno · Google</div></div><div class=\"mk-card\" style=\"padding:7px 9px\"><span style=\"color:#ffc23d;font-size:9px\">★★★★★</span><div style=\"font-size:10px\">„Pomoc nawet w sobotę.”</div><div class=\"g\" style=\"font-size:8.5px\">Marek, Rogowo · Google</div></div><span class=\"g\" style=\"font-size:8.5px\">przykładowe — na stronie tylko prawdziwe opinie</span></div>"
+   ],
+   "pc": {
+    "A": [
+     "+ konkretne, lokalne i niepodrabialne",
+     "+ wykorzystuje mapę, która i tak jest na stronie",
+     "- potrzeba 3–6 realizacji od Taty (F12)",
+     "- przy rozpoznawalnych obiektach — zgoda klienta"
+    ],
+    "B": [
+     "+ dane już są — zero pracy dla Taty",
+     "+ „od 2013” to mocny, prawdziwy fakt",
+     "- mało „żywe”, to standard na każdej stronie firmy"
+    ],
+    "C": [
+     "+ „ponad 13 lat w regionie” już znamy",
+     "- pozostałe liczby trzeba policzyć",
+     "- liczniki łatwo wyglądają jak ozdobnik (T.5)"
+    ],
+    "D": [
+     "+ głos klientów przekonuje najmocniej",
+     "- zależy od tego, czy wizytówka Google ma opinie (F16)",
+     "- opinie trzeba co jakiś czas aktualizować"
+    ]
+   },
+   "rec": "A",
+   "uzasadnienie": "Nazwa sąsiedniej miejscowości i konkretna liczba to dla klienta najmocniejszy dowód, a generator ich nie wymyśli. Dane firmy z wariantu B i tak trafią do stopki (1.4) i na stronę Kontakt (7.1), więc A ich nie zastępuje, tylko dokłada."
+  },
+  {
+   "id": "2.5",
+   "cz": "2",
+   "nav": "Mapa regionu",
+   "tytul": "Jak połączyć mapę z listą miejscowości?",
+   "dlaczego": "Bez odpowiedzi w rundach 2 i 3. Nowe: w 4.5 ustaliłeś, że obszary na mapie mają być tylko orientacyjne — dlatego doszła propozycja 4 z przybliżonymi obszarami działania.",
+   "przed": "home-mapa.jpg",
+   "przedPodpis": "tak wygląda to dziś · ekran 1440 px",
+   "A": [
+    "Mapa szersza, miejscowości jako „chipy” pod mapą",
+    "Kliknięcie chipa przybliża miejscowość; widać wszystko w jednym bloku, także na telefonie.",
+    "<div class=\"mk\"><div class=\"mk-img\" style=\"height:105px;background:linear-gradient(160deg,#0c1a24,#1f3326 60%,#2a3a2a)\"><span style=\"position:absolute;left:30%;top:45%;width:8px;height:8px;border-radius:50%;border:2px solid #fff;background:var(--red)\"></span><span style=\"position:absolute;left:55%;top:30%;width:7px;height:7px;border-radius:50%;border:2px solid #fff\"></span><span style=\"position:absolute;left:68%;top:52%;width:7px;height:7px;border-radius:50%;border:2px solid #fff\"></span></div><div class=\"mk-row\" style=\"flex-wrap:wrap;gap:4px;margin-top:8px\"><span class=\"mk-chip\" style=\"border-color:#ff2848;color:#fff;background:#2a141c\">● Trzebiatów</span><span class=\"mk-chip\" style=\"\">Mrzeżyno</span><span class=\"mk-chip\" style=\"\">Rogowo</span><span class=\"mk-chip\" style=\"\">Rewal</span><span class=\"mk-chip\" style=\"\">Niechorze</span><span class=\"mk-chip\" style=\"\">Pogorzelica</span><span class=\"mk-chip\" style=\"\">Pobierowo</span></div></div>"
+   ],
+   "B": [
+    "Lista jako panel nałożony na mapę",
+    "Mapa tej samej szerokości co teraz, lista w półprzezroczystym panelu w jej prawym górnym rogu.",
+    "<div class=\"mk\"><div class=\"mk-img\" style=\"height:150px;background:linear-gradient(160deg,#0c1a24,#1f3326 60%,#2a3a2a)\"><span style=\"position:absolute;left:25%;top:50%;width:8px;height:8px;border-radius:50%;border:2px solid #fff;background:var(--red)\"></span><span style=\"position:absolute;left:45%;top:35%;width:7px;height:7px;border-radius:50%;border:2px solid #fff\"></span><div class=\"mk-card\" style=\"position:absolute;right:8px;top:8px;background:#0e151ee6;width:38%;font-size:9.5px;line-height:1.7\"><b>Działamy w regionie</b><br><span class=\"r\">●</span> Trzebiatów<br>○ Mrzeżyno<br>○ Rewal<br>○ Niechorze<br>…</div></div></div>"
+   ],
+   "C": [
+    "Bez mapy na stronie głównej — lista miejscowości z technologiami",
+    "Prosta tabela „miejscowość · LAN / FIBER / AIR”. Mapa zostaje w formularzu (4.2). Lżejsza strona, mniej efektowna.",
+    "<div class=\"mk\" style=\"display:grid;align-content:center;gap:9px;\"><table class=\"mk-table\"><tr><th>Miejscowość</th><th>Technologie</th></tr><tr><td>Trzebiatów</td><td><span class=\"r\">LAN</span> · <span class=\"o\">FIBER</span> · <span class=\"b\">AIR</span></td></tr><tr><td>Mrzeżyno</td><td><span class=\"r\">LAN</span> · <span class=\"b\">AIR</span></td></tr><tr><td>Pogorzelica</td><td><span class=\"o\">FIBER</span> · <span class=\"b\">AIR</span></td></tr></table></div>"
+   ],
+   "D": [
+    "Mapa z orientacyjnymi obszarami działania + chipy miejscowości (z Twojej uwagi do 4.5)",
+    "Półprzezroczyste, miękkie plamy w kolorach technologii pokazują w przybliżeniu, gdzie działacie. Pod mapą chipy miejscowości z listy; podpis „obszary orientacyjne — dokładnie sprawdzimy adres”.",
+    "<div class=\"mk\" style=\"display:grid;gap:8px\"><div class=\"mk-img\" style=\"height:120px;background:linear-gradient(160deg,#0c1a24,#16242c 60%,#1b2a26)\"><span style=\"position:absolute;left:18%;top:20%;width:34%;height:55%;border-radius:50%;background:#3aa0ff33;filter:blur(6px)\"></span><span style=\"position:absolute;left:44%;top:30%;width:30%;height:45%;border-radius:50%;background:#ff7b1933;filter:blur(6px)\"></span><span style=\"position:absolute;left:30%;top:40%;width:22%;height:35%;border-radius:50%;background:#ff284833;filter:blur(6px)\"></span><span style=\"position:absolute;left:34%;top:50%;width:9px;height:9px;border-radius:50%;border:2px solid #fff;background:#ff2848\"></span><span style=\"position:absolute;left:58%;top:42%;width:9px;height:9px;border-radius:50%;border:2px solid #fff;background:#ff2848\"></span><span style=\"position:absolute;left:46%;top:62%;width:9px;height:9px;border-radius:50%;border:2px solid #fff;background:#ff2848\"></span><span class=\"mk-cap\">obszary orientacyjne</span></div><div class=\"mk-row\" style=\"flex-wrap:wrap\"><span class=\"mk-chip\" style=\"border-color:#ff2848;background:#2a141c;color:#fff\">Trzebiatów</span><span class=\"mk-chip\" style=\"\">Mrzeżyno</span><span class=\"mk-chip\" style=\"\">Rogowo</span><span class=\"mk-chip\" style=\"\">Pogorzelica</span></div></div>"
+   ],
+   "pc": {
+    "A": [
+     "+ mapa i lista w jednym bloku",
+     "+ chipy wygodne na dotyk",
+     "+ ta sama lista co w HERO (2.6)",
+     "- mapa zajmuje więcej miejsca na stronie"
+    ],
+    "B": [
+     "+ mapa nie rośnie",
+     "- panel zasłania część mapy",
+     "- trudny w obsłudze na telefonie"
+    ],
+    "C": [
+     "+ najlżejsza strona",
+     "+ tabela od razu mówi, która technologia gdzie",
+     "- bez mapy mniej lokalnego obrazu",
+     "- tabela zależy od danych F11"
+    ],
+    "D": [
+     "+ od razu widać przybliżony zasięg każdej technologii",
+     "+ zgodne z Twoją uwagą do 4.5 (tylko orientacyjnie)",
+     "+ chipy z tej samej listy co HERO i formularz",
+     "- obszary trzeba narysować i aktualizować razem z listą",
+     "- ryzyko, że ktoś uzna plamę za gwarancję — potrzebny podpis"
+    ]
+   },
+   "rec": "D",
+   "uzasadnienie": "Łączy chipy z propozycji 1 z Twoją uwagą do 4.5: mapa pokazuje orientacyjny obszar działania, a dokładną odpowiedź daje lista miejscowości i formularz."
+  },
+  {
+   "id": "3.3",
+   "cz": "3",
+   "nav": "Pakiety na telefonie",
+   "tytul": "Jak pokazać pakiety na telefonie?",
+   "dlaczego": "Bez odpowiedzi w rundach 2 i 3. Jeśli nie masz zdania — oznacz T (Tata) albo w podsumowaniu kliknij „Uzupełnij puste rekomendacjami”. Po 3.6 strona będzie gotowa na 4 pakiety w technologii, a po R6 panel technologii będzie widoczny razem z szafą — wariant 4 dobrze to łączy.",
+   "przed": "m-cennik-karty.jpg",
+   "waski": true,
+   "przedPodpis": "tak wygląda to dziś · telefon 390 px",
+   "A": [
+    "Poziome przewijanie kart (swipe) z kropkami",
+    "Jedna pełna karta na ekranie, następna wystaje z boku; kropki pokazują pozycję.",
+    "<div class=\"mk\"><div class=\"mk-phone\" style=\"overflow:hidden\"><div class=\"mk-hdr\"><span class=\"mk-logo\">MAD-<span>NET</span></span><span class=\"mk-row\" style=\"gap:4px\"><span class=\"mk-burger\">☰</span></span></div><b style=\"font-size:11px\">Kablowy / LAN</b><div class=\"mk-row\" style=\"gap:6px;margin-top:6px;width:190%\"><div class=\"mk-card\" style=\"flex:0 0 105px;padding:8px\"><b class=\"r\" style=\"font-size:12px\">LAN 10</b><div style=\"font-size:9px\">Mbit/s</div><b style=\"font-size:16px;display:block;margin-top:5px\">49 zł</b><span class=\"mk-btn\" style=\"padding:3px 6px;font-size:8.5px;margin-top:5px\">Zapytaj</span></div><div class=\"mk-card\" style=\"flex:0 0 105px;padding:8px\"><b class=\"r\" style=\"font-size:12px\">LAN 20</b><div style=\"font-size:9px\">Mbit/s</div><b style=\"font-size:16px;display:block;margin-top:5px\">59 zł</b><span class=\"mk-btn\" style=\"padding:3px 6px;font-size:8.5px;margin-top:5px\">Zapytaj</span></div><div class=\"mk-card\" style=\"flex:0 0 105px;padding:8px\"><b class=\"r\" style=\"font-size:12px\">LAN 40</b><div style=\"font-size:9px\">Mbit/s</div><b style=\"font-size:16px;display:block;margin-top:5px\">64 zł</b><span class=\"mk-btn\" style=\"padding:3px 6px;font-size:8.5px;margin-top:5px\">Zapytaj</span></div></div><div class=\"mk-row\" style=\"justify-content:center;gap:4px;margin-top:8px\"><span style=\"width:6px;height:6px;border-radius:50%;background:var(--red)\"></span><span style=\"width:6px;height:6px;border-radius:50%;background:#46515c\"></span><span style=\"width:6px;height:6px;border-radius:50%;background:#46515c\"></span><span style=\"width:6px;height:6px;border-radius:50%;background:#46515c\"></span><span style=\"width:6px;height:6px;border-radius:50%;background:#46515c\"></span></div><div class=\"mk-hand\">← przesuń palcem →</div></div></div>"
+   ],
+   "B": [
+    "Kompaktowa lista: jeden wiersz = jeden pakiet",
+    "Nazwa, prędkość, cena i przycisk w wierszu; wszystkie 5 pakietów widać na jednym ekranie. Dotknięcie wiersza rozwija szczegóły.",
+    "<div class=\"mk\"><div class=\"mk-phone\"><div class=\"mk-hdr\"><span class=\"mk-logo\">MAD-<span>NET</span></span><span class=\"mk-row\" style=\"gap:4px\"><span class=\"mk-burger\">☰</span></span></div><b style=\"font-size:11px\">Kablowy / LAN</b><div style=\"display:grid;gap:4px;margin-top:6px\"><div class=\"mk-card mk-row\" style=\"padding:5px 6px;justify-content:space-between;\"><span style=\"font-size:9.5px\"><b class=\"r\">LAN 10</b> <span class=\"g\">Mbit/s</span></span><b style=\"font-size:10.5px\">49 zł</b><span class=\"mk-btn\" style=\"padding:2px 5px;font-size:8px\">›</span></div><div class=\"mk-card mk-row\" style=\"padding:5px 6px;justify-content:space-between;\"><span style=\"font-size:9.5px\"><b class=\"r\">LAN 20</b> <span class=\"g\">Mbit/s</span></span><b style=\"font-size:10.5px\">59 zł</b><span class=\"mk-btn\" style=\"padding:2px 5px;font-size:8px\">›</span></div><div class=\"mk-card mk-row\" style=\"padding:5px 6px;justify-content:space-between;border-color:#ff2848\"><span style=\"font-size:9.5px\"><b class=\"r\">LAN 40</b> <span class=\"g\">Mbit/s</span></span><b style=\"font-size:10.5px\">64 zł</b><span class=\"mk-btn\" style=\"padding:2px 5px;font-size:8px\">›</span></div><div class=\"mk-card mk-row\" style=\"padding:5px 6px;justify-content:space-between;\"><span style=\"font-size:9.5px\"><b class=\"r\">LAN 60</b> <span class=\"g\">Mbit/s</span></span><b style=\"font-size:10.5px\">69 zł</b><span class=\"mk-btn\" style=\"padding:2px 5px;font-size:8px\">›</span></div><div class=\"mk-card mk-row\" style=\"padding:5px 6px;justify-content:space-between;\"><span style=\"font-size:9.5px\"><b class=\"r\">LAN 80</b> <span class=\"g\">Mbit/s</span></span><b style=\"font-size:10.5px\">74 zł</b><span class=\"mk-btn\" style=\"padding:2px 5px;font-size:8px\">›</span></div></div><div class=\"mk-hand\">wszystkie pakiety na jednym ekranie</div></div></div>"
+   ],
+   "C": [
+    "Tabela porównawcza przesuwana w bok",
+    "Wiersze: prędkość, cena, okres umowy; kolumny: pakiety. Dobra do porównań, ale przesuwanie w bok na telefonie bywa niewygodne.",
+    "<div class=\"mk\"><div class=\"mk-phone\"><div class=\"mk-hdr\"><span class=\"mk-logo\">MAD-<span>NET</span></span><span class=\"mk-row\" style=\"gap:4px\"><span class=\"mk-burger\">☰</span></span></div><table class=\"mk-table\" style=\"font-size:8.5px\"><tr><th></th><th>LAN-10</th><th>LAN-40</th><th>LAN-80 →</th></tr><tr><td>Mbit/s</td><td>10</td><td>40</td><td>80</td></tr><tr><td>zł</td><td>49</td><td>64</td><td>74</td></tr></table></div></div>"
+   ],
+   "D": [
+    "Przełącznik technologii + lista tylko wybranej",
+    "Na górze trzy zakładki LAN / FIBER / AIR; pod spodem 4 wiersze tylko tej technologii. Najkrótsza strona na telefonie.",
+    "<div class=\"mk\"><div class=\"mk-phone\"><div class=\"mk-hdr\"><span class=\"mk-logo\">MAD-<span>NET</span></span><span class=\"mk-row\" style=\"gap:4px\"><span class=\"mk-burger\">☰</span></span></div><div class=\"mk-row\" style=\"flex-wrap:wrap\"><span class=\"mk-chip\" style=\"border-color:#ff2848;background:#2a141c;color:#fff\">LAN</span><span class=\"mk-chip\" style=\"\">FIBER</span><span class=\"mk-chip\" style=\"\">AIR</span></div><div style=\"display:grid;gap:4px;margin-top:6px\"><div class=\"mk-card mk-row\" style=\"padding:5px 6px;justify-content:space-between\"><span style=\"font-size:9.5px\"><b class=\"r\">LAN-10</b></span><b style=\"font-size:10px\">49 zł</b></div><div class=\"mk-card mk-row\" style=\"padding:5px 6px;justify-content:space-between\"><span style=\"font-size:9.5px\"><b class=\"r\">LAN-40</b></span><b style=\"font-size:10px\">64 zł</b></div><div class=\"mk-card mk-row\" style=\"padding:5px 6px;justify-content:space-between\"><span style=\"font-size:9.5px\"><b class=\"r\">LAN-60</b></span><b style=\"font-size:10px\">69 zł</b></div><div class=\"mk-card mk-row\" style=\"padding:5px 6px;justify-content:space-between\"><span style=\"font-size:9.5px\"><b class=\"r\">LAN-80</b></span><b style=\"font-size:10px\">74 zł</b></div></div></div></div>"
+   ],
+   "pc": {
+    "A": [
+     "+ duże, efektowne karty",
+     "- widać jedną kartę naraz, trudno porównać",
+     "- przewód z szafy do karty poza ekranem"
+    ],
+    "B": [
+     "+ 4 pakiety na jednym ekranie",
+     "+ łatwe porównanie cen i prędkości",
+     "- szczegóły dopiero po rozwinięciu wiersza"
+    ],
+    "C": [
+     "+ porównanie wszystkich parametrów naraz",
+     "- przewijanie w bok na telefonie",
+     "- drobny tekst w komórkach"
+    ],
+    "D": [
+     "+ najkrótsza strona na telefonie",
+     "+ jedna technologia naraz = mniej szumu",
+     "+ zakładka może się przełączać razem z szafą RACK",
+     "- pozostałe technologie ukryte za zakładką"
+    ]
+   },
+   "rec": "B",
+   "uzasadnienie": "Klient porównuje pakiety — lista pokazuje wszystkie naraz, karuzela chowa większość. Przewód od urządzenia w szafie poprowadzę do wiersza listy; trasy sprawdzą testy kolizji na kilku szerokościach."
+  },
+  {
+   "id": "3.7",
+   "cz": "3",
+   "nav": "Logo na urządzeniach",
+   "tytul": "Jak poprawić wygląd logo na urządzeniach w szafie?",
+   "dlaczego": "Bez odpowiedzi w rundach 2 i 3. Jeśli nie masz zdania — oznacz T (Tata) albo w podsumowaniu kliknij „Uzupełnij puste rekomendacjami”. Logo zostaje na górze szafy i na każdym urządzeniu (Twoja decyzja przy R4) — pytanie dotyczy tylko jego wyglądu.",
+   "przed": "cennik-hero.jpg",
+   "przedPodpis": "tak wygląda to dziś · ekran 1440 px",
+   "A": [
+    "Tłoczone, jednokolorowe logo — jak fabryczne oznaczenie",
+    "Na urządzeniach logo w jednym kolorze (jasny metal), lekko „wytłoczone”. Kolorowe logo tylko na górze szafy.",
+    "<div class=\"mk\" style=\"display:grid;gap:7px;align-content:center;background:#0c0f13\"><div style=\"display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,#7a1020,#111);border:1px solid #2a2f36;border-radius:4px;padding:6px 9px\"><img src=\"../../assets/img/mad-net-logo.png\" alt=\"\" style=\"height:20px;filter:grayscale(1) brightness(1.6) contrast(.8);opacity:.75;mix-blend-mode:screen\"><b style=\"font-size:11px;letter-spacing:.04em\">LAN</b><span style=\"margin-left:auto;display:flex;gap:4px\"><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i></span></div><div style=\"display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,#7a3c0c,#111);border:1px solid #2a2f36;border-radius:4px;padding:6px 9px\"><img src=\"../../assets/img/mad-net-logo.png\" alt=\"\" style=\"height:20px;filter:grayscale(1) brightness(1.6) contrast(.8);opacity:.75;mix-blend-mode:screen\"><b style=\"font-size:11px;letter-spacing:.04em\">FIBER</b><span style=\"margin-left:auto;display:flex;gap:4px\"><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i></span></div><div style=\"display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,#0d3d6e,#111);border:1px solid #2a2f36;border-radius:4px;padding:6px 9px\"><img src=\"../../assets/img/mad-net-logo.png\" alt=\"\" style=\"height:20px;filter:grayscale(1) brightness(1.6) contrast(.8);opacity:.75;mix-blend-mode:screen\"><b style=\"font-size:11px;letter-spacing:.04em\">AIR</b><span style=\"margin-left:auto;display:flex;gap:4px\"><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i></span></div></div>"
+   ],
+   "B": [
+    "Ostra, mniejsza tabliczka z kolorowym logo",
+    "Logo w wektorze (ostre), mniejsze, równo wyrównane do lewej krawędzi, bez czarnego prostokąta.",
+    "<div class=\"mk\" style=\"display:grid;gap:7px;align-content:center;background:#0c0f13\"><div style=\"display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,#7a1020,#111);border:1px solid #2a2f36;border-radius:4px;padding:6px 9px\"><img src=\"../../assets/img/mad-net-logo.png\" alt=\"\" style=\"height:20px;filter:url(#bez-czerni)\"><b style=\"font-size:11px;letter-spacing:.04em\">LAN</b><span style=\"margin-left:auto;display:flex;gap:4px\"><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i></span></div><div style=\"display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,#7a3c0c,#111);border:1px solid #2a2f36;border-radius:4px;padding:6px 9px\"><img src=\"../../assets/img/mad-net-logo.png\" alt=\"\" style=\"height:20px;filter:url(#bez-czerni)\"><b style=\"font-size:11px;letter-spacing:.04em\">FIBER</b><span style=\"margin-left:auto;display:flex;gap:4px\"><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i></span></div><div style=\"display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,#0d3d6e,#111);border:1px solid #2a2f36;border-radius:4px;padding:6px 9px\"><img src=\"../../assets/img/mad-net-logo.png\" alt=\"\" style=\"height:20px;filter:url(#bez-czerni)\"><b style=\"font-size:11px;letter-spacing:.04em\">AIR</b><span style=\"margin-left:auto;display:flex;gap:4px\"><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i></span></div></div>"
+   ],
+   "C": [
+    "Kolor na szafie, białe logo na urządzeniach",
+    "Hierarchia: szafa = marka w kolorze, urządzenia = białe logo i nazwa technologii.",
+    "<div class=\"mk\" style=\"display:grid;gap:7px;align-content:center;background:#0c0f13\"><div style=\"display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,#7a1020,#111);border:1px solid #2a2f36;border-radius:4px;padding:6px 9px\"><img src=\"../../assets/img/mad-net-logo.png\" alt=\"\" style=\"height:20px;filter:url(#bez-czerni) grayscale(1) brightness(2)\"><b style=\"font-size:11px;letter-spacing:.04em\">LAN</b><span style=\"margin-left:auto;display:flex;gap:4px\"><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i></span></div><div style=\"display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,#7a3c0c,#111);border:1px solid #2a2f36;border-radius:4px;padding:6px 9px\"><img src=\"../../assets/img/mad-net-logo.png\" alt=\"\" style=\"height:20px;filter:url(#bez-czerni) grayscale(1) brightness(2)\"><b style=\"font-size:11px;letter-spacing:.04em\">FIBER</b><span style=\"margin-left:auto;display:flex;gap:4px\"><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i></span></div><div style=\"display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,#0d3d6e,#111);border:1px solid #2a2f36;border-radius:4px;padding:6px 9px\"><img src=\"../../assets/img/mad-net-logo.png\" alt=\"\" style=\"height:20px;filter:url(#bez-czerni) grayscale(1) brightness(2)\"><b style=\"font-size:11px;letter-spacing:.04em\">AIR</b><span style=\"margin-left:auto;display:flex;gap:4px\"><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i></span></div></div>"
+   ],
+   "D": [
+    "Podświetlane logo, jak dioda",
+    "Logo na urządzeniach delikatnie świeci, jak podświetlany panel sprzętu.",
+    "<div class=\"mk\" style=\"display:grid;gap:7px;align-content:center;background:#0c0f13\"><div style=\"display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,#7a1020,#111);border:1px solid #2a2f36;border-radius:4px;padding:6px 9px\"><img src=\"../../assets/img/mad-net-logo.png\" alt=\"\" style=\"height:20px;filter:url(#bez-czerni) drop-shadow(0 0 4px #ff2848)\"><b style=\"font-size:11px;letter-spacing:.04em\">LAN</b><span style=\"margin-left:auto;display:flex;gap:4px\"><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i></span></div><div style=\"display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,#7a3c0c,#111);border:1px solid #2a2f36;border-radius:4px;padding:6px 9px\"><img src=\"../../assets/img/mad-net-logo.png\" alt=\"\" style=\"height:20px;filter:url(#bez-czerni) drop-shadow(0 0 4px #ff2848)\"><b style=\"font-size:11px;letter-spacing:.04em\">FIBER</b><span style=\"margin-left:auto;display:flex;gap:4px\"><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i></span></div><div style=\"display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,#0d3d6e,#111);border:1px solid #2a2f36;border-radius:4px;padding:6px 9px\"><img src=\"../../assets/img/mad-net-logo.png\" alt=\"\" style=\"height:20px;filter:url(#bez-czerni) drop-shadow(0 0 4px #ff2848)\"><b style=\"font-size:11px;letter-spacing:.04em\">AIR</b><span style=\"margin-left:auto;display:flex;gap:4px\"><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i><i style=\"width:14px;height:10px;border:1px solid #9aa4ae;border-radius:2px;display:block\"></i></span></div></div>"
+   ],
+   "pc": {
+    "A": [
+     "+ wygląda jak prawdziwy sprzęt z fabryki",
+     "+ nie konkuruje z diodami portów",
+     "- na urządzeniach mniej czerwieni MAD-NET"
+    ],
+    "B": [
+     "+ logo w barwach firmy wszędzie",
+     "+ ostre na każdym ekranie, bez czarnego tła",
+     "- cztery kolorowe logo obok siebie to nadal dużo"
+    ],
+    "C": [
+     "+ czytelna hierarchia: marka na szafie, technologie na urządzeniach",
+     "+ spokojniejszy front urządzeń",
+     "- dwie wersje logo (kolor i biała) do utrzymania"
+    ],
+    "D": [
+     "+ efektowne",
+     "- kolejny świecący element obok diod portów",
+     "- kłóci się z zasadą „świecą tylko diody” (T.5)"
+    ]
+   },
+   "rec": "C",
+   "uzasadnienie": "Logo zostaje wszędzie, jak chcesz, ale nie powtarza się czterokrotnie w kolorze. Kolor na szafie buduje markę, a białe logo na urządzeniach wygląda jak nadruk na prawdziwym sprzęcie."
+  },
+  {
+   "id": "4.4",
+   "cz": "4",
+   "nav": "Gdzie działa wysyłka",
+   "tytul": "Gdzie ma działać serwer, który wysyła zapytania?",
+   "dlaczego": "Bez odpowiedzi w rundach 2 i 3. Jeśli nie masz zdania — oznacz T (Tata) albo w podsumowaniu kliknij „Uzupełnij puste rekomendacjami”. To zależy od Taty: czy firma ma serwer albo hosting z Node.js (fakt F15). Najlepiej oznacz T i zapytaj go o hosting domeny mad-net.pl.",
+   "A": [
+    "Serwer firmy MAD-NET albo mały serwer VPS",
+    "Gotowy backend (Node.js) uruchamiany bez zmian. Stały miesięczny koszt, bez opłat za każdą wiadomość. Tata jako operator może mieć już taki serwer.",
+    "<div class=\"mk\" style=\"display:grid;gap:7px;align-content:center\"><div class=\"mk-grid\"><div class=\"mk-card\" style=\"padding:6px 9px;font-size:10px;\">Formularz na stronie</div><div class=\"mk-card\" style=\"padding:6px 9px;font-size:10px;border-color:#0c9a6a\">Serwer MAD-NET / VPS · Node.js <span class=\"g\">(gotowe w repo)</span></div><div class=\"mk-card\" style=\"padding:6px 9px;font-size:10px;\">Skrzynka Taty + mail do klienta</div></div></div>"
+   ],
+   "B": [
+    "Zwykły hosting stron z PHP",
+    "Popularny i tani, ale backend trzeba przepisać na PHP (te same zasady i testy). Więcej pracy przed startem.",
+    "<div class=\"mk\" style=\"display:grid;gap:7px;align-content:center\"><div class=\"mk-grid\"><div class=\"mk-card\" style=\"padding:6px 9px;font-size:10px;\">Formularz na stronie</div><div class=\"mk-card\" style=\"padding:6px 9px;font-size:10px;\">Hosting z PHP · <span class=\"r\">backend do przepisania</span></div><div class=\"mk-card\" style=\"padding:6px 9px;font-size:10px;\">Skrzynka Taty + mail do klienta</div></div></div>"
+   ],
+   "C": [
+    "Zewnętrzna usługa formularzy",
+    "Gotowy serwis przyjmuje formularz i wysyła maile. Szybki start, ale zwykle limit lub opłata, a dane klientów trafiają do obcej firmy.",
+    "<div class=\"mk\" style=\"display:grid;align-content:center;gap:9px;\"><div class=\"mk-grid\"><div class=\"mk-card\" style=\"padding:6px 9px;font-size:10px;\">Formularz na stronie</div><div class=\"mk-card\" style=\"padding:6px 9px;font-size:10px;\">Usługa zewnętrzna <span class=\"r\">(limit / opłata, dane poza firmą)</span></div><div class=\"mk-card\" style=\"padding:6px 9px;font-size:10px;\">Skrzynka Taty</div></div></div>"
+   ],
+   "D": [
+    "Na razie bez serwera: telefon i SMS z gotowym tekstem",
+    "Formularz zbiera dane i otwiera SMS lub połączenie do 608 144 747 z podsumowaniem. Działa od razu; maila do klienta nie ma.",
+    "<div class=\"mk\" style=\"display:grid;align-content:center;gap:9px;\"><div class=\"mk-grid\"><div class=\"mk-card\" style=\"padding:6px 9px;font-size:10px;\">Formularz na stronie</div><div class=\"mk-card\" style=\"padding:6px 9px;font-size:10px;\">„Wyślij SMS” → aplikacja SMS z gotowym tekstem</div><div class=\"mk-card\" style=\"padding:6px 9px;font-size:10px;\">Telefon Taty</div></div></div>"
+   ],
+   "pc": {
+    "A": [
+     "+ backend gotowy i przetestowany w repo",
+     "+ stały koszt, bez opłat za wiadomość",
+     "+ dane klientów zostają w MAD-NET",
+     "- ktoś musi dbać o aktualizacje serwera"
+    ],
+    "B": [
+     "+ tani, popularny hosting",
+     "- backend do przepisania na PHP",
+     "- więcej pracy i testów przed startem"
+    ],
+    "C": [
+     "+ najszybszy start",
+     "- limity albo opłaty",
+     "- dane klientów u obcej firmy (RODO)"
+    ],
+    "D": [
+     "+ działa od razu, bez serwera",
+     "- brak maila z podsumowaniem do klienta",
+     "- klient sam musi wysłać SMS"
+    ]
+   },
+   "rec": "A",
+   "uzasadnienie": "Backend już istnieje i ma testy — uruchomienie go bez przepisywania jest najszybsze i najpewniejsze. Jeśli nie wiesz, czym dysponuje Tata, zaznacz „Do omówienia z Tatą” i wpisz, co wiesz, w zakładce „Fakty od Taty”."
+  },
+  {
+   "id": "4.7",
+   "cz": "4",
+   "nav": "Mail do klienta",
+   "tytul": "Jak ma wyglądać mail z potwierdzeniem? (wybór Taty)",
+   "dlaczego": "Wybór Taty — oznacz T i pokaż mu ten ekran. Napisałeś, że podoba Ci się wersja graficzna, ale zwykły tekst wygląda organiczniej; propozycje 3 i 4 to dwa sposoby połączenia.",
+   "A": [
+    "Zwykły tekst, jak list",
+    "Podziękowanie, podsumowanie, wynik wstępny, numer telefonu, podpis. Bez grafik.",
+    "<div class=\"mk\" style=\"background:#f7f7f5;color:#222;border-color:#d8d8d2;font-family:'Segoe UI',sans-serif;display:grid;gap:5px;align-content:start\"><b style=\"font-size:10.5px\">Dziękujemy za zapytanie — MAD-NET</b><span style=\"font-size:9.5px;line-height:1.55\">Dzień dobry,<br>dziękujemy za zainteresowanie. Mrzeżyno jest w obszarze, w którym działamy (LAN, AIR) — ostatecznie potwierdzimy po sprawdzeniu adresu. Zadzwonimy [kiedy], po południu, zgodnie z Twoim wyborem.<br><br>Twoje zgłoszenie: ul. [adres], LAN-40, 24 miesiące.<br>W razie pytań: 608 144 747.<br><br>[imię], MAD-NET</span></div>"
+   ],
+   "B": [
+    "Mail graficzny jak newsletter",
+    "Logo, kolory, duże przyciski.",
+    "<div class=\"mk\" style=\"background:#0b1016;display:grid;gap:6px;align-content:start\"><div style=\"background:#ff2848;border-radius:5px;padding:6px 8px;font-weight:900;font-style:italic\">MAD-NET</div><b style=\"font-size:12px\">Dziękujemy! 🎉</b><div class=\"mk-line\"></div><div class=\"mk-line s\"></div><span class=\"mk-btn\" style=\"justify-self:start\">Zobacz ofertę</span></div>"
+   ],
+   "C": [
+    "Połączenie: list + logo + dwa przyciski",
+    "Treść jak list, u góry małe logo, pod treścią przyciski „Zadzwoń 608 144 747” i „Zobacz cennik”, linki w tekście.",
+    "<div class=\"mk\" style=\"background:#f7f7f5;color:#222;border-color:#d8d8d2;font-family:'Segoe UI',sans-serif;display:grid;gap:6px;align-content:start\"><img src=\"../../assets/img/mad-net-logo.png\" alt=\"\" style=\"height:18px;width:auto;justify-self:start;background:#000;border-radius:3px\"><span style=\"font-size:9.5px;line-height:1.55\">Dzień dobry,<br>dziękujemy za zapytanie. Mrzeżyno jest w obszarze, w którym działamy — potwierdzimy po sprawdzeniu adresu. Zobacz też <u style=\"color:#c4122f\">cennik</u>.</span><div style=\"display:flex;gap:6px\"><span style=\"background:#d21f3a;color:#fff;border-radius:6px;padding:4px 8px;font-size:9px;font-weight:700\">Zadzwoń 608 144 747</span><span style=\"border:1px solid #999;border-radius:6px;padding:4px 8px;font-size:9px;font-weight:700\">Zobacz cennik</span></div><span style=\"font-size:9px;color:#666\">Grzegorz Madej, MAD-NET</span></div>"
+   ],
+   "D": [
+    "List + firmowa stopka z danymi",
+    "Treść jak zwykły list, a pod podpisem stopka: logo, adres, NIP, telefon i linki. Bez przycisków.",
+    "<div class=\"mk\" style=\"background:#f7f7f5;color:#222;border-color:#d8d8d2;font-family:'Segoe UI',sans-serif;display:grid;gap:6px;align-content:start\"><span style=\"font-size:9.5px;line-height:1.55\">Dzień dobry,<br>dziękujemy za zapytanie. Mrzeżyno jest w obszarze, w którym działamy — potwierdzimy po sprawdzeniu adresu.<br><br>Grzegorz Madej</span><div style=\"border-top:2px solid #d21f3a;padding-top:6px;display:flex;gap:8px;align-items:center\"><img src=\"../../assets/img/mad-net-logo.png\" alt=\"\" style=\"height:16px;background:#000;border-radius:3px\"><span style=\"font-size:8.5px;color:#555;line-height:1.4\">ul. Kamieniecka 19B/7, Trzebiatów · 608 144 747<br><u>mad-net.pl</u> · NIP 671-103-67-80</span></div></div>"
+   ],
+   "pc": {
+    "A": [
+     "+ najpewniej trafia do skrzynki odbiorczej",
+     "+ wygląda jak od człowieka",
+     "- suchy, bez klikalnych akcji (poza numerem)"
+    ],
+    "B": [
+     "+ efektowny, wyraźna marka",
+     "- częściej ląduje w „Ofertach” lub w spamie",
+     "- wygląda jak masowa wysyłka"
+    ],
+    "C": [
+     "+ osobisty ton i wygodne przyciski",
+     "+ dobrze działa na telefonie",
+     "- trzeba przetestować w kilku programach pocztowych"
+    ],
+    "D": [
+     "+ bardzo naturalny, jak mail od firmy z sąsiedztwa",
+     "+ stopka buduje zaufanie (adres, NIP)",
+     "- brak wyraźnego przycisku „Zadzwoń”"
+    ]
+   },
+   "rec": "C",
+   "uzasadnienie": "To wyważone połączenie, o które prosiłeś: ton listu, rozpoznawalne logo i dwa najważniejsze przyciski. Mail zostaje lekki, więc dobrze trafia do skrzynki odbiorczej. Ostatnie słowo należy do Taty."
+  },
+  {
+   "id": "5.1",
+   "cz": "5",
+   "nav": "Układ katalogu",
+   "tytul": "Jak ułożyć katalog usług?",
+   "dlaczego": "Bez odpowiedzi w rundach 2 i 3. Jeśli nie masz zdania — oznacz T (Tata) albo w podsumowaniu kliknij „Uzupełnij puste rekomendacjami”. Pasek skrótów (5.2) i własne ilustracje (8.2) są ustalone; chodzi o układ samych usług.",
+   "przed": "katalog.jpg",
+   "przedPodpis": "tak wygląda to dziś · ekran 1440 px",
+   "A": [
+    "Zygzak zostaje, zdjęcia mniejsze, przy usłudze 3 punkty „co obejmuje”",
+    "Np. Monitoring: kamery · alarmy · kontrola dostępu. Więcej treści, mniej pustego miejsca.",
+    "<div class=\"mk\"><div class=\"mk-grid\" style=\"grid-template-columns:.8fr 1.2fr;align-items:center\"><div class=\"mk-img photo\" style=\"height:62px\"></div><div><b style=\"font-size:12px\">Monitoring i alarmy</b><div class=\"mk-t\">✓ Kamery i podgląd<br>✓ Systemy alarmowe<br>✓ Kontrola dostępu</div><span class=\"mk-link\">Przejdź do usługi →</span></div></div><div class=\"mk-grid\" style=\"grid-template-columns:1.2fr .8fr;align-items:center;margin-top:10px\"><div><b style=\"font-size:12px\">Sieci LAN i IT</b><div class=\"mk-t\">✓ Sieci i Wi-Fi<br>✓ Serwis komputerów</div></div><div class=\"mk-img photo\" style=\"height:52px\"></div></div></div>"
+   ],
+   "B": [
+    "Siatka kart (2 + 3) — cały katalog na jednym ekranie",
+    "Karty jak na stronie głównej, ale większe i z 3 punktami.",
+    "<div class=\"mk\"><div class=\"mk-grid\" style=\"grid-template-columns:repeat(6,1fr)\"><div class=\"mk-card\" style=\"grid-column:span 3\"><div class=\"mk-img photo\" style=\"height:28px\"></div><b style=\"font-size:10px\">Internet</b><div class=\"g\" style=\"font-size:8.5px\">✓ … ✓ … ✓ …</div></div><div class=\"mk-card\" style=\"grid-column:span 3\"><div class=\"mk-img photo\" style=\"height:28px\"></div><b style=\"font-size:10px\">Monitoring</b><div class=\"g\" style=\"font-size:8.5px\">✓ … ✓ … ✓ …</div></div><div class=\"mk-card\" style=\"grid-column:span 2\"><div class=\"mk-img photo\" style=\"height:28px\"></div><b style=\"font-size:10px\">Sieci i IT</b><div class=\"g\" style=\"font-size:8.5px\">✓ … ✓ … ✓ …</div></div><div class=\"mk-card\" style=\"grid-column:span 2\"><div class=\"mk-img photo\" style=\"height:28px\"></div><b style=\"font-size:10px\">Strony WWW</b><div class=\"g\" style=\"font-size:8.5px\">✓ … ✓ … ✓ …</div></div><div class=\"mk-card\" style=\"grid-column:span 2\"><div class=\"mk-img photo\" style=\"height:28px\"></div><b style=\"font-size:10px\">Anteny</b><div class=\"g\" style=\"font-size:8.5px\">✓ … ✓ … ✓ …</div></div></div></div>"
+   ],
+   "C": [
+    "Lista z ikonami i 3 punktami, bez obrazków",
+    "Każda usługa to wiersz: ikona, nazwa, 3 punkty „co obejmuje”, przycisk. Cały katalog na ok. 1,5 ekranu.",
+    "<div class=\"mk\" style=\"display:grid;align-content:center;gap:9px;\"><div class=\"mk-row\" style=\"gap:10px;border-bottom:1px solid #233140;padding-bottom:6px\"><svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\" fill=\"none\" stroke=\"#ff2848\" stroke-width=\"1.6\" stroke-linejoin=\"round\"><path d=\"M3 9.5 14 6l2 5-11 3.5z\"/><path d=\"M16 11l3-1v4M5 14l1 4h3\"/><circle cx=\"17.6\" cy=\"15.6\" r=\".9\" fill=\"#ff2848\"/></svg><div><b style=\"font-size:11px\">Monitoring i alarmy</b><div class=\"g\" style=\"font-size:9px\">kamery · alarmy · kontrola dostępu</div></div></div><div class=\"mk-row\" style=\"gap:10px;border-bottom:1px solid #233140;padding-bottom:6px\"><svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\" fill=\"none\" stroke=\"#ff2848\" stroke-width=\"1.6\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"1\"/><path d=\"M8 7h8M8 11h8M8 15h8\"/><circle cx=\"15.5\" cy=\"7\" r=\".6\" fill=\"#80e5b2\" stroke=\"none\"/></svg><div><b style=\"font-size:11px\">Sieci i IT</b><div class=\"g\" style=\"font-size:9px\">okablowanie · Wi-Fi · serwis</div></div></div><div class=\"mk-row\" style=\"gap:10px;border-bottom:1px solid #233140;padding-bottom:6px\"><svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\" fill=\"none\" stroke=\"#ff2848\" stroke-width=\"1.6\" stroke-linecap=\"round\"><path d=\"M5 6a10 10 0 0 0 13 13z\"/><path d=\"M11.5 12.5 16 8M16 8l1.5-1.5M8 20l2-4\"/></svg><div><b style=\"font-size:11px\">Anteny TV/SAT</b><div class=\"g\" style=\"font-size:9px\">montaż · ustawienie · naprawy</div></div></div></div>"
+   ],
+   "D": [
+    "Zakładki: wybierasz usługę, opis zmienia się obok",
+    "Po lewej lista 5 usług, po prawej opis wybranej. Na telefonie lista nad opisem. Kompaktowe, ale część treści jest ukryta.",
+    "<div class=\"mk\" style=\"display:grid;align-content:center;gap:9px;\"><div style=\"display:grid;grid-template-columns:.8fr 1.2fr;gap:8px\"><div style=\"display:grid;gap:4px\"><span class=\"mk-card\" style=\"padding:4px 7px;font-size:9.5px;\">Internet</span><span class=\"mk-card\" style=\"padding:4px 7px;font-size:9.5px;border-color:#ff2848\">Monitoring</span><span class=\"mk-card\" style=\"padding:4px 7px;font-size:9.5px;\">Sieci i IT</span><span class=\"mk-card\" style=\"padding:4px 7px;font-size:9.5px;\">Strony WWW</span><span class=\"mk-card\" style=\"padding:4px 7px;font-size:9.5px;\">TV/SAT</span></div><div class=\"mk-card\"><b style=\"font-size:11px\">Monitoring i alarmy</b><div class=\"mk-line\"></div><div class=\"mk-line\"></div><div class=\"mk-line s\"></div></div></div></div>"
+   ],
+   "pc": {
+    "A": [
+     "+ każda usługa ma miejsce na konkrety",
+     "+ dobre miejsce na nowe ilustracje z 8.2",
+     "- dłuższe przewijanie"
+    ],
+    "B": [
+     "+ cały katalog na jednym ekranie",
+     "- powtarza karty ze strony głównej"
+    ],
+    "C": [
+     "+ najkrótszy katalog",
+     "+ ikony z T.4 w roli obrazków",
+     "- bez ilustracji mniej atrakcyjny"
+    ],
+    "D": [
+     "+ bardzo zwarty",
+     "- część treści ukryta za zakładkami",
+     "- gorzej na telefonie i dla wyszukiwarek"
+    ]
+   },
+   "rec": "A",
+   "uzasadnienie": "Katalog jest osobną stroną — powinien dawać więcej niż karty ze strony głównej. Zygzak z konkretami opowiada o każdej usłudze, a siatka powtarzałaby to, co klient już widział."
+  },
+  {
+   "id": "6.4",
+   "cz": "6",
+   "nav": "Strona Internet",
+   "tytul": "Co z powtórzeniami na stronie Internet?",
+   "dlaczego": "Bez odpowiedzi w rundach 2 i 3. Jeśli nie masz zdania — oznacz T (Tata) albo w podsumowaniu kliknij „Uzupełnij puste rekomendacjami”. Wspólny szablon podstron (6.1) jest ustalony; to pytanie dotyczy wyłącznie strony Internet, gdzie RACK, schemat i karty LAN/FIBER/AIR mówią to samo.",
+   "przed": "internet-karty.jpg",
+   "przedPodpis": "tak wygląda to dziś · ekran 1440 px",
+   "A": [
+    "RACK + schemat; karty LAN/FIBER/AIR usunąć",
+    "Linki „Pakiety LAN / FIBER / AIR” przenieść pod schemat każdej technologii.",
+    "<div class=\"mk\"><div class=\"mk-grid\"><div class=\"mk-card\" style=\"padding:6px 9px;font-size:10px;\">RACK + przełącznik LAN / FIBER / AIR</div><div class=\"mk-card\" style=\"padding:6px 9px;font-size:10px;\">Schemat: od sieci do domu <span class=\"mk-link\">Pakiety →</span></div><div class=\"mk-card\" style=\"padding:6px 9px;font-size:10px;\"><span class=\"mk-strike\">3 karty LAN / FIBER / AIR</span></div><div class=\"mk-card\" style=\"padding:6px 9px;font-size:10px;\">Jak korzystasz z internetu?</div><div class=\"mk-card\" style=\"padding:6px 9px;font-size:10px;\">Pasek kontaktu</div></div></div>"
+   ],
+   "B": [
+    "Zostawić wszystkie trzy elementy",
+    "Karty dają dłuższy opis, schemat — obraz, RACK — interakcję.",
+    "<div class=\"mk\"><div class=\"mk-grid\"><div class=\"mk-card\" style=\"padding:6px 9px;font-size:10px;\">RACK + przełącznik LAN / FIBER / AIR</div><div class=\"mk-card\" style=\"padding:6px 9px;font-size:10px;\">Schemat: od sieci do domu</div><div class=\"mk-card\" style=\"padding:6px 9px;font-size:10px;\">3 karty LAN / FIBER / AIR</div><div class=\"mk-card\" style=\"padding:6px 9px;font-size:10px;\">Jak korzystasz z internetu?</div><div class=\"mk-card\" style=\"padding:6px 9px;font-size:10px;\">Kontakt</div></div></div>"
+   ],
+   "C": [
+    "Tylko schemat; RACK zostaje wyłącznie w cenniku",
+    "Strona Internet opowiada „od sieci do domu”, a przycisk prowadzi do szafy RACK w cenniku. Szafa w jednym miejscu.",
+    "<div class=\"mk\" style=\"display:grid;align-content:center;gap:9px;\"><div class=\"mk-grid\"><div class=\"mk-card\" style=\"padding:6px 9px;font-size:10px;\">Schemat: sieć → dom (LAN / FIBER / AIR)</div><div class=\"mk-card\" style=\"padding:6px 9px;font-size:10px;\">Przycisk: „Zobacz pakiety w cenniku”</div><div class=\"mk-card\" style=\"padding:6px 9px;font-size:10px;\">FAQ · pasek kontaktu</div></div></div>"
+   ],
+   "pc": {
+    "A": [
+     "+ krótsza strona, interakcja zostaje",
+     "+ opisy z kart trafiają do podpisów schematu",
+     "- szafa w dwóch miejscach (Internet i cennik)"
+    ],
+    "B": [
+     "+ najwięcej informacji",
+     "- trzy razy ta sama treść"
+    ],
+    "C": [
+     "+ szafa tylko w jednym miejscu",
+     "+ najprostsza strona",
+     "- strona Internet traci najbardziej efektowny element"
+    ]
+   },
+   "rec": "A",
+   "uzasadnienie": "Krótsza strona z tą samą wiedzą. Opisy z kart (np. SC/APC, RJ-45) można wpleść w podpisy schematu."
+  },
+  {
+   "id": "6.5",
+   "cz": "6",
+   "nav": "Sekcje specjalne",
+   "tytul": "Czy podstrony dostają sekcję specjalną, i które?",
+   "dlaczego": "W 6.1 wybrałeś wspólny szablon, a do uwag skopiowałeś plus propozycji 3: „spójnie, a każda usługa ma swój wyróżnik”. Doprecyzujmy, czy i gdzie dodać jedną sekcję tylko dla danej usługi.",
+   "A": [
+    "Bez sekcji specjalnych — sam wspólny szablon",
+    "Wszystkie 5 podstron ma identyczny układ: HERO + schemat → Co robimy → Jak współpracujemy → FAQ → kontakt.",
+    "<div class=\"mk\" style=\"display:grid;align-content:center;gap:9px;\"><div class=\"mk-grid\"><div class=\"mk-card\" style=\"padding:6px 9px;font-size:10px;\">HERO + schemat</div><div class=\"mk-card\" style=\"padding:6px 9px;font-size:10px;\">Co robimy</div><div class=\"mk-card\" style=\"padding:6px 9px;font-size:10px;\">Jak współpracujemy</div><div class=\"mk-card\" style=\"padding:6px 9px;font-size:10px;\">FAQ · kontakt</div></div></div>"
+   ],
+   "B": [
+    "Każda podstrona ma jedną sekcję specjalną",
+    "Monitoring: „ile kamer potrzebujesz” · Sieci IT: schemat sieci domowej/firmowej · WWW: ta strona MAD-NET jako przykład (U14) · TV/SAT: dobór anteny · Internet: szafa RACK.",
+    "<div class=\"mk\" style=\"display:grid;align-content:center;gap:9px;\"><div class=\"mk-grid\"><div class=\"mk-card\" style=\"padding:6px 9px;font-size:10px;\">HERO + schemat</div><div class=\"mk-card\" style=\"padding:6px 9px;font-size:10px;\">Co robimy</div><div class=\"mk-card\" style=\"padding:6px 9px;font-size:10px;border-color:#ff2848\"><span class=\"r\">Sekcja specjalna usługi</span></div><div class=\"mk-card\" style=\"padding:6px 9px;font-size:10px;\">Jak współpracujemy · FAQ · kontakt</div></div></div>"
+   ],
+   "C": [
+    "Sekcje specjalne tylko tam, gdzie najwięcej dają",
+    "Na start: Monitoring (dobór kamer) i Strony WWW (przykład tej strony). Pozostałe podstrony — sam szablon; kolejne sekcje można dodać później.",
+    "<div class=\"mk\" style=\"display:grid;align-content:center;gap:9px;\"><div class=\"mk-grid\" style=\"grid-template-columns:repeat(5,1fr);gap:5px;text-align:center;font-size:9px\"><div class=\"mk-card\" style=\"padding:6px 3px;\">Internet<div class=\"g\" style=\"margin-top:3px\">szablon</div></div><div class=\"mk-card\" style=\"padding:6px 3px;border-color:#ff2848\">Monitoring<div class=\"r\" style=\"margin-top:3px\">★ sekcja</div></div><div class=\"mk-card\" style=\"padding:6px 3px;\">Sieci IT<div class=\"g\" style=\"margin-top:3px\">szablon</div></div><div class=\"mk-card\" style=\"padding:6px 3px;border-color:#ff2848\">WWW<div class=\"r\" style=\"margin-top:3px\">★ sekcja</div></div><div class=\"mk-card\" style=\"padding:6px 3px;\">TV/SAT<div class=\"g\" style=\"margin-top:3px\">szablon</div></div></div></div>"
+   ],
+   "D": [
+    "Najpierw szablon, sekcje specjalne jako osobny etap później",
+    "Etap 6 wdraża sam szablon; sekcje specjalne rozpisujemy w kolejnej ankiecie, gdy będą fakty od Taty (sprzęt, realizacje).",
+    "<div class=\"mk\" style=\"display:grid;align-content:center;gap:9px;\"><div class=\"mk-grid\"><div class=\"mk-card\" style=\"padding:6px 9px;font-size:10px;\">Etap 6: wspólny szablon</div><div class=\"mk-card\" style=\"padding:6px 9px;font-size:10px;\">później: ankieta o sekcjach specjalnych</div><div class=\"mk-card\" style=\"padding:6px 9px;font-size:10px;\">wdrożenie sekcji po faktach od Taty</div></div></div>"
+   ],
+   "pc": {
+    "A": [
+     "+ najmniej pracy i testów",
+     "+ maksymalna spójność",
+     "- podstrony mało się od siebie różnią"
+    ],
+    "B": [
+     "+ każda usługa ma wyróżnik — Twoja uwaga do 6.1",
+     "+ konkretna pomoc dla klienta (dobór kamer, anteny)",
+     "- najwięcej pracy: 5 różnych sekcji",
+     "- część sekcji wymaga faktów od Taty (sprzęt)"
+    ],
+    "C": [
+     "+ wyróżniki tam, gdzie klient najczęściej ma pytania",
+     "+ WWW od razu pokazuje prawdziwy przykład (U14)",
+     "- trzy podstrony bez wyróżnika"
+    ],
+    "D": [
+     "+ etap 6 szybciej gotowy",
+     "+ sekcje oparte na prawdziwych danych",
+     "- wyróżniki dopiero w kolejnej iteracji"
+    ]
+   },
+   "rec": "B",
+   "uzasadnienie": "Wynika z Twojej uwagi do 6.1: spójny szablon i jeden wyróżnik na usługę. Sekcje wymagające faktów (np. sprzęt) dostaną [miejsca do uzupełnienia], więc nie blokują etapu."
+  },
+  {
+   "id": "7.4",
+   "cz": "7",
+   "nav": "Tata na stronie",
+   "tytul": "Czy w „O firmie” pokazać Grzegorza Madeja z imienia i ze zdjęcia?",
+   "dlaczego": "Decyzja osobista — oznacz T i zapytaj Tatę. Imię i nazwisko (Grzegorz Madej) już znamy; zdjęcie i kilka zdań wymagają jego zgody.",
+   "A": [
+    "Tak: imię i nazwisko, zdjęcie, kilka zdań od Taty",
+    "Zdjęcie zrobione przez Ciebie (może być przy pracy albo przy samochodzie firmowym), 3–4 zdania własnymi słowami: od kiedy, dlaczego, co lubi w tej pracy.",
+    "<div class=\"mk\" style=\"display:grid;grid-template-columns:.8fr 1.2fr;gap:10px;align-items:center\"><div class=\"mk-img photo\" style=\"height:110px;display:grid;place-items:center;font-size:9px\">zdjęcie Taty</div><div style=\"font-size:10px;line-height:1.6\"><b style=\"font-size:12px\">[Imię Nazwisko]</b><br><span class=\"g\">założyciel MAD-NET, od [rok]</span><br>„[Kilka zdań Taty o tym, jak zaczynał i dlaczego robi to lokalnie.]”</div></div>"
+   ],
+   "B": [
+    "Nie: „Zespół MAD-NET”, bez osób",
+    "Historia firmy i dane, bez nazwisk i zdjęć ludzi.",
+    "<div class=\"mk\" style=\"display:grid;align-content:center;gap:6px\"><b style=\"font-size:13px\">O MAD-NET</b><div class=\"mk-line\"></div><div class=\"mk-line\"></div><div class=\"mk-line s\"></div><span class=\"g\" style=\"font-size:10px\">Zespół MAD-NET</span></div>"
+   ],
+   "C": [
+    "Imię i zdjęcie przy pracy, bez portretu",
+    "„Tata” jest obecny przez imię i zdjęcie rąk przy szafie albo na dachu przy antenie. Osobiście, ale dyskretnie.",
+    "<div class=\"mk\" style=\"display:grid;align-content:center;gap:9px;\"><div style=\"display:grid;grid-template-columns:.8fr 1.2fr;gap:10px;align-items:center\"><div class=\"mk-img\" style=\"height:100px;display:grid;place-items:center;font-size:9px\">dłonie przy szafie</div><div style=\"font-size:10px;line-height:1.6\"><b>[Imię] z MAD-NET</b><br>„[Kilka zdań o pracy w regionie.]”</div></div></div>"
+   ],
+   "pc": {
+    "A": [
+     "+ najmocniejszy dowód, że firma jest prawdziwa",
+     "+ najbardziej osobista część strony",
+     "- wymaga zgody i zdjęcia Taty"
+    ],
+    "B": [
+     "+ zero ekspozycji prywatnej",
+     "- strona bez twarzy, jak każda inna"
+    ],
+    "C": [
+     "+ osobiście, ale dyskretnie",
+     "- zdjęcie „przy pracy” trzeba zrobić"
+    ]
+   },
+   "rec": "A",
+   "uzasadnienie": "Twarz i nazwisko to coś, czego żaden szablon ani generator nie podrobi — i najlepsza część niespodzianki. Jeśli Tata woli zostać w cieniu, B nadal da dobrą stronę."
+  },
+  {
+   "id": "8.3",
+   "cz": "8",
+   "nav": "Zdjęcie HERO",
+   "tytul": "Co w HERO strony głównej zamiast obecnej latarni?",
+   "dlaczego": "Bez odpowiedzi w rundach 2 i 3. Jeśli nie masz zdania — oznacz T (Tata) albo w podsumowaniu kliknij „Uzupełnij puste rekomendacjami”. Twój pomysł z rundy 2 (mapa wybrzeża przechodząca w zdjęcie portu lub latarni) to propozycja 4. Grafiki „fotorealistycznej” z generatora nie polecam — zamiast niej własne zdjęcie.",
+   "A": [
+    "Własne zdjęcie okolicznej latarni (telefon, o zachodzie)",
+    "Do czasu zrobienia zdjęcia zostaje obecny obrazek, lepiej przycięty i przyciemniony pod tekst. Zdjęcie z okolicy to też dowód, że firma jest stąd.",
+    "<div class=\"mk\" style=\"padding:0;min-height:170px\"><div class=\"mk-img photo\" style=\"position:absolute;inset:0;border-radius:0\"></div><div style=\"position:absolute;left:12px;bottom:12px\"><p class=\"mk-h\" style=\"font-size:16px\">Internet.<br><span class=\"r\">Po sąsiedzku.</span></p></div><span class=\"mk-cap\" style=\"color:#e9eef3\">fot. [Ty], Niechorze</span></div>"
+   ],
+   "B": [
+    "HERO bez zdjęcia: ilustracja wybrzeża z miejscowościami",
+    "Rysowana mapa linii brzegowej z pinezkami Trzebiatów–Pobierowo. Spójna z mapą (2.5), ale bez „okna na świat”.",
+    "<div class=\"mk\" style=\"min-height:170px;background:#0d1218\"><svg style=\"position:absolute;inset:0;width:100%;height:100%\" viewBox=\"0 0 300 170\" preserveAspectRatio=\"none\"><path d=\"M0 70C60 60 120 75 170 62S260 40 300 48\" fill=\"none\" stroke=\"#3aa0ff\" stroke-width=\"1.5\"/></svg><span style=\"position:absolute;left:18%;top:46%;width:9px;height:9px;border-radius:50%;border:2px solid #fff;background:#ff2848\"></span><span style=\"position:absolute;left:40%;top:48%;width:9px;height:9px;border-radius:50%;border:2px solid #fff;background:#ff2848\"></span><span style=\"position:absolute;left:60%;top:42%;width:9px;height:9px;border-radius:50%;border:2px solid #fff;background:#ff2848\"></span><span style=\"position:absolute;left:80%;top:35%;width:9px;height:9px;border-radius:50%;border:2px solid #fff;background:#ff2848\"></span><div style=\"position:absolute;left:12px;bottom:12px\"><p class=\"mk-h\" style=\"font-size:16px\">Internet.<br><span class=\"r\">Po sąsiedzku.</span></p></div></div>"
+   ],
+   "C": [
+    "Zdjęcie latarni z Wikimedia Commons do czasu własnego",
+    "Darmowa licencja, wymaga podpisu autora (np. „fot. Jan Kowalski / CC BY-SA”). Ładne od razu; podpis autora na stronie firmy.",
+    "<div class=\"mk\" style=\"padding:0;min-height:170px\"><div class=\"mk-img photo\" style=\"position:absolute;inset:0;border-radius:0\"></div><div style=\"position:absolute;left:12px;bottom:12px\"><p class=\"mk-h\" style=\"font-size:16px\">Internet.<br><span class=\"r\">Po sąsiedzku.</span></p></div><span class=\"mk-cap\" style=\"color:#e9eef3\">fot. [autor] / CC BY-SA</span></div>"
+   ],
+   "D": [
+    "Mapa wybrzeża + prawdziwe zdjęcie portu lub latarni (Twój pomysł)",
+    "Po lewej rysowana linia brzegu z pinezkami miejscowości, która po prawej przechodzi w zdjęcie: port w Mrzeżynie albo latarnia. Zdjęcie własne; do tego czasu obecne, przycięte.",
+    "<div class=\"mk\" style=\"padding:0;min-height:180px;background:#0d1218\"><div class=\"mk-img photo\" style=\"position:absolute;inset:0 0 0 42%;border-radius:0;-webkit-mask:linear-gradient(90deg,transparent,#000 35%);mask:linear-gradient(90deg,transparent,#000 35%)\"></div><svg style=\"position:absolute;inset:0;width:100%;height:100%\" viewBox=\"0 0 300 180\" preserveAspectRatio=\"none\"><path d=\"M0 70C50 60 90 75 140 62S220 40 300 46\" fill=\"none\" stroke=\"#3aa0ff\" stroke-width=\"1.5\"/></svg><span style=\"position:absolute;left:12%;top:36%;width:9px;height:9px;border-radius:50%;border:2px solid #fff;background:#ff2848\"></span><span style=\"position:absolute;left:26%;top:40%;width:9px;height:9px;border-radius:50%;border:2px solid #fff;background:#ff2848\"></span><span style=\"position:absolute;left:40%;top:34%;width:9px;height:9px;border-radius:50%;border:2px solid #fff;background:#ff2848\"></span><div style=\"position:absolute;left:12px;bottom:14px\"><p class=\"mk-h\" style=\"font-size:16px\">Internet.<br><span class=\"r\">Po sąsiedzku.</span></p></div><span class=\"mk-cap\" style=\"color:#e9eef3\">fot. port w Mrzeżynie</span></div>"
+   ],
+   "pc": {
+    "A": [
+     "+ prawdziwe i lokalne",
+     "+ sam robisz zdjęcie — pełne prawa",
+     "- trzeba trafić z pogodą i porą dnia"
+    ],
+    "B": [
+     "+ spójne z mapą, bez zdjęć",
+     "- mniej emocji niż zdjęcie"
+    ],
+    "C": [
+     "+ ładne zdjęcie od razu",
+     "- podpis autora na stronie",
+     "- zdjęcie nie jest „nasze”"
+    ],
+    "D": [
+     "+ łączy lokalne zdjęcie z mapą zasięgu",
+     "+ unikalne — nikt inny tego nie ma",
+     "- wymaga dobrego, własnego zdjęcia portu lub latarni",
+     "- trudniejsze przejście mapy w zdjęcie na telefonie"
+    ]
+   },
+   "rec": "D",
+   "uzasadnienie": "Twój pomysł łączy dwie mocne rzeczy: mapę, która mówi „działamy tu”, i prawdziwe miejsce z okolicy. Warunek — zdjęcie własne, nie wygenerowane."
+  }
+ ],
+ "poprawki": null,
+ "fakty": {
+  "zakladka": "Fakty od Taty",
+  "tytul": "Fakty od Taty",
+  "wstep": "Z tych odpowiedzi powstaną teksty bez ogólników: nagłówki z faktem, realizacje, strona O firmie, mail do klienta. Znane fakty są już wpisane.",
+  "lista": [
+   {
+    "id": "F1",
+    "grupa": "Firma",
+    "t": "Rok założenia firmy",
+    "ph": "np. 2009",
+    "uzycie": "O firmie, stopka, nagłówki z faktem (T.1)",
+    "def": "18 października 2013"
+   },
+   {
+    "id": "F2",
+    "grupa": "Firma",
+    "t": "Adres biura / siedziby",
+    "ph": "ulica, kod, miejscowość",
+    "uzycie": "Kontakt, stopka, mapa dojazdu",
+    "def": "ul. Kamieniecka 19B/7, 72-320 Trzebiatów"
+   },
+   {
+    "id": "F3",
+    "grupa": "Firma",
+    "t": "Godziny pracy biura i telefonu",
+    "ph": "np. pon.–pt. 8–16, sob. 9–12",
+    "uzycie": "Kontakt, stopka"
+   },
+   {
+    "id": "F4",
+    "grupa": "Firma",
+    "t": "NIP (i REGON, jeśli ma być widoczny)",
+    "ph": "",
+    "uzycie": "stopka, O firmie",
+    "def": "NIP 671-103-67-80 · REGON 321437754"
+   },
+   {
+    "id": "F5",
+    "grupa": "Firma",
+    "t": "Adres e-mail do zapytań",
+    "ph": "np. biuro@mad-net.pl — tylko adres, bez haseł",
+    "uzycie": "formularz (odbiorca), Kontakt",
+    "def": "propozycja: zapytania@mad-net.pl (do potwierdzenia z Tatą)"
+   },
+   {
+    "id": "F6",
+    "grupa": "Ludzie",
+    "t": "Imię i nazwisko osoby prowadzącej firmę",
+    "ph": "jeśli w 7.4 wybierasz A",
+    "uzycie": "O firmie, podpis maila (4.7)",
+    "def": "Grzegorz Madej"
+   },
+   {
+    "id": "F7",
+    "grupa": "Ludzie",
+    "t": "Kilka zdań Taty o firmie",
+    "ph": "jak zaczynał, dlaczego lokalnie, co lubi w tej pracy",
+    "uzycie": "O firmie"
+   },
+   {
+    "id": "F8",
+    "grupa": "Obsługa",
+    "t": "Czas odpowiedzi na zapytanie",
+    "ph": "np. tego samego dnia roboczego",
+    "uzycie": "formularz, mail do klienta, T.2"
+   },
+   {
+    "id": "F9",
+    "grupa": "Obsługa",
+    "t": "Typowy czas od zgłoszenia do podłączenia",
+    "ph": "np. LAN 3–5 dni, AIR 1–2 dni, FIBER 2 tygodnie",
+    "uzycie": "„Jak wygląda podłączenie” (U16), nagłówki z faktem"
+   },
+   {
+    "id": "F10",
+    "grupa": "Obsługa",
+    "t": "Jak wygląda podłączenie krok po kroku",
+    "ph": "kto dzwoni, kiedy jest wizyta, ile trwa montaż, co klient musi przygotować",
+    "uzycie": "sekcja „Jak to działa” (U16)"
+   },
+   {
+    "id": "F11",
+    "grupa": "Zasięg",
+    "t": "Miejscowości w zasięgu — osobno dla LAN, FIBER, AIR",
+    "ph": "np. Trzebiatów: LAN, FIBER, AIR; Mrzeżyno: LAN, AIR…",
+    "uzycie": "wstępna kwalifikacja (4.5), HERO (2.1), mapa (2.5)"
+   },
+   {
+    "id": "F12",
+    "grupa": "Zasięg",
+    "t": "3–6 realizacji: miejscowość · co zrobiliście · rok",
+    "ph": "bez nazwisk klientów, np. „Pogorzelica · światłowód do 12 domków · 2025”",
+    "uzycie": "realizacje (T.7)"
+   },
+   {
+    "id": "F13",
+    "grupa": "Oferta",
+    "t": "Nowa oferta: 4 pakiety w każdej technologii",
+    "ph": "nazwa · prędkość · cena — tylko potwierdzone przez Tatę",
+    "uzycie": "cennik (3.6) — bez tego zostaje 13 obecnych pakietów"
+   },
+   {
+    "id": "F14",
+    "grupa": "Oferta",
+    "t": "Sprzęt, który montujecie",
+    "ph": "np. marki routerów, anten, kamer",
+    "uzycie": "podstrony usług, ton tekstów (T.3)"
+   },
+   {
+    "id": "F15",
+    "grupa": "Technika",
+    "t": "Hosting domeny i poczty, własny serwer",
+    "ph": "gdzie jest strona i poczta mad-net.pl, czy firma ma serwer — bez haseł",
+    "uzycie": "wysyłka formularza (4.4)"
+   },
+   {
+    "id": "F16",
+    "grupa": "Technika",
+    "t": "Wizytówka Google / opinie",
+    "ph": "czy jest i jak się nazywa — bez wklejania danych klientów",
+    "uzycie": "O firmie, stopka"
+   },
+   {
+    "id": "F17",
+    "grupa": "Inne",
+    "t": "Co Tata koniecznie chce mieć na stronie",
+    "ph": "",
+    "uzycie": "—"
+   }
+  ]
+ },
+ "eksport": {
+  "plik": "MAD-NET_decyzje_UI_runda4",
+  "prefiksGrafik": "R4_"
+ }
+};
+
+/* Aktualizacja 10A: litery odpowiedzi i klucz zapisu pozostają bez zmian. */
+ANKIETA.wstep.tytul = 'Runda 4: dokończmy otwarte decyzje';
+ANKIETA.wstep.tekst = '12 tematów wymaga jeszcze wyboru lub doprecyzowania. Ustalenia z rund 1–3 pozostają w mocy. Makiety to propozycje, nie wdrożone zmiany. Wybierz wariant, wpisz własny lub oznacz pytanie „Do omówienia z Tatą”. Odpowiedzi zapisują się w tej przeglądarce; możesz je wyeksportować i później wczytać.';
+ANKIETA.przedKatalog = './aktualny-widok/';
+ANKIETA.podpisMakiet = 'porównanie propozycji · bez zmiany działającej strony';
+ANKIETA.czesci = [
+ {n:'A',tytul:'Decyzje wizualne',krotko:'Wygląd',opis:'Nagłówki, oznaczenia, katalog, sekcje, HERO i wiadomość.',meta:'A · wygląd'},
+ {n:'B',tytul:'Decyzje funkcjonalne',krotko:'Działanie',opis:'Mapa, mobilne pakiety i powtórzenia.',meta:'B · działanie'},
+ {n:'C',tytul:'Decyzje techniczne',krotko:'Technika',opis:'Środowisko backendu i poczty.',meta:'C · technika'},
+ {n:'D',tytul:'Dane i decyzje firmy',krotko:'Firma',opis:'Dowody jakości i sposób przedstawienia właściciela.',meta:'D · z Tatą'}
+];
+const dzialy10 = {'T.1':'A','T.7':'D','2.5':'B','3.3':'B','3.7':'A','4.4':'C','4.7':'A','5.1':'A','6.4':'B','6.5':'A','7.4':'D','8.3':'A'};
+const obecny10 = {'T.1':'home.jpg','T.7':'firma.jpg','2.5':'mapa.jpg','3.3':'pakiety-mobile.jpg','3.7':'rack.jpg','5.1':'katalog.jpg','6.4':'internet.jpg','6.5':'internet.jpg','7.4':'firma.jpg','8.3':'home.jpg'};
+for (const pytanie of ANKIETA.pytania) {
+ pytanie.cz = dzialy10[pytanie.id];
+ pytanie.przed = obecny10[pytanie.id];
+ pytanie.przedPodpis = pytanie.id === '3.3' ? 'obecny widok po etapie 09C · telefon 390 px' : 'obecny widok po etapie 09C · 1920 px';
+ pytanie.waski = pytanie.id === '3.3';
+}
+const pytanie10 = id => ANKIETA.pytania.find(pytanie => pytanie.id === id);
+pytanie10('T.1').dlaczego = 'Ustaliłeś połączenie haseł i konkretów; krój i siła pisma są już ustalone. Wybierz proporcję tych dwóch sposobów pisania. Wdrożenie zależy od potwierdzonych faktów.';
+pytanie10('T.7').dlaczego = 'Data założenia, adres i dane firmy są znane. Realizacje, ich zdjęcia i opinie wymagają potwierdzenia. Forma dowodów jakości pozostaje otwarta; nie publikujemy wymyślonych przykładów.';
+pytanie10('T.7').A[1] = 'Potwierdzone przez firmę realizacje: miejscowość · wykonana praca · rok. Szczegóły i zgodę na publikację trzeba uzyskać przed użyciem.';
+pytanie10('T.7').rec = 'B';
+pytanie10('T.7').uzasadnienie = 'Znane dane firmy można pokazać bez czekania na materiały. Autentyczne realizacje dojdą po potwierdzeniu i uzyskaniu zgód.';
+pytanie10('2.5').dlaczego = 'Na stronie jest mapa i połączona z nią lista miejscowości. W rundzie 3 ustalono, że ewentualne obszary są orientacyjne, a weryfikacja korzysta z listy. Kształt obszarów wymaga danych od firmy.';
+pytanie10('3.3').dlaczego = 'Obecnie karty pakietów przewijają się pionowo. Nadal obowiązuje 13 obecnych pakietów; cztery na technologię są jedynie planem na przyszłość. Wariant musi zachować wybór pakietu i animacje przewodów.';
+pytanie10('3.3').B[1] = 'Zwięzłe wiersze pokazują nazwę, prędkość i cenę, a szczegóły można rozwinąć. Konieczne jest sprawdzenie miejsca dla portów i animacji.';
+pytanie10('3.3').D[1] = 'Trzy zakładki LAN / FIBER / AIR i lista pakietów wybranej technologii. Liczba wierszy wynika z aktualnej oferty.';
+pytanie10('3.3').pc.B[0] = '+ bardziej zwarta lista pakietów';
+pytanie10('3.3').uzasadnienie = 'Łatwiej porównać prędkość i cenę. Układ portów i trasy przewodów wymagałyby sprawdzenia przed wdrożeniem.';
+pytanie10('3.7').dlaczego = 'W rundzie 2 zdecydowano: logo zostaje na górze szafy i na każdym urządzeniu. Otwarty jest tylko sposób jego wykończenia, bez przebudowy szafy.';
+pytanie10('4.4').dlaczego = 'Backend Node.js i kolejka SQLite działają lokalnie, ale hosting produkcyjny i SMTP nie są ustalone. Tata może wskazać obecny serwer i możliwości poczty; nie przekazuj haseł w ankiecie.';
+pytanie10('4.4').A[1] = 'Serwer firmy lub VPS z obsługą Node.js i trwałego dysku. Potrzebne są konfiguracja, kopie, SMTP i sprawdzenie kosztów oraz warunków u operatora.';
+pytanie10('4.4').uzasadnienie = 'Istniejący backend Node.js można wykorzystać po sprawdzeniu środowiska, trwałości danych i poczty. Decyzja o serwerze należy do osobnego etapu.';
+pytanie10('4.7').dlaczego = 'Wysyłka podziękowania i podsumowania została już ustalona w 4.3. Lokalny backend przygotowuje dziś wiadomość tekstową z podsumowaniem i wstępną oceną. Wygląd pozostaje do wyboru z Tatą; wiadomość powstaje tylko, gdy klient poda e-mail.';
+pytanie10('5.1').dlaczego = 'Obecnie katalog jest listą naprzemiennych sekcji z obrazami. Pasek pięciu skrótów pozostaje; wybieramy układ prezentacji usług.';
+pytanie10('6.4').dlaczego = 'Internet ma RACK, schemat trzech mediów oraz trzy karty opisujące technologie. Szafa pozostaje na stronie zgodnie z obecnym kierunkiem; decyzja dotyczy powtórzeń.';
+pytanie10('6.4').C[1] = 'Schemat na stronie Internet, a RACK wyłącznie w cenniku. Ten wariant wymaga osobnej zgody na zmianę wcześniejszego kierunku z szafą na stronie Internet.';
+pytanie10('6.5').dlaczego = 'Wspólny szablon został wybrany w 6.1. W uwadze wskazano zaletę indywidualnego wyróżnika, ale liczby i treści sekcji nie zatwierdzono. Wybór dotyczy zakresu, bez zmiany szablonu.';
+pytanie10('7.4').dlaczego = 'W dokumentacji znane jest imię i nazwisko właściciela. Publikacja wizerunku i osobistego opisu wymaga jego decyzji oraz materiałów.';
+pytanie10('8.3').dlaczego = 'Obecne HERO pokazuje latarnię i pole miejscowości. W rundzie 2 zaproponowałeś połączenie wybrzeża z prawdziwym zdjęciem portu albo latarni; materiał i prawa do zdjęcia wymagają potwierdzenia.';
+pytanie10('8.3').C[1] = 'Zdjęcie zewnętrzne po osobnym sprawdzeniu konkretnej licencji, autora i zasad wykorzystania komercyjnego.';
+
+/* Podglądy HTML wykorzystują fotografie, logo i ilustracje z projektu. */
+const ekran10 = (tresc, styl='') => `<div class="mk" style="background:#0b1119;color:#f5f6f8;min-height:170px;padding:14px;font-size:13px;line-height:1.4;${styl}">${tresc}</div>`;
+const karta10 = (tytul, opis) => `<div style="background:#141d27;border:1px solid #344250;border-radius:7px;padding:10px"><b style="color:#fff">${tytul}</b><div style="color:#b8c5d0;margin-top:4px">${opis}</div></div>`;
+const foto10 = (plik, alt, styl='') => `<img src="${plik}" alt="${alt}" style="display:block;max-width:100%;${styl}">`;
+const przycisk10 = tekst => `<span style="display:inline-block;background:#e9002d;color:white;border-radius:6px;padding:7px 10px;font-weight:700">${tekst}</span>`;
+const miejscowosci10 = '<span style="color:#dce6ef">Trzebiatów · Mrzeżyno · Rogowo · Rewal · Niechorze · Pogorzelica · Pobierowo</span>';
+const mapka10 = foto10('./aktualny-widok/podklad-mapy.jpg','Obecna mapa miejscowości','width:100%;border-radius:5px');
+const logo10 = (styl='') => foto10('../../assets/img/mad-net-logo.png','Logo MAD-NET',`width:100px;${styl}`);
+const fotouslugi10 = (nazwa) => foto10('../../assets/img/home/usluga-'+nazwa+'.jpg','Ilustracja usługi','width:100%;height:64px;object-fit:cover;border-radius:4px');
+const naglowki10 = [
+ ['Internet. <span style="color:#ff203e">Po sąsiedzku.</span>','Internet kablem, światłowodem lub radiem','Gdzie działamy'],
+ ['Internet. <span style="color:#ff203e">Po sąsiedzku.</span>','Pakiety LAN. <span style="color:#ff203e">10–80 Mbit/s.</span>','Działamy w Trzebiatowie i okolicy'],
+ ['Internet w Trzebiatowie i okolicy','Pakiety internetu','Gdzie działamy'],
+ ['Internet. <span style="color:#ff203e">Po sąsiedzku.</span>','Łącze do domu. <span style="color:#ff203e">Kontakt na miejscu.</span>','Kabel, światło i radio.']
+];
+pytanie10('T.1').A[2]=ekran10(naglowki10[0].map((x,i)=>`<div style="font-weight:800;font-size:${i?14:19}px;margin:9px 0">${x}</div>`).join(''));
+for(const [indeks,litera] of ['B','C','D'].entries()) pytanie10('T.1')[litera][2]=ekran10(naglowki10[indeks+1].map((x,i)=>`<div style="font-weight:800;font-size:${i?14:19}px;margin:9px 0">${x}</div>`).join(''));
+const propozycjeMapy10 = [
+ `${mapka10}<div style="margin-top:8px">${miejscowosci10}</div>`,
+ `<div style="position:relative">${mapka10}<div style="position:absolute;right:4%;top:7%;width:38%;background:#101923eb;border:1px solid #52606b;padding:7px;border-radius:5px"><b>Miejscowości</b><br>${miejscowosci10}</div></div>`,
+ `${karta10('Miejscowości',miejscowosci10)}<p>Technologie: do potwierdzenia dla adresu.</p>${przycisk10('Sprawdź dostępność')}`,
+ `${mapka10}<p>Obszar orientacyjny — granice po potwierdzeniu danych firmy.</p><div>${miejscowosci10}</div>`
+];
+for(const [indeks,litera] of ['A','B','C','D'].entries())pytanie10('2.5')[litera][2]=ekran10(propozycjeMapy10[indeks]);
+const pakiet10 = (nazwa,cena) => karta10(nazwa,`↓ ${nazwa.split('-')[1]} Mbit/s · <b style="color:white">${cena} zł / mies.</b><br>24 miesiące`);
+const pakiety10 = [pakiet10('FIBER-50','45'),pakiet10('FIBER-100','55'),pakiet10('FIBER-300','65')];
+const mobilne10 = [
+ `<div style="display:flex;gap:8px;overflow:hidden"><div style="min-width:78%">${pakiety10[0]}</div><div style="min-width:78%">${pakiety10[1]}</div></div><p>● ○ ○</p>`,
+ `${pakiety10.join('<div style="height:5px"></div>')}`,
+ `<table style="color:#eee;width:100%;border-collapse:collapse;text-align:left"><tr><th>Pakiet</th><th>FIBER-50</th><th>FIBER-100</th></tr><tr><td>Pobieranie</td><td>50 Mbit/s</td><td>100 Mbit/s</td></tr><tr><td>24 mies.</td><td>45 zł</td><td>55 zł</td></tr></table><p>Przesuń tabelę w bok</p>`,
+ `<div style="display:flex;gap:5px;margin-bottom:8px"><b>LAN</b> <b style="color:#ff7b19">FIBER</b> <b>AIR</b></div>${pakiety10.join('<div style="height:5px"></div>')}`
+];
+for(const [indeks,litera] of ['A','B','C','D'].entries())pytanie10('3.3')[litera][2]=ekran10(`<div style="max-width:240px;margin:auto">${mobilne10[indeks]}</div>`);
+const styleLogo10 = ['filter:grayscale(1);opacity:.75','', 'filter:grayscale(1) brightness(1.7)', 'filter:drop-shadow(0 0 4px #ff203e)'];
+for(const [indeks,litera] of ['A','B','C','D'].entries())pytanie10('3.7')[litera][2]=ekran10(`${foto10('./aktualny-widok/rack.jpg','Obecna szafa RACK','width:100%;max-height:150px;object-fit:cover;object-position:center')}<div style="background:#202a33;border:1px solid #59636d;padding:9px;margin-top:6px">${logo10(styleLogo10[indeks])}<small>Podgląd wykończenia oznaczenia</small></div>`);
+const uslugi10=[['internet','Internet'],['monitoring','Monitoring i alarmy'],['it','Sieci i IT'],['www','Strony WWW'],['anteny','TV/SAT']];
+const elemUslugi10 = ([plik,nazwa]) => `<div style="background:#151e28;border:1px solid #344250;border-radius:6px;padding:7px">${fotouslugi10(plik)}<b>${nazwa}</b><div style="color:#aab7c4">Poznaj zakres usługi</div></div>`;
+const katalog10 = [
+ `${uslugi10.slice(0,2).map((x,i)=>`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0">${i?'<span>Monitoring i alarmy<br>Kamery · alarmy</span>':fotouslugi10(x[0])}${i?fotouslugi10(x[0]):'<span>Internet<br>LAN · FIBER · AIR</span>'}</div>`).join('')}`,
+ `<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px">${uslugi10.map(elemUslugi10).join('')}</div>`,
+ uslugi10.map(x=>`<div style="border-bottom:1px solid #344250;padding:7px"><b>${x[1]}</b> · Poznaj usługę</div>`).join(''),
+ `<div style="display:grid;grid-template-columns:1fr 1.2fr;gap:7px"><div>${uslugi10.map(x=>`<div style="padding:4px">${x[1]}</div>`).join('')}</div>${elemUslugi10(uslugi10[0])}</div>`
+];
+for(const [indeks,litera] of ['A','B','C','D'].entries())pytanie10('5.1')[litera][2]=ekran10(katalog10[indeks]);
+const rack10=foto10('./aktualny-widok/rack.jpg','Obecna szafa RACK','width:100%;max-height:120px;object-fit:cover');
+const schemat10=foto10('../../assets/img/uslugi/internet.svg','Ilustracja usługi Internet','width:100%;height:90px;object-fit:contain');
+const techniki10=`<div style="display:flex;gap:5px">${['LAN','FIBER','AIR'].map(x=>karta10(x,'Zobacz pakiety')).join('')}</div>`;
+const wariantyInternet10=[rack10+schemat10, rack10+schemat10+techniki10, schemat10+przycisk10('Zobacz cennik')];
+for(const [indeks,litera] of ['A','B','C'].entries())pytanie10('6.4')[litera][2]=ekran10(wariantyInternet10[indeks]);
+const specjalne10=[
+ karta10('Wspólny układ','HERO · zakres · współpraca · FAQ · kontakt'),
+ `${karta10('Monitoring','Kamery · alarmy · kontrola dostępu')}${fotouslugi10('monitoring')}${karta10('WWW','Przykład: strona MAD-NET')}`,
+ `${karta10('Monitoring','Dobór kamer do obiektu')}${karta10('WWW','Strona MAD-NET jako przykład')}`,
+ `${karta10('Teraz','Wspólny szablon')}${karta10('Później','Wyróżnik po zebraniu materiałów')}`
+];
+for(const [indeks,litera] of ['A','B','C','D'].entries())pytanie10('6.5')[litera][2]=ekran10(specjalne10[indeks]);
+const heroFoto10=foto10('../../assets/img/home/latarnia-hero.jpg','Obecny obraz HERO','width:100%;height:130px;object-fit:cover;border-radius:6px');
+const hero10=[
+ heroFoto10,
+ `${mapka10}<small>Obecna mapa miejscowości jako punkt wyjścia do ilustracji.</small>`,
+ `${heroFoto10}<small>Przykładowe miejsce na zdjęcie zewnętrzne; autor i licencja do sprawdzenia.</small>`,
+ `<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">${mapka10}${heroFoto10}</div><small>Układ poglądowy; zdjęcie własne po dostarczeniu.</small>`
+];
+for(const [indeks,litera] of ['A','B','C','D'].entries())pytanie10('8.3')[litera][2]=ekran10(hero10[indeks]);
+const trescMaila10 = '<b>Dzień dobry,</b><p>Dziękujemy za zapytanie. Sprawdzimy dostępność pod podanym adresem.</p><p>Podsumowanie: [wybrane pakiety i adres]<br>Wstępna ocena: [wynik do potwierdzenia]</p><p>Skontaktujemy się z Tobą w najbliższym czasie.</p>';
+const mail10 = (tresc) => `<div class="mk" style="background:#fafafa;color:#20242a;border:1px solid #ddd;padding:16px;font:13px/1.5 Arial,sans-serif;min-height:170px">${tresc}</div>`;
+pytanie10('4.7').A[2] = mail10(trescMaila10+'<p>MAD-NET · 608 144 747</p>');
+pytanie10('4.7').B[2] = mail10(`<div style="background:#111a23;padding:8px">${logo10()}</div><h3>Dziękujemy za zapytanie</h3>${trescMaila10}${przycisk10('Zadzwoń')}`);
+pytanie10('4.7').C[2] = mail10(`<div style="background:#111a23;padding:6px;display:inline-block">${logo10()}</div>${trescMaila10}${przycisk10('Zadzwoń')} <span style="padding:6px;border:1px solid #777;border-radius:5px">Zobacz cennik</span>`);
+pytanie10('4.7').D[2] = mail10(`${trescMaila10}<hr><div style="background:#111a23;display:inline-block;padding:5px">${logo10()}</div><p>MAD-NET · 608 144 747<br>ul. Kamieniecka 19B/7, Trzebiatów</p>`);
+pytanie10('4.7').pc.A = ['+ prosty do odczytania w programach pocztowych','+ treść podobna do obecnej','- bez graficznego wyróżnienia marki'];
+pytanie10('4.7').pc.B = ['+ wyraźna identyfikacja wizualna','+ dobrze widoczna akcja','- wymaga testów w różnych programach pocztowych'];
+pytanie10('4.7').uzasadnienie = 'Łączy prosty tekst z logo i dwoma czytelnymi odnośnikami. Ostateczny wygląd i treść wymagają decyzji Taty oraz testów poczty.';
+pytanie10('T.7').A[2] = ekran10(karta10('Realizacja po potwierdzeniu','[miejscowość] · [zakres] · [rok]'));
+pytanie10('T.7').C[2] = ekran10(karta10('Dane po potwierdzeniu','[liczba] · [opis]'));
+pytanie10('2.5').rec = 'A';
+pytanie10('2.5').uzasadnienie = 'Mapa i lista pozostają czytelne bez wyznaczania niepotwierdzonych obszarów. Ewentualne obszary można dodać po otrzymaniu danych.';
+ANKIETA.fakty.lista.find(fakt => fakt.id === 'F12').ph = 'bez danych klientów: [miejscowość] · [zakres] · [rok], po potwierdzeniu';
+ANKIETA.pytania.sort((pierwsze, drugie) => ['A','B','C','D'].indexOf(pierwsze.cz) - ['A','B','C','D'].indexOf(drugie.cz));
+
+
+/* ====== Silnik arkusza decyzji ABCD (uniwersalny) ======
+   Dane: obiekt ANKIETA zdefiniowany wyżej (format: FORMAT_DANYCH.md skilla generuj-ankiete-abcd). */
+const CFG=ANKIETA;
+const stages=CFG.czesci,questions=CFG.pytania,fixes=CFG.poprawki?.lista||[],facts=CFG.fakty?.lista||[];
+const KON=CFG.konsultacja||{etykieta:'Do omówienia',krotko:'omówić',pytaj:'do ustalenia'};
+const KEY=CFG.klucz,THEME_KEY='ankieta_abcd_motyw';
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
+const S={v:1,answers:{},fixes:{},facts:{},general:'',fixNote:''};
+let view='plan',active=0,fbTimer=null;
+const total=questions.length;
+const LET=['A','B','C','D'];
+const optsOf=q=>LET.filter(k=>q[k]);
+const numOf=(q,k)=>k==='X'?optsOf(q).length+1:optsOf(q).indexOf(k)+1;
+const keyOfNum=(q,n)=>{const o=optsOf(q);return n>=1&&n<=o.length?o[n-1]:n===o.length+1?'X':null;};
+
+/* --- wygląd z konfiguracji: akcent, tytuł, logo, stopka --- */
+if(CFG.akcent)document.documentElement.style.setProperty('--akcent',CFG.akcent);
+if(CFG.akcentMakiet)document.documentElement.style.setProperty('--red-site',CFG.akcentMakiet);
+document.title=`${CFG.projekt} · ${CFG.podtytul||'arkusz decyzji'}`;
+$('brand').innerHTML=(CFG.logo?`<img class="brand-logo logo-${CFG.logoTryb||'kolor'}" src="${esc(CFG.logo)}" alt="${esc(CFG.projekt)}">`:`<b class="brand-name">${esc(CFG.projekt)}</b>`)+`<small>${esc(CFG.podtytul||'arkusz decyzji')}</small>`;
+$('ft').innerHTML=(CFG.stopka||['','Odpowiedzi zapisują się tylko w tej przeglądarce']).map(t=>`<span>${esc(t)}</span>`).join('');
+
+/* --- zapis --- */
+function read(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(!d)return;
+ S.answers=obj(d.answers);S.fixes=obj(d.fixes);S.facts=obj(d.facts);S.general=typeof d.general==='string'?d.general:'';S.fixNote=typeof d.fixNote==='string'?d.fixNote:'';}catch{}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
+const ans=id=>S.answers[id]||(S.answers[id]={});
+const hasPick=q=>{const p=S.answers[q.id]?.pick;return p==='X'||optsOf(q).includes(p);};
+const done=q=>hasPick(q)&&(S.answers[q.id].pick!=='X'||!!S.answers[q.id].note?.trim()||!!S.answers[q.id].imgX?.length);
+const skipped=q=>!!S.answers[q.id]?.skip;
+const konsult=q=>!!S.answers[q.id]?.kon;
+const status=q=>konsult(q)?'kon':skipped(q)?'skip':done(q)?'done':hasPick(q)?'part':'';
+const stageOf=n=>stages.find(s=>s.n===n);
+const qsOf=n=>questions.filter(q=>q.cz===n);
+const fixD=f=>S.fixes[f.id]?.d;
+const fv=f=>S.facts[f.id]?.v??f.def??'';
+const factsDone=()=>facts.filter(f=>fv(f).trim()).length;
+const resolved=q=>done(q)||skipped(q)||konsult(q);
+
+/* --- motyw --- */
+function setTheme(m){document.documentElement.dataset.theme=m;try{localStorage.setItem(THEME_KEY,m)}catch{}document.querySelectorAll('.theme button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));}
+document.querySelectorAll('.theme button').forEach(b=>b.onclick=()=>setTheme(b.dataset.m));
+setTheme(document.documentElement.dataset.theme||'system');
+
+/* --- zakładki części z kreskami postępu --- */
+const dotsQ=qs=>qs.map(q=>`<button type="button" class="dot" data-q="${questions.indexOf(q)}" title="${q.id} · ${esc(q.nav)}" aria-label="Pytanie ${q.id}: ${esc(q.nav)}"></button>`).join('');
+function renderTabs(){
+ const t=[`<div class="tab" data-tab="plan"><button type="button" class="tab-l">Plan</button><span class="tab-dots"></span></div>`];
+ stages.forEach(s=>t.push(`<div class="tab" data-tab="s${s.n}"><button type="button" class="tab-l">${esc(s.n)} · ${esc(s.krotko||s.tytul)} <small></small></button><span class="tab-dots">${dotsQ(qsOf(s.n))}</span></div>`));
+ t.push(`<span class="tab-end">${fixes.length?`<div class="tab" data-tab="usterki"><button type="button" class="tab-l">${esc(CFG.poprawki.zakladka||'Poprawki')} <small></small></button><span class="tab-dots">${fixes.map(f=>`<button type="button" class="dot fxdot" data-f="${f.id}" title="${f.id}" aria-label="Pozycja ${f.id}"></button>`).join('')}</span></div>`:''}${facts.length?`<div class="tab" data-tab="fakty"><button type="button" class="tab-l">${esc(CFG.fakty.zakladka||'Fakty')} <small></small></button><span class="tab-dots"></span></div>`:''}<div class="tab" data-tab="sum"><button type="button" class="tab-l">Podsumowanie</button><span class="tab-dots"></span></div></span>`);
+ $('tabs').innerHTML=t.join('');
+ document.querySelectorAll('.tab').forEach(el=>el.querySelector('.tab-l').onclick=()=>{const k=el.dataset.tab;
+  if(k==='plan')go('#plan');else if(k==='usterki')go('#usterki');else if(k==='fakty')go('#fakty');else if(k==='sum')go('#podsumowanie');
+  else{const qs=qsOf(k.slice(1));if(qs.length)go('#p'+(qs.find(x=>!resolved(x))||qs[0]).id);}});
+ document.querySelectorAll('.dot[data-q]').forEach(b=>b.onclick=()=>go('#p'+questions[+b.dataset.q].id));
+ document.querySelectorAll('.fxdot').forEach(b=>b.onclick=()=>{go('#usterki');setTimeout(()=>document.querySelector(`[data-f="${b.dataset.f}"].fx-item`)?.scrollIntoView({block:'center'}),50);});
+ refreshHeader();
+}
+function refreshHeader(){
+ $('count').textContent=questions.filter(done).length;$('total').textContent=total;
+ const cur=view==='q'?'s'+questions[active].cz:view==='summary'?'sum':view;
+ document.querySelectorAll('.tab').forEach(el=>{const k=el.dataset.tab;el.classList.toggle('on',k===cur);const sm=el.querySelector('small');
+  if(k[0]==='s'&&k!=='sum'){const qs=qsOf(k.slice(1)),d=qs.filter(resolved).length;el.classList.toggle('full',d===qs.length);sm.textContent=d===qs.length?'✓':`${d}/${qs.length}`;}
+  if(k==='usterki'){const d=fixes.filter(fixD).length;el.classList.toggle('full',d===fixes.length);sm.textContent=`${d}/${fixes.length}`;}
+  if(k==='fakty')sm.textContent=`${factsDone()}/${facts.length}`;});
+ document.querySelectorAll('.dot[data-q]').forEach(b=>{const i=+b.dataset.q,q=questions[i],s=status(q);b.className='dot'+(s?' '+s:'')+(view==='q'&&i===active?' cur':'');});
+ document.querySelectorAll('.fxdot').forEach(b=>{const d=S.fixes[b.dataset.f]?.d;b.className='dot fxdot'+(d==='fix'?' done':d==='keep'?' skip':'');});
+ const on=document.querySelector('.tab.on');if(on)on.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+
+/* --- pytanie --- */
+function optHTML(q,L){
+ const o=q[L],n=numOf(q,L),sel=S.answers[q.id]?.pick===L,rec=q.rec===L;
+ return `<label class="opt${rec?' rec':''}${sel?' sel':''}" data-l="${L}"><input class="sr-only" type="radio" name="pick" value="${L}" ${sel?'checked':''}>${rec?'<span class="opt-badge">★ POLECAM</span>':''}<span class="opt-stamp">✓ WYBRANE</span>${o[2]?`<span class="opt-screen">${o[2]}</span>`:''}<span class="opt-body"><span class="opt-top"><span class="opt-key">${n}</span><span class="opt-title">${esc(o[0])}</span></span><span class="opt-desc">${esc(o[1])}</span>${pcHTML(q,L)}${rec&&q.uzasadnienie?`<span class="opt-why"><b>Dlaczego polecam</b>${esc(q.uzasadnienie)}</span>`:''}</span></label>`;
+}
+function pcHTML(q,L){const pc=q.pc?.[L]||[];if(!pc.length)return'';
+ return `<span class="pc">${pc.map(t=>{const plus=t.trim()[0]==='+';return`<span class="pc-i ${plus?'plus':'minus'}"><b>${plus?'+':'−'}</b><span>${esc(t.trim().slice(1).trim())}</span></span>`}).join('')}<button type="button" class="pc-copy" data-l="${L}" title="Dopisz plusy i minusy tej propozycji do uwag pod pytaniem">⧉ dodaj do moich uwag</button></span>`;}
+function stateHTML(q){const s=status(q),a=S.answers[q.id]||{};
+ if(s==='kon')return`<span class="state kon">● ${esc(KON.etykieta.toLowerCase())}${hasPick(q)?' · wstępnie '+numOf(q,a.pick):''}</span>`;
+ if(s==='skip')return'<span class="state skip">● pominięte — wróci w kolejnej rundzie</span>';
+ if(s==='done')return'<span class="state ok">● zapisane</span>';
+ if(s==='part')return'<span class="state warn">dopisz własną odpowiedź</span>';
+ return'<span class="state">bez odpowiedzi</span>';}
+const odm=n=>n===1?'propozycja':n<5?'propozycje':'propozycji';
+function renderQ(){
+ const q=questions[active],s=stageOf(q.cz),a=S.answers[q.id]||{},qs=qsOf(q.cz),pos=qs.indexOf(q)+1,o=optsOf(q),own=o.length+1;
+ const nextQ=questions[active+1],nextLabel=!nextQ?'Podsumowanie →':nextQ.cz!==q.cz?`Dalej: część ${esc(nextQ.cz)} →`:'Dalej →';
+ const przed=q.przed?`<figure class="before"><button type="button" class="before-btn" id="zoom" aria-label="Powiększ: ${esc(q.przedPodpis||'obecny stan')}"><img src="${esc((CFG.przedKatalog||'')+q.przed)}" alt="${esc(q.przedPodpis||'Obecny stan')}: ${esc(q.nav)}" class="${q.waski?'narrow':''}"></button><figcaption><span class="tag-przed">${esc(q.przedEtykieta||'PRZED')}</span>${esc(q.przedPodpis||'tak wygląda to dziś')}</figcaption></figure>`:'';
+ $('view').innerHTML=`<article class="q" aria-labelledby="q-title">
+ <div class="q-head ${przed?'':'solo'}"><div>
+  <div class="q-kick"><span class="q-no">${esc(q.id)}</span><span class="q-where">Część ${esc(s.n)} · ${esc(s.tytul)}<br>pytanie ${pos} z ${qs.length}</span></div>
+  <h1 id="q-title">${esc(q.tytul)}</h1><p class="q-why">${esc(q.dlaczego)}</p>
+  <div class="q-flags"><button type="button" class="flag skip" id="f-skip" aria-pressed="${!!a.skip}">Pomiń pytanie <kbd>0</kbd></button><button type="button" class="flag kon" id="f-kon" aria-pressed="${!!a.kon}">${esc(KON.etykieta)} <kbd>T</kbd></button><span id="q-state">${stateHTML(q)}</span></div>
+ </div>${przed}</div>
+ <div class="opts-head"><h2>${o.length} ${odm(o.length)} — wybierz jedną</h2><span>${esc(CFG.podpisMakiet||'makiety pokazują pomysł, nie gotowy projekt')}</span></div>
+ <div class="opts n${o.length}" role="radiogroup" aria-labelledby="q-title">${o.map(L=>optHTML(q,L)).join('')}</div>
+ <div class="optc ${a.pick==='X'?'on':''}" id="optc"><label><input class="sr-only" type="radio" name="pick" value="X" ${a.pick==='X'?'checked':''}><span class="opt-key">${own}</span><span><b>Własna odpowiedź</b> <span style="color:var(--mute)">(opcjonalnie)</span> — opiszę inną wersję albo połączenie propozycji.</span></label>
+  <div class="c-area" ${a.pick==='X'?'':'hidden'} id="c-area"><label class="sr-only" for="c-text">Własna odpowiedź</label><textarea id="c-text" maxlength="4000" placeholder="Np. 1, ale z elementem z 3…"></textarea><small>Liczy się jako odpowiedź po wpisaniu opisu albo dodaniu grafiki.</small>${imgZone('X')}</div></div>
+ <details class="extra" id="extra" ${a.extra?.trim()||a.imgN?.length?'open':''}><summary>Uwagi do tego pytania <small>(opcjonalnie, przy każdym wyborze · skrót +)</small></summary><label class="sr-only" for="n-text">Uwagi do pytania</label><textarea id="n-text" maxlength="3000" placeholder="Np. „2, ale bez…”, „sprawdzić, czy…”"></textarea>${imgZone('N')}</details>
+ </article>
+ <nav class="q-nav" aria-label="Przejście między pytaniami"><button class="btn quiet" type="button" id="prev">← ${active===0?'Plan':'Wstecz'}</button><span class="keys">${o.map((_,i)=>`<kbd>${i+1}</kbd>`).join(' ')} wybór · <kbd>${own}</kbd> własna · <kbd>0</kbd> pomiń · <kbd>+</kbd> uwagi · <kbd>T</kbd> ${esc(KON.krotko)} · <kbd>←</kbd> <kbd>→</kbd></span><button class="btn main" type="button" id="next">${nextLabel}</button></nav>`;
+ $('c-text').value=a.note||'';$('n-text').value=a.extra||'';
+ document.querySelectorAll('input[name="pick"]').forEach(inp=>inp.onchange=()=>pick(inp.value));
+ $('c-text').oninput=e=>{const x=ans(q.id);x.pick='X';x.skip=false;x.note=e.target.value;save();syncQ();};
+ $('n-text').oninput=e=>{ans(q.id).extra=e.target.value;save();};
+ document.querySelectorAll('.opt').forEach(o=>o.addEventListener('click',ev=>{if(ev.target.closest('.pc-copy'))return;if(String(getSelection()).trim())ev.preventDefault();}));
+ document.querySelectorAll('.pc-copy').forEach(b=>b.onclick=ev=>{ev.preventDefault();ev.stopPropagation();const L=b.dataset.l,t=`Z propozycji ${numOf(q,L)} („${q[L][0]}”): ${q.pc[L].map(x=>x.trim()).join('; ')}`;
+  const n=$('n-text');n.closest('details').open=true;n.value=(n.value.trim()?n.value.trim()+'\n':'')+t;ans(q.id).extra=n.value;save();b.textContent='✓ dopisano do uwag';});
+ wireZones(q);
+ $('f-skip').onclick=toggleSkip;$('f-kon').onclick=toggleKon;
+ if(q.przed)$('zoom').onclick=()=>zoom((CFG.przedKatalog||'')+q.przed,`${q.przedEtykieta||'PRZED'} · ${q.id} ${q.nav}`);
+ $('prev').onclick=()=>active===0?go('#plan'):go('#p'+questions[active-1].id);
+ $('next').onclick=()=>nextQ?go('#p'+nextQ.id):go('#podsumowanie');
+}
+function pick(L){const q=questions[active],x=ans(q.id);x.pick=x.pick===L&&L!=='X'?null:L;x.skip=false;save();
+ document.querySelectorAll('input[name="pick"]').forEach(i=>i.checked=i.value===x.pick);syncQ();
+ if(L==='X')$('c-text').focus({preventScroll:true});}
+function toggleSkip(){const x=ans(questions[active].id);x.skip=!x.skip;if(x.skip){x.pick=null;x.kon=false;}save();syncQ();}
+function toggleKon(){const x=ans(questions[active].id);x.kon=!x.kon;if(x.kon)x.skip=false;save();syncQ();}
+function syncQ(){
+ const q=questions[active],a=S.answers[q.id]||{},p=a.pick;
+ document.querySelectorAll('.opt').forEach(o=>o.classList.toggle('sel',o.dataset.l===p));
+ document.querySelectorAll('input[name="pick"]').forEach(i=>i.checked=i.value===p);
+ $('optc').classList.toggle('on',p==='X');$('c-area').hidden=p!=='X';
+ $('f-skip').setAttribute('aria-pressed',!!a.skip);$('f-kon').setAttribute('aria-pressed',!!a.kon);
+ $('q-state').innerHTML=stateHTML(q);refreshHeader();
+}
+
+/* --- plan --- */
+function renderPlan(){
+ const W=CFG.wstep||{},U=CFG.ustalone;
+ $('view').innerHTML=`<section class="pl">
+ <div class="pl-intro"><div><div class="kick">${esc(W.kicker||`Runda ${CFG.runda||1} · ${total} pytań${fixes.length?` · ${fixes.length} poz. do decyzji`:''}${facts.length?` · ${facts.length} faktów`:''}`)}</div>
+  <h1>${esc(W.tytul||CFG.projekt)}</h1>
+  <p>${W.tekst||''}</p></div>
+  <aside class="legend"><h3>Jak czytać arkusz</h3>
+   <div class="lg-row"><span class="lg-chip rec"></span><span><b>Pomarańczowa obwódka i znacznik „POLECAM”</b> — propozycja, którą polecam, z uzasadnieniem na karcie. Pomarańczowy = czeka na Twoją decyzję.</span></div>
+   <div class="lg-row"><span class="lg-chip sel"></span><span><b>Zielona ramka z poświatą i pieczątka „WYBRANE”</b> — Twoja wybrana opcja.</span></div>
+   <div class="lg-row"><span class="lg-dots"><i class="dot done"></i><i class="dot skip"></i><i class="dot kon"></i><i class="dot cur"></i></span><span>Kreski pod częściami: <b style="color:var(--rec)">odpowiedź</b>, <b style="color:var(--skip)">pominięte</b>, <b style="color:var(--kon)">${esc(KON.etykieta.toLowerCase())}</b>, <b style="color:var(--red)">bieżące</b>.</span></div>
+   <div class="lg-row"><span class="lg-pc"><b style="color:var(--rec)">+</b> <b style="color:var(--red)">−</b></span><span>Plusy i minusy przy każdej propozycji — można je zaznaczyć, skopiować albo dopisać do uwag.</span></div>
+   <div class="lg-row"><span class="keys"><kbd>1</kbd>–<kbd>5</kbd> <kbd>0</kbd> <kbd>T</kbd> <kbd>+</kbd> <kbd>←</kbd> <kbd>→</kbd></span><span>wybór · pomiń · ${esc(KON.krotko)} · uwagi · nawigacja</span></div></aside></div>
+ ${U?.lista?.length?`<div class="r1"><h2>${esc(U.tytul||'Ustalone wcześniej')} <small>${U.lista.length} pozycji${U.zrodlo?' · '+esc(U.zrodlo):''}</small></h2><div class="r1-list">${U.lista.map(([id,t])=>`<span class="r1-i"><b>${esc(id)}</b>${esc(t)}</span>`).join('')}</div></div>`:''}
+ <div class="stl">${stages.map(s=>{const qs=qsOf(s.n),d=qs.filter(resolved).length;return`<article class="st"><span class="st-n">${esc(s.n)}</span><div><h3>${esc(s.tytul)}${s.tag?`<span class="st-tag">${esc(s.tag)}</span>`:''}</h3><p>${esc(s.opis||'')}</p>${s.meta?`<div class="st-meta">${esc(s.meta)}</div>`:''}</div><div class="st-go"><span class="tab-dots">${qs.map(q=>`<i class="dot ${status(q)}"></i>`).join('')}</span><small>${d}/${qs.length} rozstrzygnięte</small><button type="button" class="btn ${d<qs.length?'main':'quiet'}" data-go="${esc(s.n)}">${d===0?'Zacznij':d<qs.length?'Kontynuuj':'Przejrzyj'} →</button></div></article>`}).join('')}</div>
+ ${CFG.bezZmian?`<div class="keep">${CFG.bezZmian}</div>`:''}
+ </section>`;
+ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const qs=qsOf(b.dataset.go);if(qs.length)go('#p'+(qs.find(x=>!resolved(x))||qs[0]).id);});
+}
+
+/* --- poprawki: bez domyślnej decyzji, tylko sugestia --- */
+function renderFixes(){
+ const P=CFG.poprawki,dec=fixes.filter(fixD).length,tak=P.tak||'Poprawić',nie=P.nie||'Zostawić';
+ $('view').innerHTML=`<section class="fx"><div class="kick">${esc(P.kicker||'Bez pytań · decyzja przy każdej pozycji')}</div><h1>${esc(P.tytul||'Poprawki')}</h1>
+ <p class="fx-intro">${P.wstep||''} <b>Nic nie jest wybrane z góry</b> — przycisk z zieloną przerywaną ramką to moja sugestia, a pod opisem jest krótko, dlaczego. Rozstrzygnięto: <b id="fx-n">${dec}</b> z ${fixes.length}.</p>
+ <div class="fx-list">${fixes.map(f=>{const st=S.fixes[f.id]||{};return`<article class="fx-item ${st.d?'d-'+st.d:''}" data-f="${f.id}"><span class="fx-id">${esc(f.id)}</span><div><div class="fx-where">${esc(f.gdzie||'')}</div><div class="fx-what">${esc(f.co)}</div>${f.jak?`<div class="fx-fix"><b>Jak poprawić:</b> ${esc(f.jak)}</div>`:''}${f.sug?`<div class="fx-sug"><b>Sugeruję: ${esc((f.sug==='fix'?tak:nie).toLowerCase())}.</b> ${esc(f.sugDlaczego||'')}</div>`:''}</div><div class="fx-ctl"><div class="seg" role="group" aria-label="Decyzja dla ${esc(f.id)}"><button type="button" data-v="fix" class="${f.sug==='fix'?'sug':''}" aria-pressed="${st.d==='fix'}">${esc(tak)}</button><button type="button" data-v="keep" class="${f.sug==='keep'?'sug':''}" aria-pressed="${st.d==='keep'}">${esc(nie)}</button></div><label class="sr-only" for="fn-${f.id}">Uwaga do ${esc(f.id)}</label><textarea class="fx-note" id="fn-${f.id}" maxlength="1500" placeholder="uwaga (opcjonalnie)">${esc(st.note||'')}</textarea></div></article>`}).join('')}</div>
+ <div class="gen"><h2>${esc(P.notatkaTytul||'Co jeszcze?')}</h2><p>${esc(P.notatkaOpis||'Dopisz pozycje, których brakuje na liście.')}</p><label class="sr-only" for="fix-note">Inne pozycje</label><textarea id="fix-note" maxlength="4000"></textarea></div></section>`;
+ $('fix-note').value=S.fixNote;$('fix-note').oninput=e=>{S.fixNote=e.target.value;save();};
+ document.querySelectorAll('.fx-item').forEach(el=>{const id=el.dataset.f;
+  el.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{const x=S.fixes[id]||(S.fixes[id]={});x.d=x.d===b.dataset.v?undefined:b.dataset.v;save();
+   el.className='fx-item'+(x.d?' d-'+x.d:'');el.querySelectorAll('.seg button').forEach(z=>z.setAttribute('aria-pressed',z.dataset.v===x.d));$('fx-n').textContent=fixes.filter(fixD).length;refreshHeader();});
+  el.querySelector('textarea').oninput=e=>{(S.fixes[id]||(S.fixes[id]={})).note=e.target.value;save();};});
+}
+
+/* --- fakty --- */
+function renderFacts(){
+ const F=CFG.fakty,groups=[...new Set(facts.map(f=>f.grupa||'Fakty'))];
+ $('view').innerHTML=`<section class="fx fa"><div class="kick">${esc(F.kicker||'Bez pytań · do uzupełnienia')}</div><h1>${esc(F.tytul||'Fakty')}</h1>
+ <p class="fx-intro">${F.wstep||''} Czego nie podasz, zostanie oznaczone jako <code>[do uzupełnienia]</code> — niczego nie wymyślę. <b>Nie wpisuj tu haseł, kluczy ani danych osobowych klientów.</b> Uzupełniono: <b id="fa-c">${factsDone()}</b> z ${facts.length}.</p>
+ ${groups.map(g=>`<div class="fa-g"><h2>${esc(g)}</h2>${facts.filter(f=>(f.grupa||'Fakty')===g).map(f=>{const v=S.facts[f.id]||{};return`<div class="fa-item ${v.ask?'asked':''}" data-f="${f.id}"><label class="fa-t" for="fa-${f.id}"><span class="fx-id">${esc(f.id)}</span><span><b>${esc(f.t)}</b>${f.uzycie?`<small>użyte w: ${esc(f.uzycie)}</small>`:''}</span></label><textarea id="fa-${f.id}" maxlength="3000" placeholder="${esc(f.ph||'')}">${esc(fv(f))}</textarea><button type="button" class="flag kon" aria-pressed="${!!v.ask}">${esc(KON.pytaj)}</button></div>`}).join('')}</div>`).join('')}
+ </section>`;
+ document.querySelectorAll('.fa-item').forEach(el=>{const id=el.dataset.f,x=()=>S.facts[id]||(S.facts[id]={});
+  el.querySelector('textarea').oninput=e=>{x().v=e.target.value;save();$('fa-c').textContent=factsDone();refreshHeader();};
+  el.querySelector('.flag').onclick=e=>{const o=x();o.ask=!o.ask;e.currentTarget.setAttribute('aria-pressed',o.ask);el.classList.toggle('asked',o.ask);save();};});
+}
+
+/* --- podsumowanie --- */
+function pickText(q){const a=S.answers[q.id]||{};
+ if(skipped(q))return'pominięte — wróci w kolejnej rundzie';
+ if(a.pick==='X')return a.note?.trim()||(a.imgX?.length?'własna odpowiedź w grafice':'własna odpowiedź jeszcze niewpisana');
+ if(hasPick(q))return q[a.pick][0];
+ return konsult(q)?'bez wstępnego wyboru':'jeszcze bez odpowiedzi';}
+const plik=ext=>`${CFG.eksport?.plik||KEY}.${ext}`;
+function renderSummary(){
+ const c=questions.filter(done).length,same=questions.filter(q=>done(q)&&S.answers[q.id].pick===q.rec).length,sk=questions.filter(skipped),kk=questions.filter(konsult);
+ const row=q=>{const a=S.answers[q.id]||{},p=hasPick(q)?a.pick:null;
+  const cls=skipped(q)?'skip':!p?'':!done(q)?'part':p===q.rec?'rec':'own';const lbl=skipped(q)?'0':p?String(numOf(q,p)):'—';const ni=(a.imgX?.length||0)+(a.imgN?.length||0);
+  return`<div class="sm-r"><span class="id">${esc(q.id)}</span><div><span class="t">${esc(q.tytul)}</span><span class="d">${esc(pickText(q))}${a.extra?.trim()?' · <i>uwagi:</i> '+esc(a.extra.trim()):''}${ni?` · 🖼 ${ni} graf.`:''}</span></div><span class="pick">${a.kon?`<span class="pk-kon">● ${esc(KON.krotko)}</span>`:''}<span class="pk ${cls}" title="${cls==='rec'?'zgodnie z rekomendacją':cls==='own'?'inaczej niż rekomendacja':cls==='skip'?'pominięte':''}">${lbl}</span><button type="button" class="sm-edit" data-e="${esc(q.id)}">zmień</button></span></div>`;};
+ $('view').innerHTML=`<section class="sm"><div class="kick">Gotowe do przekazania</div><h1>Twoje decyzje</h1>
+ <div class="stats"><div class="stat"><b>${c}/${total}</b><span>pytań z odpowiedzią</span></div><div class="stat ok"><b>${same}</b><span>zgodnie z rekomendacją</span></div><div class="stat skip"><b>${sk.length}</b><span>pominiętych</span></div><div class="stat kon"><b>${kk.length}</b><span>${esc(KON.etykieta.toLowerCase())}</span></div>${fixes.length?`<div class="stat"><b>${fixes.filter(fixD).length}/${fixes.length}</b><span>${esc((CFG.poprawki.zakladka||'poprawki').toLowerCase())}: rozstrzygnięte</span></div>`:''}${facts.length?`<div class="stat"><b>${factsDone()}/${facts.length}</b><span>${esc((CFG.fakty.zakladka||'fakty').toLowerCase())}</span></div>`:''}</div>
+ <div class="sm-actions"><button type="button" class="btn" id="fill">Uzupełnij puste rekomendacjami</button><span class="state">zielone = zgodnie z rekomendacją · ciemne = inny wybór · 0 = pominięte</span></div>
+ ${kk.length?`<div class="sm-g kon"><h2>${esc(KON.etykieta)}</h2>${kk.map(row).join('')}</div>`:''}
+ ${sk.length?`<div class="sm-g skip"><h2>Pominięte — wrócą w kolejnej rundzie</h2>${sk.map(row).join('')}</div>`:''}
+ ${stages.map(s=>`<div class="sm-g"><h2>${esc(s.n)} · ${esc(s.tytul)}</h2>${qsOf(s.n).map(row).join('')}</div>`).join('')}
+ <div class="gen"><h2>Uwagi ogólne</h2><p>Np. czego nie zmieniać, preferencje, terminy, rzeczy, których unikać.</p><label class="sr-only" for="general">Uwagi ogólne</label><textarea id="general" maxlength="6000"></textarea></div>
+ <div class="exp"><button class="btn main" type="button" id="copy">Kopiuj odpowiedzi do rozmowy z Claude</button><button class="btn" type="button" id="md">Zapisz .md</button><button class="btn" type="button" id="json">Zapisz .json (z grafikami)</button><button class="btn" type="button" id="imgs">Pobierz grafiki (<span id="imgs-n">0</span>)</button></div>
+ <div class="live" id="live" role="status" aria-live="polite"></div>
+ <div class="more"><button class="link" type="button" id="imp">Wczytaj odpowiedzi z pliku .json</button><button class="link danger" type="button" id="clr">Wyczyść wszystkie odpowiedzi</button><input type="file" id="imp-file" accept=".json,application/json" hidden></div></section>`;
+ $('general').value=S.general;$('general').oninput=e=>{S.general=e.target.value;save();};
+ document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>go('#p'+b.dataset.e));
+ $('fill').onclick=()=>{let n=0;questions.forEach(q=>{if(!hasPick(q)&&!skipped(q)&&q.rec){ans(q.id).pick=q.rec;n++;}});save();renderSummary();refreshHeader();say(`Uzupełniono ${n} pytań rekomendacjami (pominiętych nie ruszano).`);};
+ $('copy').onclick=async()=>{const t=exportMD(),ni=allImgIds().length;try{await navigator.clipboard.writeText(t);say(ni?`Skopiowano. Masz ${ni} grafik — kliknij „Pobierz grafiki” i powiedz Claude, gdzie są.`:'Skopiowano. Wklej w rozmowie z Claude.');}catch{dl(t,plik('md'),'text/markdown');say('Schowek niedostępny — pobrano plik .md.',true);}};
+ $('md').onclick=()=>{dl(exportMD(),plik('md'),'text/markdown');say('Zapisano plik .md.');};
+ $('json').onclick=async()=>{dl(await toJSONfull(),plik('json'),'application/json');say('Zapisano plik .json.');};
+ $('imgs-n').textContent=allImgIds().length;$('imgs').onclick=downloadImgs;
+ $('imp').onclick=()=>$('imp-file').click();$('imp-file').onchange=importJSON;
+ $('clr').onclick=()=>{if(!confirm('Usunąć WSZYSTKIE odpowiedzi, fakty, uwagi, grafiki i decyzje? Tego nie da się cofnąć.'))return;allImgIds().forEach(id=>IDB.del(id).catch(()=>{}));S.answers={};S.fixes={};S.facts={};S.general='';S.fixNote='';save();renderSummary();refreshHeader();say('Wyczyszczono.');};
+}
+function say(m,err=false){const n=$('live');if(!n)return;n.textContent=m;n.style.color=err?'var(--red)':'var(--rec)';clearTimeout(fbTimer);fbTimer=setTimeout(()=>n.textContent='',7000);}
+
+/* --- eksport / import --- */
+function exportMD(){
+ const one=t=>String(t).trim().replace(/\s*\n\s*/g,' / ');
+ const sk=questions.filter(skipped),kk=questions.filter(konsult);
+ const L=[`# ${CFG.projekt} — decyzje, runda ${CFG.runda||1}`,'',`Plik ankiety: ${location.pathname.split('/').pop()} · odpowiedzi: ${questions.filter(done).length}/${total} · pominięte: ${sk.length} · ${KON.etykieta.toLowerCase()}: ${kk.length}${fixes.length?` · ${CFG.poprawki.zakladka||'poprawki'} rozstrzygnięte: ${fixes.filter(fixD).length}/${fixes.length}`:''}${facts.length?` · fakty: ${factsDone()}/${facts.length}`:''}`,''];
+ stages.forEach(s=>{L.push(`## ${s.n} — ${s.tytul}`,'');
+  qsOf(s.n).forEach(q=>{const a=S.answers[q.id]||{},o=optsOf(q),r=q.rec?numOf(q,q.rec):null;
+   L.push(`### ${q.id}. ${q.tytul}`);
+   if(skipped(q))L.push('**POMINIĘTE** — do aktualizacji w kolejnej rundzie.');
+   else if(a.pick==='X')L.push(`**Wybór: własna odpowiedź** — ${a.note?.trim()?one(a.note):a.imgX?.length?'(opisana na grafice)':'(nie wpisano)'}`);
+   else if(hasPick(q)){const n=numOf(q,a.pick);L.push(`**Wybór: ${n}** — ${q[a.pick][0]}${a.pick===q.rec?' (zgodnie z rekomendacją)':r?` (rekomendowane było ${r})`:''}`,`> ${q[a.pick][1]}`);}
+   else L.push('**Wybór: BRAK**');
+   L.push(`Propozycje: ${o.map((k,i)=>`${i+1}) ${q[k][0]}${k===q.rec?' ★':''}`).join(' · ')}`);
+   if(a.extra?.trim())L.push(`**Uwagi:** ${one(a.extra)}`);
+   if(a.imgX?.length)L.push(`**Grafiki do własnej odpowiedzi:** ${a.imgX.map(imgFile).join(', ')}`);
+   if(a.imgN?.length)L.push(`**Grafiki do uwag:** ${a.imgN.map(imgFile).join(', ')}`);
+   if(a.kon)L.push(`**${KON.etykieta}.**`);
+   L.push('');});});
+ L.push('## Pominięte — do aktualizacji w kolejnej rundzie','');L.push(...(sk.length?sk.map(q=>`- **${q.id}** ${q.tytul}`):['(brak)']));
+ L.push('',`## ${KON.etykieta}`,'');L.push(...(kk.length?kk.map(q=>`- **${q.id}** ${q.tytul}${hasPick(q)?` — wstępnie ${numOf(q,S.answers[q.id].pick)}`:''}`):['(brak)']));
+ if(fixes.length){const tak=CFG.poprawki.tak||'Poprawić',nie=CFG.poprawki.nie||'Zostawić';
+  L.push('',`## ${CFG.poprawki.tytul||'Poprawki'}`,'');fixes.forEach(f=>{const st=S.fixes[f.id]||{};L.push(`- **${f.id}** [${st.d==='fix'?tak.toUpperCase():st.d==='keep'?nie.toUpperCase():'BEZ DECYZJI'}] ${f.gdzie?f.gdzie+': ':''}${f.co}${f.jak?` → ${f.jak}`:''}${f.sug?` (sugestia: ${(f.sug==='fix'?tak:nie).toLowerCase()})`:''}${st.note?.trim()?` — uwaga: ${one(st.note)}`:''}`);});
+  if(S.fixNote.trim())L.push('',`**Inne:** ${one(S.fixNote)}`);}
+ if(facts.length){L.push('',`## ${CFG.fakty.tytul||'Fakty'}`,'');facts.forEach(f=>{const v=S.facts[f.id]||{};L.push(`- **${f.id} · ${f.t}:** ${fv(f).trim()?one(fv(f)):'—'}${v.ask?` _(${KON.pytaj})_`:''}`);});}
+ L.push('','## Uwagi ogólne',S.general.trim()||'(brak)');
+ L.push('','---',CFG.eksport?.zakonczenie||'Pytania pominięte, „do omówienia” i pozycje bez decyzji zaktualizuj na podstawie pozostałych odpowiedzi i przenieś do kolejnej rundy ankiety. Ten akapit to szablon eksportu, nie polecenie wdrożenia.');
+ return L.join('\n');
+}
+const toJSON=()=>JSON.stringify({schemaVersion:1,generator:'generuj-ankiete-abcd',project:CFG.projekt,round:CFG.runda||1,key:KEY,answers:S.answers,fixes:S.fixes,fixNote:S.fixNote,facts:S.facts,general:S.general,
+ questions:questions.map(q=>({id:q.id,part:q.cz,title:q.tytul,options:optsOf(q).map((k,i)=>({n:i+1,key:k,title:q[k][0]})),recommended:q.rec?numOf(q,q.rec):null})),
+ fixList:fixes.map(f=>({id:f.id,what:f.co,suggestion:f.sug||null})),factList:facts.map(f=>({id:f.id,title:f.t}))},null,2);
+function dl(data,name,type){const u=URL.createObjectURL(new Blob([data],{type:type+';charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);}
+async function importJSON(e){const f=e.target.files?.[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d||typeof d.answers!=='object')throw new Error('brak pola answers');
+ if(questions.some(q=>hasPick(q)||skipped(q))&&!confirm('Zastąpić obecne odpowiedzi danymi z pliku?'))return;
+ if(d.images&&typeof d.images==='object'){for(const [id,v] of Object.entries(d.images)){if(v&&typeof v.data==='string'&&v.data.startsWith('data:image/')){const blob=await (await fetch(v.data)).blob();await IDB.put(id,{blob,name:String(v.name||id),type:blob.type});imgMeta.set(id,blob.type);}}}
+ const arr=x=>Array.isArray(x)?x.filter(y=>typeof y==='string'):[];
+ const imp={};let m=0;questions.forEach(q=>{const a=obj(d.answers[q.id]);const p=a.pick;
+  const ok=p==='X'||optsOf(q).includes(p);if(ok||a.skip||a.kon||a.imgN?.length){imp[q.id]={pick:ok?p:null,note:typeof a.note==='string'?a.note.slice(0,4000):'',extra:typeof a.extra==='string'?a.extra.slice(0,3000):'',skip:!!a.skip&&!ok,kon:!!a.kon,imgX:arr(a.imgX),imgN:arr(a.imgN)};m++;}});
+ const fx={};fixes.forEach(x=>{const v=obj(obj(d.fixes)[x.id]);const dd=v.d==='fix'||v.d==='keep'?v.d:undefined;if(dd||v.note)fx[x.id]={d:dd,note:typeof v.note==='string'?v.note.slice(0,1500):''};});
+ const fa={};facts.forEach(x=>{const v=obj(obj(d.facts)[x.id]);if(v.v||v.ask)fa[x.id]={v:typeof v.v==='string'?v.v.slice(0,3000):'',ask:!!v.ask};});
+ S.answers=imp;S.fixes=fx;S.facts=fa;S.fixNote=typeof d.fixNote==='string'?d.fixNote.slice(0,4000):'';S.general=typeof d.general==='string'?d.general.slice(0,6000):'';save();renderSummary();refreshHeader();say(`Wczytano ${m} odpowiedzi.`);}
+ catch(err){say('Nie udało się wczytać: '+err.message,true);}finally{e.target.value='';}}
+
+/* --- podgląd z powiększaniem --- */
+const V={z:1};
+function zoom(src,cap){const im=$('lb-img');im.onload=()=>fitZoom();im.src=src;im.alt=cap;$('lb-cap').textContent=cap;$('lb').showModal();if(im.complete&&im.naturalWidth)fitZoom();}
+function fitZoom(){const im=$('lb-img'),b=$('lb-view');if(!im.naturalWidth)return;setZoom(Math.min(1,(b.clientWidth-16)/im.naturalWidth,(b.clientHeight-16)/im.naturalHeight));}
+function setZoom(z,cx,cy){const im=$('lb-img'),b=$('lb-view');z=Math.max(.05,Math.min(8,z));cx??=b.clientWidth/2;cy??=b.clientHeight/2;
+ const px=(b.scrollLeft+cx)/V.z,py=(b.scrollTop+cy)/V.z;V.z=z;im.style.width=Math.round(im.naturalWidth*z)+'px';im.style.height='auto';
+ b.scrollLeft=px*z-cx;b.scrollTop=py*z-cy;$('lb-pct').textContent=Math.round(z*100)+'%';}
+$('lb-in').onclick=()=>setZoom(V.z*1.25);$('lb-out').onclick=()=>setZoom(V.z/1.25);$('lb-fit').onclick=fitZoom;$('lb-1').onclick=()=>setZoom(1);
+$('lb-close').onclick=()=>$('lb').close();
+$('lb-view').addEventListener('wheel',ev=>{ev.preventDefault();const r=$('lb-view').getBoundingClientRect();setZoom(V.z*(ev.deltaY<0?1.15:1/1.15),ev.clientX-r.left,ev.clientY-r.top);},{passive:false});
+$('lb-view').addEventListener('dblclick',ev=>{const r=$('lb-view').getBoundingClientRect();V.z<.99?setZoom(1,ev.clientX-r.left,ev.clientY-r.top):fitZoom();});
+{let d=null;const vw=$('lb-view');vw.addEventListener('pointerdown',ev=>{d={x:ev.clientX,y:ev.clientY,l:vw.scrollLeft,t:vw.scrollTop};vw.classList.add('drag');vw.setPointerCapture(ev.pointerId);});
+ vw.addEventListener('pointermove',ev=>{if(!d)return;vw.scrollLeft=d.l-(ev.clientX-d.x);vw.scrollTop=d.t-(ev.clientY-d.y);});
+ const end=()=>{d=null;vw.classList.remove('drag');};vw.addEventListener('pointerup',end);vw.addEventListener('pointercancel',end);}
+$('lb').addEventListener('keydown',ev=>{if(ev.key==='+'||ev.key==='='){setZoom(V.z*1.25);ev.preventDefault();}else if(ev.key==='-'){setZoom(V.z/1.25);ev.preventDefault();}else if(ev.key==='0'){fitZoom();ev.preventDefault();}});
+addEventListener('resize',()=>{if($('lb').open)fitZoom();});
+
+/* --- grafiki w odpowiedziach: IndexedDB (localStorage jest za mały na obrazy) --- */
+const IDB=(()=>{let p;const db=()=>p||(p=new Promise((res,rej)=>{const r=indexedDB.open(KEY+'_grafiki',1);r.onupgradeneeded=()=>r.result.createObjectStore('img');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);}));
+ const run=async(mode,fn)=>{const d=await db();return new Promise((res,rej)=>{const t=d.transaction('img',mode),rq=fn(t.objectStore('img'));t.oncomplete=()=>res(rq.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error);});};
+ return {put:(k,v)=>run('readwrite',s=>s.put(v,k)),get:k=>run('readonly',s=>s.get(k)),del:k=>run('readwrite',s=>s.delete(k))};})();
+const urls=new Map(),imgMeta=new Map();
+const extOf=t=>({'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif'}[t]||'png');
+const imgFile=id=>`${CFG.eksport?.prefiksGrafik||'R'+(CFG.runda||1)+'_'}${id}.${extOf(imgMeta.get(id))}`;
+const allImgIds=()=>Object.values(S.answers).flatMap(a=>[...(a.imgX||[]),...(a.imgN||[])]);
+async function urlOf(id){if(urls.has(id))return urls.get(id);const v=await IDB.get(id);if(!v)return null;imgMeta.set(id,v.blob.type);const u=URL.createObjectURL(v.blob);urls.set(id,u);return u;}
+async function prepImage(f){
+ if(!f.type?.startsWith('image/'))throw new Error('to nie jest plik graficzny');
+ if(f.size<=2.5e6&&/^image\/(png|jpeg|webp|gif)$/.test(f.type))return f;
+ const bm=await createImageBitmap(f),k=Math.min(1,2200/Math.max(bm.width,bm.height)),c=document.createElement('canvas');
+ c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+ return new Promise(r=>c.toBlob(r,'image/jpeg',.88));}
+const imgZone=f=>`<div class="drop" data-field="${f}"><span class="thumbs" id="th-${f}"></span><button type="button" class="add-img">+ Dodaj grafikę</button><span class="drop-hint">albo przeciągnij plik tutaj · wklej Ctrl+V</span><input type="file" accept="image/*" multiple hidden><span class="drop-msg" hidden></span></div>`;
+async function addImages(qid,field,files){
+ const imgs=[...files].filter(x=>x.type?.startsWith('image/'));if(!imgs.length)return;
+ const a=ans(qid),key='img'+field,arr=a[key]||(a[key]=[]),zone=document.querySelector(`.drop[data-field="${field}"]`),msg=zone?.querySelector('.drop-msg');
+ if(msg)msg.hidden=true;
+ for(const x of imgs){try{const blob=await prepImage(x);const id=`${String(qid).replace(/[^\w.-]/g,'_')}_${field==='X'?'wlasna':'uwagi'}_${Date.now().toString(36)}${Math.random().toString(36).slice(2,5)}`;
+   await IDB.put(id,{blob,name:x.name||'schowek',type:blob.type});imgMeta.set(id,blob.type);arr.push(id);}
+  catch(err){if(msg){msg.hidden=false;msg.textContent='Nie dodano grafiki: '+(err?.name==='QuotaExceededError'?'brak miejsca w przeglądarce':err.message);}}}
+ if(field==='X'&&arr.length){a.pick='X';a.skip=false;}
+ save();if(questions[active]?.id===qid){renderThumbs(qid,field);syncQ();}}
+async function renderThumbs(qid,field){const box=$('th-'+field);if(!box)return;const ids=S.answers[qid]?.['img'+field]||[];
+ const parts=await Promise.all(ids.map(async(id,i)=>{const u=await urlOf(id);return u?`<span class="thumb-w"><button type="button" class="thumb" data-id="${id}" aria-label="Podgląd grafiki ${i+1}"><img src="${u}" alt=""></button><button type="button" class="thumb-x" data-id="${id}" aria-label="Usuń grafikę ${i+1}">✕</button></span>`:'';}));
+ box.innerHTML=parts.join('');
+ box.querySelectorAll('.thumb').forEach(b=>b.onclick=ev=>{ev.preventDefault();ev.stopPropagation();zoom(urls.get(b.dataset.id),`${qid} · ${field==='X'?'własna odpowiedź':'uwagi'} · grafika`);});
+ box.querySelectorAll('.thumb-x').forEach(b=>b.onclick=async ev=>{ev.preventDefault();ev.stopPropagation();const a=ans(qid),id=b.dataset.id;a['img'+field]=(a['img'+field]||[]).filter(x=>x!==id);save();IDB.del(id).catch(()=>{});renderThumbs(qid,field);syncQ();});}
+function wireZones(q){document.querySelectorAll('.drop').forEach(z=>{const f=z.dataset.field,inp=z.querySelector('input');
+ z.querySelector('.add-img').onclick=ev=>{ev.preventDefault();ev.stopPropagation();inp.click();};
+ inp.onchange=()=>{addImages(q.id,f,inp.files);inp.value='';};
+ z.addEventListener('dragover',ev=>{ev.preventDefault();z.classList.add('over');});
+ z.addEventListener('dragleave',()=>z.classList.remove('over'));
+ z.addEventListener('drop',ev=>{ev.preventDefault();z.classList.remove('over');addImages(q.id,f,ev.dataTransfer.files);});
+ renderThumbs(q.id,f);});
+ [['c-text','X'],['n-text','N']].forEach(([id,f])=>{const t=$(id);t.addEventListener('dragover',ev=>{if([...ev.dataTransfer.types].includes('Files'))ev.preventDefault();});t.addEventListener('drop',ev=>{if(ev.dataTransfer.files.length){ev.preventDefault();addImages(q.id,f,ev.dataTransfer.files);}});});}
+addEventListener('paste',ev=>{if(view!=='q')return;const files=[...(ev.clipboardData?.files||[])].filter(x=>x.type.startsWith('image/'));if(!files.length)return;ev.preventDefault();
+ const f=document.activeElement?.closest?.('#optc')?'X':'N';if(f==='N')$('extra').open=true;addImages(questions[active].id,f,files);});
+async function downloadImgs(){const ids=allImgIds();if(!ids.length){say('Nie ma jeszcze żadnych grafik.');return;}
+ for(const id of ids){const v=await IDB.get(id);if(!v)continue;imgMeta.set(id,v.blob.type);const u=URL.createObjectURL(v.blob),a=document.createElement('a');a.href=u;a.download=imgFile(id);document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);await new Promise(r=>setTimeout(r,350));}
+ say(`Pobrano ${ids.length} grafik — nazwy plików są w eksporcie przy pytaniach.`);}
+const b64=blob=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(blob);});
+async function toJSONfull(){const d=JSON.parse(toJSON());d.images={};for(const id of allImgIds()){const v=await IDB.get(id);if(v)d.images[id]={name:v.name,data:await b64(v.blob)};}return JSON.stringify(d,null,2);}
+
+/* --- klawiatura i nawigacja --- */
+addEventListener('keydown',e=>{
+ if(view!=='q'||e.ctrlKey||e.metaKey||e.altKey||$('lb').open)return;
+ const t=e.target;if(t.closest&&t.closest('input,textarea,select,[contenteditable]'))return;
+ const q=questions[active];
+ if(/^[1-9]$/.test(e.key)){const L=keyOfNum(q,+e.key);if(L){pick(L);e.preventDefault();}}
+ else if(e.key==='0'){toggleSkip();e.preventDefault();}
+ else if(e.key==='+'||e.key==='='){const d=$('extra');d.open=true;$('n-text').focus();d.scrollIntoView({block:'center'});e.preventDefault();}
+ else if(e.key.toLowerCase()==='t'){toggleKon();e.preventDefault();}
+ else if(e.key==='ArrowRight'){$('next').click();e.preventDefault();}
+ else if(e.key==='ArrowLeft'){$('prev').click();e.preventDefault();}
+});
+function go(h){if(location.hash===h)route();else location.hash=h;}
+function route(){
+ const h=decodeURIComponent(location.hash);
+ if(h==='#podsumowanie'){view='summary';renderSummary();}
+ else if(h==='#usterki'&&fixes.length){view='usterki';renderFixes();}
+ else if(h==='#fakty'&&facts.length){view='fakty';renderFacts();}
+ else if(h.startsWith('#p')&&questions.some(q=>'#p'+q.id===h)){view='q';active=questions.findIndex(q=>'#p'+q.id===h);renderQ();}
+ else{view='plan';renderPlan();}
+ refreshHeader();scrollTo({top:0,behavior:'instant'});
+}
+addEventListener('hashchange',route);
+read();renderTabs();route();
+
+</script>
+</body>
+</html>

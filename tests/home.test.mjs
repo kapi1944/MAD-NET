@@ -38,51 +38,59 @@ test('HOME: osobne zasoby, język polski, brak zależności od stylów cennika',
   assert.equal(spawnSync(process.execPath, ['--check', fileURLToPath(new URL('../assets/js/home.js', import.meta.url))]).status, 0);
 });
 
-test('cennik: specjalistyczny main i chronione moduły pozostają zgodne z baseline', () => {
-  const manifest = JSON.parse(czytaj('docs/integracja-home-v3/dowody/manifest-cennika.json'));
-  // Kontrakt portów, pionowych przewodów i lokalnej biblioteki mapy po konsolidacji.
-  const skrotyEtapu05 = {
-  "assets/css/hero-hybryda.css": "bfd2165094d6bb39ce53236f554731b0e1b4354ee6f1a40cf0324b089a7dcc1b",
-  "assets/css/styles.css": "ed95b7d0065ee14a8662773b5792df72366e5d944e93a80a913b481f98750721",
-  "assets/js/cennik.js": "76255ec36d3c84f185af5f24419cf3b2d601da8ec40922db15b26a5fb697f8c3",
-  "assets/js/hero-rack.js": "4c11a7d6bdc8da3ac38af32bcd09cd50d54dec15b647d4d56ffa1d424e8e91aa",
-  "assets/js/dostepnosc.js": "625b0137409ecf4a6a250eeface2932f3ea5fd819e0d1b4058547b8bf6842132"
-};
-  for (const wpis of manifest.filter(wpis => wpis.plik.startsWith('assets/'))) {
-    // Git może zmieniać końce linii tekstu między Windows a Linux.
-    const bajty = czytaj(wpis.plik === 'index.html' ? 'cennik.html' : wpis.plik);
-    if (skrotyEtapu05[wpis.plik]) {
-      assert.equal(skrot(bajty.toString().replaceAll('\r\n', '\n')), skrotyEtapu05[wpis.plik], wpis.plik);
-    } else {
-      assert.ok([wpis.sha256Git, wpis.sha256Lokalny].includes(skrot(/\.(css|js|svg)$/.test(wpis.plik) ? bajty.toString().replaceAll('\r\n', '\n') : bajty)), wpis.plik);
-    }
-  }
-  const przed = execFileSync('git', ['show', '603ecb6b34509db80b46d659b0eeb1368eb2f275:cennik.html'], {encoding:'utf8'});
-  const opisEtapu05 = "<p class=\"compare-sub\">Zaznacz dowolną liczbę technologii — jedną, dwie lub wszystkie trzy. Wybrane cenniki pojawią się poniżej, jeden pod drugim, z oddzielnymi kolorami i pełnymi parametrami. Diody ACT w portach LAN i FIBER oraz symbole Wi-Fi w tabeli AIR pokazują tempo odpowiadające prędkości pakietu.</p>";
-  const opisBazowy = przed.match(/<p class="compare-sub">[\s\S]*?<\/p>/)[0];
+// Redesign UI (docs/ui-redesign/WDROZENIE.md) świadomie zmienia main cennika, formularz, HERO i sekcje strony głównej.
+// Zamiast zamrożonych skrótów całych plików zostaje ochrona danych handlowych: 13 pakietów, ceny i opłaty.
+test('cennik: dane handlowe (PLAN_DATA, ceny, opłaty) bez zmian', () => {
   const daneBazowe = execFileSync('git', ['show', '1987ad3aa8a65fd1aa86f077af1addf3225bb228:assets/js/cennik.js'], {encoding:'utf8'}).replaceAll('\r\n', '\n');
   assert.equal(czytaj('assets/js/cennik.js').toString().replaceAll('\r\n', '\n').split('const TITLES=')[0], daneBazowe.split('const TITLES=')[0], '13 pakietów, ceny i opłaty bez zmian');
-  const main = tresc => tresc.match(/<main>[\s\S]*?<\/main>/)[0].replaceAll('\r\n', '\n');
-  // Zatwierdzony zakres 09A: nowy wzorzec wyłącznie formularza, reszta main nadal identyczna.
-  const sekcjaFormularza=/<section class="contact contact--with-map"[\s\S]*?<\/section>/;
-  const aktualnyCennik=czytaj('cennik.html').toString();
-  assert.equal(skrot(aktualnyCennik.match(sekcjaFormularza)[0].replaceAll('\r\n','\n')),'4e67449a182c0b8562cfa500fe49dd7532ee0d40b8f480e1b3810e8e65e43df9','Zatwierdzony formularz 09A');
-  assert.equal(skrot(czytaj('assets/css/dostepnosc.css').toString().replaceAll('\r\n','\n')),'90e862954569c471d1354563d76ca01aa9ea22c8d6044bc58111204503771f73','Lokalne style formularza 09A');
-  assert.equal(main(aktualnyCennik.replace(sekcjaFormularza,przed.match(sekcjaFormularza)[0]).replace(opisEtapu05, opisBazowy).replaceAll('SC/APC', 'SC/UPC')), main(przed));
 });
 
-
-test('HOME V5: nawigacja, stopka i sekcje poza zakresem zachowują treść', () => {
-  const baza = execFileSync('git', ['show', '201931a:index.html'], {encoding:'utf8'});
-  for(const klasa of ['sekcja-powody','sekcja-proces','sekcja-relacje','sekcja-kontakt']){
-    const wyrazenie=new RegExp('<section class="[^">]*'+klasa+'[\\s\\S]*?<\\/section>');
-    assert.equal(html.match(wyrazenie)[0].replaceAll('\r\n','\n'),baza.match(wyrazenie)[0].replaceAll('\r\n','\n'),klasa);
-  }
-  for(const znacznik of ['header','footer']){
-    const wyrazenie=new RegExp('<'+znacznik+'[\\s\\S]*?<\\/'+znacznik+'>');
-    assert.equal(html.match(wyrazenie)[0].replaceAll('\r\n','\n'),baza.match(wyrazenie)[0].replaceAll('\r\n','\n'),znacznik);
-  }
-  assert.match(html,/Internet\.<br><span>Po sąsiedzku\./);
+test('HOME: wspólny nagłówek i trzy karty technologii', () => {
+  assert.match(html,/wspolny-naglowek/);
+  assert.match(html,/wspolna-stopka/);
   assert.equal((html.match(/class="technologia-karta /g)||[]).length,3);
-  assert.match(html,/cennik.html\?technologia=FIBER#cennik/);
 });
+
+// Etap 2 (docs/ui-redesign/WDROZENIE.md): treść <main> strony głównej.
+const glowna = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+
+test('HOME etap 2.4: „do X Mbit/s” = maksimum z PLAN_DATA, bez cen w kartach', async () => {
+  const {runInNewContext} = await import('node:vm');
+  const kod = czytaj('assets/js/cennik.js').toString().split('const TITLES=')[0];
+  const dane = runInNewContext(`${kod};PLAN_DATA`);
+  const wpisy = [...glowna.matchAll(/data-predkosc-max="(LAN|FIBER|AIR)">(\d+)</g)];
+  assert.equal(wpisy.length, 6, 'karta technologii + chip w bento dla każdej technologii');
+  for (const [, technologia, wartosc] of wpisy) {
+    assert.equal(Number(wartosc), Math.max(...dane[technologia].map(pakiet => pakiet.down)), technologia);
+  }
+  assert.doesNotMatch(glowna, /\bzł\b/, 'ceny tylko w cenniku');
+});
+
+test('HOME etap 2: jeden telefon, bez strzałek, bez kart-cytatów i odznaki GPS', () => {
+  assert.doesNotMatch(html, /91 387 45 00|913874500/, 'U4: numer 91 387 45 00 usunięty');
+  assert.ok(glowna.includes('href="tel:+48608144747"'));
+  assert.match(glowna, /608 144 747/);
+  assert.doesNotMatch(glowna, /↗|↘|#ik-strzalka/, 'U6: ikony zamiast strzałek');
+  assert.doesNotMatch(glowna, /cudzyslow|sekcja-relacje|class="relacja"/, 'U11: bez kart-cytatów');
+  assert.doesNotMatch(glowna, /mapa-gps-badge|wybrane-wspolrzedne|WSPÓŁRZĘDNE|GPS/, 'T.5: mapa bez odznaki i współrzędnych');
+  assert.doesNotMatch(glowna, /potwierdzamy indywidualnie/, 'T.2: bez dopisków poza cennikiem i formularzem');
+  assert.doesNotMatch(glowna, /class="zaleta"|obszar-atuty/, 'U12: każdy atut raz');
+  assert.equal((glowna.match(/class="powod"/g) || []).length, 4);
+  const proces = glowna.match(/id="jak-dzialamy"[\s\S]*?<\/section>/)[0];
+  assert.deepEqual([...proces.matchAll(/class="numer-kroku" aria-hidden="true">([0-9]+)</g)].map(wynik => wynik[1]), ['1', '2', '3', '4']);
+  assert.equal((proces.match(/<svg viewBox="0 0 320 200"/g) || []).length, 4);
+  assert.doesNotMatch(proces, /do-uzupelnienia|Dobieramy najlepsze|Sprawna instalacja/, 'U16: konkretne opisy bez deklarowania nieustalonych terminów');
+});
+
+test('HOME etap 2.1/2.6: pole miejscowości z zasieg.js i przejście do formularza', () => {
+  assert.ok(html.indexOf('./assets/js/zasieg.js') > 0 && html.indexOf('./assets/js/zasieg.js') < html.indexOf('./assets/js/home.js'), 'zasieg.js przed home.js');
+  assert.match(glowna, /<form class="hero-sprawdz" id="sprawdz-zasieg" action="\.\/cennik\.html#kontakt" method="get"/, 'bez JS: GET cennik.html?miejscowosc=…#kontakt');
+  assert.match(glowna, /<label[^>]+for="hero-miejscowosc">Twoja miejscowość<\/label>/);
+  assert.match(glowna, /id="hero-miejscowosc" name="miejscowosc"/);
+  const js = czytaj('assets/js/home.js').toString();
+  assert.ok(js.includes('Działamy w Twojej okolicy — wyślij zapytanie, potwierdzimy adres.'));
+  assert.ok(js.includes('Ta miejscowość wymaga sprawdzenia — wyślij zapytanie, zweryfikujemy lokalizację.'));
+  assert.ok(js.includes('madnetSprawdzZasieg'));
+  assert.match(js, /cennik\.html\?miejscowosc=\$\{encodeURIComponent\(nazwa\)\}#kontakt/);
+});
+

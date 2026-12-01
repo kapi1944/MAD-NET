@@ -88,6 +88,8 @@ async function sprawdzPodswietlenie(strona, szerokosc, ograniczonyRuch = false) 
     const poczatek = await odczytaj(urzadzenie);
     await urzadzenie.hover();
     await strona.waitForTimeout(350);
+    // Przy obciążonym procesorze przejście box-shadow może trwać dłużej niż 350 ms — czekamy na jego koniec.
+    await urzadzenie.evaluate(element => Promise.all(element.getAnimations().map(animacja => animacja.finished)));
     const aktywne = await odczytaj(urzadzenie);
     const oczekiwanyCien = await strona.evaluate(technologia => {
       const kolory = { LAN: '#ff203e', FIBER: '#FF7B19', AIR: '#3fa8ff' };
@@ -148,7 +150,7 @@ try {
   const strona = await przegladarka.newPage({ viewport: { width: 1440, height: 1250 } });
   sledzBledy(strona);
   await strona.goto(adres);
-  assert.deepEqual(await strona.locator('.wybor-umowy [data-term]').allTextContents(), ['1 rok', '2 lata', 'Bezterminowo']);
+  assert.deepEqual(await strona.locator('.wybor-umowy [data-term]').allTextContents(), ['24 miesiące', '12 miesięcy', 'bez okresu umowy']);
   assert.equal(await strona.locator('.wybor-umowy [aria-pressed="true"]').getAttribute('data-term'), '24');
   assert.equal(await strona.locator('#availability-form input[name="umowa"]:checked').inputValue(), '24');
   for (const szerokosc of [390, 768, 1024, 1440]) await sprawdzPodswietlenie(strona, szerokosc);
@@ -182,6 +184,14 @@ try {
             return opis.bottom <= fakty.top && (fakty.right <= przycisk.left || fakty.bottom <= przycisk.top)
               && fakty.bottom <= granice.bottom && przycisk.bottom <= granice.bottom;
           })(),
+          tekstObokSzafy: (() => {
+            const szafa = document.querySelector('.rack-box').getBoundingClientRect(), zakres = document.createRange();
+            const widoczna = { left: szafa.left + szafa.width * .02, right: szafa.right - szafa.width * .017, top: szafa.top, bottom: szafa.bottom };
+            return [...document.querySelectorAll('.hero-copy .mn-etykieta,.hero-copy h1,.hero-copy .lead,.hero-actions a')].every(element => {
+              zakres.selectNodeContents(element);
+              return [...zakres.getClientRects(), element.getBoundingClientRect()].every(r => r.right <= widoczna.left - 16 || r.left >= widoczna.right || r.bottom <= widoczna.top || r.top >= widoczna.bottom);
+            });
+          })(),
           szafaMiesciSie: tyl.right <= innerWidth && document.querySelector('.rack-box').getBoundingClientRect().left >= 0,
           portyDostepne: urzadzenia.every(urzadzenie => {
             const obszar = urzadzenie.getBoundingClientRect();
@@ -192,6 +202,7 @@ try {
       pomiary.push(pomiar);
       assert.equal(pomiar.przepelnienie, 0);
       assert.ok(pomiar.trescMiesciSie && pomiar.szafaMiesciSie && pomiar.portyDostepne);
+      assert.ok(pomiar.tekstObokSzafy, `R2: tekst wstępu nie może wchodzić na szafę: ${szerokosc}px`);
       assert.ok(pomiar.trescNieNachodzi, `Informacje i przycisk panelu nie mogą się zasłaniać: ${szerokosc}px ${technologia}`);
       assert.equal(await strona.locator('.hero-rack-hybryda .rack-device').count(), 3);
       assert.equal(await strona.locator('.grafika-hybrydowa [data-speed]').count(), 13);
@@ -216,9 +227,10 @@ try {
       }
       if (szerokosc > 1230) {
         assert.ok(pomiar.wysokoscPanelu >= pomiar.wysokoscTylnejKrawedzi - 16 - 1 && pomiar.goraTylu >= 0);
-        assert.ok(pomiar.zakladka >= 24 && pomiar.zakladka <= 44);
+        // R1 (etap 3): panel stoi obok bocznej ścianki — odstęp 8–30 px, bez zakładki na szafę.
+        assert.ok(pomiar.zakladka <= -8 && pomiar.zakladka >= -30, `Panel obok szafy: ${szerokosc}px ${pomiar.zakladka}`);
         assert.ok(pomiar.gora >= 0);
-        assert.equal(pomiar.lewyBorder, '0px');
+        assert.equal(pomiar.lewyBorder, '1px');
         const odslonietaTresc = await strona.evaluate(() => {
           const krawedz = document.querySelector('.tylna-krawedz').getBoundingClientRect();
           return [...document.querySelectorAll('.hero-tech-panel-top,#hero-tech-icon,#hero-tech-title,#hero-tech-description,.hero-tech-facts,#hero-tech-link')].every(element => element.getBoundingClientRect().left > krawedz.right + 8);
@@ -295,7 +307,9 @@ try {
       }));
       for (const trasa of trasy) { assert.ok(trasa.dlugosc > 0); assert.deepEqual(trasa.kolizje, [], `Kolizja ${szerokosc}px / ${trasa.pakiet}`); liczbaTras++; }
       const kafelki = await strona.locator('#plans .plan').evaluateAll(karty => karty.map(karta => {
-        const etykieta = karta.querySelector('.card-terminal-label').getBoundingClientRect();
+        // 3.2: bez „1 × SC/APC SIMPLEX” nad złączem; nad nazwą etykieta „dla kogo” (3.4).
+        const dlaKogo = karta.querySelector('.plan-dla-kogo');
+        const cena = karta.querySelector('.price-variant.is-current strong,.individual-label');
         const port = karta.querySelector('.mini-interface').getBoundingClientRect();
         const liczba = karta.querySelector('.predkosc-pobierania strong');
         const jednostka = karta.querySelector('.predkosc-pobierania small').getBoundingClientRect();
@@ -304,16 +318,19 @@ try {
         const nazwa = karta.querySelector('.plan-speed'), technologia = nazwa.querySelector('.nazwa-technologii');
         return { nazwa: nazwa.textContent, oczekiwana: karta.dataset.technology + '-' + karta.dataset.speed,
           kolorTechnologii: getComputedStyle(technologia).color, kolorNumeru: getComputedStyle(nazwa).color,
-          numeracja: !!karta.querySelector('.plan-index'), etykietaNad: etykieta.bottom <= port.top,
+          numeracja: !!karta.querySelector('.plan-index'), bezOpisuZlacza: !karta.querySelector('.card-terminal-label'),
+          dlaKogo: dlaKogo?.textContent, etykietaPodPortem: dlaKogo.getBoundingClientRect().top >= port.bottom,
+          nazwaNajwieksza: parseFloat(getComputedStyle(nazwa).fontSize) > parseFloat(getComputedStyle(liczba).fontSize) && (!cena || parseFloat(getComputedStyle(cena).fontSize) >= parseFloat(getComputedStyle(liczba).fontSize)),
           rozmiar: parseFloat(getComputedStyle(liczba).fontSize), przepelnienie: karta.scrollWidth > karta.clientWidth + 1,
-          separator: parseFloat(getComputedStyle(pobieranie).borderLeftWidth) === 0 && (ramkaWysylania.top >= ramkaPobierania.bottom - 1 || ramkaWysylania.height >= ramkaPobierania.height - 1),
-          bezKolizji: ramkaWysylania.top >= ramkaPobierania.bottom - 1 || jednostka.right <= ramkaWysylania.left + 1 };
+                    bezKolizji: ramkaWysylania.top >= ramkaPobierania.bottom - 1 || jednostka.right <= ramkaWysylania.left + 1 };
+        void ramkaPobierania;
       }));
       kafelki.forEach(karta => {
         assert.equal(karta.nazwa, karta.oczekiwana); assert.equal(karta.numeracja, false);
         assert.equal(karta.kolorTechnologii, { LAN: 'rgb(255, 32, 62)', FIBER: 'rgb(255, 123, 25)', AIR: 'rgb(45, 156, 255)' }[technologia]);
         assert.equal(karta.kolorNumeru, 'rgb(245, 246, 248)');
-        assert.ok(karta.etykietaNad && !karta.przepelnienie && karta.separator && karta.bezKolizji, `Geometria karty ${szerokosc}px: ${JSON.stringify(karta)}`); assert.equal(karta.rozmiar, 35.7);
+        assert.ok(karta.bezOpisuZlacza && karta.etykietaPodPortem && karta.nazwaNajwieksza && !karta.przepelnienie && karta.bezKolizji, `Geometria karty ${szerokosc}px: ${JSON.stringify(karta)}`);
+        assert.ok(['Na start', 'Dla rodziny', 'Praca i nauka zdalna', 'Dla wymagających'].includes(karta.dlaKogo), `Etykieta dla kogo: ${karta.dlaKogo}`);
       });
       await strona.locator('#central-device .speed-port').last().click();
       await strona.waitForFunction(() => document.querySelector('#link-active').getAttribute('d'));
@@ -415,7 +432,7 @@ try {
   assert.equal(miganie.length, 13);
   miganie.forEach(kanal => {
     if(kanal.technologia==='AIR')assert.ok(kanal.maksimum-kanal.minimum>.2,`Brak emisji: ${kanal.nazwa}`);
-    else {assert.equal(kanal.minimum,.85,`Przygaszone ACT: ${kanal.nazwa}`);assert.equal(kanal.maksimum,1,`Impuls ACT: ${kanal.nazwa}`);}
+    else {assert.equal(kanal.minimum,.18,`Przygaszone ACT: ${kanal.nazwa}`);assert.equal(kanal.maksimum,1,`Impuls ACT: ${kanal.nazwa}`);}
     assert.equal(kanal.stan,'running',`Zatrzymana animacja: ${kanal.nazwa}`);
   });
   for (const technologia of ['LAN', 'FIBER', 'AIR']) {

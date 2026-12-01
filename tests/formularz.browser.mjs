@@ -33,6 +33,13 @@ async function blad(tekst){
  assert.ok(await strona.locator('#availability-thanks').isHidden());
 }
 function zalicz(nazwa){wyniki.push(nazwa);console.log('PASS formularz: '+nazwa);}
+// 4.2: mapa wczytuje się sama po wejściu w sekcję; przycisk służy tylko do ponowienia.
+async function uruchomMape(){
+ await strona.locator('#availability-map').scrollIntoViewIfNeeded();
+ await strona.waitForFunction(()=>!document.querySelector('#availability-map-pin').disabled||(!document.querySelector('#availability-map-loading').classList.contains('is-hidden')&&!document.querySelector('#availability-map-load').disabled&&document.querySelector('#availability-map-load').textContent.includes('Ponów')));
+ if(await strona.locator('#availability-map-pin').isDisabled())await strona.locator('#availability-map-load').click();
+ await strona.waitForFunction(()=>!document.querySelector('#availability-map-pin').disabled);
+}
 try{
  await poczekajNaSerwer(serwer);przegladarka=await uruchomPrzegladarke();
  kontekst=await przegladarka.newContext({reducedMotion:'reduce',hasTouch:true});
@@ -160,7 +167,7 @@ try{
  await strona.locator('#availability-address-search').click();await strona.waitForFunction(()=>document.querySelector('#availability-location-summary').classList.contains('has-location'));
  await strona.locator('#availability-street').fill('Nowa testowa 24');assert.match(await strona.locator('#availability-location-description').innerText(),/Nie wskazano/);
  await wyslij();await strona.waitForFunction(()=>!document.querySelector('#availability-thanks').hidden);assert.equal(zapytania[0].dane.position,null);
- await przygotuj();await danePoprawne();await strona.locator('#availability-map-load').click();await strona.waitForFunction(()=>!document.querySelector('#availability-map-pin').disabled);
+ await przygotuj();await danePoprawne();await uruchomMape();
  await strona.locator('#availability-map-pin').click();await strona.locator('#availability-town').fill('');await strona.locator('#availability-street').fill('');
  await strona.locator('#availability-map-pin').click();await wyslij();await strona.waitForFunction(()=>!document.querySelector('#availability-thanks').hidden);
  assert.equal(zapytania[0].dane.mapSource,'manual');assert.ok(Number.isFinite(zapytania[0].dane.position.lat));
@@ -182,7 +189,7 @@ try{
  await strona.locator('#availability-map-load').click();await strona.waitForFunction(()=>document.querySelector('#availability-map-load').textContent.includes('Ponów'));
  await wyslij();await strona.waitForFunction(()=>!document.querySelector('#availability-thanks').hidden);assert.equal(zapytania[0].dane.position,null);
  await strona.unroute('**/assets/vendor/leaflet/leaflet.js');
- await przygotuj();await strona.locator('#availability-map-load').click();await strona.waitForFunction(()=>!document.querySelector('#availability-map-pin').disabled);
+ await przygotuj();await uruchomMape();
  await strona.locator('#availability-map-pin').focus();await strona.keyboard.press('Enter');assert.match(await strona.locator('#availability-location-description').innerText(),/ręcznie/);
  await strona.locator('#availability-map-pin').tap();
  assert.match(await strona.locator('#availability-location-description').innerText(),/ręcznie/);
@@ -196,12 +203,13 @@ try{
  zalicz('niedostępny podkład mapy: formularz działa, ponowienie ładuje lokalny podkład');
 
  for(const sukces of [true,false]){
-  await przygotuj();await danePoprawne();let zwolnijMape,rozpoczetoMape;
+  await przygotuj();let zwolnijMape,rozpoczetoMape;
   if(!sukces)odpowiedzAPI=trasa=>trasa.fulfill({status:503,json:{ok:false}});
   const poczatekMapy=new Promise(zakoncz=>rozpoczetoMape=zakoncz);
   const opoznionaMapa=async trasa=>{rozpoczetoMape();await new Promise(zakoncz=>zwolnijMape=zakoncz);try{await trasa.abort();}catch{}};
+  // 4.2: mapa wczytuje się sama po wejściu w sekcję — opóźnienie dotyczy tego automatycznego wczytania.
   await strona.route('**/assets/vendor/leaflet/leaflet.js',opoznionaMapa);
-  await strona.locator('#availability-map-load').click();await poczatekMapy;await wyslij();
+  await danePoprawne();await poczatekMapy;await wyslij();
   if(sukces)await strona.waitForFunction(()=>!document.querySelector('#availability-thanks').hidden);else await blad(/chwilowo/);
   const komunikat=await strona.locator('#availability-feedback').innerText();
   await strona.clock.runFor(12001);
@@ -211,6 +219,66 @@ try{
   zwolnijMape();await strona.unroute('**/assets/vendor/leaflet/leaflet.js',opoznionaMapa);
  }
  zalicz('opóźniona awaria mapy nie nadpisuje przyjęcia ani błędu API');
+
+ // Etap 4: 2.6 przekazanie miejscowości z HERO, 4.1 przyklejona prawa kolumna, 4.2 mapa bez kliknięcia.
+ for(const szerokosc of [1024,1440]){
+  await strona.setViewportSize({width:szerokosc,height:900});zapytania.length=0;odpowiedzAPI=przyjecie;
+  await strona.goto(`${adres}/cennik.html?miejscowosc=%20trzebiatow%20#kontakt`,{waitUntil:'networkidle'});
+  assert.equal(await strona.locator('#availability-town').inputValue(),'Trzebiatów','Nazwa z listy zasięgu w zapisie kanonicznym');
+  assert.match(await strona.locator('#availability-picked-address').innerText(),/Trzebiatów/);
+  await strona.waitForFunction(()=>!document.querySelector('#availability-map-pin').disabled);
+  assert.ok(await strona.locator('#availability-map-loading').evaluate(element=>element.classList.contains('is-hidden')),'Mapa widoczna bez klikania');
+  const uklad=await strona.evaluate(async()=>{
+   const mapa=document.querySelector('.availability-map-col'),pola=document.querySelector('.availability-fields'),adres=document.querySelector('.availability-address');
+   const klatka=()=>new Promise(koniec=>requestAnimationFrame(()=>requestAnimationFrame(koniec)));
+   scrollTo(0,adres.getBoundingClientRect().top+scrollY+40);await klatka();const pierwszy=mapa.getBoundingClientRect().top;
+   scrollBy(0,160);await klatka();const drugi=mapa.getBoundingClientRect().top;
+   return {pierwszy,drugi,obok:mapa.getBoundingClientRect().left>=pola.getBoundingClientRect().right,naglowek:document.querySelector('.wspolny-naglowek').getBoundingClientRect().bottom,dol:mapa.getBoundingClientRect().bottom,wysokosc:innerHeight};
+  });
+  assert.ok(uklad.obok,'Mapa w prawej kolumnie obok pól');
+  assert.ok(Math.abs(uklad.pierwszy-uklad.drugi)<1,`Prawa kolumna przyklejona: ${JSON.stringify(uklad)}`);
+  assert.ok(uklad.pierwszy>=uklad.naglowek-1,'Przyklejona kolumna nie chowa się pod nagłówkiem');
+  assert.ok(uklad.dol<=uklad.wysokosc+1,`Cała prawa kolumna mieści się na ekranie: ${JSON.stringify(uklad)}`);
+  assert.equal(await strona.evaluate(()=>document.documentElement.scrollWidth),szerokosc);
+ }
+ zalicz('1024/1440px: miejscowość z ?miejscowosc=, mapa od razu, prawa kolumna przyklejona i w całości widoczna');
+
+ // 4.3/4.6: wielokrotny wybór formy kontaktu i pory; 4.5 wstępna kwalifikacja w potwierdzeniu.
+ await strona.setViewportSize({width:390,height:900});zapytania.length=0;odpowiedzAPI=przyjecie;
+ await strona.goto(`${adres}/cennik.html?miejscowosc=Rewal#kontakt`,{waitUntil:'networkidle'});
+ await strona.locator('.availability-tech-toggle[data-tech=AIR]').check();
+ await strona.locator('#availability-street').fill('Testowa 3');
+ await strona.locator('#availability-email').fill('formularz@example.invalid');
+ await strona.locator('#availability-email').focus();await strona.keyboard.press('Tab');
+ assert.deepEqual(await strona.evaluate(()=>[document.activeElement.name,document.activeElement.value]),['kontakt','phone'],'Preferencje kontaktu dostępne z klawiatury');
+ await strona.keyboard.press('Space');await strona.locator('[name=kontakt][value=sms]').check();await strona.locator('[name=pora][value=evening]').check();
+ await strona.locator('#availability-consent').check();await wyslij();await blad(/zadzwonić lub wysłać SMS/);
+ assert.equal(await strona.locator('#availability-phone').getAttribute('aria-invalid'),'true');assert.equal(zapytania.length,0);
+ await strona.locator('#availability-phone').fill('+48 000 000 000');await wyslij();
+ await strona.waitForFunction(()=>!document.querySelector('#availability-thanks').hidden);
+ assert.deepEqual(zapytania[0].dane.contactMethods,['phone','sms']);assert.deepEqual(zapytania[0].dane.contactTimes,['evening']);
+ assert.equal(zapytania[0].dane.town,'Rewal');
+ assert.equal(await strona.locator('#availability-thanks-zasieg').getAttribute('data-status'),'w-zasiegu');
+ assert.match(await strona.locator('#availability-thanks-zasieg').innerText(),/^Rewal: wstępnie w zasięgu, wymaga potwierdzenia\.$/);
+ assert.match(await strona.locator('#availability-thanks-text').innerText(),/telefonicznie lub SMS-em, wieczorem/);
+ await strona.locator('#availability-new').click();
+ assert.equal(await strona.locator('[name=kontakt]:checked').count(),0);assert.equal(await strona.locator('#availability-thanks-zasieg').isHidden(),true);
+ await danePoprawne('email');await strona.locator('[name=kontakt][value=email]').check();await wyslij();
+ await strona.waitForFunction(()=>!document.querySelector('#availability-thanks').hidden);
+ assert.deepEqual(zapytania[1].dane.contactMethods,['email']);assert.deepEqual(zapytania[1].dane.contactTimes,[]);
+ assert.equal(await strona.locator('#availability-thanks-zasieg').getAttribute('data-status'),'do-sprawdzenia');
+ assert.match(await strona.locator('#availability-thanks-zasieg').innerText(),/musimy sprawdzić/);
+ assert.equal(await strona.evaluate(()=>document.documentElement.scrollWidth),390);
+ zalicz('preferowany kontakt i pora (wielokrotny wybór, klawiatura), walidacja zgodności z danymi, wynik zasięgu w potwierdzeniu');
+
+ // U5, U6, U8, U15, T.2: teksty sekcji.
+ const tekstSekcji=await strona.locator('#kontakt').innerText();
+ assert.doesNotMatch(tekstSekcji,/Mad-Net|Bezterminowo|nie doręczenia|Pozostaw puste|[↗↘→☎✉⌖⧉＋×✓✦▣◉]/);
+ assert.match(tekstSekcji,/24 miesiące[\s\S]*12 miesięcy[\s\S]*Bez okresu umowy/);
+ assert.equal((tekstSekcji.match(/Dostępność sprawdzamy pod Twoim adresem/g)||[]).length,1,'T.2: jedno zastrzeżenie');
+ assert.equal(await strona.locator('#availability-submit').innerText(),'Wyślij zapytanie');
+ assert.equal(await strona.locator('#kontakt a[href="tel:+48608144747"]').count(),1);
+ zalicz('MAD-NET, okres umowy, jedno zastrzeżenie i przyciski bez strzałek');
 
  await przygotuj();await strona.locator('#availability-phone').fill('');
  await kontekst.grantPermissions(['clipboard-read','clipboard-write']);await strona.locator('#availability-copy').click();

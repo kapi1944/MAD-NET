@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f2eee6">
+<title>MAD-NET · arkusz decyzji: poprawki UI i tekstów</title>
+<link rel="icon" href="data:,">
+<!-- Czcionki: nagłówki arkusza (Barlow) i podgląd wariantów w pytaniu 0.1. Bez internetu pokaże się czcionka systemowa. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Inter:wght@400;600;700&family=Manrope:wght@500;700;800&display=swap">
+<style>
+:root{
+ --paper:#f2eee6;--paper2:#fbf9f5;--card:#fffdf9;--ink:#16181d;--ink2:#3a3e46;--mute:#686c74;--rule:#dcd4c6;--rule2:#c9bfae;
+ --red:#d21f3a;--red-soft:#fbe3e6;--rec:#0c9a6a;--rec-soft:#e1f4ec;--ask:#b86e00;--ask-soft:#fcefd9;
+ --red-site:#ff2848;--fiber:#ff7b19;--air:#3aa0ff;--green:#80e5b2;
+ --head:"Barlow","Bahnschrift","Segoe UI",sans-serif;--body:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+ color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:150px}
+body{margin:0;min-width:320px;color:var(--ink);font:15px/1.6 var(--body);
+ background-color:var(--paper);
+ background-image:linear-gradient(#e7e0d3 1px,transparent 1px),linear-gradient(90deg,#e7e0d3 1px,transparent 1px);
+ background-size:28px 28px;background-position:-1px -1px}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+[hidden]{display:none!important}
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:-1px}
+.wrap{width:min(1240px,calc(100% - 40px));margin-inline:auto}
+code{font:13px var(--mono);background:#ece6da;border-radius:4px;padding:1px 5px}
+
+/* ---------- Nagłówek arkusza ---------- */
+.hd .wrap{width:min(1440px,calc(100% - 28px))}
+.hd{position:sticky;top:0;z-index:30;background:#f2eee6ee;backdrop-filter:blur(10px);border-bottom:1px solid var(--rule2)}
+.hd-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0 8px}
+.brand{display:flex;align-items:baseline;gap:12px;text-decoration:none;min-width:0}
+.brand b{font:800 22px/1 var(--head);letter-spacing:.01em}.brand b span{color:var(--red)}
+.brand small{font:12px var(--mono);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tally{display:flex;align-items:center;gap:12px;font:13px var(--mono);color:var(--ink2);white-space:nowrap}
+.tally b{font:700 20px var(--head);color:var(--ink)}
+.tally .ask{color:var(--ask)}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding-bottom:8px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid transparent;background:transparent;border-radius:8px;padding:6px 8px;font-size:12.5px;font-weight:600;color:var(--ink2);display:inline-flex;gap:7px;align-items:center}
+.tab:hover{background:#e8e1d4}
+.tab small{font:10.5px var(--mono);color:var(--mute)}
+.tab.full small{color:var(--rec);font-weight:700}
+.tab.on{background:var(--ink);color:#fff}.tab.on small{color:#c7cbd2}
+.tab-end{display:flex;gap:2px;margin-left:auto;flex:0 0 auto}
+@media(min-width:861px){.tabs{flex-wrap:wrap;row-gap:2px}}
+.rail{display:flex;gap:12px;align-items:center;padding:0 0 10px;overflow-x:auto;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail-g{display:flex;gap:3px;flex:0 0 auto}
+.dot{width:14px;height:8px;border-radius:2px;border:0;padding:0;background:#d6cebf}
+.dot:hover{background:#a99f8e}
+.dot.done{background:var(--ink)}
+.dot.part{background:repeating-linear-gradient(90deg,var(--ink) 0 3px,#d6cebf 3px 6px)}
+.dot.ask{box-shadow:0 0 0 2px var(--ask)}
+.dot.cur{background:var(--red);transform:scaleY(1.5)}
+
+/* ---------- Ogólne ---------- */
+main{padding:28px 0 40px}
+.sheet{background:var(--card);border:1px solid var(--rule);border-radius:18px;box-shadow:0 1px 0 #fff inset,0 24px 60px -36px #4a3a1a66}
+.kick{font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+h1,h2,h3{font-family:var(--head);margin:0;line-height:1.15}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:10px;border:1.5px solid var(--ink);background:var(--card);font-weight:700;font-size:14px;text-decoration:none}
+.btn:hover{background:#efe9de}
+.btn.main{background:var(--ink);color:#fff}.btn.main:hover{background:#2c3038}
+.btn.quiet{border-color:var(--rule2);color:var(--ink2)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.link{border:0;background:none;padding:4px 0;text-decoration:underline;text-underline-offset:3px;font-size:14px;color:var(--ink2)}
+.link.danger{color:var(--red)}
+textarea{display:block;width:100%;min-height:90px;resize:vertical;border:1.5px solid var(--rule2);border-radius:10px;background:#fff;padding:11px 13px;font-size:15px;line-height:1.55}
+textarea:focus{border-color:var(--ink);outline:none;box-shadow:0 0 0 3px #16181d1f}
+
+/* ---------- Pytanie ---------- */
+.q{padding:34px 36px 30px}
+.q-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:start;margin-bottom:34px}
+.q-head.solo{grid-template-columns:minmax(0,820px)}
+.q-kick{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.q-no{font:800 46px/1 var(--head);color:var(--red);letter-spacing:-.01em}
+.q-where{font:12px/1.45 var(--mono);color:var(--mute);border-left:2px solid var(--rule2);padding-left:12px}
+.q h1{font-size:clamp(25px,2.6vw,34px);font-weight:700;letter-spacing:-.005em}
+.q-why{margin:12px 0 0;color:var(--ink2);font-size:15.5px}
+.q-flags{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}
+.flag{border:1.5px dashed var(--rule2);background:transparent;border-radius:99px;padding:6px 14px;font-size:13px;font-weight:600;color:var(--ink2)}
+.flag:hover{border-color:var(--ask);color:var(--ask)}
+.flag[aria-pressed="true"]{border-style:solid;border-color:var(--ask);background:var(--ask-soft);color:var(--ask)}
+.state{font:12px var(--mono);color:var(--mute)}.state.ok{color:var(--rec);font-weight:700}.state.warn{color:var(--ask);font-weight:700}
+.before{margin:0}
+.before-btn{display:block;width:100%;padding:0;border:1px solid #1c242d;border-radius:12px;overflow:hidden;background:#0b1016;cursor:zoom-in;position:relative}
+.before-btn img{display:block;width:100%;height:290px;object-fit:cover;object-position:top center}
+.before-btn img.narrow{object-fit:contain;background:#0b1016}
+.before-btn::after{content:"⤢ powiększ";position:absolute;right:10px;bottom:10px;font:12px var(--mono);color:#fff;background:#000a;border-radius:6px;padding:3px 8px}
+.before figcaption{display:flex;align-items:center;gap:10px;margin-top:9px;font:12px var(--mono);color:var(--mute)}
+.tag-przed{font:700 11px var(--mono);letter-spacing:.08em;color:var(--red);border:1.5px solid var(--red);border-radius:5px;padding:1px 7px}
+.opts-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:22px;border-top:1px solid var(--rule);padding-top:22px;flex-wrap:wrap}
+.opts-head h2{font-size:20px;font-weight:700}.opts-head span{font:12px var(--mono);color:var(--mute)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:stretch}
+
+/* Karta wariantu */
+.opt{position:relative;display:flex;flex-direction:column;background:var(--paper2);border:2px solid var(--rule2);border-radius:16px;cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .2s}
+.opt:hover{transform:translateY(-2px);border-color:var(--ink2)}
+.opt.rec{border:4px solid var(--rec);box-shadow:0 0 0 6px #0c9a6a1f,0 0 34px 2px #0c9a6a59,0 18px 40px -18px #0c9a6a99}
+.opt.rec:hover{border-color:var(--rec)}
+.opt.sel{outline:3px solid var(--ink);outline-offset:6px}
+.opt:has(input:focus-visible){outline:3px dashed var(--red);outline-offset:6px}
+.opt-badge{position:absolute;z-index:2;top:-15px;left:18px;background:var(--rec);color:#fff;font:700 12px/1 var(--mono);letter-spacing:.06em;padding:7px 12px;border-radius:99px;box-shadow:0 0 18px #0c9a6a99}
+.opt-stamp{display:none;position:absolute;z-index:2;top:14px;right:14px;background:var(--red);color:#fff;font:700 12px/1 var(--mono);letter-spacing:.06em;padding:7px 11px;border-radius:7px;box-shadow:0 6px 16px -4px #0008;transform:rotate(-3deg)}
+.opt.sel .opt-stamp{display:block}
+.opt-screen{display:block;padding:12px;background:#0b1016;border-radius:12px 12px 0 0}
+.opt.rec .opt-screen{border-radius:11px 11px 0 0}
+.opt-body{display:flex;flex-direction:column;gap:8px;padding:16px 18px 18px;flex:1}
+.opt-top{display:flex;gap:12px;align-items:flex-start}
+.opt-key{flex:0 0 30px;height:30px;border:2px solid var(--ink);border-radius:8px;display:grid;place-items:center;font:800 14px var(--head)}
+.opt.sel .opt-key{background:var(--ink);color:#fff}
+.opt-title{font:700 17px/1.3 var(--head);padding-top:3px}
+.opt-desc{color:var(--ink2);font-size:14.5px}
+.opt-why{display:block;margin-top:auto;background:var(--rec-soft);border-left:4px solid var(--rec);border-radius:4px 10px 10px 4px;padding:10px 13px;font-size:14px;color:#174a37}
+.opt-why b{display:block;font:700 12px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--rec);margin-bottom:2px}
+.norec{margin:22px 0 0;background:#f1ece2;border-radius:10px;padding:12px 16px;color:var(--ink2);font-size:14.5px}
+.optc{margin-top:28px;border:2px dashed var(--rule2);border-radius:14px;background:var(--paper2);transition:border-color .15s}
+.optc.on{border-style:solid;border-color:var(--ink);outline:3px solid var(--ink);outline-offset:4px}
+.optc label{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;font-size:15px}
+.optc label:has(input:focus-visible){outline:3px dashed var(--red);outline-offset:2px;border-radius:12px}
+.optc.on .opt-key{background:var(--ink);color:#fff}
+.optc .c-area{padding:0 18px 18px}
+.optc small{display:block;margin-top:6px;font:12px var(--mono);color:var(--mute)}
+.extra{margin-top:18px}
+.extra summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--ink2);padding:6px 0;list-style:none;display:inline-flex;gap:8px}
+.extra summary::-webkit-details-marker{display:none}
+.extra summary::before{content:"+";font:700 15px var(--mono);color:var(--red)}
+.extra[open] summary::before{content:"−"}
+.extra summary small{font-weight:400;color:var(--mute)}
+.extra textarea{margin-top:8px;min-height:70px}
+.q-nav{position:sticky;bottom:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 36px;background:#fbf9f5f2;backdrop-filter:blur(8px);border-top:1px solid var(--rule);border-radius:0 0 18px 18px}
+.keys{font:12px var(--mono);color:var(--mute);text-align:center}
+.keys kbd{font:700 11px var(--mono);border:1px solid var(--rule2);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:#fff;color:var(--ink)}
+
+/* ---------- Plan ---------- */
+.pl{padding:40px 40px 36px}
+.pl-intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:34px;align-items:start}
+.pl h1{font-size:clamp(30px,3.6vw,46px);font-weight:800;margin-top:10px}
+.pl-intro p{color:var(--ink2);font-size:16px;margin:14px 0 0}
+.legend{border:1px solid var(--rule);border-radius:14px;background:var(--paper2);padding:18px 20px}
+.legend h3{font-size:16px;margin-bottom:12px}
+.lg-row{display:flex;align-items:center;gap:14px;margin-top:12px;font-size:14px;color:var(--ink2)}
+.lg-chip{flex:0 0 74px;height:44px;border-radius:10px;background:var(--paper2);border:2px solid var(--rule2)}
+.lg-chip.rec{border:4px solid var(--rec);box-shadow:0 0 0 4px #0c9a6a1f,0 0 20px #0c9a6a66}
+.lg-chip.sel{outline:3px solid var(--ink);outline-offset:4px}
+.lg-chip.ask{border:1.5px solid var(--ask);background:var(--ask-soft);border-radius:99px;height:30px}
+.flow{display:grid;grid-template-columns:200px 34px minmax(0,1fr) 34px 180px;align-items:center;gap:8px;margin:40px 0 34px}
+.fbox{border:1.5px solid var(--ink);border-radius:12px;background:var(--card);padding:12px 14px;font-size:13px;line-height:1.4}
+.fbox b{display:block;font:700 15px var(--head)}.fbox small{font:11.5px var(--mono);color:var(--mute)}
+.fbox.soft{border-style:dashed;border-color:var(--rule2)}
+.fcol{display:grid;gap:8px}
+.farrow{height:2px;background:var(--ink);position:relative}
+.farrow::after{content:"";position:absolute;right:-1px;top:-5px;border:6px solid transparent;border-left:8px solid var(--ink);border-right:0}
+.fpar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;border:1.5px dashed var(--rule2);border-radius:14px;padding:30px 10px 10px;position:relative}
+.fpar::before{content:"równolegle · osobne gałęzie";position:absolute;top:8px;left:12px;font:11px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.fpar .fbox{border-width:1px;padding:9px 10px}
+.stl{border-top:1px solid var(--rule)}
+.st{display:grid;grid-template-columns:70px minmax(0,1fr) 220px;gap:22px;align-items:center;padding:20px 0;border-bottom:1px solid var(--rule)}
+.st-n{font:800 40px/1 var(--head);color:var(--red)}
+.st h3{font-size:19px}.st p{margin:5px 0 6px;color:var(--ink2);font-size:14.5px}
+.st-meta{font:12px var(--mono);color:var(--mute)}
+.st-tag{display:inline-block;font:700 11px var(--mono);letter-spacing:.05em;border:1px solid var(--ink);border-radius:5px;padding:0 6px;margin-left:8px;vertical-align:3px;color:var(--ink)}
+.st-tag.cross{border-color:var(--red);color:var(--red)}
+.st-go{display:grid;gap:8px;justify-items:end}
+.bar{width:100%;height:6px;border-radius:9px;background:#e6dfd2;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink)}
+.st-go small{font:12px var(--mono);color:var(--mute)}
+.keep{margin-top:26px;border-left:4px solid var(--red);background:var(--red-soft);border-radius:4px 12px 12px 4px;padding:14px 18px;font-size:14.5px;color:#5d1420}
+
+/* ---------- Usterki ---------- */
+.fx{padding:36px 40px}
+.fx h1{font-size:clamp(28px,3.2vw,40px);font-weight:800;margin-top:10px}
+.fx-intro{color:var(--ink2);max-width:820px;margin:12px 0 26px}
+.fx-list{display:grid;gap:12px}
+.fx-item{display:grid;grid-template-columns:56px minmax(0,1fr) 250px;gap:18px;align-items:start;border:1px solid var(--rule);border-radius:14px;background:var(--paper2);padding:16px 18px}
+.fx-item.kept{background:#f1ece2;opacity:.82}
+.fx-id{font:800 20px var(--head);color:var(--red)}
+.fx-where{font:12px var(--mono);color:var(--mute);margin-bottom:4px}
+.fx-what{font-size:15px}.fx-what q{font-style:italic}
+.fx-fix{margin-top:6px;font-size:14px;color:#174a37}.fx-fix b{color:var(--rec)}
+.seg{display:flex;border:1.5px solid var(--ink);border-radius:10px;overflow:hidden}
+.seg button{flex:1;border:0;background:var(--card);padding:8px 6px;font-size:13px;font-weight:700}
+.seg button+button{border-left:1.5px solid var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.fx-note{margin-top:8px;min-height:44px;font-size:13.5px;padding:7px 10px}
+
+/* ---------- Podsumowanie ---------- */
+.sm{padding:36px 40px}
+.sm h1{font-size:clamp(28px,3.2vw,40px);font-weight:800;margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0}
+.stat{border:1px solid var(--rule);border-radius:12px;background:var(--paper2);padding:14px 16px}
+.stat b{display:block;font:800 30px/1.1 var(--head)}.stat span{font-size:13px;color:var(--ink2)}
+.stat.ok b{color:var(--rec)}.stat.ask b{color:var(--ask)}
+.sm-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.sm-g{margin-top:22px}
+.sm-g h2{font-size:15px;font-weight:700;font-family:var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--red);border-bottom:2px solid var(--ink);padding-bottom:6px}
+.sm-r{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--rule)}
+.sm-r .id{font:700 13px var(--mono);color:var(--mute)}
+.sm-r .t{font-weight:600;font-size:14.5px}.sm-r .d{display:block;font-size:13.5px;color:var(--ink2);font-weight:400}
+.sm-r .d i{color:var(--ask);font-style:normal}
+.pick{display:flex;gap:6px;align-items:center}
+.pk{min-width:30px;text-align:center;font:800 13px var(--head);border:1.5px solid var(--rule2);border-radius:7px;padding:2px 7px;color:var(--mute)}
+.pk.rec{border-color:var(--rec);background:var(--rec-soft);color:var(--rec)}
+.pk.own{border-color:var(--ink);background:var(--ink);color:#fff}
+.pk.part{border-color:var(--ask);color:var(--ask)}
+.pk-ask{font:700 11px var(--mono);color:var(--ask)}
+.sm-edit{border:0;background:none;font-size:13px;text-decoration:underline;color:var(--ink2);padding:4px}
+.gen{margin-top:30px}.gen h2{font-size:20px}.gen p{color:var(--ink2);font-size:14px;margin:4px 0 10px}
+.exp{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.exp .main{flex:1 1 280px}
+.live{min-height:24px;margin-top:10px;font:13px var(--mono);color:var(--rec)}
+.more{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--rule);margin-top:20px;padding-top:12px}
+footer.ft{font:12px var(--mono);color:var(--mute);padding:0 0 30px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* Powiększenie zrzutu */
+dialog.lb{border:0;padding:0;background:transparent;max-width:min(1400px,96vw);max-height:94vh}
+dialog.lb::backdrop{background:#0b0d10e6}
+dialog.lb img{display:block;max-width:100%;max-height:86vh;margin:auto;border-radius:10px}
+dialog.lb .lb-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff;font:13px var(--mono);margin-bottom:8px}
+dialog.lb button{background:#fff;color:var(--ink);border:0;border-radius:8px;padding:7px 14px;font-weight:700}
+
+/* ====== Makiety wariantów (ciemne, jak strona MAD-NET) ====== */
+.mk{--red:var(--red-site);font-family:Inter,"Segoe UI",sans-serif}
+.mk .tag{font:700 9px var(--mono);border-radius:4px;padding:2px 6px}.mk .tag.przed{background:#2a3340;color:#b8c4cf}.mk .tag.po{background:#173a2c;color:#93f0bf}
+/* ====== Zestaw do makiet (podglądy wariantów) ====== */
+.mk{position:relative;background:#0b1016;border:1px solid #233140;border-radius:8px;padding:14px;min-height:170px;overflow:hidden;font-size:11px;line-height:1.45;color:#e9eef3}
+.mk *{box-sizing:border-box}
+.mk .r{color:var(--red)}.mk .o{color:var(--fiber)}.mk .b{color:var(--air)}.mk .g{color:#93a4b3}
+.mk-h{font-weight:900;font-size:22px;line-height:1.05;letter-spacing:-.02em;margin:0}
+.mk-h2{font-weight:800;font-size:15px;line-height:1.15;margin:0}
+.mk-t{font-size:10.5px;color:#aebccb;margin:6px 0 0}
+.mk-btn{display:inline-flex;align-items:center;gap:5px;background:var(--red);color:#fff;border-radius:6px;padding:6px 10px;font-weight:800;font-size:10px;border:1px solid var(--red)}
+.mk-btn2{display:inline-flex;align-items:center;gap:5px;background:transparent;color:#fff;border-radius:6px;padding:6px 10px;font-weight:800;font-size:10px;border:1px solid #5a6876}
+.mk-link{color:#ff6b80;font-weight:800;font-size:10px;text-decoration:underline;text-underline-offset:3px}
+.mk-pill{border-radius:99px!important}
+.mk-card{background:#141d27;border:1px solid #2d3b49;border-radius:7px;padding:9px}
+.mk-img{border-radius:6px;background:linear-gradient(135deg,#3a1f28,#1b2532 55%,#0e151d);position:relative;overflow:hidden}
+.mk-img.photo{background:linear-gradient(170deg,#4a2533 0%,#8a3a3a 35%,#c9603b 48%,#2a2730 52%,#111821 100%)}
+.mk-line{height:5px;border-radius:3px;background:#2c3a48;margin-top:5px}
+.mk-line.s{width:60%}.mk-line.xs{width:35%}
+.mk-row{display:flex;gap:6px;align-items:center}
+.mk-grid{display:grid;gap:6px}
+.mk-chip{display:inline-block;border:1px solid #3d4c5a;border-radius:99px;padding:2px 8px;font-size:9.5px;font-weight:700;color:#d6dee6;background:#131c26}
+.mk-eyebrow{font-size:9px;letter-spacing:.16em;font-weight:800;text-transform:uppercase;color:#cfd8e0;display:flex;align-items:center;gap:6px}
+.mk-bar{width:3px;height:11px;background:var(--red);display:inline-block}
+.mk-mono{font-family:ui-monospace,Consolas,monospace;font-size:9.5px;letter-spacing:.06em;color:var(--red)}
+.mk-phone{width:150px;margin:auto;border:2px solid #3a4756;border-radius:16px;padding:8px 7px;background:#0a0f15;min-height:200px}
+.mk-hdr{display:flex;align-items:center;justify-content:space-between;gap:6px;border-bottom:1px solid #2b3946;padding-bottom:6px;margin-bottom:8px}
+.mk-logo{font-weight:900;font-style:italic;letter-spacing:-.05em;font-size:13px}.mk-logo span{color:var(--red)}
+.mk-burger{width:20px;height:18px;border:1px solid #485665;border-radius:4px;display:grid;place-items:center;font-size:9px}
+.mk-strike{position:relative;opacity:.45}.mk-strike::after{content:"";position:absolute;left:4px;right:4px;top:50%;border-top:2px solid var(--red);transform:rotate(-4deg)}
+.mk-cap{position:absolute;right:8px;bottom:6px;font-size:9px;color:#7f93a4}
+.mk-pcb{position:absolute;inset:0;opacity:.55;pointer-events:none}
+.mk-table{width:100%;border-collapse:collapse;font-size:9.5px}.mk-table td,.mk-table th{border:1px solid #2d3b49;padding:4px 6px;text-align:left}.mk-table th{background:#1a2430;color:#cfd8e0}
+.mk-hand{font-size:9px;color:#9fb0be;text-align:center;margin-top:6px}
+.mk-ico{width:22px;height:22px;border-radius:6px;border:1px solid #6b2a3a;background:#2a141c;display:grid;place-items:center;color:var(--red);font-size:11px;flex:0 0 22px}
+.f-manrope{font-family:Manrope,"Segoe UI",sans-serif}.f-barlow{font-family:Barlow,"Bahnschrift","Segoe UI",sans-serif}.f-inter{font-family:Inter,"Segoe UI",sans-serif}
+.logo-real{display:block;height:34px;width:auto}
+.logo-blend{filter:url(#bez-czerni)}
+
+@media(max-width:1040px){
+ .q-head{grid-template-columns:1fr;gap:22px}.before-btn img{height:240px}
+ .pl-intro{grid-template-columns:1fr}
+ .flow{grid-template-columns:1fr;gap:10px}.farrow{width:2px;height:22px;margin:auto}.farrow::after{right:-5px;top:auto;bottom:-2px;border:6px solid transparent;border-top:8px solid var(--ink);border-bottom:0}
+ .fpar{grid-template-columns:repeat(2,minmax(0,1fr))}.fcol{grid-template-columns:1fr 1fr}
+ .stats{grid-template-columns:1fr 1fr}
+}
+@media(max-width:860px){
+ .opts{grid-template-columns:1fr;gap:34px}
+ .st{grid-template-columns:52px minmax(0,1fr)}.st-go{grid-column:1/-1;justify-items:stretch}.st-n{font-size:32px}
+ .fx-item{grid-template-columns:44px minmax(0,1fr)}.fx-ctl{grid-column:1/-1}
+}
+@media(max-width:640px){
+ .wrap{width:calc(100% - 20px)}
+ .brand small{display:none}.tally{font-size:12px;gap:8px}
+ main{padding-top:14px}
+ .q{padding:22px 16px}.q-nav{padding:10px 12px;border-radius:0}.keys{display:none}.q-nav .btn{flex:1;padding:10px 12px}
+ .q-no{font-size:36px}.before-btn img{height:200px}
+ .pl,.fx,.sm{padding:24px 16px}
+ .fpar{grid-template-columns:1fr}.fcol{grid-template-columns:1fr}
+ .sm-r{grid-template-columns:38px minmax(0,1fr)}.sm-r .pick{grid-column:2}
+ .opt-badge{left:12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.opt:hover{transform:none}}
+@media print{.hd,.q-nav,.exp,.more,.sm-actions,footer.ft{display:none!important}body{background:#fff}.sheet{box-shadow:none;border:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="bez-czerni" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  1.25 1.25 1.25 0 -0.42"/></filter></svg>
+<header class="hd">
+ <div class="wrap">
+  <div class="hd-top">
+   <a class="brand" href="#plan"><b>MAD-<span>NET</span></b><small>arkusz decyzji · poprawki wyglądu i tekstów</small></a>
+   <div class="tally" aria-live="polite"><span><b id="count">0</b>/<span id="total">0</span> decyzji</span><span class="ask" id="ask-count"></span></div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Części arkusza"></nav>
+  <div class="rail" id="rail" aria-label="Wszystkie pytania"></div>
+ </div>
+</header>
+<main class="wrap"><div class="sheet" id="view"></div></main>
+<footer class="ft wrap"><span>Plan: docs/ui-redesign/PLAN.md · zrzuty PRZED: docs/ui-redesign/przed/</span><span>Odpowiedzi zapisują się tylko w tej przeglądarce</span></footer>
+<dialog class="lb" id="lb"><div class="lb-bar"><span id="lb-cap">PRZED</span><button type="button" id="lb-close">Zamknij ✕</button></div><img id="lb-img" alt=""></dialog>
+<script>
+const LOGO='../../assets/img/mad-net-logo.png';
+const IMG='../../assets/img/';
+const P='./przed/';
+const pcb=`<svg class="mk-pcb" viewBox="0 0 300 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20H70L90 40H170M0 30H60L80 50H140M300 120H230L210 100H150M300 132H220L200 112H170" fill="none" stroke="#6b1c2c" stroke-width="1.2"/></svg>`;
+const hdr=(cta='')=>`<div class="mk-hdr"><span class="mk-logo">MAD-<span>NET</span></span><span class="mk-row" style="gap:4px">${cta}<span class="mk-burger">☰</span></span></div>`;
+const stack=(rows)=>`<div class="mk-grid">${rows.map(([t,st=''])=>`<div class="mk-card" style="padding:6px 9px;font-size:10px;${st}">${t}</div>`).join('')}</div>`;
+
+/* ====== ETAPY ====== */
+const stages=[
+ {n:'0',slug:'ui/00-fundament',title:'Fundament wizualny',seq:true,desc:'Krój pisma, skala nagłówków, czytelność drobnego tekstu, jeden styl etykiet sekcji i przycisków. Z tego korzystają wszystkie pozostałe etapy, więc idzie pierwszy.',items:['Self-hosted krój pisma (bez Google, działa offline)','Tokeny: kolory, rozmiary, odstępy, promienie','Komponenty: przycisk, link, etykieta sekcji','Stonowanie dekoracyjnych linii PCB'],files:'nowy assets/css/fundament.css, assets/fonts/, <link> w <head> 9 stron, tokeny --madnet-*'},
+ {n:'1',slug:'ui/01-nawigacja',title:'Nagłówek, menu i stopka',desc:'Mobilny przycisk akcji, rozwijana lista usług, zachowanie nagłówka i pełna stopka z danymi firmy.',items:['Przycisk akcji na telefonie','Lista usług w menu','Nagłówek przy przewijaniu','Stopka z kontaktem i godzinami'],files:'nawigacja.css, nawigacja.js, bloki <header>/<footer> w 9 HTML'},
+ {n:'2',slug:'ui/02-home',title:'Strona główna',desc:'HERO, karty technologii, siatka usług, scalenie powtarzających się sekcji i mapa regionu.',items:['HERO z latarnią','Mniej powtórzeń „lokalnie / bez procedur”','Wypełniona karta Internet','Mapa + lista miejscowości'],files:'<main> w index.html, home.css, hero.css, home.js'},
+ {n:'3',slug:'ui/03-cennik',title:'Cennik',desc:'Porządek w HERO (RACK bez zmian), czytelna karta pakietu, pakiety na telefonie, opłaty. Bez zmian cen, portów i trasowania przewodów.',items:['HERO: etykieta, przyciski, chipy','Hierarchia karty pakietu','Pakiety na telefonie','Opłaty jednorazowe'],files:'cennik.html (bez #kontakt), styles.css, prezentacja w cennik.js'},
+ {n:'4',slug:'ui/04-formularz',title:'Formularz dostępności',desc:'Równy układ kolumn, mapa jako opcja, akcja zastępcza dopóki wysyłka nie działa.',items:['Układ kolumn / kreator','Mapa zwinięta lub widoczna','Główna akcja formularza'],files:'sekcja #kontakt w cennik.html, nowy formularz.css, warstwa UI dostepnosc.js'},
+ {n:'5',slug:'ui/05-katalog',title:'Katalog usług',desc:'Mniej pustego przewijania, więcej konkretu przy każdej usłudze.',items:['Układ katalogu','Szybkie skróty do usług'],files:'<main> w uslugi.html, uslugi.css'},
+ {n:'6',slug:'ui/06-podstrony',title:'Podstrony usług',desc:'Wspólny szablon sekcji, FAQ w kartach, wyraźny pasek kontaktu, porządek na stronie Internet.',items:['Szablon sekcji','FAQ','Pasek kontaktu','Strona Internet bez powtórzeń'],files:'<main> w 5 podstronach, oferta.css, internet-rack.css (układ)'},
+ {n:'7',slug:'ui/07-kontakt-o-firmie',title:'Kontakt i O firmie',desc:'Pełna strona Kontakt, opcjonalna strona „O firmie” (dobre miejsce na niespodziankę dla Taty), ujednolicenie telefonu.',items:['Strona Kontakt','Strona O firmie','Numer telefonu'],files:'kontakt.html, nowy o-firmie.html, scripts/build.mjs, test nawigacji'},
+ {n:'8',slug:'ui/08-grafika',title:'Grafika i zdjęcia',desc:'Logo bez czarnego prostokąta, zdjęcia usług w jednym stylu i wysokiej rozdzielczości. Te same nazwy plików — zero zmian w HTML.',items:['Logo','Zdjęcia usług','Zdjęcie HERO'],files:'wyłącznie assets/img/'},
+ {n:'9',slug:'ui/09-scalenie-qa',title:'Scalenie, testy i publikacja',seq:true,desc:'Scalanie gałęzi w ustalonej kolejności, npm run verify i testy przeglądarkowe, galeria PRZED/PO, push origin/main.',items:['Akceptacja etapów','Test na prawdziwym telefonie'],files:'—'}
+];
+
+/* ====== PYTANIA ======
+ opt: [tytuł, opis, makieta]; rec: 'A'|'B'|null */
+const questions=[
+/* ---------- ETAP 0 ---------- */
+{id:'0.1',st:'0',nav:'Krój pisma',title:'Jakim krojem pisma ma mówić strona?',
+ why:'Dziś w CSS jest „Inter”, ale plik czcionki nie jest ładowany. Windows pokazuje więc Segoe UI Black, Android — Roboto, iPhone — SF. Strona wygląda inaczej na każdym urządzeniu, a nagłówki 900 z ujemnym odstępem liter zlewają się. Wybrany krój zostanie zapisany lokalnie w repo (bez Google).',
+ przed:'home-hero.jpg',
+ A:['Manrope + Inter — nowoczesny, przyjazny','Zaokrąglone, szerokie nagłówki; tekst w Inter. Ciepły, „usługowy” charakter.',
+  `<div class="mk">${pcb}<div class="mk-eyebrow"><span class="mk-bar"></span>TRZEBIATÓW / REWAL</div><p class="mk-h f-manrope" style="font-size:26px;font-weight:800;margin-top:8px">Internet.<br><span class="r">Po sąsiedzku.</span></p><p class="mk-t f-inter" style="font-size:11px">Internet dla domu i firmy w Trzebiatowie, Rewalu i okolicach. Sprawdź, które łącze podłączymy.</p><div class="mk-row" style="margin-top:9px"><span class="mk-btn f-manrope">Sprawdź dostępność →</span><span class="mk-btn2 f-manrope">Pakiety</span></div><div class="mk-cap f-manrope">Manrope 800 / Inter 400</div></div>`],
+ B:['Barlow + Inter — techniczny, telekomunikacyjny','Lekko „DIN-owy” krój jak na tabliczkach sprzętu i etykietach RACK; węższe nagłówki mieszczą się lepiej na telefonie.',
+  `<div class="mk">${pcb}<div class="mk-eyebrow"><span class="mk-bar"></span>TRZEBIATÓW / REWAL</div><p class="mk-h f-barlow" style="font-size:29px;font-weight:800;letter-spacing:-.01em;margin-top:8px">Internet.<br><span class="r">Po sąsiedzku.</span></p><p class="mk-t f-inter" style="font-size:11px">Internet dla domu i firmy w Trzebiatowie, Rewalu i okolicach. Sprawdź, które łącze podłączymy.</p><div class="mk-row" style="margin-top:9px"><span class="mk-btn f-barlow" style="font-size:11px">Sprawdź dostępność →</span><span class="mk-btn2 f-barlow" style="font-size:11px">Pakiety</span></div><div class="mk-cap f-barlow">Barlow 800 / Inter 400</div></div>`],
+ rec:'B',reason:'Barlow pasuje do technicznego świata RACK, portów i światłowodów, a przy tym jest bardzo czytelny. Węższe nagłówki rzadziej łamią się na telefonie. Inter w tekstach to jeden z najczytelniejszych krojów ekranowych. Oba są darmowe (licencja OFL) i będą hostowane w repo — strona wygląda tak samo na Windows, Androidzie i iPhonie.'},
+{id:'0.2',st:'0',nav:'Waga nagłówków',title:'Jak mocne mają być nagłówki?',
+ why:'Obecne nagłówki są bardzo grube (900) i mają ściśnięte litery (do −0,07 em), przez co „Trzy drogi”, „Realne wsparcie” czy „Zaufanie” wyglądają na zlepione. Czerwona druga linia zostaje w obu wariantach.',
+ przed:'home-powody.jpg',
+ A:['Mocne (800), normalny odstęp liter','Zachowuje charakter „mocnego” serwisu, ale litery przestają na siebie nachodzić.',
+  `<div class="mk"><p class="mk-h f-barlow" style="font-weight:800;font-size:25px;letter-spacing:-.005em">Realne wsparcie.<br><span class="r">Bez zbędnych procedur.</span></p><div class="mk-grid" style="grid-template-columns:1fr 1fr;margin-top:12px"><div class="mk-card"><b class="f-barlow" style="font-size:12px">Szybki serwis</b><div class="mk-t">Znamy teren, reagujemy sprawnie.</div></div><div class="mk-card"><b class="f-barlow" style="font-size:12px">Bez infolinii</b><div class="mk-t">Rozmawiasz bezpośrednio.</div></div></div></div>`],
+ B:['Lżejsze (600–700), większe','Spokojniejszy, „premium” wygląd; kontrast budowany rozmiarem, nie grubością.',
+  `<div class="mk"><p class="mk-h f-barlow" style="font-weight:600;font-size:28px;letter-spacing:0">Realne wsparcie.<br><span class="r">Bez zbędnych procedur.</span></p><div class="mk-grid" style="grid-template-columns:1fr 1fr;margin-top:12px"><div class="mk-card"><b class="f-barlow" style="font-size:12px;font-weight:600">Szybki serwis</b><div class="mk-t">Znamy teren, reagujemy sprawnie.</div></div><div class="mk-card"><b class="f-barlow" style="font-size:12px;font-weight:600">Bez infolinii</b><div class="mk-t">Rozmawiasz bezpośrednio.</div></div></div></div>`],
+ rec:'A',reason:'Mocne nagłówki są już rozpoznawalne i pasują do energicznego, czerwono-czarnego stylu. Wystarczy usunąć ściskanie liter — największa poprawa czytelności przy najmniejszej zmianie charakteru.'},
+{id:'0.3',st:'0',nav:'Drobny tekst',title:'Co zrobić z drobnym, szarym tekstem?',
+ why:'Wiele opisów ma 10–12 px w ciemnoszarym kolorze (pasek atutów, przypisy cennika, legenda mapy, stopka). Dla starszych klientów to trudne do przeczytania, szczególnie na telefonie w słońcu.',
+ przed:'home-mapa.jpg',
+ A:['Min. 14 px dla opisów, 12 px tylko dla etykiet; jaśniejszy szary','Kontrast co najmniej 4,5:1 (norma WCAG AA). Etykiety WIELKIMI LITERAMI mogą zostać małe.',
+  `<div class="mk"><div class="mk-card" style="padding:12px"><b style="font-size:13px">Sprawna realizacja</b><div style="font-size:12px;color:#c9d4de;margin-top:3px">Bez zbędnych, ogólnopolskich ścieżek.</div></div><div class="mk-card" style="padding:12px;margin-top:6px"><b style="font-size:13px">Znamy lokalną infrastrukturę</b><div style="font-size:12px;color:#c9d4de;margin-top:3px">i specyfikę techniczną okolicy.</div></div><div class="mk-cap">opis 14 px · #c9d4de</div></div>`],
+ B:['Zostawić drobne etykiety jako styl, poprawić tylko kontrast','Wygląd „techniczny” jak teraz, tekst jaśniejszy, ale nadal mały.',
+  `<div class="mk"><div class="mk-card" style="padding:10px"><b style="font-size:11px">Sprawna realizacja</b><div style="font-size:9.5px;color:#b9c6d2;margin-top:2px">Bez zbędnych, ogólnopolskich ścieżek.</div></div><div class="mk-card" style="padding:10px;margin-top:6px"><b style="font-size:11px">Znamy lokalną infrastrukturę</b><div style="font-size:9.5px;color:#b9c6d2;margin-top:2px">i specyfikę techniczną okolicy.</div></div><div class="mk-cap">opis 11 px · #b9c6d2</div></div>`],
+ rec:'A',reason:'Firma obsługuje lokalnych klientów w różnym wieku. Czytelny tekst to najtańsza poprawa „jakości” strony i wymóg dostępności — a wygląd prawie się nie zmienia.'},
+{id:'0.4',st:'0',nav:'Etykiety sekcji',title:'Jeden styl etykiet nad nagłówkami sekcji — który?',
+ why:'Dziś są trzy style: „▌ INTERNET MAD-NET” (strona główna), „▌▌ 01 / CENNIK INTERNETU” (cennik) i „01 / MAD-NET” czerwonym monospace (podstrony). Ten ostatni nic nie mówi — powtarza nazwę firmy zamiast nazwy sekcji.',
+ przed:'monitoring-dol.jpg',
+ A:['Czerwona kreska + numer + nazwa sekcji','Np. „▌ 02 · ZABEZPIECZENIA”. Spójne ze stroną główną, które już ma kreskę.',
+  `<div class="mk"><div class="mk-eyebrow"><span class="mk-bar"></span>02 · ZABEZPIECZENIA</div><p class="mk-h2" style="font-size:19px;margin-top:6px">Zabezpiecz miejsca, które tego potrzebują.</p><div class="mk-line"></div><div class="mk-line s"></div><div class="mk-eyebrow" style="margin-top:18px"><span class="mk-bar"></span>03 · PYTANIA</div><p class="mk-h2" style="font-size:19px;margin-top:6px">Pytania o zabezpieczenia</p></div>`],
+ B:['Monospace techniczny, bez kreski','Np. „02 / ZABEZPIECZENIA” czcionką o stałej szerokości — klimat „terminala”.',
+  `<div class="mk"><div class="mk-mono">02 / ZABEZPIECZENIA</div><p class="mk-h2" style="font-size:19px;margin-top:6px">Zabezpiecz miejsca, które tego potrzebują.</p><div class="mk-line"></div><div class="mk-line s"></div><div class="mk-mono" style="margin-top:18px">03 / PYTANIA</div><p class="mk-h2" style="font-size:19px;margin-top:6px">Pytania o zabezpieczenia</p></div>`],
+ rec:'A',reason:'Kreska jest już na stronie głównej i w katalogu, więc to najmniejsza zmiana. Nazwa sekcji w etykiecie pomaga zorientować się przy szybkim przewijaniu.'},
+{id:'0.5',st:'0',nav:'Przyciski i strzałki',title:'Jeden system przycisków — jaki kształt?',
+ why:'Przyciski mają różne wysokości, grubości i strzałki (→ ↗ ↘), także dla linków wewnętrznych. Nie wiadomo, co otworzy nową stronę, a co przewinie w dół.',
+ przed:'cennik-hero.jpg',
+ A:['Prostokąty z zaokrągleniem 8 px; → wewnątrz serwisu, ↗ tylko na zewnątrz','Trzy rodzaje: główny (czerwony), drugorzędny (obrys), link tekstowy. Ta sama wysokość 48 px.',
+  `<div class="mk" style="display:grid;gap:12px;align-content:center"><div class="mk-row"><span class="mk-btn" style="padding:9px 13px;font-size:11px">Sprawdź dostępność →</span><span class="mk-btn2" style="padding:9px 13px;font-size:11px">Zobacz pakiety →</span></div><div class="mk-row"><span class="mk-link" style="font-size:11px">Zobacz w OpenStreetMap ↗</span><span class="g" style="font-size:9.5px">(link zewnętrzny)</span></div><div class="mk-row" style="gap:14px"><span class="g" style="font-size:9.5px">główny</span><span class="g" style="font-size:9.5px">drugorzędny</span><span class="g" style="font-size:9.5px">link</span></div></div>`],
+ B:['Zaokrąglone „pigułki” z ikoną','Bardziej miękki, aplikacyjny wygląd; ikona po lewej zamiast strzałki.',
+  `<div class="mk" style="display:grid;gap:12px;align-content:center"><div class="mk-row"><span class="mk-btn mk-pill" style="padding:9px 15px;font-size:11px">⌖ Sprawdź dostępność</span><span class="mk-btn2 mk-pill" style="padding:9px 15px;font-size:11px">▤ Zobacz pakiety</span></div><div class="mk-row"><span class="mk-link" style="font-size:11px">Zobacz w OpenStreetMap</span></div><div class="mk-row" style="gap:14px"><span class="g" style="font-size:9.5px">główny</span><span class="g" style="font-size:9.5px">drugorzędny</span><span class="g" style="font-size:9.5px">link</span></div></div>`],
+ rec:'A',reason:'Prostokątne przyciski pasują do kanciastego RACK i etykiet technicznych. Jasna zasada strzałek uczy użytkownika, czego się spodziewać po kliknięciu.'},
+{id:'0.6',st:'0',nav:'Linie PCB w tle',title:'Ile dekoracyjnych linii „płytki drukowanej” w tle?',
+ why:'Czerwone ścieżki PCB są w tle wielu sekcji (cennik, katalog, podstrony). W HERO robią klimat, ale za kartami pakietów i tabelami konkurują z treścią.',
+ przed:'cennik-karty.jpg',
+ A:['Tylko w HERO i na przejściach sekcji, delikatniej','Treść (karty, tabele, formularz) na spokojnym tle.',
+  `<div class="mk" style="padding:0"><div style="position:relative;height:80px;background:#140c11;padding:12px">${pcb}<p class="mk-h2" style="position:relative">HERO z liniami PCB</p></div><div style="padding:12px"><div class="mk-grid" style="grid-template-columns:repeat(3,1fr)"><div class="mk-card"><b class="o">FIBER-50</b><div class="mk-line"></div></div><div class="mk-card"><b class="o">FIBER-100</b><div class="mk-line"></div></div><div class="mk-card"><b class="o">FIBER-300</b><div class="mk-line"></div></div></div></div></div>`],
+ B:['Zostawić jak teraz — linie w wielu sekcjach','Mocny, „cyberpunkowy” klimat na całej stronie.',
+  `<div class="mk" style="padding:0"><div style="position:relative;height:80px;background:#140c11;padding:12px">${pcb}<p class="mk-h2" style="position:relative">HERO z liniami PCB</p></div><div style="position:relative;padding:12px">${pcb}<div class="mk-grid" style="grid-template-columns:repeat(3,1fr);position:relative"><div class="mk-card"><b class="o">FIBER-50</b><div class="mk-line"></div></div><div class="mk-card"><b class="o">FIBER-100</b><div class="mk-line"></div></div><div class="mk-card"><b class="o">FIBER-300</b><div class="mk-line"></div></div></div></div></div>`],
+ rec:'A',reason:'Efekt jest najmocniejszy, gdy jest rzadki. Spokojne tło pod cenami i formularzem poprawia czytelność, a HERO nadal „świeci”.'},
+/* ---------- ETAP 1 ---------- */
+{id:'1.1',st:'1',nav:'Przycisk na telefonie',title:'Co ma robić czerwony przycisk w nagłówku na telefonie?',
+ why:'Na telefonie w nagłówku jest czerwony kwadrat z samą strzałką ↗ (prowadzi do formularza). Bez podpisu trudno zgadnąć, co zrobi.',
+ przed:'m-naglowek.jpg',narrow:true,
+ A:['„Zadzwoń” — słuchawka, jedno dotknięcie = połączenie','Najszybsza droga dla klienta lokalnego operatora. Formularz dostępności zostaje w menu i w HERO.',
+  `<div class="mk"><div class="mk-phone">${hdr('<span class="mk-btn" style="padding:4px 7px;font-size:9px">✆ Zadzwoń</span>')}<p class="mk-h" style="font-size:16px">Internet.<br><span class="r">Po sąsiedzku.</span></p><div class="mk-line"></div><div class="mk-line s"></div><div class="mk-btn" style="margin-top:9px;width:100%;justify-content:center">Sprawdź dostępność →</div></div></div>`],
+ B:['Napis „Dostępność” — do formularza','Jak teraz, ale z czytelnym podpisem zamiast samej strzałki.',
+  `<div class="mk"><div class="mk-phone">${hdr('<span class="mk-btn" style="padding:4px 7px;font-size:9px">Dostępność</span>')}<p class="mk-h" style="font-size:16px">Internet.<br><span class="r">Po sąsiedzku.</span></p><div class="mk-line"></div><div class="mk-line s"></div><div class="mk-btn" style="margin-top:9px;width:100%;justify-content:center">Sprawdź dostępność →</div></div></div>`],
+ rec:'A',reason:'Na telefonie klient lokalnej firmy najczęściej chce po prostu zadzwonić. Przycisk dostępności i tak jest pierwszym przyciskiem w HERO.'},
+{id:'1.2',st:'1',nav:'Lista usług w menu',title:'Jak ma wyglądać rozwijana lista „Usługi”?',
+ why:'Dziś to prosta lista pięciu nazw. Dodanie ikon i krótkiego opisu pomaga wybrać bez wchodzenia w katalog.',
+ przed:'naglowek.jpg',
+ A:['Lista z ikonami i jednozdaniowym opisem','Panel ~360 px: ikona, nazwa, krótki opis; na dole „Wszystkie usługi →”.',
+  `<div class="mk"><div class="mk-row" style="justify-content:flex-end;gap:12px;font-weight:700;font-size:10px"><span>Start</span><span>Internet</span><span class="r">Usługi ▾</span><span>Kontakt</span></div><div class="mk-card" style="margin:8px 0 0 auto;width:78%;display:grid;gap:7px">${[['⌁','Internet','LAN, FIBER, AIR'],['◈','Monitoring i alarmy','Kamery, alarmy, dostęp'],['▤','Sieci LAN i IT','Wi-Fi, serwis, serwery'],['‹›','Strony WWW','Projekt i hosting'],['⟟','Anteny TV/SAT','Montaż i ustawienie']].map(([i,t,d])=>`<div class="mk-row"><span class="mk-ico">${i}</span><span><b style="font-size:10.5px">${t}</b><br><span class="g" style="font-size:9.5px">${d}</span></span></div>`).join('')}<span class="mk-link">Wszystkie usługi →</span></div></div>`],
+ B:['Prosta lista nazw (jak teraz), lepsze odstępy','Szybka, minimalna; większe pola dotyku i podświetlenie aktywnej usługi.',
+  `<div class="mk"><div class="mk-row" style="justify-content:flex-end;gap:12px;font-weight:700;font-size:10px"><span>Start</span><span>Internet</span><span class="r">Usługi ▾</span><span>Kontakt</span></div><div class="mk-card" style="margin:8px 0 0 auto;width:58%;display:grid;gap:0;padding:4px">${['Internet','Monitoring i alarmy','Sieci LAN i usługi IT','Strony WWW i hosting','Instalacje TV/SAT'].map((t,i)=>`<div style="padding:7px 8px;font-size:10.5px;font-weight:700;border-radius:5px;${i==1?'background:#2a1a22':''}">${t}</div>`).join('')}</div></div>`],
+ rec:'A',reason:'Pięć usług to wciąż krótka lista, a opis od razu wyjaśnia różnicę (np. „Sieci LAN i IT” vs „Internet”). To też dobra wizytówka szerokiej oferty firmy.'},
+{id:'1.3',st:'1',nav:'Nagłówek przy przewijaniu',title:'Jak nagłówek ma się zachowywać przy przewijaniu?',
+ why:'Nagłówek jest przyklejony i zawsze ma pełną wysokość (~86 px), co na laptopach zabiera sporo miejsca.',
+ A:['Przyklejony, po przewinięciu niższy','Na górze strony pełny (logo większe), po przewinięciu kompaktowy ~60 px. Przycisk akcji zawsze widoczny.',
+  `<div class="mk" style="display:grid;gap:10px"><div><div class="g" style="font-size:9px;margin-bottom:3px">góra strony</div><div class="mk-card mk-row" style="justify-content:space-between;padding:12px"><span class="mk-logo" style="font-size:16px">MAD-<span>NET</span></span><span class="mk-btn">Sprawdź dostępność</span></div></div><div><div class="g" style="font-size:9px;margin-bottom:3px">po przewinięciu</div><div class="mk-card mk-row" style="justify-content:space-between;padding:5px 12px"><span class="mk-logo" style="font-size:12px">MAD-<span>NET</span></span><span class="mk-btn" style="padding:4px 8px">Sprawdź dostępność</span></div></div></div>`],
+ B:['Chowa się przy przewijaniu w dół, wraca przy ruchu w górę','Więcej miejsca na treść, szczególnie na telefonie.',
+  `<div class="mk" style="display:grid;gap:10px"><div><div class="g" style="font-size:9px;margin-bottom:3px">przewijanie w dół ↓</div><div class="mk-card" style="padding:12px;border-style:dashed;opacity:.5;text-align:center">nagłówek ukryty</div></div><div><div class="g" style="font-size:9px;margin-bottom:3px">ruch w górę ↑</div><div class="mk-card mk-row" style="justify-content:space-between;padding:8px 12px"><span class="mk-logo" style="font-size:13px">MAD-<span>NET</span></span><span class="mk-btn">Sprawdź dostępność</span></div></div></div>`],
+ rec:'A',reason:'Przycisk „Sprawdź dostępność” / „Zadzwoń” jest najważniejszą akcją serwisu — lepiej, żeby był zawsze pod ręką. Kompaktowy nagłówek oddaje większość miejsca.'},
+{id:'1.4',st:'1',nav:'Stopka',title:'Jaka stopka na wszystkich stronach?',
+ why:'Obecna stopka to logo, menu i jedno zdanie. Nie ma telefonu, adresu, godzin otwarcia ani informacji prawnych (polityka prywatności, RODO — potrzebne przy formularzu).',
+ przed:'home-kontakt-stopka.jpg',
+ A:['Rozbudowana: 4 kolumny','Firma (logo + 1 zdanie) · Kontakt (tel., e-mail, adres, godziny) · Usługi · Informacje (prywatność, cennik, mapa strony).',
+  `<div class="mk"><div class="mk-grid" style="grid-template-columns:1.2fr 1.2fr 1fr 1fr;gap:10px"><div><span class="mk-logo">MAD-<span>NET</span></span><div class="mk-t">Lokalny operator i serwis — Trzebiatów, Rewal i okolice.</div></div><div><b style="font-size:10px">Kontakt</b><div class="mk-t">✆ 91 387 45 00<br>✉ biuro@mad-net.pl<br>⌖ Trzebiatów, ul. …<br>◷ pn–pt 8–16</div></div><div><b style="font-size:10px">Usługi</b><div class="mk-t">Internet<br>Monitoring<br>Sieci i IT<br>WWW · TV/SAT</div></div><div><b style="font-size:10px">Informacje</b><div class="mk-t">Cennik<br>Prywatność<br>O firmie</div></div></div><div style="border-top:1px solid #2b3946;margin-top:10px;padding-top:6px" class="g">© 2026 MAD-NET · NIP …</div></div>`],
+ B:['Kompaktowa: jeden pasek','Logo + telefon + e-mail w jednej linii, pod spodem menu i © — lekka i krótka.',
+  `<div class="mk" style="display:grid;align-content:center"><div class="mk-row" style="justify-content:space-between;flex-wrap:wrap;gap:8px"><span class="mk-logo">MAD-<span>NET</span></span><span style="font-size:10px">✆ 91 387 45 00 · ✉ biuro@mad-net.pl</span></div><div class="mk-row" style="gap:10px;margin-top:10px;font-size:10px;font-weight:700"><span>Start</span><span>Internet</span><span>Usługi</span><span>O firmie</span><span>Kontakt</span></div><div style="border-top:1px solid #2b3946;margin-top:10px;padding-top:6px" class="g">© 2026 MAD-NET · Prywatność</div></div>`],
+ rec:'A',reason:'Stopka to miejsce, gdzie klienci szukają telefonu i godzin. Dla lokalnej firmy to także sygnał wiarygodności (adres, NIP). Dane uzupełnisz po potwierdzeniu u Taty.'},
+/* ---------- ETAP 2 ---------- */
+{id:'2.1',st:'2',nav:'HERO strony głównej',title:'Jaki układ HERO strony głównej?',
+ why:'Dziś: tekst po lewej, zdjęcie latarni w ramce po prawej, pod spodem pasek pięciu atutów. Układ jest poprawny, ale zdjęcie jest małe i mało ostre, a HERO wygląda „zwyczajnie” na tle cennika z RACK.',
+ przed:'home-hero.jpg',
+ A:['Układ zostaje: tekst + zdjęcie, zdjęcie lepszej jakości','Zdjęcie większe (do krawędzi ekranu po prawej), ostre, z delikatnym impulsem PCB; pasek atutów krótszy.',
+  `<div class="mk" style="display:grid;grid-template-columns:1fr 1.1fr;gap:10px;align-items:center"><div><div class="mk-eyebrow"><span class="mk-bar"></span>TRZEBIATÓW</div><p class="mk-h" style="font-size:20px;margin-top:6px">Internet.<br><span class="r">Po sąsiedzku.</span></p><div class="mk-line"></div><div class="mk-line s"></div><div class="mk-row" style="margin-top:8px"><span class="mk-btn">Sprawdź →</span><span class="mk-btn2">Pakiety</span></div></div><div class="mk-img" style="height:150px;margin-right:-14px;border-radius:8px 0 0 8px;background:url('${IMG}home/latarnia-hero.jpg') center/cover"></div></div>`],
+ B:['Zdjęcie latarni na całą szerokość, tekst na gradiencie','Bardziej „kinowy” efekt; tekst po lewej na przyciemnionym tle zdjęcia.',
+  `<div class="mk" style="padding:0;min-height:190px;background:linear-gradient(90deg,#0b1016 30%,#0b101600 75%),url('${IMG}home/latarnia-hero.jpg') right center/cover"><div style="padding:22px 16px;max-width:60%"><div class="mk-eyebrow"><span class="mk-bar"></span>TRZEBIATÓW</div><p class="mk-h" style="font-size:22px;margin-top:6px">Internet.<br><span class="r">Po sąsiedzku.</span></p><div class="mk-line"></div><div class="mk-line s"></div><div class="mk-row" style="margin-top:8px"><span class="mk-btn">Sprawdź →</span><span class="mk-btn2">Pakiety</span></div></div></div>`],
+ rec:'A',reason:'Zachowuje zatwierdzony układ HOME, a poprawia to, co realnie razi: wielkość i jakość zdjęcia. Wariant B wymaga zdjęcia dużo lepszej jakości niż obecne (1145 px).'},
+{id:'2.2',st:'2',nav:'Powtarzające się sekcje',title:'Co z sekcjami, które mówią to samo?',
+ why:'Na stronie głównej trzy miejsca powtarzają „lokalnie, bezpośrednio, bez procedur”: pasek 5 atutów pod HERO, sekcja „Dlaczego MAD-NET” (4 karty) i trzy karty z cudzysłowem. Karty z cudzysłowem wyglądają jak opinie klientów, choć nimi nie są.',
+ przed:'home-powody.jpg',
+ A:['Scalić: krótki pasek + jedna sekcja „Dlaczego MAD-NET”; usunąć karty-cytaty','Strona krótsza o ~1 ekran. Proces „Od zapytania do działania” zostaje.',
+  `<div class="mk">${stack([['HERO'],['Pasek atutów — 3–4 krótkie'],['Technologie LAN · FIBER · AIR'],['Usługi'],['Mapa regionu'],['Dlaczego MAD-NET — 4 karty','border-color:#8b3b50'],['Jak działamy — 4 kroki'],['<span class="mk-strike">Karty z cudzysłowem</span>'],['Kontakt']])}</div>`],
+ B:['Zostawić wszystkie; cytaty zamienić na prawdziwe opinie z Google','Wymaga zebrania 3 prawdziwych opinii (z imieniem i zgodą) — do tego czasu sekcja ukryta.',
+  `<div class="mk">${stack([['HERO'],['Pasek 5 atutów'],['Technologie'],['Usługi'],['Mapa'],['Dlaczego MAD-NET — 4 karty'],['Jak działamy'],['★★★★★ „Prawdziwa opinia…” — Jan K., Rewal','border-color:#368b61'],['Kontakt']])}</div>`],
+ rec:'A',reason:'Krótsza strona szybciej prowadzi do działania, a karty udające opinie mogą obniżać wiarygodność. Prawdziwe opinie warto dodać później — wtedy jako osobny etap.'},
+{id:'2.3',st:'2',nav:'Siatka usług',title:'Jak ułożyć karty usług na stronie głównej?',
+ why:'Duża karta „Internet dla domu i firmy” ma pod opisem pustą przestrzeń (karta jest wysoka, bo obok stoją dwie karty jedna nad drugą). Zdjęcia mają wtopione ikony, które dublują ikony kart.',
+ przed:'home-uslugi.jpg',
+ A:['Bento: duża karta Internet wypełniona treścią','W karcie Internet: chipy LAN / FIBER / AIR z prędkościami i przycisk „Sprawdź dostępność”. Pozostałe 4 karty bez zmian układu.',
+  `<div class="mk"><div class="mk-grid" style="grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:auto auto"><div class="mk-card" style="grid-row:span 2;display:flex;flex-direction:column;gap:6px"><div class="mk-img photo" style="height:55px"></div><b style="font-size:12px">Internet dla domu i firmy</b><div class="mk-row" style="flex-wrap:wrap;gap:4px"><span class="mk-chip r">LAN do 80</span><span class="mk-chip o">FIBER do 300</span><span class="mk-chip b">AIR do 80</span></div><div class="mk-line"></div><span class="mk-btn" style="margin-top:auto;justify-content:center">Sprawdź dostępność →</span></div>${['Monitoring','Sieci i IT','Strony WWW','Anteny TV/SAT'].map(t=>`<div class="mk-card"><div class="mk-img" style="height:30px"></div><b style="font-size:10px">${t}</b><div class="mk-line xs"></div></div>`).join('')}</div></div>`],
+ B:['Równa siatka 5 kart (2 + 3)','Internet i Monitoring w górnym rzędzie (szersze), 3 karty niżej. Wszystkie tej samej wysokości.',
+  `<div class="mk"><div class="mk-grid" style="grid-template-columns:repeat(6,1fr)">${[['Internet',3],['Monitoring',3],['Sieci i IT',2],['Strony WWW',2],['Anteny TV/SAT',2]].map(([t,s])=>`<div class="mk-card" style="grid-column:span ${s}"><div class="mk-img" style="height:${s==3?44:32}px"></div><b style="font-size:10px">${t}</b><div class="mk-line s"></div></div>`).join('')}</div></div>`],
+ rec:'A',reason:'Internet jest główną usługą — warto, żeby jego karta była największa i od razu prowadziła do działania. Wypełnienie pustego miejsca konkretami (prędkości) daje też powód, by kliknąć.'},
+{id:'2.4',st:'2',nav:'Karty technologii',title:'Jakie konkrety pokazać w kartach LAN / FIBER / AIR?',
+ why:'Karty technologii mają ilustrację i opis, ale żadnej liczby. Klient nie wie, czego się spodziewać, dopóki nie wejdzie w cennik. Ceny w repo: LAN od 49 zł, FIBER od 45 zł, AIR od 54 zł (umowa 24 mies.).',
+ A:['Tylko maksymalna prędkość: „do 300 Mbit/s”','Liczba w kolorze technologii pod nazwą. Ceny zostają wyłącznie w cenniku.',
+  `<div class="mk"><div class="mk-grid" style="grid-template-columns:repeat(3,1fr)">${[['LAN','r','80','#ff2848'],['FIBER','o','300','#ff7b19'],['AIR','b','80','#3aa0ff']].map(([n,c,s,col])=>`<div class="mk-card" style="border-top:2px solid ${col}"><b style="font-size:14px">${n}</b><div class="${c}" style="font-weight:900;font-size:17px;margin-top:4px">do ${s}<span style="font-size:9px"> Mbit/s</span></div><div class="mk-line"></div><div class="mk-line s"></div><div class="mk-link" style="margin-top:6px">Pakiety ${n} →</div></div>`).join('')}</div></div>`],
+ B:['Prędkość + cena „od … zł/mies.”','Pobierane z jednego źródła danych cennika (bez przepisywania cen ręcznie).',
+  `<div class="mk"><div class="mk-grid" style="grid-template-columns:repeat(3,1fr)">${[['LAN','r','80','49','#ff2848'],['FIBER','o','300','45','#ff7b19'],['AIR','b','80','54','#3aa0ff']].map(([n,c,s,p,col])=>`<div class="mk-card" style="border-top:2px solid ${col}"><b style="font-size:14px">${n}</b><div class="${c}" style="font-weight:900;font-size:15px;margin-top:4px">do ${s}<span style="font-size:9px"> Mbit/s</span></div><div style="font-size:10px;margin-top:2px">od <b style="font-size:13px">${p} zł</b>/mies.</div><div class="mk-line s"></div><div class="mk-link" style="margin-top:6px">Pakiety ${n} →</div></div>`).join('')}</div></div>`],
+ rec:'A',reason:'Prędkości zmieniają się rzadziej niż ceny, a i tak dobrze zachęcają do kliknięcia. Ceny na stronie głównej wymagałyby wydzielenia wspólnego źródła danych z cennik.js (osobna, ryzykowniejsza praca) i potwierdzenia u Taty.'},
+{id:'2.5',st:'2',nav:'Mapa regionu',title:'Jak połączyć mapę z listą miejscowości?',
+ why:'Lista „Działamy w regionie” stoi osobno po prawej, poza mapą, a mapa jest dość wąska. Na telefonie lista ląduje daleko pod mapą.',
+ przed:'home-mapa.jpg',
+ A:['Mapa szersza, miejscowości jako „chipy” pod mapą','Kliknięcie chipa przybliża miejscowość; widać wszystko w jednym bloku, także na telefonie.',
+  `<div class="mk"><div class="mk-img" style="height:105px;background:linear-gradient(160deg,#0c1a24,#1f3326 60%,#2a3a2a)"><span style="position:absolute;left:30%;top:45%;width:8px;height:8px;border-radius:50%;border:2px solid #fff;background:var(--red)"></span><span style="position:absolute;left:55%;top:30%;width:7px;height:7px;border-radius:50%;border:2px solid #fff"></span><span style="position:absolute;left:68%;top:52%;width:7px;height:7px;border-radius:50%;border:2px solid #fff"></span></div><div class="mk-row" style="flex-wrap:wrap;gap:4px;margin-top:8px">${['● Trzebiatów','Mrzeżyno','Rogowo','Rewal','Niechorze','Pogorzelica','Pobierowo'].map((t,i)=>`<span class="mk-chip" style="${i==0?'border-color:#ff2848;color:#fff;background:#2a141c':''}">${t}</span>`).join('')}</div></div>`],
+ B:['Lista jako panel nałożony na mapę','Mapa tej samej szerokości co teraz, lista w półprzezroczystym panelu w jej prawym górnym rogu.',
+  `<div class="mk"><div class="mk-img" style="height:150px;background:linear-gradient(160deg,#0c1a24,#1f3326 60%,#2a3a2a)"><span style="position:absolute;left:25%;top:50%;width:8px;height:8px;border-radius:50%;border:2px solid #fff;background:var(--red)"></span><span style="position:absolute;left:45%;top:35%;width:7px;height:7px;border-radius:50%;border:2px solid #fff"></span><div class="mk-card" style="position:absolute;right:8px;top:8px;background:#0e151ee6;width:38%;font-size:9.5px;line-height:1.7"><b>Działamy w regionie</b><br><span class="r">●</span> Trzebiatów<br>○ Mrzeżyno<br>○ Rewal<br>○ Niechorze<br>…</div></div></div>`],
+ rec:'A',reason:'Jeden spójny blok jest czytelniejszy, a chipy dobrze działają na dotyk. Panel na mapie zasłaniałby jej fragment i jest trudniejszy na telefonie.'},
+/* ---------- ETAP 3 ---------- */
+{id:'3.1',st:'3',nav:'HERO cennika',title:'Jak uporządkować HERO cennika (RACK zostaje bez zmian)?',
+ why:'Szafa RACK jest zatwierdzona i zostaje. Wokół niej: etykieta łamie się na dwie linie, przyciski mają inne style niż na reszcie strony (↘, →), a statystyki „3 technologie · 13 pakietów” to drobny szary tekst.',
+ przed:'cennik-hero.jpg',
+ A:['RACK bez zmian, porządek dookoła','Krótka etykieta w jednej linii, przyciski z systemu z etapu 0, statystyki jako czytelne chipy.',
+  `<div class="mk" style="display:grid;grid-template-columns:1fr 1.2fr;gap:10px;align-items:center;background:#120a0e">${pcb}<div style="position:relative"><div class="mk-eyebrow"><span class="mk-bar"></span>OFERTA INTERNETU</div><p class="mk-h" style="font-size:18px;margin-top:6px">Wybierz łącze.<br><span class="r">Zobacz różnicę.</span></p><div class="mk-line"></div><div class="mk-row" style="margin-top:8px"><span class="mk-btn">Pakiety →</span><span class="mk-btn2">Zapytaj →</span></div><div class="mk-row" style="margin-top:8px;gap:4px"><span class="mk-chip">3 technologie</span><span class="mk-chip">13 pakietów</span></div></div><img src="${IMG}hero-rack.png" alt="" style="width:100%;position:relative"></div>`],
+ B:['Tekst wyśrodkowany nad RACK, RACK większy','Szafa staje się główną „sceną”; panel technologii pod nią.',
+  `<div class="mk" style="text-align:center;background:#120a0e">${pcb}<div style="position:relative"><div class="mk-eyebrow" style="justify-content:center"><span class="mk-bar"></span>OFERTA INTERNETU</div><p class="mk-h" style="font-size:17px;margin-top:4px">Wybierz łącze. <span class="r">Zobacz różnicę.</span></p><img src="${IMG}hero-rack.png" alt="" style="width:62%;margin-top:6px"><div class="mk-row" style="justify-content:center;margin-top:4px"><span class="mk-btn">Pakiety →</span><span class="mk-btn2">Zapytaj →</span></div></div></div>`],
+ rec:'A',reason:'Układ z RACK po prawej i panelem technologii jest zatwierdzony i przetestowany na 11 szerokościach. Porządek wokół daje efekt bez ryzyka dla interakcji.'},
+{id:'3.2',st:'3',nav:'Karta pakietu',title:'Co ma być najważniejsze w karcie pakietu?',
+ why:'W karcie konkurują trzy duże elementy: nazwa „FIBER-300”, prędkość „300 Mbit/s” i cena „65”. Obok ceny stoi „Na zapytanie” dla umowy 12-miesięcznej, co wygląda jak druga cena.',
+ przed:'cennik-karty.jpg',
+ A:['Nazwa = prędkość („FIBER 300 Mbit/s”), wyraźna cena pod spodem','Jeden duży nagłówek zamiast dwóch; wysyłanie jako mała linia; „12 mies. — cena na zapytanie” drobnym tekstem pod ceną.',
+  `<div class="mk" style="display:flex;justify-content:center"><div class="mk-card" style="width:190px;padding:12px"><div class="g" style="font-size:9px">▣ 1 × SC/APC SIMPLEX</div><div style="font-weight:900;font-size:20px;margin-top:6px"><span class="o">FIBER</span> 300 <span style="font-size:10px">Mbit/s</span></div><div class="g" style="font-size:9.5px">↑ wysyłanie 80 Mbit/s</div><div style="border-top:1px solid #2d3b49;margin:9px 0;"></div><div><b style="font-size:24px">65 zł</b><span style="font-size:10px"> / mies.</span></div><div class="g" style="font-size:9.5px">umowa 24 mies. · 12 mies.: na zapytanie</div><div class="mk-btn" style="margin-top:9px;width:100%;justify-content:center">Zapytaj o dostępność →</div></div></div>`],
+ B:['Cena na pierwszym planie, prędkości pod nią','Klasyczny układ „cennikowy”: duża cena u góry, nazwa i prędkości mniejsze.',
+  `<div class="mk" style="display:flex;justify-content:center"><div class="mk-card" style="width:190px;padding:12px"><div class="o" style="font-weight:800;font-size:11px">FIBER-300</div><div style="margin-top:4px"><b style="font-size:30px">65 zł</b><span style="font-size:10px"> / mies.</span></div><div class="g" style="font-size:9.5px">umowa 24 mies.</div><div style="border-top:1px solid #2d3b49;margin:9px 0;"></div><div style="font-size:11px">↓ 300 Mbit/s &nbsp; ↑ 80 Mbit/s</div><div class="g" style="font-size:9.5px">12 mies.: cena na zapytanie</div><div class="mk-btn" style="margin-top:9px;width:100%;justify-content:center">Zapytaj o dostępność →</div></div></div>`],
+ rec:'A',reason:'Pakiety nazywają się od prędkości, więc nazwa i prędkość to ta sama informacja — scalenie usuwa dublowanie. Cena zostaje drugim najmocniejszym elementem, a „na zapytanie” przestaje udawać drugą cenę.'},
+{id:'3.3',st:'3',nav:'Pakiety na telefonie',title:'Jak pokazać pakiety na telefonie?',
+ why:'Na 390 px karty stoją jedna pod drugą w wąskiej kolumnie (~270 px). Dla LAN i AIR (po 5 pakietów) to około dwóch ekranów przewijania na technologię.',
+ przed:'m-cennik-karty.jpg',narrow:true,
+ A:['Poziome przewijanie kart (swipe) z kropkami','Jedna pełna karta na ekranie, następna wystaje z boku; kropki pokazują pozycję.',
+  `<div class="mk"><div class="mk-phone" style="overflow:hidden">${hdr()}<b style="font-size:11px">Kablowy / LAN</b><div class="mk-row" style="gap:6px;margin-top:6px;width:190%">${['10','20','40'].map((s,i)=>`<div class="mk-card" style="flex:0 0 105px;padding:8px"><b class="r" style="font-size:12px">LAN ${s}</b><div style="font-size:9px">Mbit/s</div><b style="font-size:16px;display:block;margin-top:5px">${[49,59,64][i]} zł</b><span class="mk-btn" style="padding:3px 6px;font-size:8.5px;margin-top:5px">Zapytaj</span></div>`).join('')}</div><div class="mk-row" style="justify-content:center;gap:4px;margin-top:8px"><span style="width:6px;height:6px;border-radius:50%;background:var(--red)"></span>${'<span style="width:6px;height:6px;border-radius:50%;background:#46515c"></span>'.repeat(4)}</div><div class="mk-hand">← przesuń palcem →</div></div></div>`],
+ B:['Kompaktowa lista: jeden wiersz = jeden pakiet','Nazwa, prędkość, cena i przycisk w wierszu; wszystkie 5 pakietów widać na jednym ekranie. Dotknięcie wiersza rozwija szczegóły.',
+  `<div class="mk"><div class="mk-phone">${hdr()}<b style="font-size:11px">Kablowy / LAN</b><div style="display:grid;gap:4px;margin-top:6px">${[['10','49'],['20','59'],['40','64'],['60','69'],['80','74']].map(([s,p],i)=>`<div class="mk-card mk-row" style="padding:5px 6px;justify-content:space-between;${i==2?'border-color:#ff2848':''}"><span style="font-size:9.5px"><b class="r">LAN ${s}</b> <span class="g">Mbit/s</span></span><b style="font-size:10.5px">${p} zł</b><span class="mk-btn" style="padding:2px 5px;font-size:8px">›</span></div>`).join('')}</div><div class="mk-hand">wszystkie pakiety na jednym ekranie</div></div></div>`],
+ rec:'B',reason:'Klient porównuje pakiety — lista pokazuje wszystkie naraz, karuzela ukrywa 4 z 5. Uwaga: na telefonie przewód od urządzenia do pakietu trzeba będzie poprowadzić do wiersza listy albo uprościć — to zostanie sprawdzone testami tras przed akceptacją.'},
+{id:'3.4',st:'3',nav:'Wyróżnienie pakietu',title:'Czy wyróżniać jeden pakiet w każdej technologii?',
+ why:'Wiele cenników ma etykietę „Polecany” lub „Najczęściej wybierany”. To ułatwia decyzję, ale musi być prawdą — wskazać go może tylko Tata.',
+ A:['Tak — etykieta „Polecany” na jednym pakiecie','Pakiet wskaże Tata; wyróżnienie obramowaniem i małą etykietą.',
+  `<div class="mk"><div class="mk-grid" style="grid-template-columns:repeat(3,1fr);align-items:end">${[['50','45'],['100','55'],['300','65']].map(([s,p],i)=>`<div class="mk-card" style="${i==1?'border-color:#ff7b19;box-shadow:0 0 0 1px #ff7b19;padding-top:4px':''}">${i==1?'<span class="mk-chip o" style="font-size:8.5px;border-color:#ff7b19">★ Polecany</span>':''}<b class="o" style="display:block;font-size:12px;margin-top:4px">FIBER ${s}</b><b style="font-size:16px">${p} zł</b><div class="mk-line s"></div></div>`).join('')}</div></div>`],
+ B:['Nie — wszystkie pakiety równorzędne','Klient porównuje sam; brak twierdzeń, których nie możemy potwierdzić.',
+  `<div class="mk"><div class="mk-grid" style="grid-template-columns:repeat(3,1fr);align-items:end">${[['50','45'],['100','55'],['300','65']].map(([s,p])=>`<div class="mk-card"><b class="o" style="display:block;font-size:12px">FIBER ${s}</b><b style="font-size:16px">${p} zł</b><div class="mk-line s"></div></div>`).join('')}</div></div>`],
+ rec:'B',reason:'Bez danych sprzedażowych nie warto twierdzić, co jest „najczęściej wybierane”. Jeśli Tata ma pakiet, który chce promować — wybierz C i wpisz, który.'},
+{id:'3.5',st:'3',nav:'Opłaty dodatkowe',title:'Jak pokazać opłaty jednorazowe i dodatkowe?',
+ why:'Sekcja nazywa się „Pozostałe opłaty. Bez zgadywania.”, a same opłaty są schowane w zwiniętym akordeonie — trzeba kliknąć, żeby je zobaczyć.',
+ przed:'cennik-oplaty.jpg',
+ A:['Od razu widoczna, czytelna tabela','Dwie kolumny (pozycja · kwota), pogrupowane: aktywacja / sprzęt / serwis.',
+  `<div class="mk"><table class="mk-table"><tr><th>Pozycja</th><th>Kwota</th></tr><tr><td>Aktywacja usługi</td><td>… zł</td></tr><tr><td>Instalacja</td><td>… zł</td></tr><tr><td>Router Wi-Fi</td><td>… zł</td></tr><tr><td>Wizyta serwisowa</td><td>… zł</td></tr></table><div class="g" style="font-size:9px;margin-top:6px">Kwoty z obecnego cennika — bez zmian.</div></div>`],
+ B:['Zwinięte jak teraz, ale z podsumowaniem','Nagłówek akordeonu mówi, co jest w środku: „Aktywacja, instalacja, sprzęt, serwis — 6 pozycji”.',
+  `<div class="mk" style="display:grid;align-content:center"><div class="mk-card mk-row" style="justify-content:space-between;padding:12px"><span><b style="font-size:11px">Opłaty jednorazowe i dodatkowe</b><br><span class="g" style="font-size:9.5px">Aktywacja, instalacja, sprzęt, serwis — 6 pozycji</span></span><span class="r" style="font-size:16px">＋</span></div></div>`],
+ rec:'A',reason:'Przejrzystość kosztów buduje zaufanie i zgadza się z nagłówkiem „Bez zgadywania”. Tabela zajmuje niewiele miejsca.'},
+/* ---------- ETAP 4 ---------- */
+{id:'4.1',st:'4',nav:'Układ formularza',title:'Jaki układ formularza dostępności?',
+ why:'Formularz ma dwie kolumny o bardzo różnej wysokości: lewa (dane) jest długa, prawa (mapa) kończy się w połowie i zostawia dużą pustą plamę.',
+ przed:'formularz.jpg',
+ A:['Jedna strona, dwie kolumny: mapa przyklejona przy przewijaniu','Prawa kolumna (mapa + wybrany adres) „jedzie” razem z formularzem. Wszystko widać naraz.',
+  `<div class="mk"><div class="mk-grid" style="grid-template-columns:1.1fr 1fr;align-items:start">${stack([['01 Technologia'],['02 Czas umowy'],['03 Adres i kontakt<div class="mk-line"></div><div class="mk-line"></div><div class="mk-line s"></div>'],['<span class="mk-btn">Wyślij zapytanie</span>']])}<div class="mk-card" style="position:sticky;top:0"><b style="font-size:10px">04 Punkt podłączenia</b><div class="mk-img" style="height:90px;margin-top:5px;background:linear-gradient(160deg,#0c1a24,#1f3326)"></div><div class="g" style="font-size:9px;margin-top:4px">📌 przyklejona przy przewijaniu</div></div></div></div>`],
+ B:['Kreator w 4 krokach z paskiem postępu','Technologia → Umowa → Adres (z mapą) → Kontakt. Jeden krok na ekranie, przycisk „Dalej”.',
+  `<div class="mk"><div class="mk-row" style="gap:3px;font-size:9px">${['Technologia','Umowa','Adres','Kontakt'].map((t,i)=>`<span class="mk-row" style="gap:3px;${i<2?'color:#80e5b2':i==2?'color:#fff;font-weight:800':'color:#7f93a4'}"><span style="width:16px;height:16px;border-radius:50%;display:grid;place-items:center;border:1px solid currentColor;${i==2?'background:var(--red);border-color:var(--red)':''}">${i<2?'✓':i+1}</span>${t}</span>${i<3?'<span style="flex:1;height:1px;background:#33424f;min-width:6px"></span>':''}`).join('')}</div><div class="mk-card" style="margin-top:10px"><b style="font-size:11px">Krok 3: Gdzie podłączyć internet?</b><div class="mk-line"></div><div class="mk-line s"></div><div class="mk-img" style="height:55px;margin-top:6px;background:linear-gradient(160deg,#0c1a24,#1f3326)"></div></div><div class="mk-row" style="justify-content:space-between;margin-top:8px"><span class="mk-btn2">← Wstecz</span><span class="mk-btn">Dalej →</span></div></div>`],
+ rec:'A',reason:'Mniejsza zmiana logiki (formularz ma testy i kontrakt z backendem 09B), a pusta plama znika. Kreator jest przyjazny, ale ukrywa kroki i wymaga przepisania testów — można go rozważyć później.'},
+{id:'4.2',st:'4',nav:'Mapa w formularzu',title:'Czy mapa w formularzu ma być widoczna od razu?',
+ why:'Mapa jest opcjonalna (wystarczy adres), ale zajmuje dużą ramkę z przyciskiem „Uruchom mapę”. Dla części klientów to zbędny krok, który wygląda na obowiązkowy.',
+ A:['Zwinięta: przycisk „Wskaż punkt na mapie (opcjonalnie)”','Po kliknięciu rozwija się mapa. Formularz od razu krótszy i mniej onieśmielający.',
+  `<div class="mk" style="display:grid;align-content:center;gap:8px"><b style="font-size:11px">Adres podłączenia</b><div class="mk-card" style="padding:8px">Trzebiatów, ul. Kołobrzeska 12</div><div class="mk-btn2" style="justify-content:center;border-style:dashed">⌖ Wskaż punkt na mapie <span class="g">(opcjonalnie)</span></div></div>`],
+ B:['Widoczna od razu (ładuje się po wejściu w sekcję)','Mapa zawsze na miejscu; pinezka ustawia się po wpisaniu adresu.',
+  `<div class="mk" style="display:grid;gap:8px"><b style="font-size:11px">Adres podłączenia</b><div class="mk-card" style="padding:8px">Trzebiatów, ul. Kołobrzeska 12</div><div class="mk-img" style="height:80px;background:linear-gradient(160deg,#0c1a24,#1f3326)"><span style="position:absolute;left:48%;top:38%;color:var(--red);font-size:16px">📍</span></div></div>`],
+ rec:'A',reason:'Mapa jest dodatkiem — zwinięta nie przytłacza, a kto chce, wskaże punkt jednym kliknięciem. Przy okazji strona nie łączy się z serwerami map, dopóki klient tego nie zechce (prywatność).'},
+{id:'4.3',st:'4',nav:'Akcja formularza',title:'Co ma robić główny przycisk, dopóki wysyłka nie działa?',
+ why:'Backend z wysyłką e-mail jest przygotowany lokalnie (etap 09B), ale nie ma jeszcze hostingu ani firmowego SMTP. Dziś pod przyciskiem stoi komunikat, że wysyłka nie działa.',
+ A:['„Wyślij e-mailem” (gotowa treść) + „Zadzwoń”','Otwiera program pocztowy z wypełnionym zapytaniem do biuro@mad-net.pl. Po uruchomieniu backendu przycisk wraca do „Wyślij zapytanie”.',
+  `<div class="mk" style="display:grid;align-content:center;gap:8px"><div class="mk-row"><span class="mk-btn" style="padding:9px 12px">✉ Wyślij e-mailem</span><span class="mk-btn2" style="padding:9px 12px">✆ Zadzwoń</span></div><div class="g" style="font-size:9.5px">Otworzy się Twoja poczta z gotową treścią zapytania — wystarczy kliknąć „Wyślij”.</div></div>`],
+ B:['„Wyślij zapytanie” z informacją, że wysyłka jest w przygotowaniu','Jak teraz; przycisk „Kopiuj szczegóły” zostaje.',
+  `<div class="mk" style="display:grid;align-content:center;gap:8px"><div class="mk-row"><span class="mk-btn" style="padding:9px 12px">Wyślij zapytanie</span><span class="mk-btn2" style="padding:9px 12px">⧉ Kopiuj</span></div><div class="g" style="font-size:9.5px">Obsługa wysyłki nie została jeszcze uruchomiona. Skopiuj szczegóły i napisz lub zadzwoń.</div></div>`],
+ rec:'A',reason:'Klient od razu może skutecznie wysłać zapytanie, bez kopiowania. Nie wymaga serwera i łatwo przełączyć na backend, gdy będzie hosting.'},
+/* ---------- ETAP 5 ---------- */
+{id:'5.1',st:'5',nav:'Układ katalogu',title:'Jak ułożyć katalog usług?',
+ why:'Katalog to zygzak: duże (rozmyte) zdjęcie + nazwa + jedno zdanie + link. Pięć usług zajmuje ~3 ekrany, a przy każdej jest bardzo mało informacji.',
+ przed:'katalog.jpg',
+ A:['Zygzak zostaje, zdjęcia mniejsze, przy usłudze 3 punkty „co obejmuje”','Np. Monitoring: kamery · alarmy · kontrola dostępu. Więcej treści, mniej pustego miejsca.',
+  `<div class="mk"><div class="mk-grid" style="grid-template-columns:.8fr 1.2fr;align-items:center"><div class="mk-img photo" style="height:62px"></div><div><b style="font-size:12px">Monitoring i alarmy</b><div class="mk-t">✓ Kamery i podgląd<br>✓ Systemy alarmowe<br>✓ Kontrola dostępu</div><span class="mk-link">Przejdź do usługi →</span></div></div><div class="mk-grid" style="grid-template-columns:1.2fr .8fr;align-items:center;margin-top:10px"><div><b style="font-size:12px">Sieci LAN i IT</b><div class="mk-t">✓ Sieci i Wi-Fi<br>✓ Serwis komputerów</div></div><div class="mk-img photo" style="height:52px"></div></div></div>`],
+ B:['Siatka kart (2 + 3) — cały katalog na jednym ekranie','Karty jak na stronie głównej, ale większe i z 3 punktami.',
+  `<div class="mk"><div class="mk-grid" style="grid-template-columns:repeat(6,1fr)">${[['Internet',3],['Monitoring',3],['Sieci i IT',2],['Strony WWW',2],['Anteny',2]].map(([t,s])=>`<div class="mk-card" style="grid-column:span ${s}"><div class="mk-img photo" style="height:28px"></div><b style="font-size:10px">${t}</b><div class="g" style="font-size:8.5px">✓ … ✓ … ✓ …</div></div>`).join('')}</div></div>`],
+ rec:'A',reason:'Katalog jest osobną stroną — powinien dawać więcej niż karty ze strony głównej. Zygzak z konkretami opowiada o każdej usłudze, a siatka powtarzałaby to, co klient już widział.'},
+{id:'5.2',st:'5',nav:'Skróty do usług',title:'Czy dodać pasek skrótów na górze katalogu?',
+ why:'Ktoś, kto szuka konkretnej usługi (np. anten), musi przewinąć cały katalog.',
+ A:['Tak — 5 chipów pod nagłówkiem katalogu','Kliknięcie przewija do usługi; na telefonie pasek przewija się w poziomie.',
+  `<div class="mk"><p class="mk-h" style="font-size:17px">Usługi MAD-NET.</p><div class="mk-row" style="flex-wrap:wrap;gap:4px;margin-top:8px">${['⌁ Internet','◈ Monitoring','▤ Sieci i IT','‹› WWW','⟟ Anteny'].map(t=>`<span class="mk-chip">${t}</span>`).join('')}</div><div class="mk-line" style="margin-top:12px"></div><div class="mk-line s"></div></div>`],
+ B:['Nie — katalog bez dodatkowej nawigacji','Lista usług i tak jest w menu „Usługi ▾”.',
+  `<div class="mk"><p class="mk-h" style="font-size:17px">Usługi MAD-NET.</p><div class="mk-t">Internet, bezpieczeństwo i codzienne wsparcie techniczne.</div><div class="mk-line" style="margin-top:12px"></div><div class="mk-line s"></div></div>`],
+ rec:'A',reason:'Mała zmiana, duża wygoda — szczególnie na telefonie, gdzie menu jest schowane pod ☰.'},
+/* ---------- ETAP 6 ---------- */
+{id:'6.1',st:'6',nav:'Szablon podstrony',title:'Jaki układ sekcji na podstronach usług?',
+ why:'Podstrony mają dobre HERO ze schematem, ale niżej robi się „surowo”: lista z numerami, zdjęcie z innej usługi, proste FAQ i słaby pasek kontaktu. Każda podstrona ma trochę inny układ.',
+ przed:'monitoring-hero.jpg',
+ A:['Wspólny szablon dla 5 podstron','HERO + schemat → „Co robimy” (3–4 karty z ikonami) → „Jak współpracujemy” (4 kroki) → FAQ → pasek kontaktu.',
+  `<div class="mk">${stack([['HERO + schemat (bez zmian)'],['<div class="mk-row" style="gap:4px"><span class="mk-ico">◈</span><span class="mk-ico">⌁</span><span class="mk-ico">▤</span> Co robimy — karty z ikonami</div>'],['① → ② → ③ → ④ Jak współpracujemy'],['FAQ w kartach'],['<b class="r">Pasek kontaktu</b> ✆ ✉ →','border-color:#8b3b50']])}</div>`],
+ B:['Struktura każdej strony bez zmian; poprawki typografii, odstępów, FAQ','Mniej pracy, każda podstrona zachowuje własny układ.',
+  `<div class="mk">${stack([['HERO + schemat'],['Lista 01 / 02 / 03 (lepsze odstępy)'],['Zdjęcie + opis'],['FAQ (poprawione)'],['Tekst + przycisk']])}</div>`],
+ rec:'A',reason:'Wspólny szablon sprawia, że serwis wygląda na przemyślany, a klient szybko się orientuje. Schematy w HERO — najmocniejsza część podstron — zostają.'},
+{id:'6.2',st:'6',nav:'FAQ',title:'Jak mają wyglądać pytania i odpowiedzi (FAQ)?',
+ why:'FAQ to dziś trójkąt ▶ i pytanie na linii — wygląda technicznie i surowo w porównaniu z resztą strony.',
+ przed:'monitoring-dol.jpg',
+ A:['Karty z „+”, jak opłaty w cenniku','Każde pytanie w karcie; po kliknięciu rozwija się odpowiedź, „+” zmienia się w „−”.',
+  `<div class="mk" style="display:grid;gap:6px;align-content:center">${['Co przygotować do zapytania?','Czy schemat to gotowy zestaw?','Ile trwa montaż?'].map((t,i)=>`<div class="mk-card"><div class="mk-row" style="justify-content:space-between"><b style="font-size:10.5px">${t}</b><span class="r">${i==0?'−':'＋'}</span></div>${i==0?'<div class="mk-t">Opis budynku, liczbę wejść i miejsc do obserwacji…</div>':''}</div>`).join('')}</div>`],
+ B:['Wszystkie odpowiedzi od razu rozwinięte','Pytanie pogrubione, pod nim odpowiedź — bez klikania.',
+  `<div class="mk" style="display:grid;gap:9px;align-content:center">${['Co przygotować do zapytania?','Czy schemat to gotowy zestaw?','Ile trwa montaż?'].map(t=>`<div><b style="font-size:10.5px">${t}</b><div class="mk-t" style="margin-top:2px">Krótka odpowiedź w jednym–dwóch zdaniach…</div></div>`).join('')}</div>`],
+ rec:'A',reason:'Przy 3+ pytaniach karty są czytelniejsze i spójne z akordeonem w cenniku. Wyszukiwarki i czytniki ekranu i tak widzą treść odpowiedzi.'},
+{id:'6.3',st:'6',nav:'Pasek kontaktu',title:'Jak zakończyć każdą podstronę?',
+ why:'Na końcu podstron jest nagłówek, zdanie z numerem w tekście i przycisk. Wygląda jak zwykła sekcja, a to najważniejsze miejsce — klient doczytał i jest gotowy działać.',
+ przed:'monitoring-dol.jpg',
+ A:['Wyraźny pasek: telefon, e-mail, przycisk — taki sam wszędzie','Ciemnoczerwone tło, trzy duże „kafle” akcji. Spójny z sekcją kontaktu na stronie głównej.',
+  `<div class="mk" style="background:linear-gradient(120deg,#2a0f18,#14121a);display:grid;align-content:center;gap:8px"><p class="mk-h2" style="font-size:17px">Ustalmy, co chcesz chronić.</p><div class="mk-grid" style="grid-template-columns:repeat(3,1fr)"><div class="mk-card"><b>✆ 91 387 45 00</b><div class="g" style="font-size:9px">Zadzwoń</div></div><div class="mk-card"><b>✉ biuro@…</b><div class="g" style="font-size:9px">Napisz</div></div><div class="mk-card" style="background:var(--red);border-color:var(--red)"><b>Zapytaj →</b><div style="font-size:9px">Formularz</div></div></div></div>`],
+ B:['Tekst + przycisk (jak teraz), lepsza typografia','Spokojne zakończenie, numer telefonu jako link obok przycisku.',
+  `<div class="mk" style="display:grid;align-content:center;gap:8px"><p class="mk-h2" style="font-size:17px">Ustalmy, co chcesz chronić.</p><div class="mk-t">Opisz budynek, wejścia i miejsca do obserwacji.</div><div class="mk-row"><span class="mk-btn">Zapytaj o rozwiązanie →</span><span class="mk-link">Zadzwoń: 91 387 45 00</span></div></div>`],
+ rec:'A',reason:'Wyraźne zakończenie zamienia czytanie w kontakt. Jeden powtarzalny komponent to też mniej pracy przy utrzymaniu.'},
+{id:'6.4',st:'6',nav:'Strona Internet',title:'Co z powtórzeniami na stronie Internet?',
+ why:'Podstrona Internet ma RACK z przełącznikiem LAN/FIBER/AIR, schemat „od sieci do domu” z trzema technologiami i jeszcze trzy karty LAN/FIBER/AIR z opisami — trzy razy ta sama informacja.',
+ przed:'internet-karty.jpg',
+ A:['RACK + schemat; karty LAN/FIBER/AIR usunąć','Linki „Pakiety LAN / FIBER / AIR” przenieść pod schemat każdej technologii.',
+  `<div class="mk">${stack([['RACK + przełącznik LAN / FIBER / AIR'],['Schemat: od sieci do domu <span class="mk-link">Pakiety →</span>'],['<span class="mk-strike">3 karty LAN / FIBER / AIR</span>'],['Jak korzystasz z internetu?'],['Pasek kontaktu']])}</div>`],
+ B:['Zostawić wszystkie trzy elementy','Karty dają dłuższy opis, schemat — obraz, RACK — interakcję.',
+  `<div class="mk">${stack([['RACK + przełącznik LAN / FIBER / AIR'],['Schemat: od sieci do domu'],['3 karty LAN / FIBER / AIR'],['Jak korzystasz z internetu?'],['Kontakt']])}</div>`],
+ rec:'A',reason:'Krótsza strona z tą samą wiedzą. Opisy z kart (np. SC/APC, RJ-45) można wpleść w podpisy schematu.'},
+/* ---------- ETAP 7 ---------- */
+{id:'7.1',st:'7',nav:'Strona Kontakt',title:'Jaka ma być strona Kontakt?',
+ why:'Dziś to strona tymczasowa: nagłówek, ramka „Strona tymczasowa” i trzy linki.',
+ przed:'kontakt.jpg',
+ A:['Pełna: karty kontaktowe, godziny, mapa dojazdu, link do formularza','Telefon(y), e-mail, adres biura, godziny otwarcia, mapa z pinezką biura i przycisk „Sprawdź dostępność internetu”.',
+  `<div class="mk"><div class="mk-grid" style="grid-template-columns:1fr 1fr;gap:8px"><div style="display:grid;gap:5px"><div class="mk-card">✆ <b>91 387 45 00</b></div><div class="mk-card">✉ <b>biuro@mad-net.pl</b></div><div class="mk-card">⌖ <b>Trzebiatów, ul. …</b></div><div class="mk-card">◷ pn–pt 8–16 · sob …</div></div><div class="mk-img" style="background:linear-gradient(160deg,#0c1a24,#1f3326)"><span style="position:absolute;left:45%;top:40%;color:var(--red);font-size:16px">📍</span></div></div><span class="mk-btn" style="margin-top:8px">Sprawdź dostępność internetu →</span></div>`],
+ B:['Minimalna: karty kontaktowe + godziny, bez mapy','Szybka do zrobienia, bez zewnętrznych map.',
+  `<div class="mk" style="display:grid;align-content:center"><div class="mk-grid" style="grid-template-columns:1fr 1fr;gap:5px"><div class="mk-card">✆ <b>91 387 45 00</b></div><div class="mk-card">✉ <b>biuro@mad-net.pl</b></div><div class="mk-card">⌖ <b>Trzebiatów</b></div><div class="mk-card">◷ pn–pt 8–16</div></div></div>`],
+ rec:'A',reason:'Kontakt to jedna z najczęściej odwiedzanych stron lokalnej firmy. Mapa dojazdu i godziny oszczędzają telefonów „gdzie jesteście?”. Wymaga potwierdzenia adresu i godzin.'},
+{id:'7.2',st:'7',nav:'O firmie',title:'Gdzie opowiedzieć o firmie?',
+ why:'„O firmie” w menu prowadzi do sekcji „Dlaczego MAD-NET” na stronie głównej. Nie ma miejsca na historię firmy i osobę, która ją prowadzi — a to strona-niespodzianka dla Taty.',
+ A:['Osobna strona „O firmie”','Historia (od kiedy działa), kto prowadzi firmę, obszar działania, wartości, zdjęcia z pracy. Najbardziej osobista część serwisu.',
+  `<div class="mk"><div class="mk-grid" style="grid-template-columns:.8fr 1.2fr;gap:10px;align-items:center"><div class="mk-img photo" style="height:95px;display:grid;place-items:center;color:#fff;font-size:9px">zdjęcie Taty / zespołu</div><div><div class="mk-eyebrow"><span class="mk-bar"></span>O FIRMIE</div><p class="mk-h2" style="font-size:15px;margin-top:4px">Od 20XX łączymy <span class="r">Trzebiatów i okolice.</span></p><div class="mk-line"></div><div class="mk-line s"></div></div></div><div class="mk-row" style="gap:5px;margin-top:9px"><span class="mk-chip">20XX — start</span><span class="mk-chip">pierwszy światłowód</span><span class="mk-chip">dziś</span></div></div>`],
+ B:['Rozbudowana sekcja na stronie głównej','Krótka historia i zdjęcie w sekcji „O nas” na HOME; bez osobnej podstrony.',
+  `<div class="mk">${stack([['… Usługi'],['… Mapa'],['<b>O nas</b>: zdjęcie + 3 zdania historii','border-color:#8b3b50'],['Jak działamy'],['Kontakt']])}</div>`],
+ rec:'A',reason:'Osobna strona daje miejsce na historię i zdjęcia — to najlepsze miejsce na „niespodziankę”. Potrzebne będą fakty i zdjęcia od Ciebie; do tego czasu strona może mieć szkic do uzupełnienia.'},
+{id:'7.3',st:'7',nav:'Numer telefonu',title:'Który numer telefonu pokazywać?',
+ why:'Na stronie głównej i podstronach jest 91 387 45 00, a w cenniku i formularzu 608 144 747. Klient może nie wiedzieć, pod który dzwonić. To decyzja dla Ciebie / Taty.',
+ A:['Stacjonarny jako główny, komórkowy jako „serwis / pilne”','91 387 45 00 w nagłówku i stopce; 608 144 747 z dopiskiem przy kontakcie i formularzu.',
+  `<div class="mk" style="display:grid;align-content:center;gap:6px"><div class="mk-card"><b style="font-size:13px">✆ 91 387 45 00</b><div class="g" style="font-size:9.5px">Biuro · pn–pt 8–16</div></div><div class="mk-card"><b style="font-size:13px">✆ 608 144 747</b><div class="g" style="font-size:9.5px">Serwis / sprawy pilne</div></div></div>`],
+ B:['Jeden numer wszędzie','Wpisz w uwagach, który. Prostsze dla klienta.',
+  `<div class="mk" style="display:grid;align-content:center"><div class="mk-card" style="padding:14px"><b style="font-size:16px">✆ jeden numer</b><div class="g" style="font-size:9.5px">ten sam w nagłówku, stopce, cenniku i formularzu</div></div></div>`],
+ rec:null,reason:'Tu nie ma rekomendacji technicznej — oba numery mogą być poprawne. Ważne, żeby każdy numer miał jasną rolę i był taki sam na wszystkich stronach.'},
+/* ---------- ETAP 8 ---------- */
+{id:'8.1',st:'8',nav:'Logo',title:'Jak naprawić logo z czarnym prostokątem?',
+ why:'Plik logo to PNG bez przezroczystości (679 × 167 px), dlatego w nagłówku i stopce widać czarny prostokąt na ciemnoszarym tle. Kształt i kolory znaku zostają w obu wariantach.',
+ przed:'naglowek.jpg',
+ A:['Wierne odtworzenie znaku w SVG','Ostre na każdym ekranie (także 4K i telefonach), przezroczyste tło, lekki plik. Kształt 1:1 do akceptacji Taty.',
+  `<div class="mk" style="display:grid;align-content:center;gap:10px;background:#0d131a"><div class="mk-card mk-row" style="justify-content:space-between;background:#0a0e14"><img class="logo-real logo-blend" src="${LOGO}" alt="Logo MAD-NET bez tła"><span class="mk-btn">Sprawdź dostępność</span></div><div class="g" style="font-size:9.5px">Podgląd: tło logo „znika” — tak będzie wyglądać wersja przezroczysta. SVG da dodatkowo idealnie ostre krawędzie.</div></div>`],
+ B:['Wycięcie czarnego tła z obecnego PNG','Szybsze; nadal grafika rastrowa — przy powiększeniu lekko miękka.',
+  `<div class="mk" style="display:grid;align-content:center;gap:10px;background:#0d131a"><div class="mk-card mk-row" style="justify-content:space-between;background:#0a0e14"><img class="logo-real logo-blend" src="${LOGO}" alt="Logo MAD-NET bez tła" style="filter:url(#bez-czerni) blur(.4px)"><span class="mk-btn">Sprawdź dostępność</span></div><div class="g" style="font-size:9.5px">Ten sam efekt w nagłówku; ostrość ograniczona rozdzielczością pliku.</div></div>`],
+ rec:'A',reason:'Logo jest na każdej stronie i w zakładce przeglądarki — ostra wersja wektorowa to inwestycja na lata (wizytówki, faktury, naklejki). Jeśli istnieje oryginalny plik od drukarni, użyjemy go zamiast odtwarzania.'},
+{id:'8.2',st:'8',nav:'Zdjęcia usług',title:'Jakie obrazy dla pięciu usług?',
+ why:'Obecne zdjęcia mają 516 × 420 px (rozmyte na dużych ekranach), mają wtopione czerwone ikony w rogu, a na podstronie Monitoring użyto zdjęcia serwerowni z usług IT.',
+ przed:'home-uslugi.jpg',
+ A:['Prawdziwe zdjęcia z realizacji MAD-NET','Zrobione przez Ciebie / Tatę (sprzęt, montaż, szafa, antena), obrobione w jednym ciemnym stylu z czerwonym akcentem. Do czasu dostarczenia — obecne zdjęcia bez wtopionych ikon.',
+  `<div class="mk"><div class="mk-grid" style="grid-template-columns:repeat(3,1fr)">${['montaż anteny','szafa RACK','kamera na budynku','światłowód','biuro / zespół','Tata przy pracy'].map(t=>`<div class="mk-img photo" style="height:52px;display:grid;place-items:end start;padding:4px;font-size:8.5px;color:#fff">📷 ${t}</div>`).join('')}</div><div class="g" style="font-size:9px;margin-top:6px">Wspólny filtr: ciemne tło, czerwony akcent, ta sama proporcja.</div></div>`],
+ B:['Ilustracje SVG w stylu schematów z podstron','Spójne z RACK i schematami; ostre na każdym ekranie; nie trzeba robić zdjęć.',
+  `<div class="mk"><div class="mk-grid" style="grid-template-columns:repeat(3,1fr)">${[['⌁','Internet'],['◈','Monitoring'],['▤','Sieci i IT'],['‹›','Strony WWW'],['⟟','Anteny']].map(([i,t])=>`<div class="mk-card" style="height:52px;display:grid;place-items:center;text-align:center;background:linear-gradient(160deg,#16202b,#0f161e)"><span class="r" style="font-size:16px">${i}</span><span style="font-size:8.5px">${t}</span></div>`).join('')}</div></div>`],
+ rec:'A',reason:'Prawdziwe zdjęcia lokalnej firmy budują zaufanie mocniej niż jakakolwiek grafika — i to świetny element niespodzianki. Ilustracje SVG są dobrym planem B, jeśli zdjęć nie da się zrobić.'},
+{id:'8.3',st:'8',nav:'Zdjęcie HERO',title:'Jakie zdjęcie w HERO strony głównej?',
+ why:'Latarnia o zachodzie słońca daje lokalny, nadmorski charakter, ale obecny plik ma tylko 1145 px szerokości i jest miękki.',
+ A:['Zostaje latarnia, w wyższej rozdzielczości','Ten sam motyw, ostrzejszy plik (min. 2400 px), lekko przyciemniony pod tekst.',
+  `<div class="mk" style="padding:0;min-height:170px;background:url('${IMG}home/latarnia-hero.jpg') center/cover"><span class="mk-chip" style="position:absolute;left:10px;bottom:10px">Trzebiatów · Rewal i okolice</span></div>`],
+ B:['Zdjęcie związane z siecią i regionem','Np. widok z drona na okolicę z masztem / antenami MAD-NET albo prawdziwa instalacja.',
+  `<div class="mk" style="padding:0;min-height:170px;background:linear-gradient(180deg,#24364a,#3e5a4a 60%,#1b2a20)"><div style="position:absolute;left:56%;bottom:26%;width:3px;height:70px;background:#c9d2da"></div><div style="position:absolute;left:52%;bottom:calc(26% + 60px);font-size:14px;color:#fff">)))</div><span class="mk-chip" style="position:absolute;left:10px;bottom:10px">📷 zdjęcie z drona / instalacji</span></div>`],
+ rec:'A',reason:'Latarnia jest już charakterystycznym elementem HOME i sekcji kontaktu. Wystarczy lepszy plik; zdjęcie z drona można dodać później w „O firmie”.'},
+/* ---------- ETAP 9 ---------- */
+{id:'9.1',st:'9',nav:'Akceptacja etapów',title:'Jak chcesz akceptować zmiany przed scaleniem?',
+ why:'Każdy etap powstaje na osobnej gałęzi. Przed scaleniem do main można oglądać PRZED/PO po każdym etapie albo raz, na końcu.',
+ A:['Każdy etap osobno — galeria PRZED/PO przed scaleniem','Widzisz efekt każdej gałęzi (390 / 768 / 1440 px) i możesz poprosić o poprawki, zanim trafi do main.',
+  `<div class="mk" style="display:grid;align-content:center;gap:6px">${['01 Nawigacja','02 Home','03 Cennik'].map(t=>`<div class="mk-row" style="gap:6px"><span class="mk-card" style="padding:4px 8px;flex:1">${t}</span><span class="tag przed">PRZED</span><span class="tag po">PO</span><span class="g">✓ akceptuję</span></div>`).join('')}</div>`],
+ B:['Wszystko naraz — jedna zbiorcza galeria na końcu','Szybciej, ale trudniej wskazać, który etap coś zepsuł.',
+  `<div class="mk" style="display:grid;align-content:center;gap:6px"><div class="mk-row" style="gap:4px;flex-wrap:wrap">${['01','02','03','04','05','06','07','08'].map(t=>`<span class="mk-chip">${t}</span>`).join('')}</div><div style="text-align:center" class="r">↓ scalenie</div><div class="mk-card mk-row" style="justify-content:center;gap:6px"><span class="tag przed">PRZED</span><span class="tag po">PO</span> jedna galeria</div></div>`],
+ rec:'A',reason:'Przy ośmiu równoległych gałęziach łatwo coś przeoczyć. Akceptacja etapami pozwala cofnąć tylko jedną zmianę zamiast wszystkich.'},
+{id:'9.2',st:'9',nav:'Test na telefonie',title:'Czy przed publikacją sprawdzasz stronę na swoim telefonie?',
+ why:'Testy automatyczne sprawdzają wiele szerokości, ale nie prawdziwy dotyk, Safari ani jasność ekranu w słońcu.',
+ A:['Tak — podgląd w sieci domowej na telefonie','Uruchomię podgląd dostępny w Twojej sieci Wi-Fi; otwierasz link na telefonie i zgłaszasz uwagi.',
+  `<div class="mk"><div class="mk-phone"><div class="g" style="font-size:8.5px">http://192.168.x.x:4173</div>${hdr('<span class="mk-btn" style="padding:4px 7px;font-size:9px">✆</span>')}<p class="mk-h" style="font-size:15px">Internet.<br><span class="r">Po sąsiedzku.</span></p><div class="mk-line"></div><div class="mk-hand">👆 sprawdzasz dotykiem</div></div></div>`],
+ B:['Nie — wystarczą testy automatyczne','Szybciej; ryzyko, że drobne problemy z dotykiem wyjdą dopiero po publikacji.',
+  `<div class="mk" style="display:grid;align-content:center;gap:5px;font-family:ui-monospace,Consolas,monospace;font-size:10px"><span class="g">$ npm run test:browser</span><span style="color:#80e5b2">✓ 22 szerokości</span><span style="color:#80e5b2">✓ 286 tras przewodów</span><span style="color:#80e5b2">✓ 13 animacji</span></div>`],
+ rec:'A',reason:'Strona ma dużo interakcji dotykowych (RACK, porty, mapa). Pięć minut na prawdziwym telefonie wyłapuje rzeczy, których emulacja nie widzi.'}
+];
+
+/* ====== Część T: teksty i autentyczność (przekrojowa) ====== */
+stages.splice(1,0,{n:'T',slug:'zasady w etapie 0, wdrożenie w etapach 2–7',title:'Teksty i autentyczność',cross:true,
+ desc:'Usunięcie śladów „strony z generatora”: nagłówków-formułek, nadmiaru zastrzeżeń, ogólników, przypadkowych ikon i ozdobników. Zasady spisuje etap 0 (docs/ui-redesign/STYL_TEKSTOW.md), a każdy etap poprawia teksty w swoich plikach, żeby nie było konfliktów.',
+ items:['Nagłówki sekcji','Zastrzeżenia i dopiski','Ton i konkret','Ikony','Ozdobniki','Instrukcje obsługi w tekście','Prawdziwe dowody: ludzie, realizacje, dane firmy'],
+ files:'docs/ui-redesign/STYL_TEKSTOW.md + teksty w zakresie każdego etapu'});
+const SHORT={'0':'Fundament','T':'Teksty','1':'Nawigacja','2':'Home','3':'Cennik','4':'Formularz','5':'Katalog','6':'Podstrony','7':'Kontakt','8':'Grafika','9':'Scalenie'};
+
+const zamiana=rows=>`<div class="mk" style="display:grid;gap:8px;align-content:center">${rows.map(([b,a])=>`<div style="display:grid;grid-template-columns:1fr 14px 1fr;gap:6px;align-items:center"><span class="mk-strike" style="font-size:10px;font-weight:800">${b}</span><span class="g">→</span><b style="font-size:11px">${a}</b></div>`).join('')}</div>`;
+const ico={
+ rj:`<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#ff2848" stroke-width="1.6" stroke-linejoin="round"><rect x="4" y="5" width="16" height="13" rx="1.5"/><path d="M9 18v-3h6v3M7.5 8.5h9M9 8.5v2M11 8.5v2M13 8.5v2M15 8.5v2"/></svg>`,
+ sc:`<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke-width="1.6"><rect x="7" y="3" width="10" height="12" rx="1.2" stroke="#3ccf7a" fill="#1f8f4e33"/><path d="M12 15v6M10 7h4" stroke="#ff7b19"/></svg>`,
+ air:`<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#3aa0ff" stroke-width="1.6" stroke-linecap="round"><path d="M12 12v9M9 21h6M9 8.6a4.2 4.2 0 0 1 6 0M6.4 6a8 8 0 0 1 11.2 0"/><circle cx="12" cy="11.6" r="1.3" fill="#3aa0ff"/></svg>`,
+ tel:`<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#e9eef3" stroke-width="1.6" stroke-linejoin="round"><path d="M6.5 3.5h3l1.4 4-2 1.4a10 10 0 0 0 5.2 5.2l1.4-2 4 1.4v3a2 2 0 0 1-2 2A15.5 15.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></svg>`,
+ mail:`<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#e9eef3" stroke-width="1.6" stroke-linejoin="round"><rect x="3.5" y="6" width="17" height="12" rx="1.5"/><path d="m4 7 8 6 8-6"/></svg>`};
+const bab=g=>`<span style="width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#7b61ff,#d46be0);display:grid;place-items:center;color:#fff;font-size:15px;box-shadow:0 6px 16px -4px #9b6bff99">${g}</span>`;
+
+const pytaniaT=[
+{id:'T.1',st:'T',nav:'Nagłówki-formułki',title:'Co z nagłówkami w stylu „Krótko. Na czerwono.”?',
+ why:'Prawie każda sekcja ma nagłówek z dwóch krótkich zdań, z drugim na czerwono: „Trzy drogi. Jeden kontakt.”, „Lokalnie. Zawsze blisko.”, „Realne wsparcie. Bez zbędnych procedur.”, „Twój pakiet. Twoje tempo.”, „Pozostałe opłaty. Bez zgadywania.”, „Internet do pracy. I po pracy.” — razem około 20 razy. Jeden taki nagłówek działa. Dwadzieścia z rzędu to najbardziej rozpoznawalny znak tekstu wygenerowanego przez AI.',
+ przed:'home-powody.jpg',
+ A:['Formułka tylko w dwóch HERO, reszta to zwykłe nazwy sekcji','„Internet. Po sąsiedzku.” (strona główna) i nagłówek cennika zostają. Pozostałe sekcje dostają nagłówki, które mówią, co w nich jest.',
+  zamiana([['Trzy drogi. <span class="r">Jeden kontakt.</span>','Internet kablem, światłowodem lub radiowo'],['Lokalnie. <span class="r">Zawsze blisko.</span>','Gdzie działamy'],['Twój pakiet. <span class="r">Twoje tempo.</span>','Pakiety i ceny'],['Pozostałe opłaty. <span class="r">Bez zgadywania.</span>','Opłaty jednorazowe'],['Realne wsparcie. <span class="r">Bez zbędnych procedur.</span>','Dlaczego klienci zostają z nami']])],
+ B:['Formułka zostaje wszędzie, tylko z lepszymi hasłami','Spójny, „hasłowy” styl marki. Każde hasło trzeba napisać od nowa, żeby nie brzmiało szablonowo — trudne przy 20 sekcjach.',
+  `<div class="mk" style="display:grid;gap:10px;align-content:center">${['Kabel, światło, radio. <span class="r">Ty wybierasz.</span>','Od Mrzeżyna. <span class="r">Po Pobierowo.</span>','Prędkość. <span class="r">Bez niespodzianek.</span>','Montaż. <span class="r">I spokój.</span>'].map(t=>`<p class="mk-h2" style="font-size:15px">${t}</p>`).join('')}</div>`],
+ rec:'A',reason:'Rzeczowe nagłówki czyta się szybciej i nie wyglądają jak z szablonu. Hasło zostaje tam, gdzie ma największą siłę — na samej górze strony. Lokalne firmy, które piszą same, prawie nigdy nie stosują jednej formułki w każdej sekcji.'},
+{id:'T.2',st:'T',nav:'Zastrzeżenia i dopiski',title:'Ile razy strona ma się zastrzegać?',
+ why:'„Dostępność potwierdzamy indywidualnie” i jego warianty pojawiają się około 20 razy na 9 stronach. Do tego: „Schemat poglądowy”, „Fotografia ilustracyjna”, „Nie przedstawia rzeczywistej realizacji ani portfolio MAD-NET”, „Urządzenie jest wizualizacją wariantów cenowych, a nie specyfikacją rzeczywistego switcha operatora”, „Nie deklarujemy parametrów bez ich sprawdzenia”. Tak asekuruje się generator tekstu, a nie firma, która zna swoją sieć.',
+ przed:'internet-karty.jpg',
+ A:['Jedno zdanie tam, gdzie klient podejmuje decyzję','Przy cenniku i formularzu: „Dostępność sprawdzamy pod Twoim adresem” — z realnym czasem odpowiedzi od Taty. Pozostałe dopiski znikają.',
+  `<div class="mk" style="display:grid;align-content:center;gap:8px"><div class="mk-card" style="padding:12px"><b class="o" style="font-size:13px">FIBER 300 Mbit/s</b><div style="margin-top:4px"><b style="font-size:20px">65 zł</b> <span style="font-size:10px">/ mies.</span></div><span class="mk-btn" style="margin-top:8px">Sprawdź mój adres →</span><div style="font-size:10px;color:#c9d4de;margin-top:7px">Sprawdzamy dostępność pod Twoim adresem, zwykle w [czas od Taty].</div></div></div>`],
+ B:['Zostawić, ale jako drobne przypisy na dole sekcji','Te same informacje, mniejszym drukiem. Strona nadal powtarza to samo, tylko ciszej.',
+  `<div class="mk" style="display:grid;align-content:center;gap:6px"><div class="mk-card" style="padding:12px"><b class="o" style="font-size:13px">FIBER 300 Mbit/s</b><div style="margin-top:4px"><b style="font-size:20px">65 zł</b> <span style="font-size:10px">/ mies.</span></div></div>${['* Dostępność potwierdzamy indywidualnie.','* Schemat poglądowy.','* Urządzenie jest wizualizacją wariantów cenowych.','* Możliwość podłączenia potwierdzamy dla adresu.'].map(t=>`<div class="g" style="font-size:9px">${t}</div>`).join('')}</div>`],
+ rec:'A',reason:'Jedna konkretna obietnica („sprawdzamy w [czas]”) buduje więcej zaufania niż dwadzieścia zastrzeżeń. Wymóg prawny jest spełniony jednym zdaniem przy cenniku i formularzu.'},
+{id:'T.3',st:'T',nav:'Ton i konkret',title:'Jakim językiem ma mówić strona?',
+ why:'Wiele zdań brzmi jak z poradnika i nic nie mówi, np. „Dom, biuro i teren wokół budynku stawiają inne pytania. Zakres rozwiązania należy ustalić przed doborem urządzeń.” albo „Opis objawów, konfiguracji i oczekiwanego zakresu pomocy pozwala ustalić dalszą diagnostykę.” Brakuje faktów, których AI nie wymyśli: od kiedy firma działa, ilu ma klientów, jaki sprzęt montuje, jak szybko przyjeżdża serwis. W tekstach jest też ok. 55 długich myślników „—”, które w polskich tekstach firmowych są rzadkie.',
+ A:['Konkretnie i po ludzku, w pierwszej osobie („my”)','Krótkie zdania, liczby i nazwy własne. Wymaga kilku faktów od Taty — miejsca na nie oznaczę w tekście [w nawiasach].',
+  `<div class="mk" style="display:grid;align-content:center;gap:8px"><b style="font-size:12px">Monitoring i alarmy</b><div style="font-size:11px;color:#dfe6ec;line-height:1.55">Przyjeżdżamy, oglądamy budynek i mówimy, ile kamer ma sens. Montujemy [marka], podgląd masz w telefonie. Gdy coś przestanie działać, przyjeżdżamy w [czas].</div><div class="g" style="font-size:9px">[ ] — fakty do potwierdzenia u Taty</div></div>`],
+ B:['Neutralnie i bezosobowo, tylko krócej','Nic nie obiecujemy, więc nie trzeba niczego potwierdzać. Nadal brzmi ogólnikowo.',
+  `<div class="mk" style="display:grid;align-content:center;gap:8px"><b style="font-size:12px">Monitoring i alarmy</b><div style="font-size:11px;color:#dfe6ec;line-height:1.55">Rozwiązanie dobieramy do obiektu. Zakres urządzeń ustalany jest po analizie potrzeb. Obsługa serwisowa jest dostępna po montażu.</div></div>`],
+ rec:'A',reason:'Konkret to najskuteczniejszy sposób, żeby tekst nie brzmiał jak z AI — i jednocześnie najlepsza reklama. Lokalny klient chce wiedzieć „kto przyjedzie i kiedy”, a nie czytać o „analizie potrzeb”.'},
+{id:'T.4',st:'T',nav:'Ikony',title:'Jakie ikony na stronie?',
+ why:'Ikony to dziś znaki z klawiatury (Unicode): ✦ ▣ ◉ ◔ ⌖ ☎ ✉ ↗ ↘. Windows, Android i iPhone rysują je inaczej, mają różną grubość, a część nic nie znaczy (✦ przy FIBER, ◔ przy AIR).',
+ przed:'cennik-tabela.jpg',
+ A:['Kilka własnych ikon tylko tam, gdzie coś znaczą','Narysowane w stylu portów z RACK: RJ-45, złącze SC/APC, antena, słuchawka, koperta. Jedna grubość linii, kolory technologii. Bez ikon „dla ozdoby”.',
+  `<div class="mk" style="display:grid;align-content:center;gap:12px"><div class="mk-row" style="gap:16px;justify-content:center">${[['rj','LAN'],['sc','FIBER'],['air','AIR'],['tel','telefon'],['mail','e-mail']].map(([k,t])=>`<span style="display:grid;justify-items:center;gap:3px">${ico[k]}<span class="g" style="font-size:9px">${t}</span></span>`).join('')}</div><div class="g" style="font-size:9.5px;text-align:center">ten sam rysunek co porty w szafie RACK</div></div>`],
+ B:['Gotowy zestaw ikon w kolorowych „kafelkach” przy każdej karcie','Szybko i efektownie, ale to ten sam zestaw i ten sam fioletowy gradient, który widać na tysiącach stron zrobionych z szablonu.',
+  `<div class="mk" style="display:grid;align-content:center;gap:9px">${[['⚡','Szybki internet'],['🛡','Bezpieczeństwo'],['✦','Nowoczesne rozwiązania']].map(([g,t])=>`<div class="mk-row" style="gap:10px">${bab(g)}<b style="font-size:11px">${t}</b></div>`).join('')}</div>`],
+ rec:'A',reason:'Ikony wyglądające jak prawdziwe złącza są nie do podrobienia przez szablon i spinają stronę z RACK. Mniej ikon to też mniej „ozdobników”, po których rozpoznaje się strony generowane.'},
+{id:'T.5',st:'T',nav:'Ozdobniki i odznaki',title:'Co z poświatami, gradientami i „technicznymi” odznakami?',
+ why:'Część ozdobników to typowy szablon „high-tech”: poświaty wokół kart, gradienty, odznaka „● RZECZYWISTE WSPÓŁRZĘDNE GPS” ze współrzędnymi 54.06263°N, liczniki „3 technologie transmisji · 13 pakietów w cenniku”, dopisek „Źródło: cennik MAD-NET, 29.10.2026. Kolory: FIBER pomarańczowy, LAN czerwony, AIR niebieski”. Klientowi nic to nie mówi.',
+ przed:'home-mapa.jpg',
+ A:['Usunąć ozdobniki; świecą tylko diody urządzeń','Płaskie tła, cienkie obramowania. Mapa bez współrzędnych i odznak, cennik bez legendy kolorów. Poświata zostaje tylko tam, gdzie świeci prawdziwy sprzęt (diody, porty).',
+  `<div class="mk"><div class="mk-img" style="height:112px;background:linear-gradient(160deg,#0c1a24,#1f3326 60%,#2a3a2a)"><span style="position:absolute;left:35%;top:45%;width:9px;height:9px;border-radius:50%;border:2px solid #fff;background:var(--red-site)"></span><span style="position:absolute;left:60%;top:30%;width:7px;height:7px;border-radius:50%;border:2px solid #fff"></span></div><div style="margin-top:8px;font-size:10.5px"><b>Trzebiatów</b> <span class="g">· gmina Trzebiatów</span></div></div>`],
+ B:['Zostawić jako część klimatu','Strona wygląda „technologicznie”, kosztem prostoty i wiarygodności.',
+  `<div class="mk"><div class="mk-img" style="height:112px;background:linear-gradient(160deg,#0c1a24,#1f3326 60%,#2a3a2a);box-shadow:0 0 30px #ff284855 inset"><span style="position:absolute;left:8px;top:8px" class="mk-chip"><span class="r">●</span> RZECZYWISTE WSPÓŁRZĘDNE GPS</span><span style="position:absolute;left:35%;top:52%;width:9px;height:9px;border-radius:50%;border:2px solid #fff;background:var(--red-site);box-shadow:0 0 14px 4px #ff2848"></span></div><div style="margin-top:8px;font-size:10.5px"><b>Trzebiatów</b> <span class="mk-mono">54.06263°N · 15.26566°E</span></div></div>`],
+ rec:'A',reason:'Im mniej efektów, tym mocniej działa to, co naprawdę świeci — RACK i diody portów. Współrzędne i legendy kolorów to dane dla programisty, nie dla klienta.'},
+{id:'T.6',st:'T',nav:'Instrukcje w tekście',title:'Czy strona ma tłumaczyć, jak jej używać?',
+ why:'W kilku miejscach strona opisuje własny interfejs: „Najedź na port lub kartę, aby zobaczyć powiązanie. Kliknij, aby połączyć.”, „Diody ACT w portach LAN i FIBER oraz symbole Wi-Fi w tabeli AIR pokazują tempo odpowiadające prędkości pakietu.”, „Zaznacz dowolną liczbę technologii — jedną, dwie lub wszystkie trzy. Wybrane cenniki pojawią się poniżej, jeden pod drugim…”.',
+ przed:'cennik-tabela.jpg',
+ A:['Bez instrukcji; jedna krótka podpowiedź przy RACK','„Wskaż port, żeby zobaczyć pakiet” — raz, przy szafie. Kafelki i tabele tłumaczą się same.',
+  `<div class="mk" style="display:grid;gap:8px;justify-items:center;align-content:center"><img src="${IMG}hero-rack.png" alt="" style="width:78%"><span class="mk-chip">☝ Wskaż port, żeby zobaczyć pakiet</span></div>`],
+ B:['Zostawić, skrócić do jednego zdania na sekcję','Bezpieczniej dla osób, które pierwszy raz widzą interaktywny cennik.',
+  `<div class="mk" style="display:grid;gap:6px;align-content:center"><img src="${IMG}hero-rack.png" alt="" style="width:62%;margin:auto"><div class="g" style="font-size:9.5px">Najedź na port lub kartę, aby zobaczyć powiązanie.</div><div class="g" style="font-size:9.5px">Zaznacz technologie, aby zestawić cenniki.</div><div class="g" style="font-size:9.5px">Diody pokazują tempo pakietu.</div></div>`],
+ rec:'A',reason:'Instrukcja przy każdym elemencie mówi „ten interfejs jest trudny”. Jedna podpowiedź przy najbardziej nietypowym elemencie wystarczy — reszta działa jak zwykłe przyciski.'},
+{id:'T.7',st:'T',nav:'Prawdziwe dowody',title:'Czym pokazać, że za stroną stoi prawdziwa firma?',
+ why:'Najpewniejszy sposób, żeby strona nie wyglądała na wygenerowaną, to rzeczy prawdziwe i sprawdzalne: zdjęcie Taty i ekipy, realizacje z nazwami miejscowości, adres biura, NIP, rok założenia, opinie z Google. Dziś na stronie nie ma żadnej z nich.',
+ A:['„Ostatnie realizacje” na stronie głównej + fakty w „O firmie”','3–6 prawdziwych prac: zdjęcie, miejscowość, jedno zdanie (np. „monitoring, 8 kamer, hala w [miejscowość]”). Za zgodą klientów, bez danych osobowych.',
+  `<div class="mk"><div class="mk-eyebrow"><span class="mk-bar"></span>OSTATNIE REALIZACJE</div><div class="mk-grid" style="grid-template-columns:repeat(3,1fr);margin-top:8px">${[['[miejscowość]','światłowód do domu'],['[miejscowość]','monitoring, 8 kamer'],['[miejscowość]','sieć Wi-Fi w pensjonacie']].map(([m,t])=>`<div class="mk-card" style="padding:5px"><div class="mk-img photo" style="height:48px"></div><b style="font-size:9.5px;display:block;margin-top:4px">${m}</b><span class="g" style="font-size:9px">${t}</span></div>`).join('')}</div></div>`],
+ B:['Tylko dane firmy i zdjęcie w „O firmie” i stopce','Rok założenia, adres, NIP, zdjęcie Taty. Mniej materiałów do zebrania, bez realizacji.',
+  `<div class="mk" style="display:grid;grid-template-columns:.8fr 1.2fr;gap:10px;align-items:center"><div class="mk-img photo" style="height:100px;display:grid;place-items:center;color:#fff;font-size:9px">zdjęcie Taty</div><div style="font-size:10.5px;line-height:1.7"><b>MAD-NET od [rok]</b><br>ul. [adres], Trzebiatów<br>NIP [numer]<br><span class="g">[imię i nazwisko], właściciel</span></div></div>`],
+ rec:'A',reason:'Realizacje z nazwami okolicznych miejscowości są nie do podrobienia i to dla sąsiadów najmocniejszy argument. To też najlepsza część niespodzianki — pokazuje lata pracy Taty. Jeśli zdjęć nie da się zebrać po cichu, wybierz B.'}
+];
+questions.splice(questions.findIndex(q=>q.id==='0.6')+1,0,...pytaniaT);
+
+/* ====== Usterki znalezione na stronach (błędy logiczne i niespójności) ====== */
+const fixes=[
+ {id:'U1',page:'Cennik',where:'Opłaty jednorazowe, przypis pod tabelą',what:'Klient widzi notatkę dla programisty: „W razie zmian warunków handlowych należy zaktualizować dane w prototypie przed publikacją.”',fix:'Usunąć ze strony (informacja zostaje w dokumentacji repo).',st:'3'},
+ {id:'U2',page:'Internet',where:'FAQ „Czy każda technologia jest dostępna…”',what:'„Formularz w obecnej wersji demonstracyjnej nie wysyła wiadomości.” — klient czyta, że strona jest wersją demo.',fix:'Usunąć. O stanie wysyłki informuje tylko sam formularz (pytanie 4.3).',st:'6'},
+ {id:'U3',page:'Kontakt',where:'Cała strona',what:'Ramka „Strona tymczasowa… Samo otwarcie tej strony nie wysyła wiadomości.”',fix:'Zastąpić pełną stroną Kontakt (pytanie 7.1).',st:'7'},
+ {id:'U4',page:'Wszystkie',where:'Numer telefonu',what:'Dwa numery i trzy zapisy: „91 387 45 00”, „+48 91 387 45 00”, „☎ 608 144 747”.',fix:'Jeden zapis w tekście (91 387 45 00) i link tel:+48…; role numerów według pytania 7.3.',st:'1–7'},
+ {id:'U5',page:'Cennik',where:'Formularz dostępności',what:'Nazwa firmy zapisana jako „Mad-Net” — wszędzie indziej „MAD-NET”.',fix:'Ujednolicić na MAD-NET.',st:'4'},
+ {id:'U6',page:'Wszystkie',where:'Linki i przyciski',what:'Strzałka ↗ (zwyczajowo „otwiera inny serwis”) stoi przy ok. 50 linkach wewnętrznych, np. „Sprawdź dostępność ↗”, „Zobacz cennik ↗”, a ↘ przy „Przeglądaj pakiety”.',fix:'→ dla linków wewnątrz strony, ↗ tylko dla zewnętrznych (pytanie 0.5).',st:'0 + właściciele stron'},
+ {id:'U7',page:'Katalog i 5 podstron',where:'Etykiety nad nagłówkami',what:'„01 / MAD-NET”, „02 / MAD-NET”, „03 / MAD-NET” — etykieta powtarza nazwę firmy zamiast mówić, co jest w sekcji.',fix:'Etykieta z nazwą sekcji albo bez etykiety (pytanie 0.4).',st:'5, 6'},
+ {id:'U8',page:'Cennik',where:'Czas umowy',what:'Przy szafie RACK: „1 rok / 2 lata / Bezterminowo”, w formularzu: „24 miesiące / 12 miesięcy / Bezterminowo — Cena ustalana indywidualnie”. Ta sama rzecz nazwana na dwa sposoby i w innej kolejności.',fix:'Jedno nazewnictwo i kolejność w obu miejscach, np. „24 miesiące · 12 miesięcy · bez okresu umowy”.',st:'3, 4'},
+ {id:'U9',page:'Cennik',where:'Numeracja sekcji',what:'Sekcje numerowane „01 / 01A / 02 / 03” — „01A” wygląda na pozostałość po wersji roboczej.',fix:'Numeracja ciągła albo bez numerów (pytanie 0.4).',st:'3'},
+ {id:'U10',page:'Sieci IT, Monitoring',where:'Zdjęcia',what:'Podpis „Fotografia ilustracyjna istniejącego katalogu usług.” jest zrozumiały tylko dla autora strony. Monitoring używa zdjęcia serwerowni z działu IT.',fix:'Usunąć podpis; na monitoringu zdjęcie kamery lub alarmu (etap 8).',st:'6, 8'},
+ {id:'U11',page:'Strona główna',where:'„Zaufanie budowane na lokalnych relacjach”',what:'Karty z dużym cudzysłowem „ wyglądają jak opinie klientów, a to hasła firmy bez autora.',fix:'Usunąć albo zastąpić prawdziwymi opiniami (pytanie 2.2).',st:'2'},
+ {id:'U12',page:'Strona główna',where:'Pasek pod HERO, „Dlaczego MAD-NET”, karty z cudzysłowem, mapa',what:'Te same atuty („lokalnie”, „bez zbędnych procedur”, „bezpośredni kontakt”) powtórzone w czterech sekcjach.',fix:'Każdy atut raz, w jednej sekcji (pytanie 2.2).',st:'2'},
+ {id:'U13',page:'Sieci IT, Internet',where:'Teksty',what:'„Internet” raz wielką, raz małą literą w środku zdania.',fix:'„internet” małą literą (zgodnie z zasadami pisowni), poza początkiem zdania i nazwami.',st:'6'},
+ {id:'U14',page:'Strony WWW',where:'Makieta na trzech urządzeniach',what:'Fikcyjna „pracownia.example” i dwa osobne zastrzeżenia, że to nie jest portfolio MAD-NET.',fix:'Pokazać prawdziwy przykład — tę stronę MAD-NET, którą właśnie robicie — i usunąć zastrzeżenia.',st:'6'},
+ {id:'U15',page:'Formularz',where:'Komunikaty',what:'Teksty dla klienta brzmią jak dokumentacja: „To potwierdzenie przyjęcia do obsługi, nie doręczenia wiadomości e-mail.”, „Pozostaw puste”, „Wymagana jest przynajmniej jedna technologia. Wybór pakietu w cenniku dodaje go do zapytania…”.',fix:'Przepisać na krótkie, zwykłe zdania („Dziękujemy, odezwiemy się w [czas].”).',st:'4'},
+ {id:'U16',page:'Strona główna',where:'Sekcja „Jak to działa?”',what:'Kroki „Ustalamy potrzeby — Dobieramy najlepsze rozwiązania” i „Realizacja i montaż — Sprawna instalacja w dogodnym terminie” można wkleić na stronę dowolnej firmy.',fix:'Opisać prawdziwy przebieg: kto dzwoni, kiedy jest wizyta, ile trwa podłączenie (fakty od Taty).',st:'2'}
+];
+
+/* ====== Stan ====== */
+const KEY='madnet_ankieta_ui_v2',OLD_KEY='madnet_ankieta_ui_2026_11_v1';
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
+const S={answers:{},fixes:{},general:''};
+let view='plan',active=0,fbTimer=null;
+const total=questions.length;
+function read(){try{let d=JSON.parse(localStorage.getItem(KEY)||'null');if(!d){const o=JSON.parse(localStorage.getItem(OLD_KEY)||'null');if(o)d={answers:o.answers,general:o.general};}if(d){S.answers=obj(d.answers);S.fixes=obj(d.fixes);S.general=typeof d.general==='string'?d.general:'';}}catch{}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
+const ans=id=>S.answers[id]||(S.answers[id]={});
+const hasPick=q=>['A','B','C'].includes(S.answers[q.id]?.pick);
+const done=q=>hasPick(q)&&(S.answers[q.id].pick!=='C'||!!S.answers[q.id].note?.trim());
+const asked=q=>!!S.answers[q.id]?.ask;
+const stageOf=n=>stages.find(s=>s.n===n);
+const qsOf=n=>questions.filter(q=>q.st===n);
+const fixKept=f=>!!S.fixes[f.id]?.keep;
+
+/* ====== Nagłówek: zakładki i pasek pytań ====== */
+function renderTabs(){
+ const t=[`<button type="button" class="tab" data-tab="plan">Plan</button>`];
+ stages.forEach(s=>{const qs=qsOf(s.n),d=qs.filter(done).length;t.push(`<button type="button" class="tab ${d===qs.length?'full':''}" data-tab="s${s.n}">${s.n} · ${SHORT[s.n]} <small>${d===qs.length?'✓':d+'/'+qs.length}</small></button>`);});
+ t.push(`<span class="tab-end"><button type="button" class="tab" data-tab="usterki">Usterki <small>${fixes.length}</small></button><button type="button" class="tab" data-tab="sum">Podsumowanie</button></span>`);
+ $('tabs').innerHTML=t.join('');
+ $('rail').innerHTML=stages.map(s=>`<span class="rail-g" title="Etap ${s.n} · ${esc(s.title)}">${qsOf(s.n).map(q=>{const i=questions.indexOf(q);return`<button type="button" class="dot" data-q="${i}" title="${q.id} · ${esc(q.nav)}" aria-label="Pytanie ${q.id}: ${esc(q.nav)}"></button>`}).join('')}</span>`).join('');
+ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{const k=b.dataset.tab;if(k==='plan')go('#plan');else if(k==='usterki')go('#usterki');else if(k==='sum')go('#podsumowanie');else{const qs=qsOf(k.slice(1));const q=qs.find(x=>!done(x))||qs[0];go('#p'+q.id);}});
+ document.querySelectorAll('.dot').forEach(b=>b.onclick=()=>go('#p'+questions[+b.dataset.q].id));
+ refreshHeader();
+}
+function refreshHeader(){
+ const c=questions.filter(done).length,a=questions.filter(asked).length;
+ $('count').textContent=c;$('total').textContent=total;$('ask-count').textContent=a?`· ${a} do omówienia z Tatą`:'';
+ const cur=view==='q'?'s'+questions[active].st:view==='summary'?'sum':view;
+ document.querySelectorAll('[data-tab]').forEach(b=>{b.classList.toggle('on',b.dataset.tab===cur);
+  const k=b.dataset.tab;if(k[0]==='s'&&k!=='sum'){const qs=qsOf(k.slice(1)),d=qs.filter(done).length;b.classList.toggle('full',d===qs.length);b.querySelector('small').textContent=d===qs.length?'✓':`${d}/${qs.length}`;}});
+ document.querySelectorAll('.dot').forEach(b=>{const i=+b.dataset.q,q=questions[i];b.className='dot'+(done(q)?' done':hasPick(q)?' part':'')+(asked(q)?' ask':'')+(view==='q'&&i===active?' cur':'');});
+ const on=document.querySelector('.tab.on');if(on)on.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+
+/* ====== Pytanie ====== */
+function optHTML(q,L){
+ const o=q[L],sel=S.answers[q.id]?.pick===L,rec=q.rec===L;
+ return `<label class="opt${rec?' rec':''}${sel?' sel':''}" data-l="${L}"><input class="sr-only" type="radio" name="pick" value="${L}" ${sel?'checked':''}>${rec?'<span class="opt-badge">★ POLECAM</span>':''}<span class="opt-stamp">✓ WYBRANE</span><span class="opt-screen">${o[2]}</span><span class="opt-body"><span class="opt-top"><span class="opt-key">${L}</span><span class="opt-title">${esc(o[0])}</span></span><span class="opt-desc">${esc(o[1])}</span>${rec?`<span class="opt-why"><b>Dlaczego polecam</b>${esc(q.reason)}</span>`:''}</span></label>`;
+}
+function stateHTML(q){const a=S.answers[q.id];if(done(q))return'<span class="state ok">✓ zapisane</span>';if(a?.pick==='C')return'<span class="state warn">dopisz, jak ma wyglądać wariant C</span>';return'<span class="state">bez odpowiedzi</span>';}
+function renderQ(){
+ const q=questions[active],s=stageOf(q.st),a=S.answers[q.id]||{},qs=qsOf(q.st),pos=qs.indexOf(q)+1;
+ const nextQ=questions[active+1],nextLabel=!nextQ?'Podsumowanie →':nextQ.st!==q.st?`Dalej: etap ${nextQ.st} →`:'Dalej →';
+ $('view').innerHTML=`<article class="q" aria-labelledby="q-title">
+ <div class="q-head ${q.przed?'':'solo'}"><div>
+  <div class="q-kick"><span class="q-no">${q.id}</span><span class="q-where">Etap ${s.n} · ${esc(s.title)}<br>pytanie ${pos} z ${qs.length}</span></div>
+  <h1 id="q-title">${esc(q.title)}</h1><p class="q-why">${esc(q.why)}</p>
+  <div class="q-flags"><button type="button" class="flag" id="flag" aria-pressed="${!!a.ask}">? Do omówienia z Tatą</button><span id="q-state">${stateHTML(q)}</span></div>
+ </div>${q.przed?`<figure class="before"><button type="button" class="before-btn" id="zoom" aria-label="Powiększ zrzut: obecny wygląd"><img src="${P+q.przed}" alt="Obecny wygląd: ${esc(q.nav)}" class="${q.narrow?'narrow':''}"></button><figcaption><span class="tag-przed">PRZED</span>tak wygląda to dziś · ${q.narrow?'telefon 390 px':'ekran 1440 px'}</figcaption></figure>`:''}</div>
+ <div class="opts-head"><h2>Który kierunek?</h2><span>makiety pokazują pomysł, nie gotowy projekt</span></div>
+ <div class="opts" role="radiogroup" aria-labelledby="q-title">${optHTML(q,'A')}${optHTML(q,'B')}</div>
+ ${q.rec?'':`<p class="norec"><b>Tu nie polecam żadnego wariantu.</b> ${esc(q.reason)}</p>`}
+ <div class="optc ${a.pick==='C'?'on':''}" id="optc"><label><input class="sr-only" type="radio" name="pick" value="C" ${a.pick==='C'?'checked':''}><span class="opt-key">C</span><span><b>Inaczej.</b> Opiszę własną wersję albo co wziąć z A, a co z B.</span></label>
+  <div class="c-area" ${a.pick==='C'?'':'hidden'} id="c-area"><label class="sr-only" for="c-text">Opis wariantu C</label><textarea id="c-text" maxlength="4000" placeholder="Np. układ z A, ale kolory z B…"></textarea><small>Wariant C liczy się jako odpowiedź po wpisaniu opisu.</small></div></div>
+ <details class="extra" ${a.extra?.trim()?'open':''}><summary>Uwaga do tego pytania <small>(opcjonalnie, przy każdym wyborze)</small></summary><label class="sr-only" for="n-text">Uwaga do pytania</label><textarea id="n-text" maxlength="3000" placeholder="Np. „A, ale bez…”, „sprawdzić z Tatą, czy…”"></textarea></details>
+ </article>
+ <nav class="q-nav" aria-label="Przejście między pytaniami"><button class="btn quiet" type="button" id="prev">← ${active===0?'Plan':'Wstecz'}</button><span class="keys"><kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> wybór · <kbd>←</kbd> <kbd>→</kbd> poprzednie / następne</span><button class="btn main" type="button" id="next">${nextLabel}</button></nav>`;
+ $('c-text').value=a.note||'';$('n-text').value=a.extra||'';
+ document.querySelectorAll('input[name="pick"]').forEach(inp=>inp.onchange=()=>pick(inp.value));
+ $('c-text').oninput=e=>{const x=ans(q.id);x.pick='C';x.note=e.target.value;save();syncQ();};
+ $('n-text').oninput=e=>{ans(q.id).extra=e.target.value;save();};
+ $('flag').onclick=e=>{const x=ans(q.id);x.ask=!x.ask;e.currentTarget.setAttribute('aria-pressed',x.ask);save();refreshHeader();};
+ if(q.przed)$('zoom').onclick=()=>zoom(P+q.przed,`PRZED · ${q.id} ${q.nav}`);
+ $('prev').onclick=()=>active===0?go('#plan'):go('#p'+questions[active-1].id);
+ $('next').onclick=()=>nextQ?go('#p'+nextQ.id):go('#podsumowanie');
+}
+function pick(L){
+ const q=questions[active];ans(q.id).pick=L;save();
+ document.querySelectorAll('input[name="pick"]').forEach(i=>i.checked=i.value===L);
+ syncQ();
+ if(L==='C')$('c-text').focus({preventScroll:true});
+}
+function syncQ(){
+ const q=questions[active],p=S.answers[q.id]?.pick;
+ document.querySelectorAll('.opt').forEach(o=>o.classList.toggle('sel',o.dataset.l===p));
+ $('optc').classList.toggle('on',p==='C');$('c-area').hidden=p!=='C';
+ $('q-state').innerHTML=stateHTML(q);refreshHeader();
+}
+
+/* ====== Plan ====== */
+function renderPlan(){
+ const par=stages.filter(s=>!s.seq&&!s.cross);
+ $('view').innerHTML=`<section class="pl">
+ <div class="pl-intro"><div><div class="kick">Plan poprawek · ${stages.length} części · ${total} pytań · ${fixes.length} usterek</div>
+  <h1>Strona Taty: czytelniej, porządniej i bez śladów „generatora”.</h1>
+  <p>Każde pytanie pokazuje, jak jest dziś (PRZED), i dwa kierunki zmian na makietach. Wybierz A, B albo opisz własny wariant C. Pytania, których nie chcesz rozstrzygać sam, oznacz „Do omówienia z Tatą”. Część <b>T</b> dotyczy tekstów i tego, po czym widać, że stronę napisało AI. W zakładce <b>Usterki</b> jest lista błędów do poprawy bez pytań — odznacz te, które mają zostać.</p></div>
+  <aside class="legend"><h3>Jak czytać karty</h3>
+   <div class="lg-row"><span class="lg-chip rec"></span><span><b>Gruba zielona ramka z poświatą</b> — wariant, który polecam. Uzasadnienie jest od razu na karcie.</span></div>
+   <div class="lg-row"><span class="lg-chip sel"></span><span><b>Czarna obwódka i pieczątka „WYBRANE”</b> — Twój wybór.</span></div>
+   <div class="lg-row"><span class="lg-chip ask"></span><span><b>Do omówienia z Tatą</b> — pytanie trafi na osobną listę w podsumowaniu.</span></div>
+   <div class="lg-row"><span class="keys"><kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>←</kbd> <kbd>→</kbd></span><span>skróty klawiszowe</span></div></aside></div>
+ <div class="flow" aria-label="Kolejność gałęzi">
+  <div class="fcol"><div class="fbox"><b>0 · Fundament</b><small>ui/00-fundament · najpierw</small></div><div class="fbox soft"><b>T · Teksty</b><small>zasady w etapie 0</small></div></div>
+  <div class="farrow" aria-hidden="true"></div>
+  <div class="fpar">${par.map(s=>`<div class="fbox"><b>${s.n} · ${SHORT[s.n]}</b><small>${s.slug}</small></div>`).join('')}</div>
+  <div class="farrow" aria-hidden="true"></div>
+  <div class="fbox"><b>9 · Scalenie</b><small>testy, galeria PRZED/PO, push origin/main</small></div>
+ </div>
+ <div class="stl">${stages.map(s=>{const qs=qsOf(s.n),d=qs.filter(done).length;return`<article class="st"><span class="st-n">${s.n}</span><div><h3>${esc(s.title)}${s.seq?'<span class="st-tag">sekwencyjnie</span>':''}${s.cross?'<span class="st-tag cross">we wszystkich etapach</span>':''}</h3><p>${esc(s.desc)}</p><div class="st-meta">${esc(s.slug)} · ${esc(s.files)}</div></div><div class="st-go"><div class="bar"><i style="width:${d/qs.length*100}%"></i></div><small>${d}/${qs.length} decyzji</small><button type="button" class="btn ${d<qs.length?'main':'quiet'}" data-go="${s.n}">${d===0?'Zacznij':d<qs.length?'Kontynuuj':'Przejrzyj'} →</button></div></article>`}).join('')}</div>
+ <div class="keep"><b>Bez zmian we wszystkich etapach:</b> ceny i liczba pakietów (LAN 5 · FIBER 3 · AIR 5), kolory technologii, wygląd szafy RACK, porty SC/APC i RJ-45, trasowanie przewodów i animacje diod. Każdy etap kończy się testami (<code>npm run verify</code> i testy w przeglądarce), zrzutami 390/768/1024/1440 px i commitem na własnej gałęzi.</div>
+ </section>`;
+ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const qs=qsOf(b.dataset.go);go('#p'+(qs.find(x=>!done(x))||qs[0]).id);});
+}
+
+/* ====== Usterki ====== */
+function renderFixes(){
+ const kept=fixes.filter(fixKept).length;
+ $('view').innerHTML=`<section class="fx"><div class="kick">Bez pytań · do poprawy w etapach</div><h1>Usterki znalezione na stronach</h1>
+ <p class="fx-intro">Błędy logiczne, niespójności i teksty, które klient nie powinien widzieć. Domyślnie wszystkie idą do poprawy w etapie podanym przy usterce. Jeśli coś ma zostać, kliknij „Zostawić” i dopisz dlaczego. Teraz do poprawy: <b id="fx-n">${fixes.length-kept}</b> z ${fixes.length}.</p>
+ <div class="fx-list">${fixes.map(f=>{const st=S.fixes[f.id]||{};return`<article class="fx-item ${st.keep?'kept':''}" data-f="${f.id}"><span class="fx-id">${f.id}</span><div><div class="fx-where">${esc(f.page)} · ${esc(f.where)} · etap ${esc(f.st)}</div><div class="fx-what">${esc(f.what)}</div><div class="fx-fix"><b>Poprawka:</b> ${esc(f.fix)}</div></div><div class="fx-ctl"><div class="seg" role="group" aria-label="Decyzja dla ${f.id}"><button type="button" data-v="fix" aria-pressed="${!st.keep}">Poprawić</button><button type="button" data-v="keep" aria-pressed="${!!st.keep}">Zostawić</button></div><label class="sr-only" for="fn-${f.id}">Uwaga do ${f.id}</label><textarea class="fx-note" id="fn-${f.id}" maxlength="1500" placeholder="uwaga (opcjonalnie)">${esc(st.note||'')}</textarea></div></article>`}).join('')}</div></section>`;
+ document.querySelectorAll('.fx-item').forEach(el=>{const id=el.dataset.f;
+  el.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{const x=S.fixes[id]||(S.fixes[id]={});x.keep=b.dataset.v==='keep';save();el.classList.toggle('kept',x.keep);el.querySelectorAll('.seg button').forEach(z=>z.setAttribute('aria-pressed',z===b));$('fx-n').textContent=fixes.filter(f=>!fixKept(f)).length;});
+  el.querySelector('textarea').oninput=e=>{(S.fixes[id]||(S.fixes[id]={})).note=e.target.value;save();};});
+}
+
+/* ====== Podsumowanie ====== */
+function renderSummary(){
+ const c=questions.filter(done).length,same=questions.filter(q=>done(q)&&S.answers[q.id].pick===q.rec).length,ak=questions.filter(asked),kept=fixes.filter(fixKept).length;
+ const row=q=>{const a=S.answers[q.id]||{},p=hasPick(q)?a.pick:null,d=done(q);
+  const txt=p==='A'||p==='B'?q[p][0]:p==='C'?(a.note?.trim()||'opis wariantu C nie jest jeszcze wpisany'):'jeszcze bez odpowiedzi';
+  const cls=!p?'':!d?'part':p===q.rec?'rec':'own';
+  return`<div class="sm-r"><span class="id">${q.id}</span><div><span class="t">${esc(q.title)}</span><span class="d">${esc(txt)}${a.extra?.trim()?' · <i>uwaga:</i> '+esc(a.extra.trim()):''}</span></div><span class="pick">${a.ask?'<span class="pk-ask">? Tata</span>':''}<span class="pk ${cls}" title="${cls==='rec'?'zgodnie z rekomendacją':cls==='own'?'inaczej niż rekomendacja':''}">${p||'—'}</span><button type="button" class="sm-edit" data-e="${q.id}">zmień</button></span></div>`;};
+ $('view').innerHTML=`<section class="sm"><div class="kick">Gotowe do przekazania</div><h1>Twoje decyzje</h1>
+ <div class="stats"><div class="stat"><b>${c}/${total}</b><span>pytań z odpowiedzią</span></div><div class="stat ok"><b>${same}</b><span>zgodnie z rekomendacją</span></div><div class="stat ask"><b>${ak.length}</b><span>do omówienia z Tatą</span></div><div class="stat"><b>${fixes.length-kept}/${fixes.length}</b><span>usterek do poprawy</span></div></div>
+ <div class="sm-actions"><button type="button" class="btn" id="fill">Uzupełnij puste rekomendacjami</button><span class="state">zielone A/B = zgodnie z rekomendacją · czarne = Twój inny wybór</span></div>
+ ${ak.length?`<div class="sm-g"><h2>Do omówienia z Tatą</h2>${ak.map(row).join('')}</div>`:''}
+ ${stages.map(s=>`<div class="sm-g"><h2>${s.n} · ${esc(s.title)}</h2>${qsOf(s.n).map(row).join('')}</div>`).join('')}
+ <div class="gen"><h2>Uwagi ogólne</h2><p>Np. czego nie zmieniać, co Tata lubi, terminy, kolory, których unikać.</p><label class="sr-only" for="general">Uwagi ogólne</label><textarea id="general" maxlength="6000" placeholder="Np. Tata lubi zdjęcie latarni; RACK zostaje; gotowe do…"></textarea></div>
+ <div class="exp"><button class="btn main" type="button" id="copy">Kopiuj odpowiedzi do rozmowy z Claude</button><button class="btn" type="button" id="md">Zapisz .md</button><button class="btn" type="button" id="json">Zapisz .json</button></div>
+ <div class="live" id="live" role="status" aria-live="polite"></div>
+ <div class="more"><button class="link" type="button" id="imp">Wczytaj odpowiedzi z pliku .json</button><button class="link danger" type="button" id="clr">Wyczyść wszystkie odpowiedzi</button><input type="file" id="imp-file" accept=".json,application/json" hidden></div></section>`;
+ $('general').value=S.general;$('general').oninput=e=>{S.general=e.target.value;save();};
+ document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>go('#p'+b.dataset.e));
+ $('fill').onclick=()=>{let n=0;questions.forEach(q=>{if(!hasPick(q)&&q.rec){ans(q.id).pick=q.rec;n++;}});save();renderSummary();refreshHeader();say(`Uzupełniono ${n} pytań. Pytanie 7.3 nie ma rekomendacji — wybierz je sam.`);};
+ $('copy').onclick=async()=>{const t=exportMD();try{await navigator.clipboard.writeText(t);say('Skopiowano. Wklej w rozmowie z Claude.');}catch{dl(t,'MAD-NET_decyzje_UI.md','text/markdown');say('Schowek niedostępny — pobrano plik .md.',true);}};
+ $('md').onclick=()=>{dl(exportMD(),'MAD-NET_decyzje_UI.md','text/markdown');say('Zapisano plik .md.');};
+ $('json').onclick=()=>{dl(toJSON(),'MAD-NET_decyzje_UI.json','application/json');say('Zapisano plik .json.');};
+ $('imp').onclick=()=>$('imp-file').click();$('imp-file').onchange=importJSON;
+ $('clr').onclick=()=>{if(!confirm('Usunąć WSZYSTKIE odpowiedzi, uwagi i decyzje o usterkach? Tego nie da się cofnąć.'))return;S.answers={};S.fixes={};S.general='';save();renderSummary();refreshHeader();say('Wyczyszczono.');};
+}
+function say(m,err=false){const n=$('live');if(!n)return;n.textContent=m;n.style.color=err?'var(--red)':'var(--rec)';clearTimeout(fbTimer);fbTimer=setTimeout(()=>n.textContent='',7000);}
+
+/* ====== Eksport / import ====== */
+function exportMD(){
+ const L=['# MAD-NET — decyzje: poprawki UI i tekstów','',`Odpowiedzi: ${questions.filter(done).length}/${total} · do omówienia z Tatą: ${questions.filter(asked).length} · usterki do poprawy: ${fixes.filter(f=>!fixKept(f)).length}/${fixes.length}`,''];
+ stages.forEach(s=>{L.push(`## ${s.n} — ${s.title} (${s.slug})`,'');
+  qsOf(s.n).forEach(q=>{const a=S.answers[q.id]||{},p=hasPick(q)?a.pick:'BRAK';
+   L.push(`### ${q.id}. ${q.title}`,`**Wybór: ${p}**${p==='A'||p==='B'?` — ${q[p][0]}${p===q.rec?' (zgodnie z rekomendacją)':q.rec?` (rekomendowane było ${q.rec})`:''}`:p==='C'?' — własny wariant':''}`);
+   if(p==='A'||p==='B')L.push(`> ${q[p][1]}`);
+   if(p==='C')L.push(`**Wariant C:** ${a.note?.trim()||'(nie wpisano)'}`);
+   if(a.extra?.trim())L.push(`**Uwaga:** ${a.extra.trim()}`);
+   if(a.ask)L.push('**Do omówienia z Tatą.**');
+   L.push('');});});
+ L.push('## Usterki','');fixes.forEach(f=>{const st=S.fixes[f.id]||{};L.push(`- **${f.id}** [${st.keep?'ZOSTAWIĆ':'POPRAWIĆ'}] ${f.page} · ${f.where} (etap ${f.st}): ${f.what} → ${f.fix}${st.note?.trim()?` — uwaga: ${st.note.trim()}`:''}`);});
+ L.push('','## Uwagi ogólne',S.general.trim()||'(brak)','','Na podstawie tych decyzji rozpisz szczegółowo etapy w docs/ui-redesign/PLAN.md, przygotuj STYL_TEKSTOW.md i uruchom etapy: najpierw 0, potem 1–8 równolegle na osobnych gałęziach, na końcu scalenie do main i push do origin. Nie zmieniaj cen, pakietów, RACK ani trasowania przewodów.');
+ return L.join('\n');
+}
+const toJSON=()=>JSON.stringify({schemaVersion:2,project:'MAD-NET',scope:'Poprawki UI i tekstów',answers:S.answers,fixes:S.fixes,general:S.general,questions:questions.map(q=>({id:q.id,stage:q.st,title:q.title,recommended:q.rec})),fixList:fixes.map(f=>({id:f.id,stage:f.st,what:f.what}))},null,2);
+function dl(data,name,type){const u=URL.createObjectURL(new Blob([data],{type:type+';charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);}
+async function importJSON(e){const f=e.target.files?.[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d||typeof d.answers!=='object')throw new Error('brak pola answers');if(questions.some(hasPick)&&!confirm('Zastąpić obecne odpowiedzi danymi z pliku?'))return;
+ const imp={};let m=0;questions.forEach(q=>{const a=d.answers[q.id];if(a&&['A','B','C'].includes(a.pick)){imp[q.id]={pick:a.pick,note:typeof a.note==='string'?a.note.slice(0,4000):'',extra:typeof a.extra==='string'?a.extra.slice(0,3000):'',ask:!!a.ask};m++;}});
+ const fx={};fixes.forEach(x=>{const v=obj(d.fixes)[x.id];if(v)fx[x.id]={keep:!!v.keep,note:typeof v.note==='string'?v.note.slice(0,1500):''};});
+ S.answers=imp;S.fixes=fx;S.general=typeof d.general==='string'?d.general.slice(0,6000):'';save();renderSummary();refreshHeader();say(`Wczytano ${m} odpowiedzi.`);}catch(err){say('Nie udało się wczytać: '+err.message,true);}finally{e.target.value='';}}
+
+/* ====== Powiększenie zrzutu ====== */
+function zoom(src,cap){$('lb-img').src=src;$('lb-img').alt=cap;$('lb-cap').textContent=cap;$('lb').showModal();}
+$('lb-close').onclick=()=>$('lb').close();$('lb').onclick=e=>{if(e.target===$('lb'))$('lb').close();};
+
+/* ====== Klawiatura ====== */
+addEventListener('keydown',e=>{
+ if(view!=='q'||e.ctrlKey||e.metaKey||e.altKey||$('lb').open)return;
+ const t=e.target;if(t.closest&&t.closest('input,textarea,select,[contenteditable]'))return;
+ const k=e.key.toLowerCase();
+ if(k==='a'||k==='b'){pick(k.toUpperCase());e.preventDefault();}
+ else if(k==='c'){pick('C');e.preventDefault();}
+ else if(e.key==='ArrowRight'){$('next').click();e.preventDefault();}
+ else if(e.key==='ArrowLeft'){$('prev').click();e.preventDefault();}
+});
+
+/* ====== Nawigacja ====== */
+function go(h){if(location.hash===h)route();else location.hash=h;}
+function route(){
+ const h=decodeURIComponent(location.hash);
+ if(h==='#podsumowanie'){view='summary';renderSummary();}
+ else if(h==='#usterki'){view='usterki';renderFixes();}
+ else if(h.startsWith('#p')&&questions.some(q=>'#p'+q.id===h)){view='q';active=questions.findIndex(q=>'#p'+q.id===h);renderQ();}
+ else{view='plan';renderPlan();}
+ refreshHeader();scrollTo({top:0,behavior:'instant'});
+}
+addEventListener('hashchange',route);
+read();renderTabs();route();
+</script>
+</body>
+</html>

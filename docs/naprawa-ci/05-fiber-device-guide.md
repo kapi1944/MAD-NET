@@ -47,3 +47,7 @@ Logi: `test-results/ci-fiber/verify.log`, `test-browser.log`, `test-integracja.l
 ## Gotowość CI
 
 Po pozytywnej walidacji jeden commit naprawczy na main, bez push. Zmieniono cztery pliki: tests/fiber.browser.mjs, tests/fiber-kolizje.browser.mjs, package.json i ten raport. Ponowna weryfikacja Ubuntu/Chromium w GitHub Actions wymaga dopiero autoryzowanego wysłania poprawki; nie przedstawiamy lokalnego PASS jako wyniku nowego workflow. Etapu 09C nie rozpoczęto.
+
+## Aktualizacja po scaleniu z origin/main
+
+Przy scaleniu z nowym systemem testów (`scripts/testy.mjs`) regresję `fiber-kolizje` dołączono do obszaru FIBER (`npm run test:obszar -- FIBER`), grupy `geometria` w CI i `npm run test:pelny`, zamiast do usuniętej długiej listy `test:browser`. W `tests/fiber.browser.mjs` zachowano nowszy algorytm rzutowania obróconego wtyku. Dołączono do niego wiersze tekstu `.device-hint` jako przeszkody wtyku. `.device-foot span` nie jest już przeszkodą, bo przewód FIBER celowo schodzi przez stopkę urządzenia (commit 1cc5127).

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galeria akceptacyjna MAD-NET · Etap 09B</title>
+<meta name="description" content="Porównanie stanu strony MAD-NET i propozycji logo, ilustracji usług i ikon.">
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark;--tlo:#0a0c11;--karta:#111720;--ramka:#303b48;--tekst:#f5f6f8;--szary:#b1bac6;--czerwony:#ff203e;--jasne:#f4f5f7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--tlo);color:var(--tekst);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+.strona{max-width:1180px;margin-inline:auto;padding:clamp(24px,5vw,56px) 16px 72px}
+header{display:grid;gap:12px}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08}
+h2{display:flex;align-items:center;gap:12px;font-size:clamp(22px,3vw,29px);line-height:1.2}
+h2::before{content:"";width:26px;height:2px;flex:none;background:var(--czerwony)}
+h3{font-size:17px;line-height:1.3}
+p,li,figcaption{color:var(--szary)}
+p{max-width:78ch}
+a{color:inherit;text-decoration-color:#ff6178;text-underline-offset:3px}
+a:focus-visible{outline:2px solid white;outline-offset:4px}
+nav ul{display:flex;gap:8px 18px;flex-wrap:wrap;list-style:none;margin:2px 0 0;padding:0}
+nav a{display:inline-block;padding:8px 0;color:var(--tekst)}
+.strona>section{border-top:1px solid var(--ramka);padding-top:24px;margin-top:36px;display:grid;gap:14px}
+.status{width:fit-content;padding:3px 10px;border:1px dashed #ae8a32;border-radius:6px;color:#ffd982;font-size:13px;font-weight:600}
+.status--pozniej{border-color:#687584;color:#d2dce7}
+.siatka{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:12px}
+.karta{display:grid;align-content:start;gap:10px;padding:14px;border:1px solid var(--ramka);border-radius:9px;background:var(--karta);min-width:0}
+.karta img{display:block;max-width:100%;height:auto}
+.plotno{display:grid;place-items:center;min-height:102px;padding:12px;border-radius:5px;border:1px solid var(--ramka)}
+.ciemne{background:#0b1016}
+.jasne{background:var(--jasne)}
+.szachownica{background:repeating-conic-gradient(#202a37 0 25%,#141a22 0 50%) 0 0/16px 16px}
+.rozmiary{display:grid;gap:8px}
+.rozmiary>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px;border-radius:5px;color:#e8edf4}
+.rozmiary .jasne{color:#1b2129}
+.rozmiary img{display:block;height:var(--wysokosc);width:auto;max-width:100%;object-fit:contain}
+.usluga>header{display:grid;gap:3px}
+.para{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.para img{width:100%;border-radius:5px}
+.para figcaption{font-size:13px;margin-bottom:4px}
+.zrzut{display:grid;gap:6px}
+.zrzut img{display:block;width:100%;height:auto;border:1px solid var(--ramka);border-radius:7px}
+.zrzut--pion{max-width:800px}
+.zrzuty{display:grid;gap:16px}
+.zrzuty summary{cursor:pointer;padding:10px 0;font-weight:700}
+.uwagi{margin:0;padding-left:22px}
+.uwagi li+li{margin-top:5px}
+</style>
+</head>
+<body>
+<main class="strona">
+<header>
+  <h1>Galeria akceptacyjna MAD-NET</h1>
+  <p>Etap 09B. „Przed” pokazuje stan z commita <code>a890662</code>. „Po” pokazuje propozycje w tych samych komponentach strony.</p>
+  <nav aria-label="Sekcje galerii"><ul>
+    <li><a href="#logo">Logo</a></li><li><a href="#ilustracje">Ilustracje</a></li><li><a href="#ikony">Ikony</a></li>
+    <li><a href="#typografia">Typografia</a></li><li><a href="#proces">Jak to działa?</a></li><li><a href="#decyzje">Do decyzji</a></li>
+  </ul></nav>
+</header>
+
+<section id="logo" aria-labelledby="tytul-logo">
+  <h2 id="tytul-logo">Logo</h2>
+  <span class="status">A i B oczekują na akceptację</span>
+  <p>Oba warianty SVG mają kadr 679 × 167 i przezroczyste tło. W A zauważalne są drobne różnice konturu, odcieni i błysku względem PNG. Próbka czerwieni w członie „NET” to <code>#fc0a1a</code> w PNG i <code>#fa0c1c</code> w A. B wykorzystuje te same ścieżki i czerwienie co A. Człon „MAD” oraz podpis są grafitowe.</p>
+  <div class="siatka">
+    <article class="karta"><h3>Przed · PNG</h3>
+      <div class="plotno ciemne"><img src="../../assets/img/mad-net-logo.png" width="679" height="167" alt="Oryginalne logo na ciemnym tle"></div>
+      <div class="plotno jasne"><img src="../../assets/img/mad-net-logo.png" width="679" height="167" alt="Oryginalne logo na jasnym tle, widoczny ciemny prostokąt"></div>
+    </article>
+    <article class="karta"><h3>Po · A · wierne odtworzenie</h3>
+      <div class="plotno ciemne"><img src="../../assets/img/mad-net-logo.svg" width="679" height="167" alt="Wariant A na ciemnym tle"></div>
+      <div class="plotno jasne"><img src="../../assets/img/mad-net-logo.svg" width="679" height="167" alt="Wariant A na jasnym tle, biały człon ma słaby kontrast"></div>
+      <div class="plotno szachownica"><img src="../../assets/img/mad-net-logo.svg" width="679" height="167" alt="Szachownica widoczna przez przezroczyste tło wariantu A"></div>
+      <a href="../../assets/img/mad-net-logo.svg" download>Pobierz wariant A</a>
+    </article>
+    <article class="karta"><h3>Po · B · jasne tło</h3>
+      <div class="plotno ciemne"><img src="09b/warianty/mad-net-logo-jasne.svg" width="679" height="167" alt="Wariant B na ciemnym tle, grafitowy człon ma słaby kontrast"></div>
+      <div class="plotno jasne"><img src="09b/warianty/mad-net-logo-jasne.svg" width="679" height="167" alt="Grafitowo-czerwony wariant B na jasnym tle"></div>
+      <div class="plotno szachownica"><img src="09b/warianty/mad-net-logo-jasne.svg" width="679" height="167" alt="Szachownica widoczna przez przezroczyste tło wariantu B"></div>
+      <a href="09b/warianty/mad-net-logo-jasne.svg" download>Pobierz wariant B</a>
+    </article>
+  </div>
+  <h3>Wysokości 24, 32 i 40 px</h3>
+  <div class="rozmiary">
+    <div class="ciemne">PNG <img src="../../assets/img/mad-net-logo.png" style="--wysokosc:24px" alt="PNG 24 px"><img src="../../assets/img/mad-net-logo.png" style="--wysokosc:32px" alt="PNG 32 px"><img src="../../assets/img/mad-net-logo.png" style="--wysokosc:40px" alt="PNG 40 px"></div>
+    <div class="ciemne">A <img src="../../assets/img/mad-net-logo.svg" style="--wysokosc:24px" alt="A 24 px"><img src="../../assets/img/mad-net-logo.svg" style="--wysokosc:32px" alt="A 32 px"><img src="../../assets/img/mad-net-logo.svg" style="--wysokosc:40px" alt="A 40 px"></div>
+    <div class="jasne">B <img src="09b/warianty/mad-net-logo-jasne.svg" style="--wysokosc:24px" alt="B 24 px"><img src="09b/warianty/mad-net-logo-jasne.svg" style="--wysokosc:32px" alt="B 32 px"><img src="09b/warianty/mad-net-logo-jasne.svg" style="--wysokosc:40px" alt="B 40 px"></div>
+  </div>
+  <p>Przy 24 px można rozpoznać nazwę, a drobny podpis jest trudny do odczytania. W galerii wynik zależy także od powiększenia przeglądarki.</p>
+  <figure class="zrzut"><a href="09b/logo.webp"><img src="09b/logo.webp" alt="Logo PNG i SVG w nagłówku oraz powiększenia krawędzi z symulacji Full HD, QHD i 4K" loading="lazy"></a><figcaption>Nagłówek mobilny 390 px i wycinki logo z emulacji 1920 × 1080, 2560 × 1440 oraz 3840 × 2160. Kliknij zrzut, aby otworzyć plik.</figcaption></figure>
+</section>
+
+<section id="ilustracje" aria-labelledby="tytul-ilustracji">
+  <h2 id="tytul-ilustracji">Ilustracje usług</h2>
+  <span class="status">Pięć ilustracji oczekuje na akceptację</span>
+  <p>Porównanie całych obrazów. Kadry poniżej pochodzą z rzeczywistych kart strony głównej i katalogu. Wąska karta Internetu w HOME korzysta z dodatkowego kadru między 521 a 780 px. Słabsza nakładka na ilustracjach HOME pozwala zobaczyć detale przy dolnej krawędzi.</p>
+  <div class="siatka">
+    <article class="karta usluga">
+      <header><h3>Internet</h3><p>Dom, słup i router bliżej środka kadru.</p></header>
+      <div class="para">
+        <figure><figcaption>Przed · zdjęcie</figcaption><img src="../../assets/img/home/usluga-internet.jpg" width="516" height="420" loading="lazy" alt="Laptop ilustrujący usługę internetu"></figure>
+        <figure><figcaption>Po · ilustracja</figcaption><img src="09b/warianty/internet.svg" width="516" height="420" loading="lazy" alt="Dom z przyłączem i routerem"></figure>
+      </div>
+    </article>
+    <article class="karta usluga">
+      <header><h3>Monitoring i alarmy</h3><p>Oryginalne SVG z kamerą na elewacji.</p></header>
+      <div class="para">
+        <figure><figcaption>Przed · zdjęcie</figcaption><img src="../../assets/img/home/usluga-monitoring.jpg" width="516" height="420" loading="lazy" alt="Dotychczasowe zdjęcie monitoringu"></figure>
+        <figure><figcaption>Po · ilustracja</figcaption><img src="../../assets/img/uslugi/monitoring.svg" width="516" height="420" loading="lazy" alt="Kamera na uchwycie i zaznaczone pole widzenia"></figure>
+      </div>
+    </article>
+    <article class="karta usluga">
+      <header><h3>Sieci LAN i IT</h3><p>Korytko, mocowania i UPS mieszczą się w kadrze.</p></header>
+      <div class="para">
+        <figure><figcaption>Przed · zdjęcie</figcaption><img src="../../assets/img/home/usluga-it.jpg" width="516" height="420" loading="lazy" alt="Dotychczasowe zdjęcie sieci IT"></figure>
+        <figure><figcaption>Po · ilustracja</figcaption><img src="09b/warianty/sieci-it.svg" width="516" height="420" loading="lazy" alt="Szafa sieciowa z okablowaniem, przełącznikiem i UPS"></figure>
+      </div>
+    </article>
+    <article class="karta usluga">
+      <header><h3>Strony WWW i hosting</h3><p>Ekran, telefon i podstawa laptopa w obrębie kadru.</p></header>
+      <div class="para">
+        <figure><figcaption>Przed · zdjęcie</figcaption><img src="../../assets/img/home/usluga-www.jpg" width="516" height="420" loading="lazy" alt="Dotychczasowe zdjęcie usług WWW"></figure>
+        <figure><figcaption>Po · ilustracja</figcaption><img src="09b/warianty/strony-www.svg" width="516" height="420" loading="lazy" alt="Laptop i telefon z tą samą witryną w dwóch układach"></figure>
+      </div>
+    </article>
+    <article class="karta usluga">
+      <header><h3>Instalacje TV/SAT</h3><p>Satelita niżej. Kierunek sygnału wskazuje jedna linia.</p></header>
+      <div class="para">
+        <figure><figcaption>Przed · zdjęcie</figcaption><img src="../../assets/img/home/usluga-anteny.jpg" width="516" height="420" loading="lazy" alt="Dotychczasowe zdjęcie anteny"></figure>
+        <figure><figcaption>Po · ilustracja</figcaption><img src="09b/warianty/tv-sat.svg" width="516" height="420" loading="lazy" alt="Czasza na dachu i satelita w tym samym kadrze"></figure>
+      </div>
+    </article>
+  </div>
+  <h3>Rzeczywiste karty MAD-NET</h3>
+  <div class="zrzuty">
+    <figure class="zrzut"><a href="09b/home-1440.webp"><img src="09b/home-1440.webp" alt="Pięć kart strony głównej przed i po na szerokości 1440 px" loading="lazy"></a><figcaption>HOME · 1440 px</figcaption></figure>
+    <details><summary>HOME · 390 px</summary><figure class="zrzut zrzut--pion"><a href="09b/home-390.webp"><img src="09b/home-390.webp" alt="Pięć kart strony głównej przed i po na szerokości 390 px" loading="lazy"></a></figure></details>
+    <details><summary>Katalog usług · 1440 px</summary><figure class="zrzut"><a href="09b/katalog-1440.webp"><img src="09b/katalog-1440.webp" alt="Pięć banerów katalogu usług przed i po na szerokości 1440 px" loading="lazy"></a></figure></details>
+    <details><summary>Katalog usług · 390 px</summary><figure class="zrzut zrzut--pion"><a href="09b/katalog-390.webp"><img src="09b/katalog-390.webp" alt="Pięć banerów katalogu usług przed i po na szerokości 390 px" loading="lazy"></a></figure></details>
+    <details><summary>Kadry graniczne · HOME 521 px i katalog 600 px</summary><figure class="zrzut"><a href="09b/kadry.webp"><img src="09b/kadry.webp" alt="Najciaśniejsze kadry z pierwotnymi ilustracjami SVG i propozycjami 09B" loading="lazy"></a></figure></details>
+  </div>
+</section>
+
+<section id="ikony" aria-labelledby="tytul-ikon">
+  <h2 id="tytul-ikon">Ikony</h2>
+  <span class="status">Zestaw oczekuje na akceptację</span>
+  <p>Dziesięć ikon na siatce 24 × 24, z kreską 1,75 i optycznie wyrównanymi sylwetkami. <a href="IKONY.html">Otwórz arkusz z rozmiarami 16, 20, 24 i 32 px oraz wyborem akcentu.</a></p>
+  <figure class="zrzut"><a href="09b/ikony.webp"><img src="09b/ikony.webp" alt="Obecne i proponowane ikony w kartach usług, przycisku dostępności i przełącznikach cennika" loading="lazy"></a><figcaption>Przed i po w istniejących komponentach HOME i cennika.</figcaption></figure>
+</section>
+
+<section id="typografia" aria-labelledby="tytul-typografii">
+  <h2 id="tytul-typografii">Typografia</h2>
+  <span class="status status--pozniej">Wybór krojów odłożony</span>
+  <p>Stan wyjściowy do kolejnego porównania. Zrzuty pokazują polskie znaki, nagłówki, ceny i jednostki, formularz, menu i stopkę przy obecnym doborze fontów systemowych.</p>
+  <figure class="zrzut"><a href="09b/typografia.webp"><img src="09b/typografia.webp" alt="Obecna typografia MAD-NET i polskie znaki w menu, cenniku, formularzu i stopce na komputerze oraz telefonie" loading="lazy"></a><figcaption>Próbki rzeczywistych komponentów przy szerokościach 1440 i 390 px.</figcaption></figure>
+</section>
+
+<section id="proces" aria-labelledby="tytul-procesu">
+  <h2 id="tytul-procesu">Jak to działa?</h2>
+  <p>Zaakceptowana sekcja Industrial 3D. Cztery przestrzenne ilustracje na grafitowych kartach z dużymi czerwonymi cyframi 1, 2, 3 i 4.</p>
+  <figure class="zrzut"><a href="09b/proces.webp"><img src="09b/proces.webp" alt="Cztery zaakceptowane karty procesu z czerwonymi numerami na komputerze i telefonie" loading="lazy"></a><figcaption>Strona główna · 1440 i 390 px.</figcaption></figure>
+</section>
+
+<section id="decyzje" aria-labelledby="tytul-decyzji">
+  <h2 id="tytul-decyzji">Do decyzji właściciela</h2>
+  <ul class="uwagi">
+    <li>Wierność wariantu A jako zamiennika PNG na ciemnym tle.</li>
+    <li>Wariant B do zastosowań na jasnym tle.</li>
+    <li>Każda z pięciu ilustracji, ich kadry w HOME i katalogu oraz słabsza nakładka w HOME.</li>
+    <li>Dziesięć ikon oraz ich użycie w kartach, przyciskach i przełącznikach.</li>
+  </ul>
+</section>
+</main>
+</body>
+</html>

@@ -21,14 +21,12 @@
    więc animacja nie zwiększa wysokości portu, karty ani urządzenia. */
 .mini-interface--FIBER{height:46px;align-items:flex-start;padding-top:3px;overflow:visible;background:linear-gradient(155deg,#303536,#13191a);box-shadow:inset 0 1px #b4beb13d,0 3px 6px #0006}
 .speed-port--FIBER{justify-content:space-between;gap:4px;padding-bottom:7px;overflow:visible;touch-action:pan-y}
-/* Korytarz przewodu leży POD ramką (poza jej wymiarem): wtyk wystaje z ramki, a pierwszy zakręt
-   przewodu ma miejsce dopiero poza obrysem portu i poza tekstem stopki / treścią karty. */
-.device-shell[data-technology="FIBER"] .device-mid{padding-bottom:46px}
 .plan[data-technology="FIBER"] .card-terminal{padding-bottom:54px}
 .mini-interface--FIBER .sc-simplex:is([data-stan-polaczenia="IDLE"],[data-stan-polaczenia="SELECTED"],[data-stan-polaczenia="CONNECTOR_APPROACH"],[data-stan-polaczenia="DISCONNECTING"],[data-stan-polaczenia="COVER_OPEN"]) .sc-konektor{transform:translate(-50%,-8%)}
+/* Zmiana statusu nie przesuwa urządzenia i trasy w trakcie animacji. */
+@media(max-width:430px){.tech-FIBER .connection-note{min-height:38px}}
 @media(max-width:560px){.plan[data-technology="FIBER"] .card-terminal{padding-bottom:46px}}
-@media(max-width:560px){.mini-interface--FIBER{height:43px;padding-top:2px}.device-shell[data-technology="FIBER"] .device-mid{padding-bottom:46px}}
-.speed-port--FIBER .speed-label{order:-1}
+@media(max-width:560px){.mini-interface--FIBER{height:43px;padding-top:2px}}
 .device-shell[data-technology="FIBER"]{background:linear-gradient(165deg,#383c3c,#212526 45%,#101516);border-color:#69716c;border-bottom-color:#0b1010;border-left:3px solid #ff7b19}
 .device-shell[data-technology="FIBER"] .device-foot{color:#d9ded7}
 
@@ -59,15 +57,15 @@
 .port-leds i:first-child{background:#294a34;border-color:#66816b;box-shadow:inset 0 1px 1px #9fbd993d,0 0 2px #2c583833;animation:none!important;transition:background .18s,box-shadow .18s}
 [data-link="connected"]>.port-leds i:first-child,[data-link="connected"] .port-leds i:first-child{background:#70c97b;box-shadow:inset 0 0 2px #e1ffe6,0 0 4px #70c97b80,0 1px 7px #70c97b33}
 .port-leds i:last-child{background:#dda044;border-color:#805e31;box-shadow:inset 0 1px #ffe0a599,0 0 3px #dda04455,0 1px 6px #dda04422;animation:rj45-activity var(--pulse-ms,900ms) linear infinite}
-.port-leds{opacity:1!important;filter:brightness(.7);transition:filter .18s}
-[data-link="connected"]>.port-leds,[data-link="connected"] .port-leds{filter:brightness(1)}
+.port-leds{opacity:1!important;filter:brightness(.9);transition:filter .18s}
+[data-link="connected"]>.port-leds,[data-link="connected"] .port-leds{filter:brightness(1.15)}
 .jack-rj>.port-leds{position:absolute!important;inset:1px 1px auto!important;display:flex!important;justify-content:space-between!important;gap:0!important;height:6px!important;z-index:8}
 .jack-rj>.port-leds i{width:8px!important;height:5.5px!important}
 .mini-interface--FIBER>.port-leds{position:absolute;left:5px;right:5px;top:3px;display:flex;justify-content:space-between}
 .dioda-link-szafy{fill:#294a34;stroke:#66816b;stroke-width:1;filter:drop-shadow(0 1px 2px #2c583866);transition:fill .18s}
 [data-link="connected"] .dioda-link-szafy{fill:#70c97b;stroke:#b4edbd;filter:drop-shadow(0 0 4px #70c97b80)}
-[data-led-pakiet] .rj-link,[data-led-pakiet] .fiber-activity{filter:brightness(.7) drop-shadow(0 0 2px #dda04455)!important}
-[data-led-pakiet][data-link="connected"] .rj-link,[data-led-pakiet][data-link="connected"] .fiber-activity{filter:brightness(1) drop-shadow(0 0 3px #dda04466)!important}
+[data-led-pakiet] .rj-link,[data-led-pakiet] .fiber-activity{filter:brightness(.9) drop-shadow(0 0 2px #dda04455)!important}
+[data-led-pakiet][data-link="connected"] .rj-link,[data-led-pakiet][data-link="connected"] .fiber-activity{filter:brightness(1.15) drop-shadow(0 0 4px #dda04488)!important}
 .mot-off .port-leds i:last-child{animation:none!important}
 @media(prefers-reduced-motion:reduce){.port-leds i:last-child{animation:none!important}.port-leds,.dioda-link-szafy{transition:none!important}}
 
@@ -83,89 +81,4 @@
 .port-leds--fiber-case i{width:8px!important;height:5.5px!important;border-radius:1.5px}
 .adapter-tabeli-fiber .port-leds--fiber-case{top:2px;left:2px;right:2px}
 
-/* Dwa abonamenty obok siebie: 2 lata dominujace po lewej, rok cichszy po prawej. */
-#plans .plan-bottom .price--dual{
-  display:block;
-  width:100%;
-  container-type:inline-size;
-}
-#plans .price-comparison{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  width:100%;
-  align-items:stretch;
-}
-#plans .price-variant{
-  display:flex;
-  flex-direction:column;
-  gap:7px;
-  min-width:0;
-}
-#plans .price-variant--24{padding-right:9px;}
-#plans .price-variant--12{
-  padding-left:12px;
-  border-left:1px solid #3b4756;
-  color:#b0bac6;
-}
-#plans .price-variant--12.is-current{border-left-color:#8996a6;}
-#plans .price-line{
-  display:flex;
-  align-items:baseline;
-  flex-wrap:wrap;
-  column-gap:4px;
-  row-gap:3px;
-  min-height:39px;
-}
-#plans .price-variant--24 .price-line strong{
-  font-size:clamp(33px,2.8vw,40px);
-  line-height:1;
-  letter-spacing:-.06em;
-  color:#f6f8fb;
-}
-#plans .price-variant--12 .price-line strong{
-  font-size:clamp(26px,2.2vw,30px);
-  line-height:1;
-  letter-spacing:-.05em;
-  color:#b4bdc9;
-  font-weight:800;
-}
-#plans .price-line > span:not(.price-placeholder){
-  font-size:11px;
-  white-space:nowrap;
-  color:#a9b4c1;
-}
-#plans .price-variant--12 .price-line > span:not(.price-placeholder){color:#8593a2;}
-#plans .price-contract{
-  display:block;
-  font-size:10px;
-  font-weight:500;
-  line-height:1.3;
-  color:#aab6c5;
-}
-#plans .price-variant--12 .price-contract{color:#8291a1;}
-#plans .price-variant--unavailable .price-placeholder{
-  font-size:12px;
-  font-weight:750;
-  line-height:1.3;
-  color:#93a0af;
-}
-#plans .price-variant--unavailable .price-contract{color:#8190a0;}
-@container (max-width: 145px){
-  #plans .price-comparison{grid-template-columns:1fr;gap:9px;}
-  #plans .price-variant--24{padding-right:0;}
-  #plans .price-variant--12{
-    padding:8px 0 0;
-    border-left:0;
-    border-top:1px solid #3b4756;
-  }
-  #plans .price-variant--12.is-current{border-top-color:#8996a6;}
-  #plans .price-line{min-height:0;}
-}
-@media(max-width:480px){
-  #plans .price-variant--24{padding-right:6px;}
-  #plans .price-variant--12{padding-left:8px;}
-  #plans .price-variant--24 .price-line strong{font-size:34px;}
-  #plans .price-variant--12 .price-line strong{font-size:26px;}
-  #plans .price-line > span:not(.price-placeholder){font-size:10px;}
-  #plans .price-contract{font-size:9px;}
-}
+/* Ceny w karcie pakietu (3.2): reguły w styles.css, blok „ETAP 3”. */
