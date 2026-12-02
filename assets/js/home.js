@@ -335,4 +335,39 @@
   });
 
   pole.addEventListener('input', () => { if (wynik.dataset.stan) wyczysc(); });
+
+  // Animowany przykład w placeholderze: co 5 s kasujemy znaki miejscowości (przedrostek „np. ” zostaje)
+  // i wpisujemy kolejną z listy obsługiwanych. Bez JS lub przy ograniczonym ruchu zostaje statyczne „np. Rewal”.
+  const PRZEDROSTEK = 'np. ';
+  const nazwy = zasieg && Array.isArray(zasieg.miejscowosci) ? zasieg.miejscowosci.map(wpis => wpis.nazwa) : [];
+  const ograniczonyRuch = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (nazwy.length > 1 && !ograniczonyRuch) {
+    const PAUZA = 5000, KASOWANIE = 55, PISANIE = 95;
+    let indeks = Math.max(0, nazwy.indexOf('Rewal'));
+    let biezaca = nazwy[indeks];
+    const ustaw = tekstNazwy => pole.setAttribute('placeholder', PRZEDROSTEK + tekstNazwy);
+
+    function kasuj() {
+      if (biezaca.length === 0) {
+        indeks = (indeks + 1) % nazwy.length;
+        pisz(nazwy[indeks]);
+        return;
+      }
+      biezaca = biezaca.slice(0, -1);
+      ustaw(biezaca);
+      setTimeout(kasuj, KASOWANIE);
+    }
+
+    function pisz(cel) {
+      if (biezaca.length >= cel.length) {
+        setTimeout(kasuj, PAUZA);
+        return;
+      }
+      biezaca = cel.slice(0, biezaca.length + 1);
+      ustaw(biezaca);
+      setTimeout(() => pisz(cel), PISANIE);
+    }
+
+    setTimeout(kasuj, PAUZA);
+  }
 })();
