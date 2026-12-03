@@ -1,56 +1,50 @@
-# Etap 10A — przegląd decyzji rundy 4
+# Etap 10A — przegląd decyzji rundy 4 (stan po odpowiedziach)
 
-Stan: ankieta przygotowana do odpowiedzi; żaden nowy wariant nie został zatwierdzony ani wdrożony.
-Źródła: [runda 1](decyzje/runda-1.md), [runda 2](decyzje/runda-2.md),
-[runda 3](decyzje/runda-3.md), [WDROŻENIE](WDROZENIE.md) i aktualny kod po etapie 09C.
+Stan: odpowiedzi rundy 4 zapisane w [decyzje/runda-4.md](decyzje/runda-4.md) (2026-12-03);
+przygotowana [ankieta rundy 5](ANKIETA_UI_R5.html) (`dane-ankiety-r5.js`, klucz `madnet_ankieta_ui_r5`).
+Żadna decyzja rundy 4 nie jest jeszcze wdrożona — wdrożenie rusza dopiero na wyraźne polecenie
+właściciela (dopisek eksportu to szablon, nie polecenie).
+Źródła: [runda 1](decyzje/runda-1.md), [runda 2](decyzje/runda-2.md), [runda 3](decyzje/runda-3.md),
+[runda 4](decyzje/runda-4.md), [WDROŻENIE](WDROZENIE.md).
 
-Z 12 wskazanych tematów **0 zamknięto w całości, 12 pozostaje otwartych lub wymaga doprecyzowania**.
-Nie oznacza to, że wszystkie ich części są niezdecydowane:
+Z 12 tematów rundy 4: **10 rozstrzygnięto**, 1 pominięto (6.4), 1 czeka na Tatę (4.4).
+Pięć rozstrzygniętych ma dopisek „do dopracowania” i wraca w rundzie 5 jako pytanie szczegółowe.
 
-- **3.7:** logo ma pozostać na szafie i każdym urządzeniu; otwarte jest wykończenie
-  ([runda 2, R4](decyzje/runda-2.md)).
-- **4.7:** wiadomość z podsumowaniem przy podanym e-mailu jest ustalona; otwarta jest
-  forma wiadomości ([runda 1, 4.3](decyzje/runda-1.md), [WDROŻENIE](WDROZENIE.md)).
-- **2.5:** potencjalne obszary na mapie są tylko orientacyjne, a weryfikacja opiera się
-  na liście miejscowości ([runda 3, 4.5](decyzje/runda-3.md)).
-- **6.5:** wspólny szablon podstron został wybrany, ale zakres indywidualnych sekcji nie
-  został jednoznacznie wybrany ([runda 3, 6.1](decyzje/runda-3.md)).
-- **T.1:** wskazano połączenie haseł i konkretów; dokładna zasada pozostaje otwarta
-  ([runda 1, T.1](decyzje/runda-1.md)).
+| Grupa | Decyzja | Wybór w rundzie 4 | Skutek dla wdrożenia | Runda 5 |
+|---|---|---|---|---|
+| A — wizualne | T.1 | 2: dwa zdania, czerwona część = fakt | zasada w `STYL_TEKSTOW.md`; brak faktu → zwykły nagłówek | H.1–H.5, 6.6–6.10: hasła HERO każdej strony |
+| A — wizualne | 3.7 | własna: nadruk w kolorach logo na blaszce z czernionego, szczotkowanego metalu | wygląd logo na urządzeniach RACK (etap 3) | — (grafika `R4_3.7_wlasna_mx800xt899i.png` do dołączenia) |
+| A — wizualne | 4.7 | 3: list + logo + 2 przyciski (wybór Taty) | szablon maila w `api/poczta.mjs` | 4.8: treść maila |
+| A — wizualne | 5.1 | 1: zygzak, mniejsze zdjęcia, 3 punkty „co obejmuje” | `uslugi.html` (etap 5) | 5.3: proporcje i punkty |
+| A — wizualne | 6.5 | 2: każda podstrona ma jedną sekcję specjalną | etap 6: kamery, schemat sieci, ta strona jako przykład, dobór anteny, RACK | — |
+| A — wizualne | 8.3 | 4: mapa wybrzeża + prawdziwe zdjęcie portu/latarni | HERO strony głównej (etap 2 + 8) | 8.4: 4 wizualizacje · 8.5: co na zdjęciu |
+| B — funkcjonalne | 2.5 | 1: szersza mapa + chipy pod nią | mapa strony głównej | 2.7: jak pokazać 38 chipów |
+| B — funkcjonalne | 3.3 | własna: zostają karty z podłączanymi, migającymi portami | brak „kompaktowej listy”; model karty bez zmian | 3.8: układ kart na telefonie |
+| B — funkcjonalne | 6.4 | pominięte | bez zmian | 6.4 (zaktualizowane o 6.5) |
+| C — techniczne | 4.4 | do omówienia z Tatą | hosting backendu otwarty | 4.4 (+ F15: SeoHost, F19) |
+| D — dane firmy | T.7 | 2: dane firmy w stopce i O firmie | bez realizacji (F12) | 7.6: pasek faktów, opinie Google |
+| D — dane firmy | 7.4 | 1: imię, nazwisko, kilka zdań — **bez zdjęcia Taty** | `o-firmie.html` bez wizerunku | 7.5: co zamiast zdjęcia |
 
-| Grupa | Decyzja | Rekomendacja w ankiecie |
-|---|---|---|
-| A — wizualne | T.1 | B: połączyć rytm dwuczłonowego nagłówka z konkretem |
-| A — wizualne | 3.7 | C: kolor na szafie, białe oznaczenia urządzeń |
-| A — wizualne | 4.7 | C: prosty list, logo i dwa odnośniki; do omówienia z Tatą |
-| A — wizualne | 5.1 | A: obecny układ naprzemienny, mniejsze ilustracje i konkrety |
-| A — wizualne | 6.5 | B: indywidualny wyróżnik dla każdej usługi |
-| A — wizualne | 8.3 | D: wybrzeże i prawdziwe zdjęcie, po dostarczeniu materiałów |
-| B — funkcjonalne | 2.5 | A: mapa oraz lista miejscowości pod nią |
-| B — funkcjonalne | 3.3 | B: zwarta lista; porty i trasy wymagają osobnej kontroli |
-| B — funkcjonalne | 6.4 | A: RACK i schemat, bez powielających kart |
-| C — techniczne | 4.4 | A: istniejący serwer firmy lub VPS po weryfikacji wymagań |
-| D — informacje firmy | T.7 | B: potwierdzone dane teraz, realizacje po dostarczeniu |
-| D — informacje firmy | 7.4 | A: osoba i zdjęcie po zgodzie oraz otrzymaniu materiałów |
+## Nowe ograniczenia z faktów rundy 4
 
-Warianty są rekomendacjami, nie decyzjami. Kształtu zasięgu, realizacji, oferty i czasu
-instalacji nie ustalano na podstawie makiet. Warianty mapy nie przedstawiają wymyślonych
-granic zasięgu.
+- **F12:** żadnych zdjęć realizacji, anten ani nadajników.
+- **F14:** żadnych marek sprzętu i urządzeń; najwyżej „certyfikowany, atestowany sprzęt”.
+- **F8:** czas odpowiedzi na zapytanie — do 2 dni roboczych (można używać w tekstach).
+- **F13:** nowa oferta — 4 pakiety na technologię, LAN do 150, FIBER do 600, AIR do 150 Mbit/s;
+  zestaw i ceny wybiera Tata w pytaniu 3.9. Do tego czasu zostaje 13 pakietów z `PLAN_DATA`.
+- **F15:** domena i poczta mad-net.pl na SeoHost — kandydat na hosting backendu (4.4).
+- **F16:** firma ma wizytówkę Google — potrzebny stały link.
+- **Kontakt:** adres jest domowy — bez mapy dojazdu (zmiana `kontakt.html` z 2026-12-03).
 
-## Dane i zależności po akceptacji
+## Runda 5 — zakres
 
-Od Taty potrzebne są: potwierdzenie lokalizacji i możliwości serwera oraz SMTP, odbiorcy
-zapytań i kształtu maila; ewentualne orientacyjne dane zasięgu; fakty i zgody dotyczące
-realizacji i opinii; zgoda na przedstawienie osoby oraz dostępne zdjęcia; godziny, czas
-odpowiedzi i montażu, jeśli mają pojawić się na stronie. Szczegóły są w zakładce
-„Fakty od Taty” w ankiecie.
+21 pytań w 8 działach: Hasła (H.1–H.5), Grafika (8.4, 8.5), Home (2.7), Cennik (3.8, 3.9 — wybór Taty),
+Formularz (4.4, 4.8), Katalog (5.3), Podstrony (6.4, 6.6–6.10), O firmie (7.5, 7.6) oraz 19 faktów
+(nowe: F18 — co ma logo; F19 — plan SeoHost). Makiety 8.4/8.5/2.7 używają prawdziwych współrzędnych
+38 miejscowości z mapy strony; linia brzegu w makietach jest uproszczona.
 
-Po wyborze właściciela: najpierw zapisać odpowiedzi i uzgodnić kolejność, następnie
-wdrażać niezależne zmiany wizualne oraz układ usług. Mobilne pakiety i Internet wymagają
-kontroli interakcji RACK i przewodów; mapa zależy od potwierdzonych danych; zdjęcia,
-opinie i realizacje od materiałów i zgód. Zmiany oferty, hosting backendu oraz ewentualna
-zmiana architektury RACK pozostają osobnymi przyszłymi etapami.
+## Dane potrzebne od Taty
 
-Ankieta zachowuje klucz `madnet_ankieta_ui_r4`, identyfikatory pytań oraz litery opcji.
-Zrzuty w `aktualny-widok/` pochodzą z aktualnego stanu po 09C, a makiety są jedynie
-porównaniem wariantów.
+Godziny pracy (F3), kilka zdań o firmie (F7), czas i przebieg podłączenia (F9, F10), technologie
+w miejscowościach (F11), czego koniecznie chce na stronie (F17), co ma logo (F18), plan SeoHost (F19),
+wybór cennika (3.9), serwer wysyłki (4.4), zgoda na zamiennik zdjęcia (7.5).
