@@ -91,9 +91,9 @@ test('Kontakt i O firmie: pełne strony z potwierdzonymi faktami (etap 7)', asyn
     for (const [, id] of main.matchAll(/<use href="#([^"]+)"/g)) assert.ok(main.includes(`<symbol id="${id}"`), `${plik}: brak symbolu ${id}`);
     for (const [, cel] of tresc.matchAll(/href="\.\/([^"#?]+)/g)) assert.ok(existsSync(join(root, cel)), `${plik}: martwy cel ${cel}`);
   }
-  // 7.1: godziny jako [do uzupełnienia], mapa dojazdu jako link z adresem (bez współrzędnych), droga do formularza.
+  // 7.1: godziny jako [do uzupełnienia], brak mapy dojazdu (adres domowy, biuro nie przyjmuje interesantów), droga do formularza.
   assert.match(kontakt, /do-uzupelnienia">\[do uzupełnienia: godziny pracy biura\]/);
-  assert.match(kontakt, /google\.com\/maps\/search\/\?api=1&amp;query=ul\.%20Kamieniecka%2019B/);
+  assert.doesNotMatch(kontakt, /google\.com\/maps|openstreetmap\.org\/search|Mapa dojazdu/, 'Kontakt: mapa dojazdu przy adresie domowym');
   assert.doesNotMatch(kontakt, /\d{2}\.\d{4,},\s*\d{2}\.\d{4,}|@5\d\.\d+,1\d\./, 'Kontakt: wymyślone współrzędne');
   assert.match(kontakt, /href="\.\/cennik\.html#kontakt"[^>]*>[\s\S]*?Sprawdź dostępność internetu/);
   // 7.2: data założenia i obszar działania zgodny z assets/js/zasieg.js.
