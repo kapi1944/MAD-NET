@@ -56,9 +56,10 @@ h1,h2,h3,h4,.mn-naglowek{font-family:var(--madnet-font-naglowki);font-weight:var
 .mn-etykieta::before,.eyebrow::before{content:"";flex:0 0 auto;width:4px;height:16px;border-radius:1px;background:var(--madnet-czerwony);box-shadow:none}
 .mn-etykieta__numer{color:var(--madnet-tekst);font-variant-numeric:tabular-nums}
 .mn-etykieta__numer::after{content:"·";margin-left:10px;color:var(--madnet-czerwony)}
-.mn-etykieta--lan::before{background:var(--madnet-lan)}
-.mn-etykieta--fiber::before{background:var(--madnet-fiber)}
-.mn-etykieta--air::before{background:var(--madnet-air)}
+/* Akcent etykiet to zawsze czerwień firmy (--madnet-czerwony), nie kolor technologii LAN.
+   Wyjątek: etykieta nad przyciskami w kolorach technologii (LAN/FIBER/AIR) — bez akcentu. */
+.mn-etykieta--bez-akcentu::before{display:none}
+.mn-etykieta--bez-akcentu .mn-etykieta__numer::after{color:var(--madnet-szary-ciemny)}
 
 /* 0.5 / 0.7: przycisk — wariant A, promień 10 px, ta sama wysokość 48 px.
    Ikona znacząca z istniejącego sprite'u zamiast strzałki (brak ikony, gdy nic nie dodaje):
