@@ -87,3 +87,10 @@
 .kt-osoba blockquote{margin:0 0 10px}
 .kt-osoba figcaption{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;color:var(--madnet-szary);font-size:var(--madnet-fs-opis)}
 .kt-osoba figcaption strong{color:var(--madnet-tekst);font-size:15px}
+/* Mapa strony: trzy grupy linków z jednozdaniowym opisem. */
+.mapa-siatka{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;align-items:start}
+.mapa-grupa h2{margin:0 0 14px;font-size:20px}
+.mapa-lista{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.mapa-lista li{display:grid;gap:4px}
+.mapa-lista .mn-link{justify-self:start;font-size:16px;font-weight:700}
+.mapa-lista span{color:var(--madnet-szary);font-size:var(--madnet-fs-opis)}

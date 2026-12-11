@@ -4,9 +4,9 @@ import {readFileSync, existsSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 const stronyOfert = ['internet.html','monitoring-alarmy.html','sieci-it.html','strony-www-hosting.html','instalacje-tv-sat.html'];
-const strony = ['index.html','cennik.html','uslugi.html','kontakt.html','o-firmie.html',...stronyOfert];
+const strony = ['index.html','cennik.html','uslugi.html','kontakt.html','o-firmie.html','mapa-strony.html',...stronyOfert];
 const czytaj = plik => readFileSync(new URL(`../${plik}`,import.meta.url),'utf8');
-test('nawigacja: dziesięć stron ma wspólne elementy i istniejące względne cele',()=>{
+test('nawigacja: jedenaście stron ma wspólne elementy i istniejące względne cele',()=>{
   for(const plik of strony){
     const html = czytaj(plik);
     for(const znacznik of ['wspolny-naglowek','wspolna-stopka','./assets/img/mad-net-logo.png','./assets/css/nawigacja.css','./assets/js/nawigacja.js','aria-controls="lista-uslug"']) assert.ok(html.includes(znacznik),`${plik}: ${znacznik}`);
@@ -21,7 +21,7 @@ test('nawigacja: dziesięć stron ma wspólne elementy i istniejące względne c
   assert.equal((czytaj('uslugi.html').match(/class="baner-uslugi"/g)||[]).length,5);
   for(const plik of stronyOfert) assert.match(czytaj(plik),/oferta-hero/);
 });
-test('nawigacja: nagłówek i stopka etapu 1 (1.1–1.4, U4, U6) są takie same na dziesięciu stronach',()=>{
+test('nawigacja: nagłówek i stopka etapu 1 (1.1–1.4, U4, U6) są takie same na jedenastu stronach',()=>{
   const blok=(html,wzor)=>(html.match(wzor)||[''])[0];
   const bezBiezacej=tekst=>tekst.replace(/ aria-current="[^"]*"/g,'');
   let wzorzec;

@@ -10,6 +10,7 @@ const strony = {
   'uslugi.html': ['baner-uslugi', 'Usługi MAD-NET', './assets/css/uslugi.css'],
   'kontakt.html': ['id="telefon"', 'href="tel:+48608144747"', 'id="godziny"', 'id="dane-firmy"', 'href="./cennik.html#kontakt"', './assets/css/kontakt.css'],
   'o-firmie.html': ['id="of-obszar"', 'id="dane-firmy"', 'NIP', 'REGON', './assets/js/zasieg.js', './assets/css/kontakt.css'],
+  'mapa-strony.html': ['id="ms-tytul"', 'href="./o-firmie.html"', './assets/css/kontakt.css'],
   'internet.html': ['oferta-hero', 'powiazane-uslugi', './assets/css/oferta.css'],
   'monitoring-alarmy.html': ['oferta-hero', 'powiazane-uslugi', './assets/css/oferta.css'],
   'sieci-it.html': ['oferta-hero', 'powiazane-uslugi', './assets/css/oferta.css'],

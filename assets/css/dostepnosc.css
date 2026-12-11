@@ -75,7 +75,9 @@
 #availability-form .availability-map-loading{background:#0d151f;gap:10px}
 #availability-form .availability-map-loading>span{font-size:14px}
 #availability-form .availability-map-preview-icon{width:44px;height:44px;border:0;border-radius:0;background:none;box-shadow:none;fill:none;stroke:#ff4664;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#availability-form #availability-map-load{font-size:14px;min-height:44px}
+#availability-form #availability-map-load{font-size:14px;min-height:44px;background:var(--madnet-czerwony-przycisk,#dd1535);border-color:var(--madnet-czerwony-przycisk,#dd1535)}
+/* WCAG AA: biały tekst na #dd1535 ma kontrast 4,96:1 (na #ff203e tylko 3,8:1). */
+#availability-form #availability-map-load:hover{background:var(--madnet-czerwony-przycisk-hover,#e8193a)}
 #availability-form .availability-location-summary{margin:12px 0}
 
 /* Potwierdzenie i wstępna kwalifikacja (4.5). */

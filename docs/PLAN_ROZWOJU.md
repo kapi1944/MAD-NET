@@ -8,13 +8,13 @@ Celem jest oficjalna witryna firmy, ale pierwszym krokiem **nie jest redesign od
 
 ## Stan na dziś
 
-Strona ma 10 podstron, własny backend zapytań i rozbudowany zestaw testów przeglądarkowych (Node 24, Playwright, CI). **Do publikacji brakuje przede wszystkim rzeczy poza kodem:** decyzji o hostingu backendu i poczcie, treści prawnych, danych firmy (godziny, czasy realizacji, zdjęcia) i zgody właściciela. Strona w repozytorium nadal ma status „nie do publikacji”.
+Strona ma 11 podstron (od 2026-12-11 także „Mapa strony”), własny backend zapytań i rozbudowany zestaw testów przeglądarkowych (Node 24, Playwright, CI). **Do publikacji brakuje przede wszystkim rzeczy poza kodem:** decyzji o hostingu backendu i poczcie, treści prawnych, danych firmy (godziny, czasy realizacji, zdjęcia) i zgody właściciela. Strona w repozytorium nadal ma status „nie do publikacji”.
 
 ## Etap 0 — stabilny fundament
 
 - [x] Przeniesienie V18 do `index.html`, `assets/css`, `assets/js`, `assets/img`.
 - [x] Archiwum oryginalnego pliku (`docs/archiwum/`).
-- [x] Lokalny podgląd z odświeżaniem, statyczny build (allowlista 10 stron + `assets`), testy i CI (GitHub Actions: `verify` → regresja przeglądarkowa).
+- [x] Lokalny podgląd z odświeżaniem, statyczny build (allowlista 11 stron + `assets`), testy i CI (GitHub Actions: `verify` → regresja przeglądarkowa).
 - [x] Pierwszy commit i repozytorium GitHub (154 commity). Uwaga: repo jest **publiczne**, nie prywatne — patrz Etap 5.
 - [x] Zgodność z oryginałem V18: potwierdzana testami regresji (V20/V21, HOME, integracja); zamrożone testy pikselowe z wcześniejszych etapów świadomie wycofano.
 
@@ -27,7 +27,7 @@ Strona ma 10 podstron, własny backend zapytań i rozbudowany zestaw testów prz
 - [x] Układ desktop / tablet / mobile (testy `responsywnosc`, 9–11 szerokości).
 - [x] `prefers-reduced-motion` obsłużone, jest też przełącznik animacji w stopce.
 - [ ] Wykończenie logo na urządzeniach RACK — decyzja 3.7 rundy 4: nadruk w kolorach oryginalnego logo na blaszce z czernionego, szczotkowanego metalu.
-- [ ] Formalny audyt kontrastu i czytelności napisów (WCAG) — patrz Etap 5.
+- [~] Audyt kontrastu i podstaw dostępności (WCAG AA) — automatyczny przegląd 11 stron na 1440 i 390 px: `scripts/audyt-dostepnosci.mjs` (2026-12-11: 0 uwag po poprawce kontrastu „Wczytaj mapę” i przełącznika Dom/Firma). Pomija tekst na tłach z gradientem/zdjęciem — te sprawdzić ręcznie; formalny audyt i Lighthouse — patrz Etap 5.
 
 ## Etap 2 — silnik połączeń / cable management
 
@@ -69,6 +69,7 @@ Strona ma 10 podstron, własny backend zapytań i rozbudowany zestaw testów prz
 - [~] Ikony: arkusz `IKONY.html` czeka na akceptację przed podmianą na stronach **(właściciel)**.
 - [~] Czcionki Barlow/Inter: ustalone, ale brak plików w `assets/fonts` i brak `@font-face` — wymagają pobrania i self-hostingu (zgoda właściciela).
 - [x] Runda 4 ankiety UI rozstrzygnięta 2026-12-03 (`docs/ui-redesign/decyzje/runda-4.md`, `10A-DECYZJE.md`): 10 z 12 decyzji, 6.4 pominięta, 4.4 czeka na Tatę.
+- [x] Strona „Mapa strony” (`mapa-strony.html`) zamiast placeholdera w stopce wszystkich stron (2026-12-11).
 - [x] Wdrożone 2026-12-11 (decyzje rundy 4 niezależne od rundy 5):
   - T.1 — nagłówki H2 strony głównej i cennika: czerwona część to fakt albo zwykły nagłówek (zasada w `STYL_TEKSTOW.md` §7); hasła HERO czekają na rundę 5.
   - 2.5 — mapa obszaru na całą szerokość sekcji, 38 miejscowości jako chipy pod mapą; chip przybliża miejscowość (pinezka na mapie zachowuje skalę).
@@ -84,7 +85,7 @@ Strona ma 10 podstron, własny backend zapytań i rozbudowany zestaw testów prz
 
 ## Etap 5 — uruchomienie oficjalnej witryny
 
-- [ ] Lighthouse i formalny audyt WCAG — jeszcze nie wykonane.
+- [ ] Lighthouse i formalny audyt WCAG — wykonany tylko automatyczny przegląd (`scripts/audyt-dostepnosci.mjs`), bez Lighthouse i testów z czytnikiem ekranu.
 - [ ] SEO: jest `description` i `og:title`, brakuje `sitemap.xml`, `robots.txt`, `canonical`, danych strukturalnych (LocalBusiness) i podstron/treści dla miejscowości w zasięgu.
 - [ ] Wydajność: ocena obrazów (JPG z etapu V18), cache, monitorowanie błędów.
 - [ ] Hosting statyczny, domena, kopie, plan wycofania. Pages działa w trybie legacy z `main` (`/`); historia z PR #6 zawiera decyzje „F/G” o publikacji (`docs/FINAL_MERGE_2026-11-02.md`) — **stan Pages i domeny trzeba odczytać na żywo**, nie był sprawdzany w tej weryfikacji.

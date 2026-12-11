@@ -1,4 +1,4 @@
-/* Wspólna kontrola dziesięciu stron lokalnie i pod rzeczywistym adresem Pages. */
+/* Wspólna kontrola jedenastu stron lokalnie i pod rzeczywistym adresem Pages. */
 import assert from 'node:assert/strict';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {spawn} from 'node:child_process';
@@ -8,7 +8,7 @@ import {wybierzPort,poczekajNaSerwer,uruchomPrzegladarke} from './srodowisko.mjs
 const publiczny=process.env.MADNET_ADRES;
 const szybki=process.argv.includes('--szybki');
 const katalog=`test-results/integracja/${szybki?'szybki':publiczny?'produkcja':'lokalnie'}`;
-const strony=['index.html','cennik.html','uslugi.html','kontakt.html','o-firmie.html','internet.html','monitoring-alarmy.html','sieci-it.html','strony-www-hosting.html','instalacje-tv-sat.html'];
+const strony=['index.html','cennik.html','uslugi.html','kontakt.html','o-firmie.html','mapa-strony.html','internet.html','monitoring-alarmy.html','sieci-it.html','strony-www-hosting.html','instalacje-tv-sat.html'];
 const szerokosci=szybki?[390]:publiczny?[320,390,768,1366,1440,1920]:[320,361,390,768,1024,1366,1440,1920];
 const port=publiczny?null:await wybierzPort('MADNET_PORT_INTEGRACJI');
 const adres=publiczny||`http://127.0.0.1:${port}/`;

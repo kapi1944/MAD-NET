@@ -12,7 +12,7 @@ test('build waliduje obie strony i zasoby przed zastąpieniem dist; kopiuje tylk
   await mkdir(join(katalog, 'scripts')); await mkdir(join(katalog, 'dist'));
   await copyFile(join(korzen, 'scripts/build.mjs'), join(katalog, 'scripts/build.mjs'));
   await copyFile(join(korzen, 'index.html'), join(katalog, 'index.html'));
-  const dodatkoweStrony = ['uslugi.html', 'kontakt.html', 'o-firmie.html', 'internet.html', 'monitoring-alarmy.html', 'sieci-it.html', 'strony-www-hosting.html', 'instalacje-tv-sat.html'];
+  const dodatkoweStrony = ['uslugi.html', 'kontakt.html', 'o-firmie.html', 'mapa-strony.html', 'internet.html', 'monitoring-alarmy.html', 'sieci-it.html', 'strony-www-hosting.html', 'instalacje-tv-sat.html'];
   for (const plik of dodatkoweStrony) await copyFile(join(korzen, plik), join(katalog, plik));
   await cp(join(korzen, 'assets'), join(katalog, 'assets'), {recursive:true});
   await writeFile(join(katalog, 'dist/zachowaj.txt'), 'poprzedni build');

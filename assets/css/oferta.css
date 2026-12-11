@@ -364,7 +364,7 @@
 .przelacznik-wariantow{display:inline-flex;gap:6px;margin:0 0 20px;padding:5px;border:1px solid #2f3a46;border-radius:12px;background:#0f161e}
 .przelacznik-wariantow[hidden],.sekcja-specjalna [hidden]{display:none}
 .przelacznik-wariantow button{min-width:96px;min-height:44px;padding:8px 18px;border:0;border-radius:8px;background:transparent;color:#c3ccd7;font:inherit;font-weight:700;cursor:pointer;transition:background .2s,color .2s}
-.przelacznik-wariantow button[aria-pressed=true]{background:var(--madnet-czerwony,#ff203e);color:#fff}
+.przelacznik-wariantow button[aria-pressed=true]{background:var(--madnet-czerwony-przycisk,#dd1535);color:#fff}
 .przelacznik-wariantow button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .schemat-sieci{max-width:900px;margin-bottom:24px}
 .schemat-sieci h3{margin:0 0 14px;font-size:17px}

@@ -8,7 +8,7 @@ const katalog='test-results/integracja-home-v3/03/nawigacja';
 await mkdir(katalog,{recursive:true});
 const port=await wybierzPort('MADNET_PORT_NAWIGACJI');
 const adres=`http://127.0.0.1:${port}`;
-const strony=['index.html','cennik.html','uslugi.html','kontakt.html','o-firmie.html','internet.html','monitoring-alarmy.html','sieci-it.html','strony-www-hosting.html','instalacje-tv-sat.html'];
+const strony=['index.html','cennik.html','uslugi.html','kontakt.html','o-firmie.html','mapa-strony.html','internet.html','monitoring-alarmy.html','sieci-it.html','strony-www-hosting.html','instalacje-tv-sat.html'];
 const wyniki=[],linki=[],przekierowania=[],bledy=[],konsola=[];
 const serwer=spawn(process.execPath,['scripts/serve.mjs','--root','dist','--no-live'],{env:{...process.env,PORT:port},stdio:['ignore','pipe','pipe']});
 let przegladarka;
