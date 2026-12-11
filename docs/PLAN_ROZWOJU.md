@@ -69,7 +69,16 @@ Strona ma 10 podstron, własny backend zapytań i rozbudowany zestaw testów prz
 - [~] Ikony: arkusz `IKONY.html` czeka na akceptację przed podmianą na stronach **(właściciel)**.
 - [~] Czcionki Barlow/Inter: ustalone, ale brak plików w `assets/fonts` i brak `@font-face` — wymagają pobrania i self-hostingu (zgoda właściciela).
 - [x] Runda 4 ankiety UI rozstrzygnięta 2026-12-03 (`docs/ui-redesign/decyzje/runda-4.md`, `10A-DECYZJE.md`): 10 z 12 decyzji, 6.4 pominięta, 4.4 czeka na Tatę.
-- [ ] Wdrożenie decyzji rundy 4 niezależnych od rundy 5 (T.1, 3.7, 4.7, 5.1, 6.5, 2.5, 7.4, T.7 oraz fakty F8, F12, F14) — w toku od 2026-12-11.
+- [x] Wdrożone 2026-12-11 (decyzje rundy 4 niezależne od rundy 5):
+  - T.1 — nagłówki H2 strony głównej i cennika: czerwona część to fakt albo zwykły nagłówek (zasada w `STYL_TEKSTOW.md` §7); hasła HERO czekają na rundę 5.
+  - 2.5 — mapa obszaru na całą szerokość sekcji, 38 miejscowości jako chipy pod mapą; chip przybliża miejscowość (pinezka na mapie zachowuje skalę).
+  - 4.7 — potwierdzenie dla klienta także w HTML: list, logo-napis MAD-NET, przyciski „Zadzwoń 608 144 747” i „Zobacz cennik” (`api/poczta.mjs`, test ucieczki znaków).
+  - 5.1 — katalog usług: zygzak, mniejsze zdjęcia, po 3 punkty „co obejmuje”.
+  - 6.5 — po jednej sekcji specjalnej: Monitoring „ile kamer”, Sieci IT schemat dom/firma, WWW „ta strona jako przykład”, TV/SAT dobór anteny (`assets/js/sekcje-specjalne.js`); Internet — szafa RACK (bez zmian).
+  - 7.4 — O firmie: Grzegorz Madej, miejsce na kilka zdań (F7) i na grafikę z logo zamiast zdjęcia osoby (7.5).
+  - F8 — „Odpowiadamy w ciągu 2 dni roboczych” zamiast placeholderów na 6 stronach i w mailu. F14 — sprawdzone: brak marek sprzętu na stronach.
+- [ ] 3.7 — logo na urządzeniach RACK jako nadruk na blaszce z czernionego, szczotkowanego metalu: czeka na grafikę wzorcową właściciela `R4_3.7_wlasna_mx800xt899i.png` (logo jest częścią grafiki `hero-rack.png`).
+- [ ] F12 — zdjęcie `assets/img/home/usluga-anteny.jpg` (czasza i anteny z logo MAD-NET) na stronie głównej i w katalogu może naruszać zakaz zdjęć anten — zamiana na ilustrację `assets/img/uslugi/tv-sat.svg` po akceptacji galerii **(właściciel)**.
 - [ ] Runda 5 ankiety UI (`ANKIETA_UI_R5.html`: hasła HERO, 8.4/8.5, 2.7, 3.8, 3.9, 4.4, 4.8, 5.3, 6.4, 6.6–6.10, 7.5, 7.6) — czeka na odpowiedzi **(właściciel)**.
 - [ ] Uzupełnienie ok. 50 miejsc `[do uzupełnienia: …]` (godziny pracy, czasy odpowiedzi i realizacji F8–F10, historia firmy F7, zdjęcia, potwierdzenie technologii per miejscowość F11) **(właściciel)**. Lista `zasieg.js` ma flagę `tymczasowe: true`.
 

@@ -76,9 +76,14 @@ Wszystkie pozostałe dopiski typu „dostępność potwierdzamy indywidualnie”
 - Bez instrukcji typu „Najedź na port…”, „Diody ACT pokazują tempo…”, „Kliknij kafelek, aby…”.
 - Wyjątek: **jedna** krótka podpowiedź przy szafie RACK, zależna od urządzenia: „Wskaż port” (mysz) / „Dotknij portu” (dotyk) (R7).
 
-## 7. Nagłówki (T.1 — otwarte)
+## 7. Nagłówki (T.1 — decyzja rundy 4, wariant 2)
 
-Nagłówków-formułek („Krótko. Na czerwono.”) **nie przepisujemy** do czasu decyzji T.1 w rundzie 4. Wygląd nagłówków jest już ustalony: krój Barlow (zastępczo Bahnschrift), waga 800, bez ujemnego odstępu liter.
+- Forma dwóch zdań zostaje, ale **czerwona część zawsze podaje fakt**: „Gdzie działamy. Trzebiatów, Rewal i okolice.”, „Pakiety internetu. Od 10 do 300 Mbit/s.”, „Na miejscu. Od 2013 roku.”
+- Brak faktu → **zwykły nagłówek** jednym kolorem („Internet i inne usługi”, „Pozostałe opłaty”).
+- Najwyżej jeden taki nagłówek w sekcji; krótkie sekcje dostają zwykły nagłówek.
+- Hasła HERO (H1) zostają bez zmian do rundy 5 (pytania H.1–H.5 i 6.6–6.10).
+
+Wygląd nagłówków jest ustalony: krój Barlow (zastępczo Bahnschrift), waga 800, bez ujemnego odstępu liter.
 
 ## 8. Słownik i pisownia (U5, U13)
 

@@ -209,9 +209,11 @@
     if(gora<lista.scrollTop)lista.scrollTop=gora-4;
     else if(dol>lista.scrollTop+lista.clientHeight)lista.scrollTop=dol-lista.clientHeight+4;
   }
-  function wybierzMiasto(nazwa) {
+  // 2.5 (runda 4): chip pod mapą przybliża wybraną miejscowość; pinezka na mapie zachowuje skalę.
+  function wybierzMiasto(nazwa, przybliz=false) {
     const p = dane.find(d=>d.nazwa===nazwa);
     if(!p)return;
+    if(przybliz){stan.z=Math.max(stan.z,12);stan.lat=p.lat;stan.lon=p.lon;}
     stan.wybrane=nazwa;
     document.getElementById('wybrane-miasto').textContent=nazwa;
     osmLink.href=`https://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lon}#map=13/${p.lat}/${p.lon}`;
@@ -242,7 +244,7 @@
     renderuj();
   }
   document.querySelectorAll('.miejscowosci-przyciski [data-miasto]').forEach(button=>{
-    button.addEventListener('click',()=>wybierzMiasto(button.dataset.miasto));
+    button.addEventListener('click',()=>wybierzMiasto(button.dataset.miasto,true));
   });
   document.getElementById('mapa-przybliz').addEventListener('click',()=>{stan.z=Math.min(zoomMax,Math.floor(stan.z+1));renderuj()});
   document.getElementById('mapa-oddal').addEventListener('click',()=>{stan.z=Math.max(zoomMin,Math.ceil(stan.z-1));renderuj()});

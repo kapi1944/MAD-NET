@@ -88,3 +88,12 @@ body.strona-uslug{margin:0;min-width:320px;background:#0b1016;color:#f4f6f8;font
  .katalog-lista{padding-bottom:40px}
 }
 @media(prefers-reduced-motion:reduce){.baner-uslugi:hover img{transform:none}}
+/* 5.1 (runda 4): zygzak zostaje, zdjęcia mniejsze, przy usłudze 3 punkty „co obejmuje”. */
+.baner-uslugi{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:56px;padding:44px 0}
+.baner-zdjecie{height:240px;border-radius:12px}
+.baner-uslugi p{margin-bottom:16px}
+.baner-zakres{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.baner-zakres li{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:4px 12px;border:1px solid #334150;border-radius:8px;background:#101820;color:var(--madnet-tekst,#f5f6f8);font-size:13px;font-weight:600}
+.baner-zakres li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--madnet-czerwony,#ff203e)}
+@media(max-width:900px){.baner-uslugi{gap:30px;padding:35px 0}.baner-zdjecie{height:210px}}
+@media(max-width:600px){.baner-uslugi{grid-template-columns:1fr;gap:20px}.baner-zdjecie{height:190px}}

@@ -19,6 +19,8 @@ Testy SMTP używają wyłącznie loopback, tymczasowego certyfikatu i adresów e
 - Wstępna kwalifikacja (4.5): `api/zasieg.mjs` czyta tę samą listę co przeglądarka — `assets/js/zasieg.js` (jedno źródło, wykonywane w odizolowanym `node:vm`). Reguła: miejscowość z listy i co najmniej jedna wybrana technologia dostępna w tej miejscowości → „wstępnie w zasięgu, wymaga potwierdzenia”; inaczej (także sam punkt na mapie) → „do sprawdzenia”. Wynik nie jest zapisywany ani zwracany przez API — trafia tylko do treści wiadomości. Przy wdrożeniu `assets/js/zasieg.js` musi leżeć obok `api/` tak jak `assets/js/cennik.js`.
 - Wiadomość do firmy: preferowany kontakt i pora, wynik kwalifikacji z wersją listy, okres umowy (24 miesiące · 12 miesięcy · bez okresu umowy). Potwierdzenie dla klienta (nadal domyślnie wyłączone): podsumowanie wyboru, adresu, kontaktu i wstępna ocena bez nazw technologii; **bez imienia i komentarza**, żeby na podany adres nie wracał dowolny tekst z formularza.
 
+- Potwierdzenie dla klienta (4.7, runda 4): wersja tekstowa i HTML — list z małym logo-napisem MAD-NET u góry i dwoma przyciskami („Zadzwoń 608 144 747”, „Zobacz cennik” → `MADNET_ORIGIN/cennik.html#cennik`), czas odpowiedzi „w ciągu 2 dni roboczych” (F8). Wszystkie dane z formularza w HTML przechodzą przez ucieczkę znaków; wiadomość do firmy zostaje tekstowa. Treść maila do dopracowania w rundzie 5 (4.8).
+
 Konfiguracja: [.env.example](.env.example); prawdziwy plik poza repo i katalogiem publicznym. Nie kopiować api ani bazy do dist. GitHub Pages nie uruchamia Node ani PHP.
 
 [Kontrakt 09A](../docs/etap-09/09A-kontrakt-api.md) · [Architektura, testy i wdrożenie 09B](../docs/etap-09/09B-backend.md) · [Informacje od właściciela](../docs/etap-09/09B-decyzje-wlasciciela.md)

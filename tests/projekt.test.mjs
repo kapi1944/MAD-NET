@@ -78,8 +78,8 @@ test('Kontakt i O firmie: pełne strony z potwierdzonymi faktami (etap 7)', asyn
   const kontakt = text('kontakt.html');
   const oFirmie = text('o-firmie.html');
   for (const [plik, tresc] of [['kontakt.html', kontakt], ['o-firmie.html', oFirmie]]) {
-    // U3, U4: bez ramki „Strona tymczasowa”, jeden numer telefonu; 7.4: bez imienia osoby.
-    assert.doesNotMatch(tresc, /Strona tymczasowa|tymczasowa-informacja|91 387 45 00|\+48913874500|Madej|Grzegorz/, plik);
+    // U3, U4: bez ramki „Strona tymczasowa”, jeden numer telefonu.
+    assert.doesNotMatch(tresc, /Strona tymczasowa|tymczasowa-informacja|91 387 45 00|\+48913874500/, plik);
     assert.match(tresc, /href="tel:\+48608144747"/, plik);
     assert.match(tresc, /mailto:biuro@mad-net\.pl/, plik);
     assert.match(tresc, /ul\. Kamieniecka 19B\/7, 72-320 Trzebiatów/, plik);
@@ -103,4 +103,10 @@ test('Kontakt i O firmie: pełne strony z potwierdzonymi faktami (etap 7)', asyn
   const lista = oFirmie.match(/<ul class="kt-lista" id="of-obszar"[^>]*>([\s\S]*?)<\/ul>/)[1];
   assert.deepEqual([...lista.matchAll(/<li>([^<]+)<\/li>/g)].map(([, nazwa]) => nazwa), Array.from(kontekst.MADNET_ZASIEG.miejscowosci, wpis => wpis.nazwa));
   assert.ok(oFirmie.indexOf('./assets/js/zasieg.js') < oFirmie.lastIndexOf('MADNET_ZASIEG'));
+  // 7.4 (runda 4): imię i nazwisko osoby prowadzącej (F6) — tylko w „O firmie”, bez zdjęcia osoby.
+  assert.match(oFirmie, /<figure class="kt-osoba"[\s\S]*Grzegorz Madej[\s\S]*<\/figure>/);
+  assert.doesNotMatch(oFirmie.match(/<figure class="kt-osoba"[\s\S]*?<\/figure>/)[0], /<img/, '7.4: bez zdjęcia osoby');
+  assert.doesNotMatch(kontakt, /Madej|Grzegorz/, 'Kontakt bez danych osobowych');
+  // F12: bez zdjęć realizacji, anten i nadajników.
+  assert.doesNotMatch(oFirmie, /zdjęcia z realizacji/);
 });

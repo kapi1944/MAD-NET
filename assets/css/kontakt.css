@@ -82,3 +82,8 @@
  .kt-pasek .mn-przycisk{width:100%}
  .kt-miejsce{min-height:180px}
 }
+/* O firmie (7.4): osoba prowadząca — imię, nazwisko i kilka zdań, bez zdjęcia osoby. */
+.kt-osoba{margin:22px 0 0;padding:16px 18px;border-left:3px solid var(--madnet-czerwony);background:#0f161e;border-radius:0 10px 10px 0}
+.kt-osoba blockquote{margin:0 0 10px}
+.kt-osoba figcaption{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;color:var(--madnet-szary);font-size:var(--madnet-fs-opis)}
+.kt-osoba figcaption strong{color:var(--madnet-tekst);font-size:15px}

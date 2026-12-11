@@ -195,7 +195,11 @@ try{
     faza.scenariusz='szablon';
     const etykiety=await strona.locator('main .oferta-rozdzial>.mn-etykieta').allInnerTexts();
     assert.deepEqual(etykiety.map(tekst=>tekst.trim().toUpperCase()).slice(-2),['JAK WSPÓŁPRACUJEMY','PYTANIA I ODPOWIEDZI'],`${plik}: kolejność sekcji szablonu`);
-    assert.equal(etykiety.length,3,`${plik}: trzy sekcje treści przed paskiem kontaktu`);
+    // 6.5 (runda 4): podstrona może mieć jedną sekcję specjalną — po „Co robimy”, przed „Jak współpracujemy”.
+    const specjalne=await strona.locator('main .oferta-rozdzial.sekcja-specjalna').count();
+    assert.ok(specjalne<=1,`${plik}: najwyżej jedna sekcja specjalna`);
+    assert.equal(etykiety.length,3+specjalne,`${plik}: trzy sekcje treści (+ sekcja specjalna) przed paskiem kontaktu`);
+    if(['monitoring-alarmy','sieci-it','strony-www-hosting','instalacje-tv-sat'].includes(plik))assert.equal(specjalne,1,`${plik}: sekcja specjalna 6.5`);
     assert.equal(await strona.locator('.oferta-hero .mn-etykieta').count(),1,`${plik}: etykieta HERO z nazwą usługi`);
     if(plik!=='internet')assert.ok((await strona.locator('.karty-uslugi>.karta-uslugi').count())>=3,`${plik}: 3–4 karty „Co robimy”`);
     assert.deepEqual(await strona.locator('.kroki-wspolpracy .krok-numer').allInnerTexts(),['1','2','3','4'],`${plik}: cztery kroki bez zera`);

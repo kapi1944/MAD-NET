@@ -232,6 +232,14 @@ test('backend etap 4: wiadomości z preferencjami, okresem umowy i wynikiem zasi
  assert.ok(!klienta.includes('Tekst tylko dla firmy')&&!klienta.includes(dane.name),'Do klienta nie wraca dowolny tekst z formularza');
  assert.ok(!/LAN|FIBER|AIR/.test(klienta.split('WSTĘPNA OCENA')[1]),'Wynik dla klienta bez nazw technologii (lista tymczasowa)');
  assert.ok(!/Mad-Net|Bezterminowo/.test(firmowa+klienta));
+ // 4.7: list HTML z logo-napisem i dwoma przyciskami; dane klienta zawsze z ucieczką, firma dostaje sam tekst.
+ const html=wiadomosci[1].html;
+ assert.match(html,/MAD<span[^>]*>-<\/span>NET/);assert.match(html,/href="tel:\+48608144747"[^>]*>Zadzwoń 608 144 747<\/a>/);
+ assert.match(html,/href="[^"]*\/cennik\.html#cennik"[^>]*>Zobacz cennik<\/a>/);assert.match(html,/w ciągu 2 dni roboczych/);
+ assert.ok(!html.includes('Tekst tylko dla firmy')&&!html.includes(dane.name),'HTML bez dowolnego tekstu z formularza');
+ assert.equal(wiadomosci[0].html,undefined,'Wiadomość do firmy pozostaje tekstowa');
+ const zlosliwy=przygotujWiadomosc({dane:{...dane,street:'<img src=x onerror=alert(1)>'},id:'MN_html',rodzaj:'klient',utworzono:0},konfiguracja).html;
+ assert.ok(!zlosliwy.includes('<img')&&zlosliwy.includes('&lt;img src=x onerror=alert(1)&gt;'),'Adres z formularza trafia do HTML jako tekst');
  const stara=przygotujWiadomosc({dane:{...przykladoweDane(),town:''},id:'MN_test',rodzaj:'firma',utworzono:0},konfiguracja).text;
  assert.match(stara,/Preferowany kontakt: bez preferencji/);assert.match(stara,/Wstępna kwalifikacja: do sprawdzenia — podano tylko punkt/);
 });

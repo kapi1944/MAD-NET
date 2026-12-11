@@ -2,8 +2,8 @@
 
 Stan: odpowiedzi rundy 4 zapisane w [decyzje/runda-4.md](decyzje/runda-4.md) (2026-12-03);
 przygotowana [ankieta rundy 5](ANKIETA_UI_R5.html) (`dane-ankiety-r5.js`, klucz `madnet_ankieta_ui_r5`).
-Żadna decyzja rundy 4 nie jest jeszcze wdrożona — wdrożenie rusza dopiero na wyraźne polecenie
-właściciela (dopisek eksportu to szablon, nie polecenie).
+Wdrożenie decyzji niezależnych od rundy 5 ruszyło 2026-12-11 na polecenie właściciela (T.1, 2.5, 4.7, 5.1,
+6.5, 7.4, F8) — szczegóły i to, co czeka (3.7, F12), w [PLAN_ROZWOJU](../PLAN_ROZWOJU.md), Etap 4a.
 Źródła: [runda 1](decyzje/runda-1.md), [runda 2](decyzje/runda-2.md), [runda 3](decyzje/runda-3.md),
 [runda 4](decyzje/runda-4.md), [WDROŻENIE](WDROZENIE.md).
 
