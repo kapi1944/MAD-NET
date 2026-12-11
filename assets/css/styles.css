@@ -821,6 +821,7 @@ body.tech-FIBER .link-active{stroke:#ffd04a!important}
 .wybor-cennika>.device-techbar-title{grid-column:1;justify-self:start;white-space:normal;font-size:11px;letter-spacing:.06em;text-transform:none;color:#c3ccd7}
 .wybor-cennika>.segmented{grid-column:2;justify-self:center}
 .device-techbar .segmented{gap:5px}
+@media(min-width:601px){.device-techbar .segmented{display:grid;grid-template-columns:1fr auto 1fr;justify-content:center}.device-techbar .segmented>button:first-child{justify-self:end}.device-techbar .segmented>button:last-child{justify-self:start}}
 .device-techbar .segmented button{min-width:0;min-height:44px;padding:10px 14px;font-size:12px;flex-direction:row}
 .naglowek-urzadzenia{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;flex-wrap:wrap}
 .przelacznik-animacji{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex-shrink:0;min-height:44px;padding:0 2px;border:0;background:transparent;color:#aab4bf;font:inherit;font-size:11px;cursor:pointer}
@@ -1116,3 +1117,5 @@ body.tech-FIBER .link-active{stroke:#ffd04a!important}
 #plans .price-variant:not(.is-current){flex-wrap:wrap;row-gap:0}
 #plans .price-variant:not(.is-current) .price-line{white-space:normal;flex-wrap:wrap}
 #plans .price-variant.is-current .price-line{flex-wrap:wrap}
+/* Scalono z claude/youthful-cannon: panel wyboru i urządzenie w cenniku zwężone do 830 px. */
+.central-area{width:min(100%,830px);margin-inline:auto;box-sizing:border-box}
