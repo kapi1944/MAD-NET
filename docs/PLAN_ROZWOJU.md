@@ -1,6 +1,6 @@
 # Plan rozwoju MAD-NET po imporcie V18
 
-Ostatnia weryfikacja: 2026-12-01 (przegląd repozytorium na `main` po scaleniu PR #8: kod, testy, dokumentacja etapów 07–10A). Legenda: `[x]` zrobione i potwierdzone w repo, `[~]` zrobione częściowo, `[ ]` do zrobienia. Pozycje oznaczone **(właściciel)** zależą od decyzji lub danych od właściciela MAD-NET.
+Ostatnia weryfikacja: 2026-12-11 (przegląd `main` po decyzjach rundy 4 z 2026-12-03 i PR #9; wcześniejszy przegląd 2026-12-01 po PR #8). Legenda: `[x]` zrobione i potwierdzone w repo, `[~]` zrobione częściowo, `[ ]` do zrobienia. Pozycje oznaczone **(właściciel)** zależą od decyzji lub danych od właściciela MAD-NET.
 
 ## Zasada nadrzędna
 
@@ -26,7 +26,7 @@ Strona ma 10 podstron, własny backend zapytań i rozbudowany zestaw testów prz
 - [x] Hover, dotyk i klawiatura; przewijanie palcem nie podłącza urządzeń (decyzje w `DECYZJE.md`).
 - [x] Układ desktop / tablet / mobile (testy `responsywnosc`, 9–11 szerokości).
 - [x] `prefers-reduced-motion` obsłużone, jest też przełącznik animacji w stopce.
-- [ ] Wykończenie logo na urządzeniach RACK — otwarta decyzja 3.7 rundy 4 **(właściciel)**.
+- [ ] Wykończenie logo na urządzeniach RACK — decyzja 3.7 rundy 4: nadruk w kolorach oryginalnego logo na blaszce z czernionego, szczotkowanego metalu.
 - [ ] Formalny audyt kontrastu i czytelności napisów (WCAG) — patrz Etap 5.
 
 ## Etap 2 — silnik połączeń / cable management
@@ -45,7 +45,8 @@ Strona ma 10 podstron, własny backend zapytań i rozbudowany zestaw testów prz
 - [x] Powiązanie wybranego pakietu z formularzem (`dostepnosc.js`, wielokrotny wybór technologii i pakietów).
 - [ ] Przegląd pakietów, cen i okresów z oficjalnym cennikiem; „Wycena indywidualna” przy bezterminowych **(właściciel)**. Ceny nie są zmieniane bez weryfikacji (chroni je test danych handlowych).
 - [ ] Zmiana oferty na 4 pakiety na technologię (obecnie LAN 5, FIBER 3, AIR 5) **(właściciel)**.
-- [ ] Zwarta lista pakietów i tabela na telefonie — decyzja 3.3 rundy 4 **(właściciel)**, potem kontrola portów i tras.
+- [x] Decyzja 3.3 rundy 4: „kompaktowa lista” odrzucona — na telefonie zostają karty z podłączanymi, migającymi portami.
+- [ ] Układ tych kart na telefonie — pytanie 3.8 rundy 5 **(właściciel)**.
 
 ## Etap 4 — formularz i prawdziwe zapytania
 
@@ -67,7 +68,9 @@ Strona ma 10 podstron, własny backend zapytań i rozbudowany zestaw testów prz
 - [~] Grafika: powstały `mad-net-logo.svg` i ilustracje usług SVG, ale strony nadal używają PNG/JPG — podmiana po akceptacji galerii `GRAFIKA.html` **(właściciel)**.
 - [~] Ikony: arkusz `IKONY.html` czeka na akceptację przed podmianą na stronach **(właściciel)**.
 - [~] Czcionki Barlow/Inter: ustalone, ale brak plików w `assets/fonts` i brak `@font-face` — wymagają pobrania i self-hostingu (zgoda właściciela).
-- [ ] Runda 4 ankiety UI (12 decyzji: T.1, T.7, 2.5, 3.3, 3.7, 4.4, 4.7, 5.1, 6.4, 6.5, 7.4, 8.3) — nic nie wdrożone **(właściciel)**.
+- [x] Runda 4 ankiety UI rozstrzygnięta 2026-12-03 (`docs/ui-redesign/decyzje/runda-4.md`, `10A-DECYZJE.md`): 10 z 12 decyzji, 6.4 pominięta, 4.4 czeka na Tatę.
+- [ ] Wdrożenie decyzji rundy 4 niezależnych od rundy 5 (T.1, 3.7, 4.7, 5.1, 6.5, 2.5, 7.4, T.7 oraz fakty F8, F12, F14) — w toku od 2026-12-11.
+- [ ] Runda 5 ankiety UI (`ANKIETA_UI_R5.html`: hasła HERO, 8.4/8.5, 2.7, 3.8, 3.9, 4.4, 4.8, 5.3, 6.4, 6.6–6.10, 7.5, 7.6) — czeka na odpowiedzi **(właściciel)**.
 - [ ] Uzupełnienie ok. 50 miejsc `[do uzupełnienia: …]` (godziny pracy, czasy odpowiedzi i realizacji F8–F10, historia firmy F7, zdjęcia, potwierdzenie technologii per miejscowość F11) **(właściciel)**. Lista `zasieg.js` ma flagę `tymczasowe: true`.
 
 ## Etap 5 — uruchomienie oficjalnej witryny
@@ -82,7 +85,7 @@ Strona ma 10 podstron, własny backend zapytań i rozbudowany zestaw testów prz
 
 ## Najbliższe kroki (kolejność)
 
-1. Decyzje właściciela: hosting + SMTP + skrzynka (odblokowuje Etap 4), runda 4 ankiety UI, oficjalny cennik.
+1. Decyzje właściciela: hosting + SMTP + skrzynka (odblokowuje Etap 4; kandydat SeoHost — F15), runda 5 ankiety UI, wybór nowego cennika (3.9: LAN do 150, FIBER do 600, AIR do 150 Mbit/s).
 2. Treści: polityka prywatności, dane do `[do uzupełnienia]`, potwierdzenie listy zasięgu.
 3. Kod bez blokad: `sitemap.xml`/`robots.txt`/`canonical`, Lighthouse + WCAG z poprawkami, self-hosting czcionek (po zgodzie), ponowny audyt backendu.
 4. Podmiana logo i ilustracji SVG oraz ikon po akceptacji.

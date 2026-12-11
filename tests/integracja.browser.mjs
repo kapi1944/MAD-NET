@@ -25,7 +25,10 @@ try{
  const strona=await kontekst.newPage();
  strona.on('pageerror',blad=>bledy.push({typ:'JS',tresc:blad.message}));
  strona.on('console',wpis=>{if(wpis.type()==='error')bledy.push({typ:'konsola',tresc:wpis.text(),url:wpis.location().url});});
- strona.on('requestfailed',zadanie=>bledy.push({typ:'sieć',url:zadanie.url(),blad:zadanie.failure()?.errorText}));
+ // Leaflet anuluje kafelki zewnętrznych map przy zmianie widoku lub przejściu na kolejną stronę;
+ // ERR_ABORTED takiego kafelka nie jest błędem strony (wynik zależał od tempa sieci w CI).
+ const anulowanyKafelek=(url,blad)=>blad==='net::ERR_ABORTED'&&/^https:\/\/([a-z0-9-]+\.)*(tile\.openstreetmap\.org|basemaps\.cartocdn\.com|arcgisonline\.com)\//.test(url);
+ strona.on('requestfailed',zadanie=>{const blad=zadanie.failure()?.errorText;if(!anulowanyKafelek(zadanie.url(),blad))bledy.push({typ:'sieć',url:zadanie.url(),blad});});
  strona.on('response',odpowiedz=>{
   if(!odpowiedz.url().startsWith(adres))return;
   const plik=decodeURIComponent(new URL(odpowiedz.url()).pathname.slice(new URL(adres).pathname.length));
