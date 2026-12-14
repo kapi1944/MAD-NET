@@ -1,6 +1,6 @@
 # Plan rozwoju MAD-NET po imporcie V18
 
-Ostatnia weryfikacja: 2026-12-11 (przegląd `main` po decyzjach rundy 4 z 2026-12-03 i PR #9; wcześniejszy przegląd 2026-12-01 po PR #8). Legenda: `[x]` zrobione i potwierdzone w repo, `[~]` zrobione częściowo, `[ ]` do zrobienia. Pozycje oznaczone **(właściciel)** zależą od decyzji lub danych od właściciela MAD-NET.
+Ostatnia weryfikacja: 2026-12-14 (przegląd `main` na f49fc7d — bez nowych zmian funkcjonalnych od 2026-12-11; wcześniej 2026-12-11 po decyzjach rundy 4 i PR #9). Legenda: `[x]` zrobione i potwierdzone w repo, `[~]` zrobione częściowo, `[ ]` do zrobienia. Pozycje oznaczone **(właściciel)** zależą od decyzji lub danych od właściciela MAD-NET.
 
 ## Zasada nadrzędna
 
@@ -81,7 +81,7 @@ Strona ma 11 podstron (od 2026-12-11 także „Mapa strony”), własny backend 
 - [ ] 3.7 — logo na urządzeniach RACK jako nadruk na blaszce z czernionego, szczotkowanego metalu: czeka na grafikę wzorcową właściciela `R4_3.7_wlasna_mx800xt899i.png` (logo jest częścią grafiki `hero-rack.png`).
 - [ ] F12 — zdjęcie `assets/img/home/usluga-anteny.jpg` (czasza i anteny z logo MAD-NET) na stronie głównej i w katalogu może naruszać zakaz zdjęć anten — zamiana na ilustrację `assets/img/uslugi/tv-sat.svg` po akceptacji galerii **(właściciel)**.
 - [ ] Runda 5 ankiety UI (`ANKIETA_UI_R5.html`: hasła HERO, 8.4/8.5, 2.7, 3.8, 3.9, 4.4, 4.8, 5.3, 6.4, 6.6–6.10, 7.5, 7.6) — czeka na odpowiedzi **(właściciel)**.
-- [ ] Uzupełnienie ok. 50 miejsc `[do uzupełnienia: …]` (godziny pracy, czasy odpowiedzi i realizacji F8–F10, historia firmy F7, zdjęcia, potwierdzenie technologii per miejscowość F11) **(właściciel)**. Lista `zasieg.js` ma flagę `tymczasowe: true`.
+- [ ] Uzupełnienie ok. 37 miejsc `[do uzupełnienia: …]` (stan 2026-12-14; było ok. 50) (godziny pracy, czasy odpowiedzi i realizacji F8–F10, historia firmy F7, zdjęcia, potwierdzenie technologii per miejscowość F11) **(właściciel)**. Lista `zasieg.js` ma flagę `tymczasowe: true`.
 
 ## Etap 5 — uruchomienie oficjalnej witryny
 
