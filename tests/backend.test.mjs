@@ -236,6 +236,8 @@ test('backend etap 4: wiadomości z preferencjami, okresem umowy i wynikiem zasi
  const html=wiadomosci[1].html;
  assert.match(html,/MAD<span[^>]*>-<\/span>NET/);assert.match(html,/href="tel:\+48608144747"[^>]*>Zadzwoń 608 144 747<\/a>/);
  assert.match(html,/href="[^"]*\/cennik\.html#cennik"[^>]*>Zobacz cennik<\/a>/);assert.match(html,/w ciągu 2 dni roboczych/);
+ assert.match(html,/<ol[^>]*>(<li[^>]*>[^<]+<\/li>){3}<\/ol>/,'4.8: Co dalej w 3 krokach');assert.match(html,/Jak przygotować się do rozmowy<\/p><ul/);
+ assert.match(wiadomosci[1].text,/CO DALEJ\n1\. [\s\S]*JAK PRZYGOTOWAĆ SIĘ DO ROZMOWY\n- /);
  assert.ok(!html.includes('Tekst tylko dla firmy')&&!html.includes(dane.name),'HTML bez dowolnego tekstu z formularza');
  assert.equal(wiadomosci[0].html,undefined,'Wiadomość do firmy pozostaje tekstowa');
  const zlosliwy=przygotujWiadomosc({dane:{...dane,street:'<img src=x onerror=alert(1)>'},id:'MN_html',rodzaj:'klient',utworzono:0},konfiguracja).html;

@@ -472,3 +472,10 @@ body {background:#090e14;}
  .sekcja-obszar .miejscowosci-przyciski button{width:auto;min-height:36px;padding:6px 12px 6px 24px;border:1px solid #294255;border-radius:999px}
  .sekcja-obszar .miejscowosci-przyciski button::before{top:50%;left:10px;transform:translateY(-50%)}
 }
+/* 2.7 (runda 5): zwinięta lista pokazuje 9 głównych miejscowości i wybraną; reszta po „Pokaż wszystkie 38”. */
+.miejscowosci-przyciski:not(.rozwinieta) [data-miasto]:not([data-glowna]):not(.wybrany),.miejscowosci-przyciski:not(.rozwinieta)>span{display:none}
+.miejscowosci-przyciski:not(.rozwinieta){max-height:none;overflow:visible}
+.miejscowosci-wiecej{margin-top:10px;min-height:40px;padding:8px 16px;border:1px solid #3a5568;border-radius:999px;background:transparent;color:#e8eef4;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.miejscowosci-wiecej:hover{border-color:#8fb2c9;background:#ffffff0d}
+.miejscowosci-wiecej:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:520px){.miejscowosci-przyciski.rozwinieta{max-height:none;overflow:visible}}

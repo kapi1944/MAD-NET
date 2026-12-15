@@ -81,7 +81,7 @@ Wszystkie pozostałe dopiski typu „dostępność potwierdzamy indywidualnie”
 - Forma dwóch zdań zostaje, ale **czerwona część zawsze podaje fakt**: „Gdzie działamy. Trzebiatów, Rewal i okolice.”, „Pakiety internetu. Od 10 do 300 Mbit/s.”, „Na miejscu. Od 2013 roku.”
 - Brak faktu → **zwykły nagłówek** jednym kolorem („Internet i inne usługi”, „Pozostałe opłaty”).
 - Najwyżej jeden taki nagłówek w sekcji; krótkie sekcje dostają zwykły nagłówek.
-- Hasła HERO (H1) zostają bez zmian do rundy 5 (pytania H.1–H.5 i 6.6–6.10).
+- Hasła HERO (H1) z rundy 5 są wdrożone (H.1–H.5, 6.6); hasła Monitoringu, Sieci IT, WWW i TV/SAT czekają na rundę 6 (6.7–6.10).
 
 Wygląd nagłówków jest ustalony: krój Barlow (zastępczo Bahnschrift), waga 800, bez ujemnego odstępu liter.
 

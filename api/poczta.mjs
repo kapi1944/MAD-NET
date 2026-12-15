@@ -34,12 +34,13 @@ function listHTML({wstep,sekcje,przypis,adresCennika}){
  const przycisk=(href,tekst,glowny)=>`<a href="${ucieczka(href)}" style="display:inline-block;margin:0 8px 8px 0;padding:12px 20px;border-radius:8px;font:700 15px Arial,sans-serif;text-decoration:none;${glowny?'background:#e3002b;color:#ffffff':'border:2px solid #e3002b;color:#b8001f'}">${ucieczka(tekst)}</a>`;
  const tabela=wiersze=>`<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;margin:0 0 18px;border-collapse:collapse">${wiersze.map(([etykieta,wartosc])=>
   `<tr><td style="padding:6px 12px 6px 0;font:13px Arial,sans-serif;color:#5b6570;vertical-align:top;white-space:nowrap">${ucieczka(etykieta)}</td><td style="padding:6px 0;font:600 14px Arial,sans-serif;color:#1d232a">${ucieczka(wartosc)}</td></tr>`).join('')}</table>`;
+ const lista=({lista:punkty,numerowana})=>{const znacznik=numerowana?'ol':'ul';return `<${znacznik} style="margin:0 0 18px;padding-left:22px">${punkty.map(punkt=>`<li style="margin:0 0 8px;font:15px/1.6 Arial,sans-serif;color:#1d232a">${ucieczka(punkt)}</li>`).join('')}</${znacznik}>`;};
  return `<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head>`+
   `<body style="margin:0;padding:24px 12px;background:#f1f3f5"><div style="max-width:560px;margin:0 auto;padding:28px 26px;background:#ffffff;border-radius:12px;border-top:4px solid #e3002b">`+
   `<p style="margin:0 0 22px;font:800 22px Arial,sans-serif;letter-spacing:.02em;color:#111820">MAD<span style="color:#e3002b">-</span>NET</p>`+
   wstep.map(linia=>`<p style="${akapit}">${ucieczka(linia)}</p>`).join('')+
   sekcje.map(([tytul,tresc])=>`<p style="margin:20px 0 8px;font:700 12px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5b6570">${ucieczka(tytul)}</p>`+
-   (Array.isArray(tresc)?tabela(tresc):`<p style="${akapit}">${ucieczka(tresc)}</p>`)).join('')+
+   (Array.isArray(tresc)?tabela(tresc):tresc&&tresc.lista?lista(tresc):`<p style="${akapit}">${ucieczka(tresc)}</p>`)).join('')+
   `<p style="${akapit}">${ucieczka(przypis)}</p>`+
   `<div style="margin:22px 0 6px">${przycisk('tel:+48608144747','Zadzwoń 608 144 747',true)}${przycisk(adresCennika,'Zobacz cennik',false)}</div>`+
   `<p style="margin:18px 0 0;font:13px/1.6 Arial,sans-serif;color:#5b6570">MAD-NET · ul. Kamieniecka 19B/7, 72-320 Trzebiatów<br>tel. <a href="tel:+48608144747" style="color:#b8001f">608 144 747</a> · <a href="mailto:biuro@mad-net.pl" style="color:#b8001f">biuro@mad-net.pl</a></p>`+
@@ -59,16 +60,21 @@ export function przygotujWiadomosc(zadanie,konfiguracja){
   const podsumowanie=[...dane.interest.map(wybor=>[wybor.tech,wybor.packages.join(', ')||'dowolny pakiet']),['Okres umowy',OKRES[dane.term]],['Adres',adres],
    ['Punkt na mapie',dane.position?'wskazany':'nie wskazano'],['Telefon',dane.phone||'nie podano'],['E-mail',dane.email],['Preferowany kontakt',preferencje(dane)]];
   const ocenaKlienta=wynikDlaKlienta(ocena,dane);
-  // F8: czas odpowiedzi potwierdzony przez właściciela (runda 4).
-  const przypis='Odpowiemy w ciągu 2 dni roboczych. Ta wiadomość potwierdza przyjęcie zapytania, nie zawarcie umowy.';
+  // 4.8 (runda 5): pełne podsumowanie + „Co dalej” w 3 krokach + „Jak przygotować się do rozmowy”.
+  // F8: czas odpowiedzi potwierdzony przez właściciela (runda 4). Porady nie podają faktów o firmie.
+  const coDalej=['Sprawdzimy, które łącze możemy doprowadzić pod podany adres.','Odpowiemy w ciągu 2 dni roboczych, w wybrany przez Ciebie sposób.','Jeśli podłączenie jest możliwe, ustalimy z Tobą termin wizyty.'];
+  const przygotowanie=['Pomyśl, gdzie ma stać router i w których pomieszczeniach internet jest najbardziej potrzebny.','Policz urządzenia, które będą korzystać z internetu: telefony, komputery, telewizory.','Jeśli masz internet u innego dostawcy, sprawdź, kiedy kończy się umowa.','W budynku wynajmowanym lub wielorodzinnym zapytaj właściciela albo zarządcę o zgodę na montaż.'];
+  const przypis='Ta wiadomość potwierdza przyjęcie zapytania, nie zawarcie umowy.';
   const adresCennika=`${konfiguracja.origin||'https://www.mad-net.pl'}/cennik.html#cennik`;
   return {...podstawa,to:{address:dane.email},replyTo:{address:smtp.odpowiedz||odbiorca},subject:`MAD-NET — przyjęcie zapytania ${id}`,
    text:[wstep[0],'',wstep[1],'',
     'PODSUMOWANIE',...podsumowanie.map(([etykieta,wartosc])=>`${etykieta}: ${wartosc}`),'',
-    'WSTĘPNA OCENA',ocenaKlienta,'',przypis,'',
+    'WSTĘPNA OCENA',ocenaKlienta,'',
+    'CO DALEJ',...coDalej.map((krok,i)=>`${i+1}. ${krok}`),'',
+    'JAK PRZYGOTOWAĆ SIĘ DO ROZMOWY',...przygotowanie.map(porada=>`- ${porada}`),'',przypis,'',
     'Zadzwoń: 608 144 747',`Zobacz cennik: ${adresCennika}`,'',
     'MAD-NET','tel. 608 144 747 · biuro@mad-net.pl'].join('\n'),
-   html:listHTML({wstep,sekcje:[['Podsumowanie',podsumowanie],['Wstępna ocena',ocenaKlienta]],przypis,adresCennika})};
+   html:listHTML({wstep,sekcje:[['Podsumowanie',podsumowanie],['Wstępna ocena',ocenaKlienta],['Co dalej',{lista:coDalej,numerowana:true}],['Jak przygotować się do rozmowy',{lista:przygotowanie}]],przypis,adresCennika})};
  }
  const punkt=dane.position?`${dane.position.lat}, ${dane.position.lng} (${dane.mapSource})\nhttps://www.openstreetmap.org/?mlat=${dane.position.lat}&mlon=${dane.position.lng}`:'nie wskazano';
  return {...podstawa,to:{address:odbiorca},...(poprawnyEmail(dane.email)?{replyTo:{address:dane.email}}:smtp.odpowiedz?{replyTo:{address:smtp.odpowiedz}}:{}),

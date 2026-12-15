@@ -5,7 +5,9 @@ przygotowana [ankieta rundy 5](ANKIETA_UI_R5.html) (`dane-ankiety-r5.js`, klucz 
 Wdrożenie decyzji niezależnych od rundy 5 ruszyło 2026-12-11 na polecenie właściciela (T.1, 2.5, 4.7, 5.1,
 6.5, 7.4, F8) — szczegóły i to, co czeka (3.7, F12), w [PLAN_ROZWOJU](../PLAN_ROZWOJU.md), Etap 4a.
 Źródła: [runda 1](decyzje/runda-1.md), [runda 2](decyzje/runda-2.md), [runda 3](decyzje/runda-3.md),
-[runda 4](decyzje/runda-4.md), [WDROŻENIE](WDROZENIE.md).
+[runda 4](decyzje/runda-4.md), [runda 5](decyzje/runda-5.md), [WDROŻENIE](WDROZENIE.md).
+Runda 5 rozstrzygnięta 2026-12-15 (18/21); pewne decyzje wdrożone tego dnia, reszta wraca w [ankiecie rundy 6](ANKIETA_UI_R6.html)
+(`dane-ankiety-r6.js`, klucz `madnet_ankieta_ui_r6`).
 
 Z 12 tematów rundy 4: **10 rozstrzygnięto**, 1 pominięto (6.4), 1 czeka na Tatę (4.4).
 Pięć rozstrzygniętych ma dopisek „do dopracowania” i wraca w rundzie 5 jako pytanie szczegółowe.

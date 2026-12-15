@@ -209,6 +209,19 @@
     if(gora<lista.scrollTop)lista.scrollTop=gora-4;
     else if(dol>lista.scrollTop+lista.clientHeight)lista.scrollTop=dol-lista.clientHeight+4;
   }
+  // 2.7 (runda 5): pod mapą 9 głównych miejscowości; „Pokaż wszystkie 38” rozwija pełną, alfabetyczną listę.
+  const listaChipow=document.getElementById('miejscowosci-przyciski');
+  const przyciskWiecej=document.querySelector('.miejscowosci-wiecej');
+  if(listaChipow&&przyciskWiecej){
+    const liczba=listaChipow.querySelectorAll('[data-miasto]').length;
+    const ustawRozwiniecie=rozwin=>{
+      listaChipow.classList.toggle('rozwinieta',rozwin);
+      przyciskWiecej.setAttribute('aria-expanded',String(rozwin));
+      przyciskWiecej.textContent=rozwin?'Pokaż mniej':'Pokaż wszystkie '+liczba;
+    };
+    ustawRozwiniecie(false);
+    przyciskWiecej.addEventListener('click',()=>ustawRozwiniecie(!listaChipow.classList.contains('rozwinieta')));
+  }
   // 2.5 (runda 4): chip pod mapą przybliża wybraną miejscowość; pinezka na mapie zachowuje skalę.
   function wybierzMiasto(nazwa, przybliz=false) {
     const p = dane.find(d=>d.nazwa===nazwa);

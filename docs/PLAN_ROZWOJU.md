@@ -46,7 +46,8 @@ Strona ma 11 podstron (od 2026-12-11 także „Mapa strony”), własny backend 
 - [ ] Przegląd pakietów, cen i okresów z oficjalnym cennikiem; „Wycena indywidualna” przy bezterminowych **(właściciel)**. Ceny nie są zmieniane bez weryfikacji (chroni je test danych handlowych).
 - [ ] Zmiana oferty na 4 pakiety na technologię (obecnie LAN 5, FIBER 3, AIR 5) **(właściciel)**.
 - [x] Decyzja 3.3 rundy 4: „kompaktowa lista” odrzucona — na telefonie zostają karty z podłączanymi, migającymi portami.
-- [ ] Układ tych kart na telefonie — pytanie 3.8 rundy 5 **(właściciel)**.
+- [ ] Układ tych kart na telefonie: w rundzie 5 (3.8) podoba się przewijanie pełnych kart w bok, ale trzeba sprawdzić podłączanie przewodów — pytanie 3.13 rundy 6 (rekomendacja: prototyp) **(właściciel)**.
+- [ ] Nowy cennik: kształt drabinki (większy skok A→B niż B→C, D dla najbardziej wymagających) i pakiet z opieką wliczoną w cenę — pytania 3.10–3.12 rundy 6 **(Tata)**.
 
 ## Etap 4 — formularz i prawdziwe zapytania
 
@@ -80,7 +81,8 @@ Strona ma 11 podstron (od 2026-12-11 także „Mapa strony”), własny backend 
   - F8 — „Odpowiadamy w ciągu 2 dni roboczych” zamiast placeholderów na 6 stronach i w mailu. F14 — sprawdzone: brak marek sprzętu na stronach.
 - [ ] 3.7 — logo na urządzeniach RACK jako nadruk na blaszce z czernionego, szczotkowanego metalu: czeka na grafikę wzorcową właściciela `R4_3.7_wlasna_mx800xt899i.png` (logo jest częścią grafiki `hero-rack.png`).
 - [ ] F12 — zdjęcie `assets/img/home/usluga-anteny.jpg` (czasza i anteny z logo MAD-NET) na stronie głównej i w katalogu może naruszać zakaz zdjęć anten — zamiana na ilustrację `assets/img/uslugi/tv-sat.svg` po akceptacji galerii **(właściciel)**.
-- [ ] Runda 5 ankiety UI (`ANKIETA_UI_R5.html`: hasła HERO, 8.4/8.5, 2.7, 3.8, 3.9, 4.4, 4.8, 5.3, 6.4, 6.6–6.10, 7.5, 7.6) — czeka na odpowiedzi **(właściciel)**.
+- [x] Runda 5 ankiety UI rozstrzygnięta 2026-12-15 (`docs/ui-redesign/decyzje/runda-5.md`): 18 z 21 odpowiedzi. Wdrożone tego dnia: hasła HERO H.1–H.5 i 6.6, 9 głównych miejscowości + „Pokaż wszystkie 38” (2.7), mail z „Co dalej” i „Jak przygotować się do rozmowy” (4.8); 4.4 — SeoHost.
+- [ ] Runda 6 ankiety UI (`ANKIETA_UI_R6.html`: 3.10–3.13 cennik i opieka, 8.4/8.5, 5.4 katalog, 6.4 i hasła 6.7–6.10, 7.5, 7.6) — czeka na odpowiedzi **(właściciel / Tata)**. Ankieta pozwala łączyć propozycje i ma widok zwarty.
 - [ ] Uzupełnienie ok. 37 miejsc `[do uzupełnienia: …]` (stan 2026-12-14; było ok. 50) (godziny pracy, czasy odpowiedzi i realizacji F8–F10, historia firmy F7, zdjęcia, potwierdzenie technologii per miejscowość F11) **(właściciel)**. Lista `zasieg.js` ma flagę `tymczasowe: true`.
 
 ## Etap 5 — uruchomienie oficjalnej witryny
@@ -95,7 +97,7 @@ Strona ma 11 podstron (od 2026-12-11 także „Mapa strony”), własny backend 
 
 ## Najbliższe kroki (kolejność)
 
-1. Decyzje właściciela: hosting + SMTP + skrzynka (odblokowuje Etap 4; kandydat SeoHost — F15), runda 5 ankiety UI, wybór nowego cennika (3.9: LAN do 150, FIBER do 600, AIR do 150 Mbit/s).
+1. Decyzje właściciela: hosting + SMTP + skrzynka (odblokowuje Etap 4; kandydat SeoHost — F15), runda 6 ankiety UI, wybór nowego cennika i pakietu z opieką (3.10–3.12: LAN do 150, FIBER do 600, AIR do 150 Mbit/s).
 2. Treści: polityka prywatności, dane do `[do uzupełnienia]`, potwierdzenie listy zasięgu.
 3. Kod bez blokad: Lighthouse + WCAG z poprawkami, self-hosting czcionek (po zgodzie), ponowny audyt backendu.
 4. Podmiana logo i ilustracji SVG oraz ikon po akceptacji.
