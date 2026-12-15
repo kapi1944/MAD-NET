@@ -1,7 +1,8 @@
 /* Kompilacja statyczna bez zależności: kopiowanie zweryfikowanej strony. */
-import { cp, copyFile, mkdir, rm, readFile, access } from 'node:fs/promises';
+import { cp, mkdir, rm, readFile, writeFile, access } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve, join } from 'node:path';
+import { BAZA_DOMYSLNA, wczytajMiejscowosci, wzbogacStrone, robotsTxt, sitemapXml, llmsTxt } from './seo.mjs';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const strony = {
@@ -37,7 +38,15 @@ for (const [plik, znaczniki] of Object.entries(strony)) {
 }
 await rm(dist, { recursive: true, force: true });
 await mkdir(dist, { recursive: true });
-for (const plik of Object.keys(strony)) await copyFile(join(root, plik), join(dist, plik));
+const baza = (process.env.MADNET_URL || BAZA_DOMYSLNA).replace(/\/+$/, '');
+const miejscowosci = await wczytajMiejscowosci(root);
+for (const plik of Object.keys(strony)) {
+  const html = await readFile(join(root, plik), 'utf8');
+  await writeFile(join(dist, plik), wzbogacStrone({ plik, html, baza, miejscowosci }));
+}
+await writeFile(join(dist, 'robots.txt'), robotsTxt(baza));
+await writeFile(join(dist, 'sitemap.xml'), sitemapXml(baza, Object.keys(strony)));
+await writeFile(join(dist, 'llms.txt'), llmsTxt(baza, miejscowosci));
 await cp(join(root, 'assets'), join(dist, 'assets'), { recursive: true });
-console.log(`Gotowe: ${Object.keys(strony).length} stron z allowlisty + dist/assets/`);
+console.log(`Gotowe: ${Object.keys(strony).length} stron z allowlisty + dist/assets/ + robots.txt, sitemap.xml, llms.txt (adres bazowy: ${baza})`);
 console.log('Uwaga: wysyłka zapytań e-mail wymaga osobno wdrożonego backendu.');

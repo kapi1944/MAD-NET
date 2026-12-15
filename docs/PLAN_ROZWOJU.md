@@ -86,7 +86,7 @@ Strona ma 11 podstron (od 2026-12-11 także „Mapa strony”), własny backend 
 ## Etap 5 — uruchomienie oficjalnej witryny
 
 - [ ] Lighthouse i formalny audyt WCAG — wykonany tylko automatyczny przegląd (`scripts/audyt-dostepnosci.mjs`), bez Lighthouse i testów z czytnikiem ekranu.
-- [ ] SEO: jest `description` i `og:title`, brakuje `sitemap.xml`, `robots.txt`, `canonical`, danych strukturalnych (LocalBusiness) i podstron/treści dla miejscowości w zasięgu.
+- [~] SEO i widoczność w odpowiedziach AI (2026-12-15, `scripts/seo.mjs`, generowane w buildzie): `canonical`, Open Graph, `robots.txt` (wszystkie roboty dopuszczone), `sitemap.xml`, `llms.txt`, dane strukturalne JSON-LD (LocalBusiness z listą miejscowości, WebPage, BreadcrumbList, Service, FAQPage z widocznych pytań). Adres bazowy z `MADNET_URL` (domyślnie `https://mad-net.pl`) — **po potwierdzeniu domeny zbudować z właściwym adresem**. Ulica (adres domowy) i ceny nie trafiają do danych strukturalnych. Zostaje: treść pod pytania klientów (np. „internet światłowodowy w Rewalu”) i podstrony miejscowości po potwierdzeniu listy zasięgu F11 **(właściciel)**, `lastmod`, weryfikacja w Google Search Console i Bing Webmaster po uruchomieniu.
 - [ ] Wydajność: ocena obrazów (JPG z etapu V18), cache, monitorowanie błędów.
 - [ ] Hosting statyczny, domena, kopie, plan wycofania. Pages działa w trybie legacy z `main` (`/`); historia z PR #6 zawiera decyzje „F/G” o publikacji (`docs/FINAL_MERGE_2026-11-02.md`) — **stan Pages i domeny trzeba odczytać na żywo**, nie był sprawdzany w tej weryfikacji.
 - [ ] Repo jest publiczne: potwierdzić, że materiały biznesowe (cztery pliki 4×3 z PR #3) nie są dłużej wystawione; zdecydować, czy repo ma zostać publiczne **(właściciel)**.
@@ -97,7 +97,7 @@ Strona ma 11 podstron (od 2026-12-11 także „Mapa strony”), własny backend 
 
 1. Decyzje właściciela: hosting + SMTP + skrzynka (odblokowuje Etap 4; kandydat SeoHost — F15), runda 5 ankiety UI, wybór nowego cennika (3.9: LAN do 150, FIBER do 600, AIR do 150 Mbit/s).
 2. Treści: polityka prywatności, dane do `[do uzupełnienia]`, potwierdzenie listy zasięgu.
-3. Kod bez blokad: `sitemap.xml`/`robots.txt`/`canonical`, Lighthouse + WCAG z poprawkami, self-hosting czcionek (po zgodzie), ponowny audyt backendu.
+3. Kod bez blokad: Lighthouse + WCAG z poprawkami, self-hosting czcionek (po zgodzie), ponowny audyt backendu.
 4. Podmiana logo i ilustracji SVG oraz ikon po akceptacji.
 5. Pełna regresja (`npm run test:pelny`), publikacja po zgodzie właściciela.
 

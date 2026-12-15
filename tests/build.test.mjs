@@ -11,6 +11,7 @@ test('build waliduje obie strony i zasoby przed zastąpieniem dist; kopiuje tylk
   const katalog = await mkdtemp(join(korzen, 'test-results/build-'));
   await mkdir(join(katalog, 'scripts')); await mkdir(join(katalog, 'dist'));
   await copyFile(join(korzen, 'scripts/build.mjs'), join(katalog, 'scripts/build.mjs'));
+  await copyFile(join(korzen, 'scripts/seo.mjs'), join(katalog, 'scripts/seo.mjs'));
   await copyFile(join(korzen, 'index.html'), join(katalog, 'index.html'));
   const dodatkoweStrony = ['uslugi.html', 'kontakt.html', 'o-firmie.html', 'mapa-strony.html', 'internet.html', 'monitoring-alarmy.html', 'sieci-it.html', 'strony-www-hosting.html', 'instalacje-tv-sat.html'];
   for (const plik of dodatkoweStrony) await copyFile(join(korzen, plik), join(katalog, plik));
@@ -41,5 +42,5 @@ test('build waliduje obie strony i zasoby przed zastąpieniem dist; kopiuje tylk
   await writeFile(join(katalog, '.env'), 'syntetyczny znacznik konfiguracji');
   await writeFile(join(katalog, 'MAD-NET_HOME_V3_JEDEN_PLIK.html'), 'źródło');
   const wynik = uruchom(); assert.equal(wynik.status, 0, wynik.stderr);
-  assert.deepEqual((await readdir(join(katalog, 'dist'))).sort(), ['assets', 'cennik.html', 'index.html', ...dodatkoweStrony].sort());
+  assert.deepEqual((await readdir(join(katalog, 'dist'))).sort(), ['assets', 'cennik.html', 'index.html', 'llms.txt', 'robots.txt', 'sitemap.xml', ...dodatkoweStrony].sort());
 });
