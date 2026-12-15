@@ -154,8 +154,8 @@ function socketHtml(kind,interaktywny=true){
 function makeCentralPort(p,i){
  const hz=blinkHz(p.down)*1.5;
  const interval=Math.round(1000/hz);
- const caption=technology==='AIR'?'Wirtualny kanał':'Port '+(i+1);
- const accessibleName=`${caption} ${i+1}, ${p.down} Mbit/s, wybierz pakiet ${p.id}`;
+ const caption=(technology==='AIR'?'Wirtualny kanał ':'Port ')+(i+1);
+ const accessibleName=`${p.down}Mb/s, ${caption}, wybierz pakiet ${p.id}`;
  const indicators=technology==='AIR'?'<span class="signal-tag" aria-hidden="true">RF / TX</span>':'';
  return `<button class="speed-port speed-port--${technology}" type="button" data-port-plan-id="${escapeText(p.id)}" data-speed="${p.down}" style="--pulse-ms:${interval}ms;--wifi-period:${radioPeriod(p.down)}ms" title="${escapeText(accessibleName)}" aria-label="${escapeText(accessibleName)}" aria-pressed="false">
    ${indicators}

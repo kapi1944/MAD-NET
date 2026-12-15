@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="./assets/css/fundament.css">
 <link rel="stylesheet" href="./assets/css/nawigacja.css">
 <link rel="stylesheet" href="./assets/css/dostepnosc.css">
+<link rel="preload" as="image" href="./assets/img/hero-rack.png" fetchpriority="high">
 </head>
 <body>
 <header class="wspolny-naglowek nav" id="start" data-kompaktowy="false">
@@ -303,7 +304,7 @@
    <aside class="availability-map-col" id="lokalizacja-formularz" aria-labelledby="availability-map-title">
     <div class="availability-map-heading"><div class="availability-label"><span class="availability-step">4</span><span id="availability-map-title">Punkt na mapie</span></div><span class="availability-map-pill">Opcjonalnie</span></div>
     <div class="availability-picked" id="availability-picked"><span class="availability-picked-label">Wybrany adres</span><strong id="availability-picked-address">Jeszcze nie podano adresu.</strong></div>
-    <div class="availability-map-shell"><div id="availability-map" class="availability-map" aria-label="Mapa okolic Trzebiatowa do wskazania miejsca podłączenia"></div>
+    <div class="availability-map-shell"><div id="availability-map" class="availability-map" role="region" aria-label="Mapa okolic Trzebiatowa do wskazania miejsca podłączenia"></div>
      <div class="availability-map-loading" id="availability-map-loading"><svg class="availability-map-preview-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><strong>Mapa okolic Trzebiatowa</strong><span>Mapa wczytuje się razem z formularzem.</span><button type="button" id="availability-map-load">Wczytaj mapę</button></div></div>
     <div class="availability-field availability-geo"><button type="button" id="availability-address-search" class="availability-geo-search"><svg class="mn-ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Pokaż adres na mapie</span></button><small class="availability-help">Kliknij mapę albo przeciągnij pinezkę, żeby poprawić miejsce.</small></div>
     <div class="availability-location-summary" id="availability-location-summary" role="status" aria-live="polite"><span class="availability-location-status-dot"></span><span id="availability-location-description">Nie wskazano jeszcze miejsca na mapie.</span></div>
