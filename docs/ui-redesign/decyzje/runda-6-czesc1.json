@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "generator": "generuj-ankiete-abcd",
+  "project": "MAD-NET",
+  "round": 6,
+  "key": "madnet_ankieta_ui_r6",
+  "answers": {
+    "3.11": {
+      "pick": "A",
+      "also": [],
+      "note": "",
+      "extra": "teraz wymyśliłem że można by w przypadku wyboru kilku pakietów usług zaoferować \"wariant opieki\" już bez dodatkowych dopłat (np gdy klient wybierze umowę na internet i/lub telewizję oraz którąś z innych usług jak założenie monitoringu itp)."
+    },
+    "3.12": {
+      "pick": "A",
+      "also": [
+        "B",
+        "C",
+        "D"
+      ],
+      "note": "",
+      "extra": "Z propozycji 4 („Raz w roku zmiana ustawienia lub miejsca sieci”): + okazja do kontaktu z klientem raz w roku; + poprawia Wi‑Fi bez dopłat; - planowanie wizyt / powyższy zakres zaproponowany powinien być oferowany w niższych cenach niz dla klientów bez opieki, aby nie narażać Taty na dodatkowe koszta, a np wymiana routera na lepszy/mocniejszy również może wiązać sie z rabatem"
+    },
+    "3.13": {
+      "pick": "D",
+      "also": [],
+      "note": "",
+      "extra": ""
+    },
+    "8.4": {
+      "pick": "A",
+      "also": [
+        "B"
+      ],
+      "note": "",
+      "extra": "Z propozycji 2 („Snop światła latarni nad mapą”): + najbardziej efektowna, zapada w pamięć; + latarnia „świeci” na obszar działania — czytelna metafora; - tekst na zdjęciu wymaga mocnego przyciemnienia; - animacja to dodatkowy ruch obok RACK i PCB / początkowo myślałem aby snop powinien być skierowany w lewo, skoro latarnia ma być po prawej stronie, ale teraz zastanawiam się, czy skoro pole do wpisania miejscowości jest po lewej, to latarnia mogłaby teżbyć po lewej i rzucać snop w prawo. przygotuj nowe 4 wizualizacje"
+    },
+    "8.5": {
+      "pick": "X",
+      "also": [],
+      "note": "zastanawiam się nad  1 i 2",
+      "extra": ""
+    }
+  },
+  "fixes": {},
+  "fixNote": "",
+  "facts": {
+    "F1": {
+      "v": "18 października 2013",
+      "ask": false
+    },
+    "F2": {
+      "v": "ul. Kamieniecka 19B/7, 72-320 Trzebiatów",
+      "ask": false
+    },
+    "F4": {
+      "v": "NIP 671-103-67-80 · REGON 321437754",
+      "ask": false
+    },
+    "F5": {
+      "v": "propozycja: zapytania@mad-net.pl (do potwierdzenia z Tatą)",
+      "ask": false
+    },
+    "F6": {
+      "v": "Grzegorz Madej",
+      "ask": false
+    },
+    "F8": {
+      "v": "do 2 dni roboczych",
+      "ask": false
+    },
+    "F12": {
+      "v": "Tata nie chce i nie może umieszczać zdjęć realizacji ani anten czy nadajników",
+      "ask": false
+    },
+    "F13": {
+      "v": "LAN do 150, FIBER do 600, AIR do 150 Mbit/s; większy skok cen A→B niż B→C, D dla najbardziej wymagających, opcja pakietu z opieką (runda 5)",
+      "ask": false
+    },
+    "F14": {
+      "v": "bez marek sprzętu i urządzeń; najwyżej „certyfikowany, atestowany sprzęt”",
+      "ask": false
+    },
+    "F15": {
+      "v": "domena i poczta mad-net.pl na SeoHost",
+      "ask": false
+    },
+    "F16": {
+      "v": "jest — „Mad-Net” w wyszukiwarce Google; potrzebny stały link do wizytówki",
+      "ask": false
+    }
+  },
+  "general": ""
+}

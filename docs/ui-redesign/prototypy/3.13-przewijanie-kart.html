@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAD-NET — prototyp 3.13: przewijanie kart z portami</title>
+<style>
+:root{--tlo:#0b1118;--karta:#141d27;--ramka:#2b3947;--tekst:#e8eef3;--szary:#9fb0bd;--tech:#ff7a1a}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--tlo);color:var(--tekst);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:560px;margin:0 auto;padding:14px 0 40px}
+header{padding:0 16px}
+h1{font-size:18px;margin:0 0 4px}
+.opis{color:var(--szary);font-size:13px;margin:0 0 12px}
+.przelacznik{display:flex;gap:6px;padding:0 16px;margin-bottom:8px;flex-wrap:wrap}
+.przelacznik button{flex:1;min-width:0;font:inherit;font-size:13px;font-weight:700;color:var(--tekst);background:var(--karta);border:1px solid var(--ramka);border-radius:999px;padding:9px 10px;cursor:pointer}
+.przelacznik button[aria-pressed="true"]{background:var(--tech);border-color:var(--tech);color:#111}
+.przelacznik.wersja button[aria-pressed="true"]{background:#ff203e;border-color:#ff203e;color:#fff}
+.instrukcja{margin:4px 16px 10px;padding:9px 12px;border-radius:10px;background:#16212c;border:1px dashed #3a4b5b;font-size:13px;color:#cfdae3;min-height:40px}
+.scena{position:relative;overflow-x:clip}
+.urzadzenie{margin:0 16px;padding:12px 12px 14px;border-radius:12px;background:linear-gradient(#1d2833,#121a22);border:1px solid var(--ramka)}
+.urzadzenie small{display:block;font-size:10.5px;letter-spacing:.08em;color:var(--szary);margin-bottom:8px;text-transform:uppercase}
+.porty{display:flex;gap:8px;justify-content:center}
+.port{width:38px;height:30px;border-radius:5px;background:#0a0f14;border:1px solid #3b4a58;position:relative;display:grid;place-items:center;font-size:9px;color:#6f8291}
+.port::before{content:"";position:absolute;top:4px;left:5px;width:5px;height:5px;border-radius:50%;background:#2a3540}
+.port.aktywny{border-color:var(--tech);color:var(--tekst)}
+.port.aktywny::before{background:#3dff7a;box-shadow:0 0 6px #3dff7a;animation:miga .5s steps(2) infinite}
+@keyframes miga{50%{opacity:.35}}
+.tor{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:74px 11vw 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+@media(min-width:560px){.tor{padding-inline:62px}}
+.tor::-webkit-scrollbar{display:none}
+.plan{flex:0 0 78%;max-width:400px;scroll-snap-align:center;background:var(--karta);border:1px solid var(--ramka);border-radius:14px;position:relative;transition:border-color .2s,box-shadow .2s}
+.plan.wybrany{border-color:var(--tech);box-shadow:0 0 0 1px var(--tech),0 8px 30px #0008}
+.plan-gora{height:70px;display:grid;place-items:center;border-bottom:1px solid var(--ramka);background:linear-gradient(#1d2833,#141d27);border-radius:14px 14px 0 0}
+.gniazdo{position:relative;z-index:3;width:74px;height:40px;border-radius:7px;border:1px solid #4b5a68;background:#0c1218;display:grid;place-items:center;cursor:pointer;color:var(--szary);font:600 10px system-ui;touch-action:manipulation}
+.gniazdo::after{content:"";width:22px;height:14px;border-radius:3px;background:#000;border:1px solid #33414e}
+.plan.wybrany .gniazdo{border-color:var(--tech);box-shadow:0 0 10px color-mix(in srgb,var(--tech) 55%,transparent)}
+.wersja-b .gniazdo{cursor:default}
+.plan-tresc{padding:12px 16px 16px}
+.etykieta{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid #6b4a2a;background:#2a1d12}
+.nazwa{font-size:30px;font-weight:900;margin:6px 0 2px;letter-spacing:-.01em}
+.nazwa span{color:var(--tech)}
+.predkosc{font-size:13px;color:var(--szary)}
+.predkosc b{color:var(--tekst)}
+.cena{font-size:34px;font-weight:900;margin-top:10px}
+.cena small{font-size:14px;font-weight:500;color:var(--szary)}
+.zapytaj{margin-top:10px;width:100%;font:700 14px system-ui;color:#fff;background:#5b1322;border:1px solid #a3243d;border-radius:9px;padding:11px}
+.kropki{display:flex;gap:7px;justify-content:center;margin-top:2px}
+.kropki i{width:7px;height:7px;border-radius:50%;background:#3a4856}
+.kropki i.teraz{background:var(--tekst)}
+.kropki i.podlaczony{background:var(--tech)}
+svg.przewody{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
+.kabel{fill:none;stroke:var(--tech);stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--tech) 60%,transparent))}
+.kabel-cien{fill:none;stroke:#000;stroke-opacity:.45;stroke-width:9;stroke-linecap:round}
+.kabel.fala{stroke-width:3;stroke-dasharray:6 7;animation:fala 1s linear infinite}
+@keyframes fala{to{stroke-dashoffset:-26}}
+.rysuj{transition:stroke-dashoffset .45s ease-out}
+.stopka{margin:18px 16px 0;font-size:12.5px;color:var(--szary)}
+.stopka b{color:var(--tekst)}
+@media (prefers-reduced-motion:reduce){.rysuj{transition:none}.kabel.fala,.port.aktywny::before{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <h1>Prototyp 3.13 — karty z portami przewijane w bok</h1>
+ <p class="opis">Do sprawdzenia palcem na telefonie. Przełączaj wersję A i B, przewijaj karty i podłączaj przewód. Ceny jak w obecnym cenniku.</p>
+</header>
+<div class="przelacznik wersja" role="group" aria-label="Wersja">
+ <button type="button" data-wersja="A" aria-pressed="true">A · stuknij port</button>
+ <button type="button" data-wersja="B" aria-pressed="false">B · karta na środku</button>
+</div>
+<div class="przelacznik" role="group" aria-label="Technologia">
+ <button type="button" data-tech="FIBER" aria-pressed="true">FIBER</button>
+ <button type="button" data-tech="LAN" aria-pressed="false">LAN</button>
+ <button type="button" data-tech="AIR" aria-pressed="false">AIR</button>
+</div>
+<p class="instrukcja" id="instrukcja" aria-live="polite"></p>
+<div class="scena" id="scena">
+ <div class="urzadzenie"><small>Jedno urządzenie · wiele prędkości</small><div class="porty" id="porty"></div></div>
+ <div class="tor" id="tor"></div>
+ <div class="kropki" id="kropki" aria-hidden="true"></div>
+ <svg class="przewody" id="przewody" aria-hidden="true"></svg>
+</div>
+<p class="stopka"><b>A:</b> przewijanie nie rusza przewodu; przewód wpina się dopiero po stuknięciu portu na karcie i dalej trzyma się tej karty.<br><b>B:</b> karta, która zatrzyma się na środku, jest wybrana; przewód wypina się przy przewijaniu i wpina sam po zatrzymaniu.<br>Wynik napisz w rozmowie albo w kolejnej ankiecie (A, B albo uwagi).</p>
+</main>
+<script>
+'use strict';
+const DANE={
+ FIBER:{kolor:'#ff7a1a',pakiety:[[50,20,45],[100,40,55],[300,80,65]]},
+ LAN:{kolor:'#ff203e',pakiety:[[10,2,49],[20,2,59],[40,5,64],[60,5,69],[80,10,74]]},
+ AIR:{kolor:'#22b8ff',pakiety:[[10,2,54],[20,2,64],[40,5,74],[60,5,84],[80,10,94]]}
+};
+const etykieta=(i,n)=>i===0?'Na start':i===n-1?'Dla wymagających':i<n/2?'Dla rodziny':'Praca i nauka zdalna';
+const $=s=>document.querySelector(s);
+const tor=$('#tor'),porty=$('#porty'),svg=$('#przewody'),scena=$('#scena'),kropki=$('#kropki'),instr=$('#instrukcja');
+const ruch=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches;
+let wersja='A',tech='FIBER',wybrany=-1,przewijanie=false,timerStop=0,rysowanie=false;
+
+function zbuduj(){
+ const d=DANE[tech];document.documentElement.style.setProperty('--tech',d.kolor);
+ porty.innerHTML=d.pakiety.map((p,i)=>`<span class="port" data-i="${i}">${p[0]}</span>`).join('');
+ tor.innerHTML=d.pakiety.map((p,i)=>`<article class="plan" data-i="${i}"><div class="plan-gora"><button type="button" class="gniazdo" data-i="${i}" aria-label="Port pakietu ${tech}-${p[0]}"></button></div><div class="plan-tresc"><span class="etykieta">${etykieta(i,d.pakiety.length)}</span><div class="nazwa"><span>${tech}</span>-${p[0]}</div><div class="predkosc">↓ <b>${p[0]} Mbit/s</b> pobieranie<br>↑ <b>${p[1]} Mbit/s</b> wysyłanie</div><div class="cena">${p[2]} <small>zł / mies.</small></div><button type="button" class="zapytaj">Zapytaj o dostępność</button></div></article>`).join('');
+ kropki.innerHTML=d.pakiety.map(()=>'<i></i>').join('');
+ wybrany=-1;tor.scrollLeft=0;
+ if(wersja==='B')requestAnimationFrame(()=>polacz(srodkowa(),true));
+ odswiez();
+}
+function srodkowa(){
+ const r=tor.getBoundingClientRect(),srodek=r.left+r.width/2;let naj=0,min=1e9;
+ tor.querySelectorAll('.plan').forEach((k,i)=>{const b=k.getBoundingClientRect(),o=Math.abs(b.left+b.width/2-srodek);if(o<min){min=o;naj=i}});
+ return naj;
+}
+function sciezka(){
+ if(wybrany<0||(wersja==='B'&&przewijanie))return '';
+ const s=scena.getBoundingClientRect(),p=porty.children[wybrany].getBoundingClientRect(),g=tor.querySelector(`.gniazdo[data-i="${wybrany}"]`).getBoundingClientRect();
+ const x1=p.left+p.width/2-s.left,y1=p.bottom-s.top,x2=g.left+g.width/2-s.left,y2=g.top-s.top+6,h=Math.max(30,(y2-y1)*.55);
+ return `M${x1.toFixed(1)} ${y1.toFixed(1)} C${x1.toFixed(1)} ${(y1+h).toFixed(1)} ${x2.toFixed(1)} ${(y2-h).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+}
+function odswiez(nowy){
+ const d=sciezka(),fala=tech==='AIR';
+ if(!d){svg.innerHTML='';}
+ else if(nowy||!svg.firstChild){
+  svg.innerHTML=`${fala?'':`<path class="kabel-cien" d="${d}" pathLength="1"/>`}<path class="kabel${fala?' fala':''}" d="${d}" pathLength="1"/>`;
+  if(nowy&&ruch()&&!fala){rysowanie=true;svg.querySelectorAll('path').forEach(el=>{el.style.strokeDasharray='1';el.style.strokeDashoffset='1';el.getBoundingClientRect();el.classList.add('rysuj');el.style.strokeDashoffset='0'});setTimeout(()=>{rysowanie=false;svg.querySelectorAll('path').forEach(el=>{el.classList.remove('rysuj');el.style.strokeDasharray='';el.style.strokeDashoffset=''})},480)}
+ }else svg.querySelectorAll('path').forEach(el=>el.setAttribute('d',d));
+ [...porty.children].forEach((p,i)=>p.classList.toggle('aktywny',i===wybrany&&!(wersja==='B'&&przewijanie)));
+ tor.querySelectorAll('.plan').forEach((k,i)=>k.classList.toggle('wybrany',i===wybrany&&!(wersja==='B'&&przewijanie)));
+ const sr=srodkowa();[...kropki.children].forEach((k,i)=>{k.classList.toggle('teraz',i===sr);k.classList.toggle('podlaczony',i===wybrany)});
+ instr.textContent=wersja==='A'
+  ?(wybrany<0?'Przewiń karty palcem, a potem stuknij port na wybranej karcie.':`Podłączono ${tech}-${DANE[tech].pakiety[wybrany][0]}. Przewiń dalej albo stuknij port innej karty.`)
+  :(przewijanie?'Przewijasz — przewód się wypiął…':`Karta na środku jest wybrana: ${tech}-${DANE[tech].pakiety[wybrany]?.[0]??''}. Przewiń, żeby zmienić.`);
+}
+function polacz(i,anim){wybrany=i;odswiez(anim);if(navigator.vibrate&&anim)navigator.vibrate(12);}
+tor.addEventListener('click',e=>{const g=e.target.closest('.gniazdo');if(!g||wersja!=='A')return;const i=+g.dataset.i;if(i===wybrany){wybrany=-1;odswiez();return}polacz(i,true);});
+let klatka=0;
+tor.addEventListener('scroll',()=>{
+ if(wersja==='B'){if(!przewijanie){przewijanie=true;svg.innerHTML='';}clearTimeout(timerStop);timerStop=setTimeout(()=>{przewijanie=false;polacz(srodkowa(),true)},140);}
+ if(!klatka)klatka=requestAnimationFrame(()=>{klatka=0;if(!rysowanie)odswiez();else svg.querySelectorAll('path').forEach(el=>el.setAttribute('d',sciezka()))});
+},{passive:true});
+addEventListener('resize',()=>odswiez());
+document.querySelectorAll('[data-wersja]').forEach(b=>b.addEventListener('click',()=>{wersja=b.dataset.wersja;document.querySelectorAll('[data-wersja]').forEach(x=>x.setAttribute('aria-pressed',x===b));document.body.classList.toggle('wersja-b',wersja==='B');przewijanie=false;if(wersja==='B')polacz(srodkowa(),true);else{wybrany=-1;odswiez()}}));
+document.querySelectorAll('[data-tech]').forEach(b=>b.addEventListener('click',()=>{tech=b.dataset.tech;document.querySelectorAll('[data-tech]').forEach(x=>x.setAttribute('aria-pressed',x===b));zbuduj()}));
+zbuduj();
+</script>
+</body>
+</html>
