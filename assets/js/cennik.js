@@ -811,10 +811,10 @@ function render(){
  centralRoot.innerHTML=makeCentralDevice(plans);
  plansRoot.className='cards'+(plans.length===3?' cards-3':'');
  plansRoot.innerHTML=plans.map(makePlan).join('');
- // T.2: jedno zastrzeżenie przy decyzji (STYL_TEKSTOW.md §4) + informacja o wybranym okresie.
- document.getElementById('disclaimer').innerHTML=(term==='none'?'<strong>Bez okresu umowy:</strong> cenę ustalamy indywidualnie. ':
-  technology==='FIBER'?'<strong>Światłowód:</strong> cena przy umowie na 12 miesięcy na zapytanie. ':'')+
-  'Dostępność sprawdzamy pod Twoim adresem — odpowiadamy <span class="do-uzupelnienia">[do uzupełnienia: czas odpowiedzi, F8]</span>.';
+ // Pod pakietami zostaje tylko informacja o braku okresu umowy; zastrzeżenia o dostępności i cenie 12-miesięcznej usunięte.
+ const uwaga=document.getElementById('disclaimer');
+ uwaga.innerHTML=term==='none'?'<strong>Bez okresu umowy:</strong> cenę ustalamy indywidualnie.':'';
+ uwaga.hidden=term!=='none';
  document.body.classList.toggle('mot-off',!animations);
  wireInteractiveHover();
  if(zachowanePolaczenieLan)wybierzPolaczenieLan(zachowanePolaczenieLan,false,'card');

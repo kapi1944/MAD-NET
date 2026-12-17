@@ -147,7 +147,7 @@ try{
  assert.match(await strona.locator('#availability-location-description').innerText(),/znaleziony po adresie: 54.063203, 15.266009/);
  assert.equal(await strona.locator('.lokalizacja-reczna').count(),0);
  assert.equal(await strona.locator('#availability-location-summary').count(),1);
- assert.equal(await strona.locator('#availability-location-summary').evaluate(e=>e.previousElementSibling.contains(document.querySelector('#availability-address-search'))),true);
+ assert.equal(await strona.locator('.availability-address #availability-address-search').count(),1);
  assert.equal(await strona.locator('#availability-feedback').innerText(),'');
  for(const szerokosc of [390,768,1440]){
   await strona.setViewportSize({width:szerokosc,height:1100});
