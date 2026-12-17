@@ -97,3 +97,6 @@ body.strona-uslug{margin:0;min-width:320px;background:#0b1016;color:#f4f6f8;font
 .baner-zakres li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--madnet-czerwony,#ff203e)}
 @media(max-width:900px){.baner-uslugi{gap:30px;padding:35px 0}.baner-zdjecie{height:210px}}
 @media(max-width:600px){.baner-uslugi{grid-template-columns:1fr;gap:20px}.baner-zdjecie{height:190px}}
+
+/* Hasło HERO katalogu usług: mniejsza czcionka, mniej wierszy. */
+.katalog-uslug .katalog-hero h1,.katalog-hero h1{font-size:clamp(26px,calc(16px + 1.9vw),44px);line-height:1.12;text-wrap:balance}
