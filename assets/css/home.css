@@ -479,3 +479,5 @@ body {background:#090e14;}
 .miejscowosci-wiecej:hover{border-color:#8fb2c9;background:#ffffff0d}
 .miejscowosci-wiecej:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media(max-width:520px){.miejscowosci-przyciski.rozwinieta{max-height:none;overflow:visible}}
+/* Audyt 2026-12: czerwień numeru telefonu na jaśniejszym fragmencie gradientu sekcji kontaktu (zdjęcie w tle) — odcień #ff4056 jak .link-tekstowy, kontrast ≥3:1 dla dużego tekstu. */
+.sekcja-kontakt h2 span{color:#ff4056}

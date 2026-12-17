@@ -2,6 +2,8 @@
 
 Data kontroli: 2026-11-21. **Dokument przygotowawczy; nie stanowi zgody na uruchomienie.**
 
+> Aktualizacja 2026-12-17: kod 09B jest już w `api/`. Aktualny stan, poprawki i lista decyzji: [09C-audyt-gotowosci.md](09C-audyt-gotowosci.md). Wymagania z §2 pozostają aktualne; opisy „brak kodu” w §1 są historyczne.
+
 ## 1. Stan aktualny
 
 W sprawdzonym `C:\GitHub\Projects\MAD-NET` lokalny `main`, `origin/main` i odczytany przez `git ls-remote` zdalny `main` wskazywały `a503b1bd2f74ed5e2ef9f642cc26e9b3f8721fe5`. Drzewo było czyste. Nie ma obiektów commitów `31e8060` i `761e524`, dokumentów 09A/09B ani implementacji backendu. `api/` zawiera wyłącznie README opisujące brak serwera. Nie wolno utożsamiać tego repozytorium z ukończonym etapem 09B.

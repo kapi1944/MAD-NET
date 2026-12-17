@@ -1,0 +1,4803 @@
+{
+ "adres": "http://127.0.0.1:50594/",
+ "data": "2026-12-17T05:09:15.677Z",
+ "wyniki": [
+  {
+   "profil": "telefon",
+   "strona": "index.html",
+   "wydajnosc": 94,
+   "dostepnosc": 100,
+   "praktyki": 100,
+   "seo": 100,
+   "metryki": {
+    "FCP": 2060,
+    "LCP": 2776,
+    "CLS": 0,
+    "TBT": 0
+   },
+   "punktyMetryk": {
+    "FCP": 83,
+    "LCP": 84,
+    "TBT": 100,
+    "CLS": 100
+   },
+   "zadania": 21,
+   "kB": 662,
+   "czasLadowania": 6066,
+   "bezCache": [],
+   "blokujace": [
+    "js/stare-adresy.js",
+    "css/home.css",
+    "css/fundament.css",
+    "css/nawigacja.css",
+    "css/hero.css"
+   ],
+   "zaDuze": [
+    "img/mad-net-logo.png 679×167 → 156×52",
+    "img/mad-net-logo.png 679×167 → 204×60"
+   ],
+   "bezWymiarow": [
+    "163/277",
+    "164/277",
+    "165/277",
+    "163/278",
+    "164/278",
+    "165/278"
+   ],
+   "bezLazy": [
+    "163/277",
+    "164/277",
+    "165/277",
+    "163/278",
+    "164/278",
+    "165/278",
+    "img/mad-net-logo.png"
+   ],
+   "dom": 890,
+   "testy": {
+    "dostepnosc": {
+     "nazwy-przyciskow-i-linkow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "etykiety-pol": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "alt-obrazow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "lang-html": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "tytul-dokumentu": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "unikalne-id": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "aria-hidden-bez-fokusu": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "tabindex-niedodatni": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "kolejnosc-naglowkow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "jeden-main": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "powiekszanie-dozwolone": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "poprawne-role-aria": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "odwolania-aria-istnieja": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "struktura-list": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "rozmiar-celu-24px": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "linki-w-tekscie-nie-tylko-kolorem": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "kontrast-tekstu": {
+      "ok": true,
+      "szczegoly": [],
+      "liczba": 0
+     }
+    },
+    "praktyki": {
+     "doctype": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "charset": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "proporcje-obrazow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "bez-zasobow-http": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "target-blank-noopener": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "brak-bledow-konsoli": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "brak-nieudanych-zadan": {
+      "ok": true,
+      "szczegoly": []
+     }
+    },
+    "seo": {
+     "meta-description": {
+      "ok": true,
+      "szczegoly": [
+       "133 znaków"
+      ]
+     },
+     "title": {
+      "ok": true,
+      "szczegoly": [
+       "58 znaków"
+      ]
+     },
+     "viewport": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "indeksowanie-dozwolone": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "canonical": {
+      "ok": true,
+      "szczegoly": [
+       "https://mad-net.pl/"
+      ]
+     },
+     "opisowe-linki": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "linki-indeksowalne": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "czytelne-czcionki": {
+      "ok": true,
+      "szczegoly": [
+       "9% tekstu <12px",
+       "9px „Pobierowo”",
+       "9px „Rewal”",
+       "9px „Niechorze”",
+       "9px „Pogorzelica”",
+       "9px „Trzebiatów”",
+       "9px „Mrzeżyno”"
+      ]
+     },
+     "dane-strukturalne-poprawne": {
+      "ok": true,
+      "szczegoly": [
+       "1 bloków"
+      ]
+     },
+     "hreflang-lub-lang": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "status-http-200": {
+      "ok": true,
+      "szczegoly": [
+       "200"
+      ]
+     }
+    },
+    "ostrzezenia": {
+     "kontrast-tekst-z-cieniem": {
+      "ok": false,
+      "szczegoly": [
+       "span.napis-mapy „Pobierowo” 2.78<4.5 (ma cień)",
+       "span.napis-mapy „Gryfice” 4.02<4.5 (ma cień)"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "profil": "telefon",
+   "strona": "cennik.html",
+   "wydajnosc": 66,
+   "dostepnosc": 100,
+   "praktyki": 100,
+   "seo": 100,
+   "metryki": {
+    "FCP": 3876,
+    "LCP": 6776,
+    "CLS": 0,
+    "TBT": 0
+   },
+   "punktyMetryk": {
+    "FCP": 26,
+    "LCP": 8,
+    "TBT": 100,
+    "CLS": 100
+   },
+   "zadania": 20,
+   "kB": 2773,
+   "czasLadowania": 17514,
+   "bezCache": [],
+   "blokujace": [
+    "leaflet/leaflet.css",
+    "css/styles.css",
+    "css/hero-hybryda.css",
+    "css/sprzet-fiber.css",
+    "css/fundament.css",
+    "css/nawigacja.css",
+    "css/dostepnosc.css"
+   ],
+   "zaDuze": [
+    "img/mad-net-logo.png 679×167 → 156×52",
+    "img/mad-net-logo.png 679×167 → 96×27",
+    "img/mad-net-logo.png 679×167 → 204×60"
+   ],
+   "bezWymiarow": [
+    "img/mad-net-logo.png"
+   ],
+   "bezLazy": [
+    "img/mad-net-logo.png",
+    "img/mad-net-logo.png"
+   ],
+   "dom": 1463,
+   "testy": {
+    "dostepnosc": {
+     "nazwy-przyciskow-i-linkow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "etykiety-pol": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "alt-obrazow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "lang-html": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "tytul-dokumentu": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "unikalne-id": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "aria-hidden-bez-fokusu": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "tabindex-niedodatni": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "kolejnosc-naglowkow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "jeden-main": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "powiekszanie-dozwolone": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "poprawne-role-aria": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "odwolania-aria-istnieja": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "struktura-list": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "rozmiar-celu-24px": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "linki-w-tekscie-nie-tylko-kolorem": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "kontrast-tekstu": {
+      "ok": true,
+      "szczegoly": [],
+      "liczba": 0
+     }
+    },
+    "praktyki": {
+     "doctype": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "charset": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "proporcje-obrazow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "bez-zasobow-http": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "target-blank-noopener": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "brak-bledow-konsoli": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "brak-nieudanych-zadan": {
+      "ok": true,
+      "szczegoly": []
+     }
+    },
+    "seo": {
+     "meta-description": {
+      "ok": true,
+      "szczegoly": [
+       "122 znaków"
+      ]
+     },
+     "title": {
+      "ok": true,
+      "szczegoly": [
+       "52 znaków"
+      ]
+     },
+     "viewport": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "indeksowanie-dozwolone": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "canonical": {
+      "ok": true,
+      "szczegoly": [
+       "https://mad-net.pl/cennik.html"
+      ]
+     },
+     "opisowe-linki": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "linki-indeksowalne": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "czytelne-czcionki": {
+      "ok": true,
+      "szczegoly": [
+       "9% tekstu <12px",
+       "0px „▣”",
+       "11px „✦ FIBER”",
+       "11px „▣ LAN”",
+       "11px „◉ AIR”",
+       "11px „24 miesiące”",
+       "11px „12 miesięcy”"
+      ]
+     },
+     "dane-strukturalne-poprawne": {
+      "ok": true,
+      "szczegoly": [
+       "1 bloków"
+      ]
+     },
+     "hreflang-lub-lang": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "status-http-200": {
+      "ok": true,
+      "szczegoly": [
+       "200"
+      ]
+     }
+    },
+    "ostrzezenia": {
+     "kontrast-tekst-z-cieniem": {
+      "ok": false,
+      "szczegoly": [
+       "small „Mb/s” 1.83<4.5 (ma cień)",
+       "span.compare-package-name „FIBER-50” 4.32<4.5 (ma cień)",
+       "span.compare-package-name „FIBER-100” 4.32<4.5 (ma cień)",
+       "span.compare-package-name „FIBER-300” 4.32<4.5 (ma cień)"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "profil": "telefon",
+   "strona": "uslugi.html",
+   "wydajnosc": 100,
+   "dostepnosc": 100,
+   "praktyki": 100,
+   "seo": 100,
+   "metryki": {
+    "FCP": 836,
+    "LCP": 836,
+    "CLS": 0,
+    "TBT": 0
+   },
+   "punktyMetryk": {
+    "FCP": 100,
+    "LCP": 100,
+    "TBT": 100,
+    "CLS": 100
+   },
+   "zadania": 10,
+   "kB": 350,
+   "czasLadowania": 4423,
+   "bezCache": [],
+   "blokujace": [
+    "css/uslugi.css",
+    "css/fundament.css",
+    "css/nawigacja.css"
+   ],
+   "zaDuze": [
+    "img/mad-net-logo.png 679×167 → 156×52",
+    "img/mad-net-logo.png 679×167 → 204×60"
+   ],
+   "bezWymiarow": [],
+   "bezLazy": [
+    "img/mad-net-logo.png"
+   ],
+   "dom": 285,
+   "testy": {
+    "dostepnosc": {
+     "nazwy-przyciskow-i-linkow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "etykiety-pol": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "alt-obrazow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "lang-html": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "tytul-dokumentu": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "unikalne-id": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "aria-hidden-bez-fokusu": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "tabindex-niedodatni": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "kolejnosc-naglowkow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "jeden-main": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "powiekszanie-dozwolone": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "poprawne-role-aria": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "odwolania-aria-istnieja": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "struktura-list": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "rozmiar-celu-24px": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "linki-w-tekscie-nie-tylko-kolorem": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "kontrast-tekstu": {
+      "ok": true,
+      "szczegoly": [],
+      "liczba": 0
+     }
+    },
+    "praktyki": {
+     "doctype": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "charset": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "proporcje-obrazow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "bez-zasobow-http": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "target-blank-noopener": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "brak-bledow-konsoli": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "brak-nieudanych-zadan": {
+      "ok": true,
+      "szczegoly": []
+     }
+    },
+    "seo": {
+     "meta-description": {
+      "ok": true,
+      "szczegoly": [
+       "152 znaków"
+      ]
+     },
+     "title": {
+      "ok": true,
+      "szczegoly": [
+       "14 znaków"
+      ]
+     },
+     "viewport": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "indeksowanie-dozwolone": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "canonical": {
+      "ok": true,
+      "szczegoly": [
+       "https://mad-net.pl/uslugi.html"
+      ]
+     },
+     "opisowe-linki": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "linki-indeksowalne": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "czytelne-czcionki": {
+      "ok": true,
+      "szczegoly": [
+       "1% tekstu <12px",
+       "11px „Strona główna”",
+       "11px „/”",
+       "11px „Usługi”"
+      ]
+     },
+     "dane-strukturalne-poprawne": {
+      "ok": true,
+      "szczegoly": [
+       "1 bloków"
+      ]
+     },
+     "hreflang-lub-lang": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "status-http-200": {
+      "ok": true,
+      "szczegoly": [
+       "200"
+      ]
+     }
+    },
+    "ostrzezenia": {
+     "kontrast-tekst-z-cieniem": {
+      "ok": true,
+      "szczegoly": []
+     }
+    }
+   }
+  },
+  {
+   "profil": "telefon",
+   "strona": "kontakt.html",
+   "wydajnosc": 100,
+   "dostepnosc": 100,
+   "praktyki": 100,
+   "seo": 100,
+   "metryki": {
+    "FCP": 880,
+    "LCP": 880,
+    "CLS": 0,
+    "TBT": 0
+   },
+   "punktyMetryk": {
+    "FCP": 100,
+    "LCP": 100,
+    "TBT": 100,
+    "CLS": 100
+   },
+   "zadania": 8,
+   "kB": 256,
+   "czasLadowania": 3875,
+   "bezCache": [],
+   "blokujace": [
+    "css/uslugi.css",
+    "css/fundament.css",
+    "css/nawigacja.css",
+    "css/kontakt.css"
+   ],
+   "zaDuze": [
+    "img/mad-net-logo.png 679×167 → 156×52",
+    "img/mad-net-logo.png 679×167 → 204×60"
+   ],
+   "bezWymiarow": [],
+   "bezLazy": [
+    "img/mad-net-logo.png"
+   ],
+   "dom": 272,
+   "testy": {
+    "dostepnosc": {
+     "nazwy-przyciskow-i-linkow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "etykiety-pol": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "alt-obrazow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "lang-html": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "tytul-dokumentu": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "unikalne-id": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "aria-hidden-bez-fokusu": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "tabindex-niedodatni": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "kolejnosc-naglowkow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "jeden-main": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "powiekszanie-dozwolone": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "poprawne-role-aria": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "odwolania-aria-istnieja": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "struktura-list": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "rozmiar-celu-24px": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "linki-w-tekscie-nie-tylko-kolorem": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "kontrast-tekstu": {
+      "ok": true,
+      "szczegoly": [],
+      "liczba": 0
+     }
+    },
+    "praktyki": {
+     "doctype": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "charset": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "proporcje-obrazow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "bez-zasobow-http": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "target-blank-noopener": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "brak-bledow-konsoli": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "brak-nieudanych-zadan": {
+      "ok": true,
+      "szczegoly": []
+     }
+    },
+    "seo": {
+     "meta-description": {
+      "ok": true,
+      "szczegoly": [
+       "112 znaków"
+      ]
+     },
+     "title": {
+      "ok": true,
+      "szczegoly": [
+       "17 znaków"
+      ]
+     },
+     "viewport": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "indeksowanie-dozwolone": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "canonical": {
+      "ok": true,
+      "szczegoly": [
+       "https://mad-net.pl/kontakt.html"
+      ]
+     },
+     "opisowe-linki": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "linki-indeksowalne": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "czytelne-czcionki": {
+      "ok": true,
+      "szczegoly": [
+       "0% tekstu <12px"
+      ]
+     },
+     "dane-strukturalne-poprawne": {
+      "ok": true,
+      "szczegoly": [
+       "1 bloków"
+      ]
+     },
+     "hreflang-lub-lang": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "status-http-200": {
+      "ok": true,
+      "szczegoly": [
+       "200"
+      ]
+     }
+    },
+    "ostrzezenia": {
+     "kontrast-tekst-z-cieniem": {
+      "ok": true,
+      "szczegoly": []
+     }
+    }
+   }
+  },
+  {
+   "profil": "telefon",
+   "strona": "o-firmie.html",
+   "wydajnosc": 100,
+   "dostepnosc": 100,
+   "praktyki": 100,
+   "seo": 100,
+   "metryki": {
+    "FCP": 900,
+    "LCP": 900,
+    "CLS": 0,
+    "TBT": 0
+   },
+   "punktyMetryk": {
+    "FCP": 100,
+    "LCP": 100,
+    "TBT": 100,
+    "CLS": 100
+   },
+   "zadania": 9,
+   "kB": 265,
+   "czasLadowania": 3923,
+   "bezCache": [],
+   "blokujace": [
+    "css/uslugi.css",
+    "css/fundament.css",
+    "css/nawigacja.css",
+    "css/kontakt.css"
+   ],
+   "zaDuze": [
+    "img/mad-net-logo.png 679×167 → 156×52",
+    "img/mad-net-logo.png 679×167 → 204×60"
+   ],
+   "bezWymiarow": [],
+   "bezLazy": [
+    "img/mad-net-logo.png"
+   ],
+   "dom": 336,
+   "testy": {
+    "dostepnosc": {
+     "nazwy-przyciskow-i-linkow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "etykiety-pol": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "alt-obrazow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "lang-html": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "tytul-dokumentu": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "unikalne-id": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "aria-hidden-bez-fokusu": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "tabindex-niedodatni": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "kolejnosc-naglowkow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "jeden-main": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "powiekszanie-dozwolone": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "poprawne-role-aria": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "odwolania-aria-istnieja": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "struktura-list": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "rozmiar-celu-24px": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "linki-w-tekscie-nie-tylko-kolorem": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "kontrast-tekstu": {
+      "ok": true,
+      "szczegoly": [],
+      "liczba": 0
+     }
+    },
+    "praktyki": {
+     "doctype": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "charset": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "proporcje-obrazow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "bez-zasobow-http": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "target-blank-noopener": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "brak-bledow-konsoli": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "brak-nieudanych-zadan": {
+      "ok": true,
+      "szczegoly": []
+     }
+    },
+    "seo": {
+     "meta-description": {
+      "ok": true,
+      "szczegoly": [
+       "145 znaków"
+      ]
+     },
+     "title": {
+      "ok": true,
+      "szczegoly": [
+       "18 znaków"
+      ]
+     },
+     "viewport": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "indeksowanie-dozwolone": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "canonical": {
+      "ok": true,
+      "szczegoly": [
+       "https://mad-net.pl/o-firmie.html"
+      ]
+     },
+     "opisowe-linki": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "linki-indeksowalne": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "czytelne-czcionki": {
+      "ok": true,
+      "szczegoly": [
+       "0% tekstu <12px"
+      ]
+     },
+     "dane-strukturalne-poprawne": {
+      "ok": true,
+      "szczegoly": [
+       "1 bloków"
+      ]
+     },
+     "hreflang-lub-lang": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "status-http-200": {
+      "ok": true,
+      "szczegoly": [
+       "200"
+      ]
+     }
+    },
+    "ostrzezenia": {
+     "kontrast-tekst-z-cieniem": {
+      "ok": true,
+      "szczegoly": []
+     }
+    }
+   }
+  },
+  {
+   "profil": "telefon",
+   "strona": "mapa-strony.html",
+   "wydajnosc": 100,
+   "dostepnosc": 100,
+   "praktyki": 100,
+   "seo": 100,
+   "metryki": {
+    "FCP": 868,
+    "LCP": 868,
+    "CLS": 0,
+    "TBT": 0
+   },
+   "punktyMetryk": {
+    "FCP": 100,
+    "LCP": 100,
+    "TBT": 100,
+    "CLS": 100
+   },
+   "zadania": 8,
+   "kB": 252,
+   "czasLadowania": 3935,
+   "bezCache": [],
+   "blokujace": [
+    "css/uslugi.css",
+    "css/fundament.css",
+    "css/nawigacja.css",
+    "css/kontakt.css"
+   ],
+   "zaDuze": [
+    "img/mad-net-logo.png 679×167 → 156×52",
+    "img/mad-net-logo.png 679×167 → 204×60"
+   ],
+   "bezWymiarow": [],
+   "bezLazy": [
+    "img/mad-net-logo.png"
+   ],
+   "dom": 229,
+   "testy": {
+    "dostepnosc": {
+     "nazwy-przyciskow-i-linkow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "etykiety-pol": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "alt-obrazow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "lang-html": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "tytul-dokumentu": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "unikalne-id": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "aria-hidden-bez-fokusu": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "tabindex-niedodatni": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "kolejnosc-naglowkow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "jeden-main": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "powiekszanie-dozwolone": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "poprawne-role-aria": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "odwolania-aria-istnieja": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "struktura-list": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "rozmiar-celu-24px": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "linki-w-tekscie-nie-tylko-kolorem": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "kontrast-tekstu": {
+      "ok": true,
+      "szczegoly": [],
+      "liczba": 0
+     }
+    },
+    "praktyki": {
+     "doctype": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "charset": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "proporcje-obrazow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "bez-zasobow-http": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "target-blank-noopener": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "brak-bledow-konsoli": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "brak-nieudanych-zadan": {
+      "ok": true,
+      "szczegoly": []
+     }
+    },
+    "seo": {
+     "meta-description": {
+      "ok": true,
+      "szczegoly": [
+       "100 znaków"
+      ]
+     },
+     "title": {
+      "ok": true,
+      "szczegoly": [
+       "21 znaków"
+      ]
+     },
+     "viewport": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "indeksowanie-dozwolone": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "canonical": {
+      "ok": true,
+      "szczegoly": [
+       "https://mad-net.pl/mapa-strony.html"
+      ]
+     },
+     "opisowe-linki": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "linki-indeksowalne": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "czytelne-czcionki": {
+      "ok": true,
+      "szczegoly": [
+       "0% tekstu <12px"
+      ]
+     },
+     "dane-strukturalne-poprawne": {
+      "ok": true,
+      "szczegoly": [
+       "1 bloków"
+      ]
+     },
+     "hreflang-lub-lang": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "status-http-200": {
+      "ok": true,
+      "szczegoly": [
+       "200"
+      ]
+     }
+    },
+    "ostrzezenia": {
+     "kontrast-tekst-z-cieniem": {
+      "ok": true,
+      "szczegoly": []
+     }
+    }
+   }
+  },
+  {
+   "profil": "telefon",
+   "strona": "internet.html",
+   "wydajnosc": 72,
+   "dostepnosc": 100,
+   "praktyki": 100,
+   "seo": 100,
+   "metryki": {
+    "FCP": 1476,
+    "LCP": 11844,
+    "CLS": 0,
+    "TBT": 0
+   },
+   "punktyMetryk": {
+    "FCP": 96,
+    "LCP": 0,
+    "TBT": 100,
+    "CLS": 100
+   },
+   "zadania": 11,
+   "kB": 2231,
+   "czasLadowania": 14563,
+   "bezCache": [],
+   "blokujace": [
+    "css/uslugi.css",
+    "css/fundament.css",
+    "css/nawigacja.css",
+    "css/oferta.css",
+    "css/internet-rack.css"
+   ],
+   "zaDuze": [
+    "img/mad-net-logo.png 679×167 → 156×52",
+    "img/mad-net-logo.png 679×167 → 204×60"
+   ],
+   "bezWymiarow": [],
+   "bezLazy": [
+    "img/mad-net-logo.png"
+   ],
+   "dom": 612,
+   "testy": {
+    "dostepnosc": {
+     "nazwy-przyciskow-i-linkow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "etykiety-pol": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "alt-obrazow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "lang-html": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "tytul-dokumentu": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "unikalne-id": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "aria-hidden-bez-fokusu": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "tabindex-niedodatni": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "kolejnosc-naglowkow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "jeden-main": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "powiekszanie-dozwolone": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "poprawne-role-aria": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "odwolania-aria-istnieja": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "struktura-list": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "rozmiar-celu-24px": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "linki-w-tekscie-nie-tylko-kolorem": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "kontrast-tekstu": {
+      "ok": true,
+      "szczegoly": [],
+      "liczba": 0
+     }
+    },
+    "praktyki": {
+     "doctype": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "charset": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "proporcje-obrazow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "bez-zasobow-http": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "target-blank-noopener": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "brak-bledow-konsoli": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "brak-nieudanych-zadan": {
+      "ok": true,
+      "szczegoly": []
+     }
+    },
+    "seo": {
+     "meta-description": {
+      "ok": true,
+      "szczegoly": [
+       "132 znaków"
+      ]
+     },
+     "title": {
+      "ok": true,
+      "szczegoly": [
+       "35 znaków"
+      ]
+     },
+     "viewport": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "indeksowanie-dozwolone": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "canonical": {
+      "ok": true,
+      "szczegoly": [
+       "https://mad-net.pl/internet.html"
+      ]
+     },
+     "opisowe-linki": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "linki-indeksowalne": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "czytelne-czcionki": {
+      "ok": true,
+      "szczegoly": [
+       "0% tekstu <12px"
+      ]
+     },
+     "dane-strukturalne-poprawne": {
+      "ok": true,
+      "szczegoly": [
+       "1 bloków"
+      ]
+     },
+     "hreflang-lub-lang": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "status-http-200": {
+      "ok": true,
+      "szczegoly": [
+       "200"
+      ]
+     }
+    },
+    "ostrzezenia": {
+     "kontrast-tekst-z-cieniem": {
+      "ok": true,
+      "szczegoly": []
+     }
+    }
+   }
+  },
+  {
+   "profil": "telefon",
+   "strona": "monitoring-alarmy.html",
+   "wydajnosc": 100,
+   "dostepnosc": 100,
+   "praktyki": 100,
+   "seo": 100,
+   "metryki": {
+    "FCP": 1316,
+    "LCP": 1316,
+    "CLS": 0,
+    "TBT": 0
+   },
+   "punktyMetryk": {
+    "FCP": 98,
+    "LCP": 100,
+    "TBT": 100,
+    "CLS": 100
+   },
+   "zadania": 9,
+   "kB": 300,
+   "czasLadowania": 4096,
+   "bezCache": [],
+   "blokujace": [
+    "css/uslugi.css",
+    "css/fundament.css",
+    "css/nawigacja.css",
+    "css/oferta.css"
+   ],
+   "zaDuze": [
+    "img/mad-net-logo.png 679×167 → 156×52",
+    "img/mad-net-logo.png 679×167 → 204×60"
+   ],
+   "bezWymiarow": [],
+   "bezLazy": [
+    "img/mad-net-logo.png"
+   ],
+   "dom": 368,
+   "testy": {
+    "dostepnosc": {
+     "nazwy-przyciskow-i-linkow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "etykiety-pol": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "alt-obrazow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "lang-html": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "tytul-dokumentu": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "unikalne-id": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "aria-hidden-bez-fokusu": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "tabindex-niedodatni": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "kolejnosc-naglowkow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "jeden-main": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "powiekszanie-dozwolone": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "poprawne-role-aria": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "odwolania-aria-istnieja": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "struktura-list": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "rozmiar-celu-24px": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "linki-w-tekscie-nie-tylko-kolorem": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "kontrast-tekstu": {
+      "ok": true,
+      "szczegoly": [],
+      "liczba": 0
+     }
+    },
+    "praktyki": {
+     "doctype": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "charset": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "proporcje-obrazow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "bez-zasobow-http": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "target-blank-noopener": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "brak-bledow-konsoli": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "brak-nieudanych-zadan": {
+      "ok": true,
+      "szczegoly": []
+     }
+    },
+    "seo": {
+     "meta-description": {
+      "ok": true,
+      "szczegoly": [
+       "138 znaków"
+      ]
+     },
+     "title": {
+      "ok": true,
+      "szczegoly": [
+       "47 znaków"
+      ]
+     },
+     "viewport": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "indeksowanie-dozwolone": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "canonical": {
+      "ok": true,
+      "szczegoly": [
+       "https://mad-net.pl/monitoring-alarmy.html"
+      ]
+     },
+     "opisowe-linki": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "linki-indeksowalne": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "czytelne-czcionki": {
+      "ok": true,
+      "szczegoly": [
+       "0% tekstu <12px"
+      ]
+     },
+     "dane-strukturalne-poprawne": {
+      "ok": true,
+      "szczegoly": [
+       "1 bloków"
+      ]
+     },
+     "hreflang-lub-lang": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "status-http-200": {
+      "ok": true,
+      "szczegoly": [
+       "200"
+      ]
+     }
+    },
+    "ostrzezenia": {
+     "kontrast-tekst-z-cieniem": {
+      "ok": true,
+      "szczegoly": []
+     }
+    }
+   }
+  },
+  {
+   "profil": "telefon",
+   "strona": "sieci-it.html",
+   "wydajnosc": 99,
+   "dostepnosc": 100,
+   "praktyki": 100,
+   "seo": 100,
+   "metryki": {
+    "FCP": 1520,
+    "LCP": 1520,
+    "CLS": 0,
+    "TBT": 0
+   },
+   "punktyMetryk": {
+    "FCP": 96,
+    "LCP": 100,
+    "TBT": 100,
+    "CLS": 100
+   },
+   "zadania": 10,
+   "kB": 340,
+   "czasLadowania": 4306,
+   "bezCache": [],
+   "blokujace": [
+    "css/uslugi.css",
+    "css/fundament.css",
+    "css/nawigacja.css",
+    "css/oferta.css"
+   ],
+   "zaDuze": [
+    "img/mad-net-logo.png 679×167 → 156×52",
+    "img/mad-net-logo.png 679×167 → 204×60"
+   ],
+   "bezWymiarow": [],
+   "bezLazy": [
+    "home/usluga-it.jpg",
+    "img/mad-net-logo.png"
+   ],
+   "dom": 426,
+   "testy": {
+    "dostepnosc": {
+     "nazwy-przyciskow-i-linkow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "etykiety-pol": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "alt-obrazow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "lang-html": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "tytul-dokumentu": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "unikalne-id": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "aria-hidden-bez-fokusu": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "tabindex-niedodatni": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "kolejnosc-naglowkow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "jeden-main": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "powiekszanie-dozwolone": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "poprawne-role-aria": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "odwolania-aria-istnieja": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "struktura-list": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "rozmiar-celu-24px": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "linki-w-tekscie-nie-tylko-kolorem": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "kontrast-tekstu": {
+      "ok": true,
+      "szczegoly": [],
+      "liczba": 0
+     }
+    },
+    "praktyki": {
+     "doctype": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "charset": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "proporcje-obrazow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "bez-zasobow-http": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "target-blank-noopener": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "brak-bledow-konsoli": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "brak-nieudanych-zadan": {
+      "ok": true,
+      "szczegoly": []
+     }
+    },
+    "seo": {
+     "meta-description": {
+      "ok": true,
+      "szczegoly": [
+       "143 znaków"
+      ]
+     },
+     "title": {
+      "ok": true,
+      "szczegoly": [
+       "38 znaków"
+      ]
+     },
+     "viewport": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "indeksowanie-dozwolone": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "canonical": {
+      "ok": true,
+      "szczegoly": [
+       "https://mad-net.pl/sieci-it.html"
+      ]
+     },
+     "opisowe-linki": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "linki-indeksowalne": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "czytelne-czcionki": {
+      "ok": true,
+      "szczegoly": [
+       "0% tekstu <12px"
+      ]
+     },
+     "dane-strukturalne-poprawne": {
+      "ok": true,
+      "szczegoly": [
+       "1 bloków"
+      ]
+     },
+     "hreflang-lub-lang": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "status-http-200": {
+      "ok": true,
+      "szczegoly": [
+       "200"
+      ]
+     }
+    },
+    "ostrzezenia": {
+     "kontrast-tekst-z-cieniem": {
+      "ok": true,
+      "szczegoly": []
+     }
+    }
+   }
+  },
+  {
+   "profil": "telefon",
+   "strona": "strony-www-hosting.html",
+   "wydajnosc": 99,
+   "dostepnosc": 100,
+   "praktyki": 100,
+   "seo": 100,
+   "metryki": {
+    "FCP": 1676,
+    "LCP": 1676,
+    "CLS": 0,
+    "TBT": 0
+   },
+   "punktyMetryk": {
+    "FCP": 93,
+    "LCP": 99,
+    "TBT": 100,
+    "CLS": 100
+   },
+   "zadania": 10,
+   "kB": 431,
+   "czasLadowania": 4817,
+   "bezCache": [],
+   "blokujace": [
+    "css/uslugi.css",
+    "css/fundament.css",
+    "css/nawigacja.css",
+    "css/oferta.css"
+   ],
+   "zaDuze": [
+    "img/mad-net-logo.png 679×167 → 156×52",
+    "home/latarnia-hero.jpg 1145×546 → 159×117",
+    "home/latarnia-hero.jpg 1145×546 → 214×135",
+    "home/latarnia-hero.jpg 1145×546 → 85×120",
+    "img/mad-net-logo.png 679×167 → 204×60"
+   ],
+   "bezWymiarow": [],
+   "bezLazy": [
+    "home/latarnia-hero.jpg",
+    "home/latarnia-hero.jpg",
+    "home/usluga-www.jpg",
+    "img/mad-net-logo.png"
+   ],
+   "dom": 371,
+   "testy": {
+    "dostepnosc": {
+     "nazwy-przyciskow-i-linkow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "etykiety-pol": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "alt-obrazow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "lang-html": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "tytul-dokumentu": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "unikalne-id": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "aria-hidden-bez-fokusu": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "tabindex-niedodatni": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "kolejnosc-naglowkow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "jeden-main": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "powiekszanie-dozwolone": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "poprawne-role-aria": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "odwolania-aria-istnieja": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "struktura-list": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "rozmiar-celu-24px": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "linki-w-tekscie-nie-tylko-kolorem": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "kontrast-tekstu": {
+      "ok": true,
+      "szczegoly": [],
+      "liczba": 0
+     }
+    },
+    "praktyki": {
+     "doctype": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "charset": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "proporcje-obrazow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "bez-zasobow-http": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "target-blank-noopener": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "brak-bledow-konsoli": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "brak-nieudanych-zadan": {
+      "ok": true,
+      "szczegoly": []
+     }
+    },
+    "seo": {
+     "meta-description": {
+      "ok": true,
+      "szczegoly": [
+       "135 znaków"
+      ]
+     },
+     "title": {
+      "ok": true,
+      "szczegoly": [
+       "43 znaków"
+      ]
+     },
+     "viewport": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "indeksowanie-dozwolone": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "canonical": {
+      "ok": true,
+      "szczegoly": [
+       "https://mad-net.pl/strony-www-hosting.html"
+      ]
+     },
+     "opisowe-linki": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "linki-indeksowalne": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "czytelne-czcionki": {
+      "ok": true,
+      "szczegoly": [
+       "8% tekstu <12px",
+       "4.888px „mad-net.pl”",
+       "7.52px „MAD-NET”",
+       "5.264px „Internet   Usługi   Kont”",
+       "4.888px „INTERNET · MONITORING · ”",
+       "6.392px „Trzebiatów, Rewal i okol”",
+       "5.64px „Sprawdź dostępność”"
+      ]
+     },
+     "dane-strukturalne-poprawne": {
+      "ok": true,
+      "szczegoly": [
+       "1 bloków"
+      ]
+     },
+     "hreflang-lub-lang": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "status-http-200": {
+      "ok": true,
+      "szczegoly": [
+       "200"
+      ]
+     }
+    },
+    "ostrzezenia": {
+     "kontrast-tekst-z-cieniem": {
+      "ok": true,
+      "szczegoly": []
+     }
+    }
+   }
+  },
+  {
+   "profil": "telefon",
+   "strona": "instalacje-tv-sat.html",
+   "wydajnosc": 100,
+   "dostepnosc": 100,
+   "praktyki": 100,
+   "seo": 100,
+   "metryki": {
+    "FCP": 1320,
+    "LCP": 1320,
+    "CLS": 0,
+    "TBT": 0
+   },
+   "punktyMetryk": {
+    "FCP": 98,
+    "LCP": 100,
+    "TBT": 100,
+    "CLS": 100
+   },
+   "zadania": 9,
+   "kB": 301,
+   "czasLadowania": 4121,
+   "bezCache": [],
+   "blokujace": [
+    "css/uslugi.css",
+    "css/fundament.css",
+    "css/nawigacja.css",
+    "css/oferta.css"
+   ],
+   "zaDuze": [
+    "img/mad-net-logo.png 679×167 → 156×52",
+    "img/mad-net-logo.png 679×167 → 204×60"
+   ],
+   "bezWymiarow": [],
+   "bezLazy": [
+    "img/mad-net-logo.png"
+   ],
+   "dom": 377,
+   "testy": {
+    "dostepnosc": {
+     "nazwy-przyciskow-i-linkow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "etykiety-pol": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "alt-obrazow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "lang-html": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "tytul-dokumentu": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "unikalne-id": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "aria-hidden-bez-fokusu": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "tabindex-niedodatni": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "kolejnosc-naglowkow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "jeden-main": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "powiekszanie-dozwolone": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "poprawne-role-aria": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "odwolania-aria-istnieja": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "struktura-list": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "rozmiar-celu-24px": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "linki-w-tekscie-nie-tylko-kolorem": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "kontrast-tekstu": {
+      "ok": true,
+      "szczegoly": [],
+      "liczba": 0
+     }
+    },
+    "praktyki": {
+     "doctype": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "charset": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "proporcje-obrazow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "bez-zasobow-http": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "target-blank-noopener": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "brak-bledow-konsoli": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "brak-nieudanych-zadan": {
+      "ok": true,
+      "szczegoly": []
+     }
+    },
+    "seo": {
+     "meta-description": {
+      "ok": true,
+      "szczegoly": [
+       "137 znaków"
+      ]
+     },
+     "title": {
+      "ok": true,
+      "szczegoly": [
+       "38 znaków"
+      ]
+     },
+     "viewport": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "indeksowanie-dozwolone": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "canonical": {
+      "ok": true,
+      "szczegoly": [
+       "https://mad-net.pl/instalacje-tv-sat.html"
+      ]
+     },
+     "opisowe-linki": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "linki-indeksowalne": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "czytelne-czcionki": {
+      "ok": true,
+      "szczegoly": [
+       "0% tekstu <12px"
+      ]
+     },
+     "dane-strukturalne-poprawne": {
+      "ok": true,
+      "szczegoly": [
+       "1 bloków"
+      ]
+     },
+     "hreflang-lub-lang": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "status-http-200": {
+      "ok": true,
+      "szczegoly": [
+       "200"
+      ]
+     }
+    },
+    "ostrzezenia": {
+     "kontrast-tekst-z-cieniem": {
+      "ok": true,
+      "szczegoly": []
+     }
+    }
+   }
+  },
+  {
+   "profil": "komputer",
+   "strona": "index.html",
+   "wydajnosc": 100,
+   "dostepnosc": 100,
+   "praktyki": 100,
+   "seo": 86,
+   "metryki": {
+    "FCP": 352,
+    "LCP": 428,
+    "CLS": 0,
+    "TBT": 0
+   },
+   "punktyMetryk": {
+    "FCP": 100,
+    "LCP": 100,
+    "TBT": 100,
+    "CLS": 100
+   },
+   "zadania": 67,
+   "kB": 1282,
+   "czasLadowania": 3256,
+   "bezCache": [],
+   "blokujace": [
+    "js/stare-adresy.js",
+    "css/home.css",
+    "css/fundament.css",
+    "css/nawigacja.css",
+    "css/hero.css"
+   ],
+   "zaDuze": [
+    "img/mad-net-logo.png 679×167 → 204×60",
+    "home/latarnia-hero.jpg 1145×546 → 543×338",
+    "home/usluga-monitoring.jpg 516×420 → 323×150",
+    "home/usluga-it.jpg 516×420 → 323×150",
+    "home/usluga-www.jpg 516×420 → 323×150",
+    "home/usluga-anteny.jpg 516×420 → 323×150",
+    "655/1106 256×256 → 133×133",
+    "656/1106 256×256 → 133×133",
+    "657/1106 256×256 → 133×133",
+    "658/1106 256×256 → 133×133",
+    "659/1106 256×256 → 133×133",
+    "655/1107 256×256 → 133×133",
+    "656/1107 256×256 → 133×133",
+    "657/1107 256×256 → 133×133",
+    "658/1107 256×256 → 133×133",
+    "659/1107 256×256 → 133×133",
+    "655/1108 256×256 → 133×133",
+    "656/1108 256×256 → 133×133",
+    "657/1108 256×256 → 133×133",
+    "658/1108 256×256 → 133×133",
+    "659/1108 256×256 → 133×133",
+    "655/1109 256×256 → 133×133",
+    "656/1109 256×256 → 133×133",
+    "657/1109 256×256 → 133×133",
+    "658/1109 256×256 → 133×133",
+    "659/1109 256×256 → 133×133",
+    "655/1110 256×256 → 133×133",
+    "656/1110 256×256 → 133×133",
+    "657/1110 256×256 → 133×133",
+    "658/1110 256×256 → 133×133",
+    "659/1110 256×256 → 133×133",
+    "655/1111 256×256 → 133×133",
+    "656/1111 256×256 → 133×133",
+    "657/1111 256×256 → 133×133",
+    "658/1111 256×256 → 133×133",
+    "659/1111 256×256 → 133×133",
+    "655/1112 256×256 → 133×133",
+    "656/1112 256×256 → 133×133",
+    "657/1112 256×256 → 133×133",
+    "658/1112 256×256 → 133×133",
+    "659/1112 256×256 → 133×133",
+    "655/1113 256×256 → 133×133",
+    "656/1113 256×256 → 133×133",
+    "657/1113 256×256 → 133×133",
+    "658/1113 256×256 → 133×133",
+    "659/1113 256×256 → 133×133",
+    "655/1114 256×256 → 133×133",
+    "656/1114 256×256 → 133×133",
+    "657/1114 256×256 → 133×133",
+    "658/1114 256×256 → 133×133",
+    "659/1114 256×256 → 133×133",
+    "img/mad-net-logo.png 679×167 → 204×60"
+   ],
+   "bezWymiarow": [
+    "home/usluga-internet.jpg",
+    "home/usluga-monitoring.jpg",
+    "home/usluga-it.jpg",
+    "home/usluga-www.jpg",
+    "home/usluga-anteny.jpg",
+    "655/1106",
+    "656/1106",
+    "657/1106",
+    "658/1106",
+    "659/1106",
+    "655/1107",
+    "656/1107",
+    "657/1107",
+    "658/1107",
+    "659/1107",
+    "655/1108",
+    "656/1108",
+    "657/1108",
+    "658/1108",
+    "659/1108",
+    "655/1109",
+    "656/1109",
+    "657/1109",
+    "658/1109",
+    "659/1109",
+    "655/1110",
+    "656/1110",
+    "657/1110",
+    "658/1110",
+    "659/1110",
+    "655/1111",
+    "656/1111",
+    "657/1111",
+    "658/1111",
+    "659/1111",
+    "655/1112",
+    "656/1112",
+    "657/1112",
+    "658/1112",
+    "659/1112",
+    "655/1113",
+    "656/1113",
+    "657/1113",
+    "658/1113",
+    "659/1113",
+    "655/1114",
+    "656/1114",
+    "657/1114",
+    "658/1114",
+    "659/1114"
+   ],
+   "bezLazy": [
+    "655/1106",
+    "656/1106",
+    "657/1106",
+    "658/1106",
+    "659/1106",
+    "655/1107",
+    "656/1107",
+    "657/1107",
+    "658/1107",
+    "659/1107",
+    "655/1108",
+    "656/1108",
+    "657/1108",
+    "658/1108",
+    "659/1108",
+    "655/1109",
+    "656/1109",
+    "657/1109",
+    "658/1109",
+    "659/1109",
+    "655/1110",
+    "656/1110",
+    "657/1110",
+    "658/1110",
+    "659/1110",
+    "655/1111",
+    "656/1111",
+    "657/1111",
+    "658/1111",
+    "659/1111",
+    "655/1112",
+    "656/1112",
+    "657/1112",
+    "658/1112",
+    "659/1112",
+    "655/1113",
+    "656/1113",
+    "657/1113",
+    "658/1113",
+    "659/1113",
+    "655/1114",
+    "656/1114",
+    "657/1114",
+    "658/1114",
+    "659/1114",
+    "img/mad-net-logo.png"
+   ],
+   "dom": 929,
+   "testy": {
+    "dostepnosc": {
+     "nazwy-przyciskow-i-linkow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "etykiety-pol": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "alt-obrazow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "lang-html": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "tytul-dokumentu": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "unikalne-id": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "aria-hidden-bez-fokusu": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "tabindex-niedodatni": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "kolejnosc-naglowkow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "jeden-main": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "powiekszanie-dozwolone": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "poprawne-role-aria": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "odwolania-aria-istnieja": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "struktura-list": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "rozmiar-celu-24px": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "linki-w-tekscie-nie-tylko-kolorem": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "kontrast-tekstu": {
+      "ok": true,
+      "szczegoly": [],
+      "liczba": 0
+     }
+    },
+    "praktyki": {
+     "doctype": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "charset": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "proporcje-obrazow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "bez-zasobow-http": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "target-blank-noopener": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "brak-bledow-konsoli": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "brak-nieudanych-zadan": {
+      "ok": true,
+      "szczegoly": []
+     }
+    },
+    "seo": {
+     "meta-description": {
+      "ok": true,
+      "szczegoly": [
+       "133 znaków"
+      ]
+     },
+     "title": {
+      "ok": true,
+      "szczegoly": [
+       "58 znaków"
+      ]
+     },
+     "viewport": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "indeksowanie-dozwolone": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "canonical": {
+      "ok": true,
+      "szczegoly": [
+       "https://mad-net.pl/"
+      ]
+     },
+     "opisowe-linki": {
+      "ok": false,
+      "szczegoly": [
+       "Start"
+      ]
+     },
+     "linki-indeksowalne": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "czytelne-czcionki": {
+      "ok": true,
+      "szczegoly": [
+       "7% tekstu <12px",
+       "10.5px „Pustkowo”",
+       "10.5px „Ninikowo”",
+       "10.5px „Darżewo”",
+       "10.5px „Gostyń”",
+       "10.5px „Gostyniec”",
+       "10.5px „Świerzno”"
+      ]
+     },
+     "dane-strukturalne-poprawne": {
+      "ok": true,
+      "szczegoly": [
+       "1 bloków"
+      ]
+     },
+     "hreflang-lub-lang": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "status-http-200": {
+      "ok": true,
+      "szczegoly": [
+       "200"
+      ]
+     }
+    },
+    "ostrzezenia": {
+     "kontrast-tekst-z-cieniem": {
+      "ok": false,
+      "szczegoly": [
+       "span.napis-mapy „Gryfice” 3.65<4.5 (ma cień)"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "profil": "komputer",
+   "strona": "cennik.html",
+   "wydajnosc": 98,
+   "dostepnosc": 100,
+   "praktyki": 100,
+   "seo": 86,
+   "metryki": {
+    "FCP": 664,
+    "LCP": 1108,
+    "CLS": 0.008,
+    "TBT": 0
+   },
+   "punktyMetryk": {
+    "FCP": 98,
+    "LCP": 92,
+    "TBT": 100,
+    "CLS": 100
+   },
+   "zadania": 20,
+   "kB": 2773,
+   "czasLadowania": 4350,
+   "bezCache": [],
+   "blokujace": [
+    "leaflet/leaflet.css",
+    "css/styles.css",
+    "css/hero-hybryda.css",
+    "css/sprzet-fiber.css",
+    "css/fundament.css",
+    "css/nawigacja.css",
+    "css/dostepnosc.css"
+   ],
+   "zaDuze": [
+    "img/mad-net-logo.png 679×167 → 204×60",
+    "img/mad-net-logo.png 679×167 → 130×35",
+    "img/mad-net-logo.png 679×167 → 204×60"
+   ],
+   "bezWymiarow": [
+    "img/mad-net-logo.png"
+   ],
+   "bezLazy": [
+    "img/mad-net-logo.png",
+    "img/mad-net-logo.png"
+   ],
+   "dom": 1463,
+   "testy": {
+    "dostepnosc": {
+     "nazwy-przyciskow-i-linkow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "etykiety-pol": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "alt-obrazow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "lang-html": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "tytul-dokumentu": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "unikalne-id": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "aria-hidden-bez-fokusu": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "tabindex-niedodatni": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "kolejnosc-naglowkow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "jeden-main": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "powiekszanie-dozwolone": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "poprawne-role-aria": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "odwolania-aria-istnieja": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "struktura-list": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "rozmiar-celu-24px": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "linki-w-tekscie-nie-tylko-kolorem": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "kontrast-tekstu": {
+      "ok": true,
+      "szczegoly": [],
+      "liczba": 0
+     }
+    },
+    "praktyki": {
+     "doctype": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "charset": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "proporcje-obrazow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "bez-zasobow-http": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "target-blank-noopener": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "brak-bledow-konsoli": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "brak-nieudanych-zadan": {
+      "ok": true,
+      "szczegoly": []
+     }
+    },
+    "seo": {
+     "meta-description": {
+      "ok": true,
+      "szczegoly": [
+       "122 znaków"
+      ]
+     },
+     "title": {
+      "ok": true,
+      "szczegoly": [
+       "52 znaków"
+      ]
+     },
+     "viewport": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "indeksowanie-dozwolone": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "canonical": {
+      "ok": true,
+      "szczegoly": [
+       "https://mad-net.pl/cennik.html"
+      ]
+     },
+     "opisowe-linki": {
+      "ok": false,
+      "szczegoly": [
+       "Start"
+      ]
+     },
+     "linki-indeksowalne": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "czytelne-czcionki": {
+      "ok": true,
+      "szczegoly": [
+       "7% tekstu <12px",
+       "0px „▣”",
+       "10px „JEDNO URZĄDZENIE · WIELE”",
+       "10px „3 warianty”",
+       "10px „MAD-NET · SWITCH”",
+       "8px „PWR”",
+       "7px „Mb/s”"
+      ]
+     },
+     "dane-strukturalne-poprawne": {
+      "ok": true,
+      "szczegoly": [
+       "1 bloków"
+      ]
+     },
+     "hreflang-lub-lang": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "status-http-200": {
+      "ok": true,
+      "szczegoly": [
+       "200"
+      ]
+     }
+    },
+    "ostrzezenia": {
+     "kontrast-tekst-z-cieniem": {
+      "ok": false,
+      "szczegoly": [
+       "span.compare-package-name „FIBER-50” 3.01<4.5 (ma cień)",
+       "span.compare-package-name „FIBER-100” 3.01<4.5 (ma cień)",
+       "span.compare-package-name „FIBER-300” 3.01<4.5 (ma cień)"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "profil": "komputer",
+   "strona": "uslugi.html",
+   "wydajnosc": 100,
+   "dostepnosc": 100,
+   "praktyki": 100,
+   "seo": 86,
+   "metryki": {
+    "FCP": 208,
+    "LCP": 208,
+    "CLS": 0,
+    "TBT": 0
+   },
+   "punktyMetryk": {
+    "FCP": 100,
+    "LCP": 100,
+    "TBT": 100,
+    "CLS": 100
+   },
+   "zadania": 12,
+   "kB": 419,
+   "czasLadowania": 2500,
+   "bezCache": [],
+   "blokujace": [
+    "css/uslugi.css",
+    "css/fundament.css",
+    "css/nawigacja.css"
+   ],
+   "zaDuze": [
+    "img/mad-net-logo.png 679×167 → 204×60",
+    "img/mad-net-logo.png 679×167 → 204×60"
+   ],
+   "bezWymiarow": [],
+   "bezLazy": [
+    "img/mad-net-logo.png"
+   ],
+   "dom": 285,
+   "testy": {
+    "dostepnosc": {
+     "nazwy-przyciskow-i-linkow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "etykiety-pol": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "alt-obrazow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "lang-html": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "tytul-dokumentu": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "unikalne-id": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "aria-hidden-bez-fokusu": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "tabindex-niedodatni": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "kolejnosc-naglowkow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "jeden-main": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "powiekszanie-dozwolone": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "poprawne-role-aria": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "odwolania-aria-istnieja": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "struktura-list": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "rozmiar-celu-24px": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "linki-w-tekscie-nie-tylko-kolorem": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "kontrast-tekstu": {
+      "ok": true,
+      "szczegoly": [],
+      "liczba": 0
+     }
+    },
+    "praktyki": {
+     "doctype": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "charset": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "proporcje-obrazow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "bez-zasobow-http": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "target-blank-noopener": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "brak-bledow-konsoli": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "brak-nieudanych-zadan": {
+      "ok": true,
+      "szczegoly": []
+     }
+    },
+    "seo": {
+     "meta-description": {
+      "ok": true,
+      "szczegoly": [
+       "152 znaków"
+      ]
+     },
+     "title": {
+      "ok": true,
+      "szczegoly": [
+       "14 znaków"
+      ]
+     },
+     "viewport": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "indeksowanie-dozwolone": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "canonical": {
+      "ok": true,
+      "szczegoly": [
+       "https://mad-net.pl/uslugi.html"
+      ]
+     },
+     "opisowe-linki": {
+      "ok": false,
+      "szczegoly": [
+       "Start"
+      ]
+     },
+     "linki-indeksowalne": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "czytelne-czcionki": {
+      "ok": true,
+      "szczegoly": [
+       "1% tekstu <12px",
+       "11px „Strona główna”",
+       "11px „/”",
+       "11px „Usługi”"
+      ]
+     },
+     "dane-strukturalne-poprawne": {
+      "ok": true,
+      "szczegoly": [
+       "1 bloków"
+      ]
+     },
+     "hreflang-lub-lang": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "status-http-200": {
+      "ok": true,
+      "szczegoly": [
+       "200"
+      ]
+     }
+    },
+    "ostrzezenia": {
+     "kontrast-tekst-z-cieniem": {
+      "ok": true,
+      "szczegoly": []
+     }
+    }
+   }
+  },
+  {
+   "profil": "komputer",
+   "strona": "kontakt.html",
+   "wydajnosc": 100,
+   "dostepnosc": 100,
+   "praktyki": 100,
+   "seo": 86,
+   "metryki": {
+    "FCP": 256,
+    "LCP": 256,
+    "CLS": 0,
+    "TBT": 0
+   },
+   "punktyMetryk": {
+    "FCP": 100,
+    "LCP": 100,
+    "TBT": 100,
+    "CLS": 100
+   },
+   "zadania": 8,
+   "kB": 256,
+   "czasLadowania": 2423,
+   "bezCache": [],
+   "blokujace": [
+    "css/uslugi.css",
+    "css/fundament.css",
+    "css/nawigacja.css",
+    "css/kontakt.css"
+   ],
+   "zaDuze": [
+    "img/mad-net-logo.png 679×167 → 204×60",
+    "img/mad-net-logo.png 679×167 → 204×60"
+   ],
+   "bezWymiarow": [],
+   "bezLazy": [
+    "img/mad-net-logo.png"
+   ],
+   "dom": 272,
+   "testy": {
+    "dostepnosc": {
+     "nazwy-przyciskow-i-linkow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "etykiety-pol": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "alt-obrazow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "lang-html": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "tytul-dokumentu": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "unikalne-id": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "aria-hidden-bez-fokusu": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "tabindex-niedodatni": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "kolejnosc-naglowkow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "jeden-main": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "powiekszanie-dozwolone": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "poprawne-role-aria": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "odwolania-aria-istnieja": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "struktura-list": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "rozmiar-celu-24px": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "linki-w-tekscie-nie-tylko-kolorem": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "kontrast-tekstu": {
+      "ok": true,
+      "szczegoly": [],
+      "liczba": 0
+     }
+    },
+    "praktyki": {
+     "doctype": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "charset": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "proporcje-obrazow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "bez-zasobow-http": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "target-blank-noopener": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "brak-bledow-konsoli": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "brak-nieudanych-zadan": {
+      "ok": true,
+      "szczegoly": []
+     }
+    },
+    "seo": {
+     "meta-description": {
+      "ok": true,
+      "szczegoly": [
+       "112 znaków"
+      ]
+     },
+     "title": {
+      "ok": true,
+      "szczegoly": [
+       "17 znaków"
+      ]
+     },
+     "viewport": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "indeksowanie-dozwolone": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "canonical": {
+      "ok": true,
+      "szczegoly": [
+       "https://mad-net.pl/kontakt.html"
+      ]
+     },
+     "opisowe-linki": {
+      "ok": false,
+      "szczegoly": [
+       "Start"
+      ]
+     },
+     "linki-indeksowalne": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "czytelne-czcionki": {
+      "ok": true,
+      "szczegoly": [
+       "0% tekstu <12px"
+      ]
+     },
+     "dane-strukturalne-poprawne": {
+      "ok": true,
+      "szczegoly": [
+       "1 bloków"
+      ]
+     },
+     "hreflang-lub-lang": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "status-http-200": {
+      "ok": true,
+      "szczegoly": [
+       "200"
+      ]
+     }
+    },
+    "ostrzezenia": {
+     "kontrast-tekst-z-cieniem": {
+      "ok": true,
+      "szczegoly": []
+     }
+    }
+   }
+  },
+  {
+   "profil": "komputer",
+   "strona": "o-firmie.html",
+   "wydajnosc": 100,
+   "dostepnosc": 100,
+   "praktyki": 100,
+   "seo": 86,
+   "metryki": {
+    "FCP": 224,
+    "LCP": 224,
+    "CLS": 0,
+    "TBT": 0
+   },
+   "punktyMetryk": {
+    "FCP": 100,
+    "LCP": 100,
+    "TBT": 100,
+    "CLS": 100
+   },
+   "zadania": 9,
+   "kB": 265,
+   "czasLadowania": 2384,
+   "bezCache": [],
+   "blokujace": [
+    "css/uslugi.css",
+    "css/fundament.css",
+    "css/nawigacja.css",
+    "css/kontakt.css"
+   ],
+   "zaDuze": [
+    "img/mad-net-logo.png 679×167 → 204×60",
+    "img/mad-net-logo.png 679×167 → 204×60"
+   ],
+   "bezWymiarow": [],
+   "bezLazy": [
+    "img/mad-net-logo.png"
+   ],
+   "dom": 336,
+   "testy": {
+    "dostepnosc": {
+     "nazwy-przyciskow-i-linkow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "etykiety-pol": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "alt-obrazow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "lang-html": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "tytul-dokumentu": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "unikalne-id": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "aria-hidden-bez-fokusu": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "tabindex-niedodatni": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "kolejnosc-naglowkow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "jeden-main": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "powiekszanie-dozwolone": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "poprawne-role-aria": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "odwolania-aria-istnieja": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "struktura-list": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "rozmiar-celu-24px": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "linki-w-tekscie-nie-tylko-kolorem": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "kontrast-tekstu": {
+      "ok": true,
+      "szczegoly": [],
+      "liczba": 0
+     }
+    },
+    "praktyki": {
+     "doctype": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "charset": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "proporcje-obrazow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "bez-zasobow-http": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "target-blank-noopener": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "brak-bledow-konsoli": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "brak-nieudanych-zadan": {
+      "ok": true,
+      "szczegoly": []
+     }
+    },
+    "seo": {
+     "meta-description": {
+      "ok": true,
+      "szczegoly": [
+       "145 znaków"
+      ]
+     },
+     "title": {
+      "ok": true,
+      "szczegoly": [
+       "18 znaków"
+      ]
+     },
+     "viewport": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "indeksowanie-dozwolone": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "canonical": {
+      "ok": true,
+      "szczegoly": [
+       "https://mad-net.pl/o-firmie.html"
+      ]
+     },
+     "opisowe-linki": {
+      "ok": false,
+      "szczegoly": [
+       "Start"
+      ]
+     },
+     "linki-indeksowalne": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "czytelne-czcionki": {
+      "ok": true,
+      "szczegoly": [
+       "0% tekstu <12px"
+      ]
+     },
+     "dane-strukturalne-poprawne": {
+      "ok": true,
+      "szczegoly": [
+       "1 bloków"
+      ]
+     },
+     "hreflang-lub-lang": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "status-http-200": {
+      "ok": true,
+      "szczegoly": [
+       "200"
+      ]
+     }
+    },
+    "ostrzezenia": {
+     "kontrast-tekst-z-cieniem": {
+      "ok": true,
+      "szczegoly": []
+     }
+    }
+   }
+  },
+  {
+   "profil": "komputer",
+   "strona": "mapa-strony.html",
+   "wydajnosc": 100,
+   "dostepnosc": 100,
+   "praktyki": 100,
+   "seo": 86,
+   "metryki": {
+    "FCP": 220,
+    "LCP": 220,
+    "CLS": 0,
+    "TBT": 0
+   },
+   "punktyMetryk": {
+    "FCP": 100,
+    "LCP": 100,
+    "TBT": 100,
+    "CLS": 100
+   },
+   "zadania": 8,
+   "kB": 252,
+   "czasLadowania": 2389,
+   "bezCache": [],
+   "blokujace": [
+    "css/uslugi.css",
+    "css/fundament.css",
+    "css/nawigacja.css",
+    "css/kontakt.css"
+   ],
+   "zaDuze": [
+    "img/mad-net-logo.png 679×167 → 204×60",
+    "img/mad-net-logo.png 679×167 → 204×60"
+   ],
+   "bezWymiarow": [],
+   "bezLazy": [
+    "img/mad-net-logo.png"
+   ],
+   "dom": 229,
+   "testy": {
+    "dostepnosc": {
+     "nazwy-przyciskow-i-linkow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "etykiety-pol": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "alt-obrazow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "lang-html": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "tytul-dokumentu": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "unikalne-id": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "aria-hidden-bez-fokusu": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "tabindex-niedodatni": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "kolejnosc-naglowkow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "jeden-main": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "powiekszanie-dozwolone": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "poprawne-role-aria": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "odwolania-aria-istnieja": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "struktura-list": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "rozmiar-celu-24px": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "linki-w-tekscie-nie-tylko-kolorem": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "kontrast-tekstu": {
+      "ok": true,
+      "szczegoly": [],
+      "liczba": 0
+     }
+    },
+    "praktyki": {
+     "doctype": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "charset": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "proporcje-obrazow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "bez-zasobow-http": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "target-blank-noopener": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "brak-bledow-konsoli": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "brak-nieudanych-zadan": {
+      "ok": true,
+      "szczegoly": []
+     }
+    },
+    "seo": {
+     "meta-description": {
+      "ok": true,
+      "szczegoly": [
+       "100 znaków"
+      ]
+     },
+     "title": {
+      "ok": true,
+      "szczegoly": [
+       "21 znaków"
+      ]
+     },
+     "viewport": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "indeksowanie-dozwolone": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "canonical": {
+      "ok": true,
+      "szczegoly": [
+       "https://mad-net.pl/mapa-strony.html"
+      ]
+     },
+     "opisowe-linki": {
+      "ok": false,
+      "szczegoly": [
+       "Start"
+      ]
+     },
+     "linki-indeksowalne": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "czytelne-czcionki": {
+      "ok": true,
+      "szczegoly": [
+       "0% tekstu <12px"
+      ]
+     },
+     "dane-strukturalne-poprawne": {
+      "ok": true,
+      "szczegoly": [
+       "1 bloków"
+      ]
+     },
+     "hreflang-lub-lang": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "status-http-200": {
+      "ok": true,
+      "szczegoly": [
+       "200"
+      ]
+     }
+    },
+    "ostrzezenia": {
+     "kontrast-tekst-z-cieniem": {
+      "ok": true,
+      "szczegoly": []
+     }
+    }
+   }
+  },
+  {
+   "profil": "komputer",
+   "strona": "internet.html",
+   "wydajnosc": 92,
+   "dostepnosc": 100,
+   "praktyki": 100,
+   "seo": 86,
+   "metryki": {
+    "FCP": 324,
+    "LCP": 1824,
+    "CLS": 0,
+    "TBT": 0
+   },
+   "punktyMetryk": {
+    "FCP": 100,
+    "LCP": 69,
+    "TBT": 100,
+    "CLS": 100
+   },
+   "zadania": 11,
+   "kB": 2231,
+   "czasLadowania": 3941,
+   "bezCache": [],
+   "blokujace": [
+    "css/uslugi.css",
+    "css/fundament.css",
+    "css/nawigacja.css",
+    "css/oferta.css",
+    "css/internet-rack.css"
+   ],
+   "zaDuze": [
+    "img/mad-net-logo.png 679×167 → 204×60",
+    "img/mad-net-logo.png 679×167 → 204×60"
+   ],
+   "bezWymiarow": [],
+   "bezLazy": [
+    "img/mad-net-logo.png"
+   ],
+   "dom": 612,
+   "testy": {
+    "dostepnosc": {
+     "nazwy-przyciskow-i-linkow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "etykiety-pol": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "alt-obrazow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "lang-html": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "tytul-dokumentu": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "unikalne-id": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "aria-hidden-bez-fokusu": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "tabindex-niedodatni": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "kolejnosc-naglowkow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "jeden-main": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "powiekszanie-dozwolone": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "poprawne-role-aria": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "odwolania-aria-istnieja": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "struktura-list": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "rozmiar-celu-24px": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "linki-w-tekscie-nie-tylko-kolorem": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "kontrast-tekstu": {
+      "ok": true,
+      "szczegoly": [],
+      "liczba": 0
+     }
+    },
+    "praktyki": {
+     "doctype": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "charset": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "proporcje-obrazow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "bez-zasobow-http": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "target-blank-noopener": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "brak-bledow-konsoli": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "brak-nieudanych-zadan": {
+      "ok": true,
+      "szczegoly": []
+     }
+    },
+    "seo": {
+     "meta-description": {
+      "ok": true,
+      "szczegoly": [
+       "132 znaków"
+      ]
+     },
+     "title": {
+      "ok": true,
+      "szczegoly": [
+       "35 znaków"
+      ]
+     },
+     "viewport": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "indeksowanie-dozwolone": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "canonical": {
+      "ok": true,
+      "szczegoly": [
+       "https://mad-net.pl/internet.html"
+      ]
+     },
+     "opisowe-linki": {
+      "ok": false,
+      "szczegoly": [
+       "Start"
+      ]
+     },
+     "linki-indeksowalne": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "czytelne-czcionki": {
+      "ok": true,
+      "szczegoly": [
+       "0% tekstu <12px"
+      ]
+     },
+     "dane-strukturalne-poprawne": {
+      "ok": true,
+      "szczegoly": [
+       "1 bloków"
+      ]
+     },
+     "hreflang-lub-lang": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "status-http-200": {
+      "ok": true,
+      "szczegoly": [
+       "200"
+      ]
+     }
+    },
+    "ostrzezenia": {
+     "kontrast-tekst-z-cieniem": {
+      "ok": true,
+      "szczegoly": []
+     }
+    }
+   }
+  },
+  {
+   "profil": "komputer",
+   "strona": "monitoring-alarmy.html",
+   "wydajnosc": 100,
+   "dostepnosc": 100,
+   "praktyki": 100,
+   "seo": 86,
+   "metryki": {
+    "FCP": 284,
+    "LCP": 284,
+    "CLS": 0,
+    "TBT": 0
+   },
+   "punktyMetryk": {
+    "FCP": 100,
+    "LCP": 100,
+    "TBT": 100,
+    "CLS": 100
+   },
+   "zadania": 9,
+   "kB": 300,
+   "czasLadowania": 2429,
+   "bezCache": [],
+   "blokujace": [
+    "css/uslugi.css",
+    "css/fundament.css",
+    "css/nawigacja.css",
+    "css/oferta.css"
+   ],
+   "zaDuze": [
+    "img/mad-net-logo.png 679×167 → 204×60",
+    "img/mad-net-logo.png 679×167 → 204×60"
+   ],
+   "bezWymiarow": [],
+   "bezLazy": [
+    "img/mad-net-logo.png"
+   ],
+   "dom": 368,
+   "testy": {
+    "dostepnosc": {
+     "nazwy-przyciskow-i-linkow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "etykiety-pol": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "alt-obrazow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "lang-html": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "tytul-dokumentu": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "unikalne-id": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "aria-hidden-bez-fokusu": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "tabindex-niedodatni": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "kolejnosc-naglowkow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "jeden-main": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "powiekszanie-dozwolone": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "poprawne-role-aria": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "odwolania-aria-istnieja": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "struktura-list": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "rozmiar-celu-24px": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "linki-w-tekscie-nie-tylko-kolorem": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "kontrast-tekstu": {
+      "ok": true,
+      "szczegoly": [],
+      "liczba": 0
+     }
+    },
+    "praktyki": {
+     "doctype": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "charset": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "proporcje-obrazow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "bez-zasobow-http": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "target-blank-noopener": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "brak-bledow-konsoli": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "brak-nieudanych-zadan": {
+      "ok": true,
+      "szczegoly": []
+     }
+    },
+    "seo": {
+     "meta-description": {
+      "ok": true,
+      "szczegoly": [
+       "138 znaków"
+      ]
+     },
+     "title": {
+      "ok": true,
+      "szczegoly": [
+       "47 znaków"
+      ]
+     },
+     "viewport": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "indeksowanie-dozwolone": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "canonical": {
+      "ok": true,
+      "szczegoly": [
+       "https://mad-net.pl/monitoring-alarmy.html"
+      ]
+     },
+     "opisowe-linki": {
+      "ok": false,
+      "szczegoly": [
+       "Start"
+      ]
+     },
+     "linki-indeksowalne": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "czytelne-czcionki": {
+      "ok": true,
+      "szczegoly": [
+       "0% tekstu <12px"
+      ]
+     },
+     "dane-strukturalne-poprawne": {
+      "ok": true,
+      "szczegoly": [
+       "1 bloków"
+      ]
+     },
+     "hreflang-lub-lang": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "status-http-200": {
+      "ok": true,
+      "szczegoly": [
+       "200"
+      ]
+     }
+    },
+    "ostrzezenia": {
+     "kontrast-tekst-z-cieniem": {
+      "ok": true,
+      "szczegoly": []
+     }
+    }
+   }
+  },
+  {
+   "profil": "komputer",
+   "strona": "sieci-it.html",
+   "wydajnosc": 100,
+   "dostepnosc": 100,
+   "praktyki": 100,
+   "seo": 86,
+   "metryki": {
+    "FCP": 328,
+    "LCP": 328,
+    "CLS": 0,
+    "TBT": 0
+   },
+   "punktyMetryk": {
+    "FCP": 100,
+    "LCP": 100,
+    "TBT": 100,
+    "CLS": 100
+   },
+   "zadania": 10,
+   "kB": 340,
+   "czasLadowania": 2452,
+   "bezCache": [],
+   "blokujace": [
+    "css/uslugi.css",
+    "css/fundament.css",
+    "css/nawigacja.css",
+    "css/oferta.css"
+   ],
+   "zaDuze": [
+    "img/mad-net-logo.png 679×167 → 204×60",
+    "img/mad-net-logo.png 679×167 → 204×60"
+   ],
+   "bezWymiarow": [],
+   "bezLazy": [
+    "home/usluga-it.jpg",
+    "img/mad-net-logo.png"
+   ],
+   "dom": 426,
+   "testy": {
+    "dostepnosc": {
+     "nazwy-przyciskow-i-linkow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "etykiety-pol": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "alt-obrazow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "lang-html": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "tytul-dokumentu": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "unikalne-id": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "aria-hidden-bez-fokusu": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "tabindex-niedodatni": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "kolejnosc-naglowkow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "jeden-main": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "powiekszanie-dozwolone": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "poprawne-role-aria": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "odwolania-aria-istnieja": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "struktura-list": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "rozmiar-celu-24px": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "linki-w-tekscie-nie-tylko-kolorem": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "kontrast-tekstu": {
+      "ok": true,
+      "szczegoly": [],
+      "liczba": 0
+     }
+    },
+    "praktyki": {
+     "doctype": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "charset": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "proporcje-obrazow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "bez-zasobow-http": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "target-blank-noopener": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "brak-bledow-konsoli": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "brak-nieudanych-zadan": {
+      "ok": true,
+      "szczegoly": []
+     }
+    },
+    "seo": {
+     "meta-description": {
+      "ok": true,
+      "szczegoly": [
+       "143 znaków"
+      ]
+     },
+     "title": {
+      "ok": true,
+      "szczegoly": [
+       "38 znaków"
+      ]
+     },
+     "viewport": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "indeksowanie-dozwolone": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "canonical": {
+      "ok": true,
+      "szczegoly": [
+       "https://mad-net.pl/sieci-it.html"
+      ]
+     },
+     "opisowe-linki": {
+      "ok": false,
+      "szczegoly": [
+       "Start"
+      ]
+     },
+     "linki-indeksowalne": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "czytelne-czcionki": {
+      "ok": true,
+      "szczegoly": [
+       "0% tekstu <12px"
+      ]
+     },
+     "dane-strukturalne-poprawne": {
+      "ok": true,
+      "szczegoly": [
+       "1 bloków"
+      ]
+     },
+     "hreflang-lub-lang": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "status-http-200": {
+      "ok": true,
+      "szczegoly": [
+       "200"
+      ]
+     }
+    },
+    "ostrzezenia": {
+     "kontrast-tekst-z-cieniem": {
+      "ok": true,
+      "szczegoly": []
+     }
+    }
+   }
+  },
+  {
+   "profil": "komputer",
+   "strona": "strony-www-hosting.html",
+   "wydajnosc": 100,
+   "dostepnosc": 100,
+   "praktyki": 100,
+   "seo": 86,
+   "metryki": {
+    "FCP": 356,
+    "LCP": 404,
+    "CLS": 0,
+    "TBT": 0
+   },
+   "punktyMetryk": {
+    "FCP": 100,
+    "LCP": 100,
+    "TBT": 100,
+    "CLS": 100
+   },
+   "zadania": 10,
+   "kB": 431,
+   "czasLadowania": 2531,
+   "bezCache": [],
+   "blokujace": [
+    "css/uslugi.css",
+    "css/fundament.css",
+    "css/nawigacja.css",
+    "css/oferta.css"
+   ],
+   "zaDuze": [
+    "img/mad-net-logo.png 679×167 → 204×60",
+    "home/latarnia-hero.jpg 1145×546 → 292×222",
+    "home/latarnia-hero.jpg 1145×546 → 205×126",
+    "home/latarnia-hero.jpg 1145×546 → 80×110",
+    "img/mad-net-logo.png 679×167 → 204×60"
+   ],
+   "bezWymiarow": [],
+   "bezLazy": [
+    "home/usluga-www.jpg",
+    "img/mad-net-logo.png"
+   ],
+   "dom": 371,
+   "testy": {
+    "dostepnosc": {
+     "nazwy-przyciskow-i-linkow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "etykiety-pol": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "alt-obrazow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "lang-html": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "tytul-dokumentu": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "unikalne-id": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "aria-hidden-bez-fokusu": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "tabindex-niedodatni": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "kolejnosc-naglowkow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "jeden-main": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "powiekszanie-dozwolone": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "poprawne-role-aria": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "odwolania-aria-istnieja": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "struktura-list": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "rozmiar-celu-24px": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "linki-w-tekscie-nie-tylko-kolorem": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "kontrast-tekstu": {
+      "ok": true,
+      "szczegoly": [],
+      "liczba": 0
+     }
+    },
+    "praktyki": {
+     "doctype": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "charset": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "proporcje-obrazow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "bez-zasobow-http": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "target-blank-noopener": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "brak-bledow-konsoli": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "brak-nieudanych-zadan": {
+      "ok": true,
+      "szczegoly": []
+     }
+    },
+    "seo": {
+     "meta-description": {
+      "ok": true,
+      "szczegoly": [
+       "135 znaków"
+      ]
+     },
+     "title": {
+      "ok": true,
+      "szczegoly": [
+       "43 znaków"
+      ]
+     },
+     "viewport": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "indeksowanie-dozwolone": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "canonical": {
+      "ok": true,
+      "szczegoly": [
+       "https://mad-net.pl/strony-www-hosting.html"
+      ]
+     },
+     "opisowe-linki": {
+      "ok": false,
+      "szczegoly": [
+       "Start"
+      ]
+     },
+     "linki-indeksowalne": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "czytelne-czcionki": {
+      "ok": true,
+      "szczegoly": [
+       "7% tekstu <12px",
+       "8.88469px „mad-net.pl”",
+       "9.56812px „Internet   Usługi   Kont”",
+       "8.88469px „INTERNET · MONITORING · ”",
+       "11.6184px „Trzebiatów, Rewal i okol”",
+       "10.2516px „Sprawdź dostępność”",
+       "9.56812px „LAN · FIBER · AIR”"
+      ]
+     },
+     "dane-strukturalne-poprawne": {
+      "ok": true,
+      "szczegoly": [
+       "1 bloków"
+      ]
+     },
+     "hreflang-lub-lang": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "status-http-200": {
+      "ok": true,
+      "szczegoly": [
+       "200"
+      ]
+     }
+    },
+    "ostrzezenia": {
+     "kontrast-tekst-z-cieniem": {
+      "ok": true,
+      "szczegoly": []
+     }
+    }
+   }
+  },
+  {
+   "profil": "komputer",
+   "strona": "instalacje-tv-sat.html",
+   "wydajnosc": 100,
+   "dostepnosc": 100,
+   "praktyki": 100,
+   "seo": 86,
+   "metryki": {
+    "FCP": 284,
+    "LCP": 284,
+    "CLS": 0,
+    "TBT": 0
+   },
+   "punktyMetryk": {
+    "FCP": 100,
+    "LCP": 100,
+    "TBT": 100,
+    "CLS": 100
+   },
+   "zadania": 9,
+   "kB": 301,
+   "czasLadowania": 2420,
+   "bezCache": [],
+   "blokujace": [
+    "css/uslugi.css",
+    "css/fundament.css",
+    "css/nawigacja.css",
+    "css/oferta.css"
+   ],
+   "zaDuze": [
+    "img/mad-net-logo.png 679×167 → 204×60",
+    "img/mad-net-logo.png 679×167 → 204×60"
+   ],
+   "bezWymiarow": [],
+   "bezLazy": [
+    "img/mad-net-logo.png"
+   ],
+   "dom": 377,
+   "testy": {
+    "dostepnosc": {
+     "nazwy-przyciskow-i-linkow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "etykiety-pol": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "alt-obrazow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "lang-html": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "tytul-dokumentu": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "unikalne-id": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "aria-hidden-bez-fokusu": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "tabindex-niedodatni": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "kolejnosc-naglowkow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "jeden-main": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "powiekszanie-dozwolone": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "poprawne-role-aria": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "odwolania-aria-istnieja": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "struktura-list": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "rozmiar-celu-24px": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "linki-w-tekscie-nie-tylko-kolorem": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "kontrast-tekstu": {
+      "ok": true,
+      "szczegoly": [],
+      "liczba": 0
+     }
+    },
+    "praktyki": {
+     "doctype": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "charset": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "proporcje-obrazow": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "bez-zasobow-http": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "target-blank-noopener": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "brak-bledow-konsoli": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "brak-nieudanych-zadan": {
+      "ok": true,
+      "szczegoly": []
+     }
+    },
+    "seo": {
+     "meta-description": {
+      "ok": true,
+      "szczegoly": [
+       "137 znaków"
+      ]
+     },
+     "title": {
+      "ok": true,
+      "szczegoly": [
+       "38 znaków"
+      ]
+     },
+     "viewport": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "indeksowanie-dozwolone": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "canonical": {
+      "ok": true,
+      "szczegoly": [
+       "https://mad-net.pl/instalacje-tv-sat.html"
+      ]
+     },
+     "opisowe-linki": {
+      "ok": false,
+      "szczegoly": [
+       "Start"
+      ]
+     },
+     "linki-indeksowalne": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "czytelne-czcionki": {
+      "ok": true,
+      "szczegoly": [
+       "0% tekstu <12px"
+      ]
+     },
+     "dane-strukturalne-poprawne": {
+      "ok": true,
+      "szczegoly": [
+       "1 bloków"
+      ]
+     },
+     "hreflang-lub-lang": {
+      "ok": true,
+      "szczegoly": []
+     },
+     "status-http-200": {
+      "ok": true,
+      "szczegoly": [
+       "200"
+      ]
+     }
+    },
+    "ostrzezenia": {
+     "kontrast-tekst-z-cieniem": {
+      "ok": true,
+      "szczegoly": []
+     }
+    }
+   }
+  }
+ ]
+}

@@ -42,7 +42,7 @@ test('FAQPage powstaje tylko z widocznych pytań, a okruszki dają BreadcrumbLis
   assert.equal(faq.mainEntity.length, (html.match(/<details/g) || []).length);
   assert.ok(faq.mainEntity.every(p => html.includes(p.name)));
   const okruszki = graf.find(w => w['@type'] === 'BreadcrumbList').itemListElement;
-  assert.deepEqual(okruszki.map(p => p.name), ['Start', 'Usługi', 'Internet']);
+  assert.deepEqual(okruszki.map(p => p.name), ['Strona główna', 'Usługi', 'Internet']);
   assert.equal(okruszki.at(-1).item, `${baza}/internet.html`);
 });
 

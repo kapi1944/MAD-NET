@@ -1,0 +1,41 @@
+telefon  index.html               W  94  D 100  P 100  S 100  FCP 2060 LCP 2776 TBT 0 CLS 0 662kB
+telefon  cennik.html              W  66  D 100  P 100  S 100  FCP 3876 LCP 6776 TBT 0 CLS 0 2773kB
+telefon  uslugi.html              W 100  D 100  P 100  S 100  FCP 836 LCP 836 TBT 0 CLS 0 350kB
+telefon  kontakt.html             W 100  D 100  P 100  S 100  FCP 880 LCP 880 TBT 0 CLS 0 256kB
+telefon  o-firmie.html            W 100  D 100  P 100  S 100  FCP 900 LCP 900 TBT 0 CLS 0 265kB
+telefon  mapa-strony.html         W 100  D 100  P 100  S 100  FCP 868 LCP 868 TBT 0 CLS 0 252kB
+telefon  internet.html            W  72  D 100  P 100  S 100  FCP 1476 LCP 11844 TBT 0 CLS 0 2231kB
+telefon  monitoring-alarmy.html   W 100  D 100  P 100  S 100  FCP 1316 LCP 1316 TBT 0 CLS 0 300kB
+telefon  sieci-it.html            W  99  D 100  P 100  S 100  FCP 1520 LCP 1520 TBT 0 CLS 0 340kB
+telefon  strony-www-hosting.html  W  99  D 100  P 100  S 100  FCP 1676 LCP 1676 TBT 0 CLS 0 431kB
+telefon  instalacje-tv-sat.html   W 100  D 100  P 100  S 100  FCP 1320 LCP 1320 TBT 0 CLS 0 301kB
+komputer index.html               W 100  D 100  P 100  S  86  FCP 352 LCP 428 TBT 0 CLS 0 1282kB
+komputer cennik.html              W  98  D 100  P 100  S  86  FCP 664 LCP 1108 TBT 0 CLS 0.008 2773kB
+komputer uslugi.html              W 100  D 100  P 100  S  86  FCP 208 LCP 208 TBT 0 CLS 0 419kB
+komputer kontakt.html             W 100  D 100  P 100  S  86  FCP 256 LCP 256 TBT 0 CLS 0 256kB
+komputer o-firmie.html            W 100  D 100  P 100  S  86  FCP 224 LCP 224 TBT 0 CLS 0 265kB
+komputer mapa-strony.html         W 100  D 100  P 100  S  86  FCP 220 LCP 220 TBT 0 CLS 0 252kB
+komputer internet.html            W  92  D 100  P 100  S  86  FCP 324 LCP 1824 TBT 0 CLS 0 2231kB
+komputer monitoring-alarmy.html   W 100  D 100  P 100  S  86  FCP 284 LCP 284 TBT 0 CLS 0 300kB
+komputer sieci-it.html            W 100  D 100  P 100  S  86  FCP 328 LCP 328 TBT 0 CLS 0 340kB
+komputer strony-www-hosting.html  W 100  D 100  P 100  S  86  FCP 356 LCP 404 TBT 0 CLS 0 431kB
+komputer instalacje-tv-sat.html   W 100  D 100  P 100  S  86  FCP 284 LCP 284 TBT 0 CLS 0 301kB
+
+✗ ostrzezenia/kontrast-tekst-z-cieniem
+   index.html@telefon: span.napis-mapy „Pobierowo” 2.78<4.5 (ma cień); span.napis-mapy „Gryfice” 4.02<4.5 (ma cień)
+   cennik.html@telefon: small „Mb/s” 1.83<4.5 (ma cień); span.compare-package-name „FIBER-50” 4.32<4.5 (ma cień); span.compare-package-name „FIBER-100” 4.32<4.5 (ma cień); span.compare-package-name „FIBER-300” 4.32<4.5 (ma cień)
+   index.html@komputer: span.napis-mapy „Gryfice” 3.65<4.5 (ma cień)
+   cennik.html@komputer: span.compare-package-name „FIBER-50” 3.01<4.5 (ma cień); span.compare-package-name „FIBER-100” 3.01<4.5 (ma cień); span.compare-package-name „FIBER-300” 3.01<4.5 (ma cień)
+
+✗ seo/opisowe-linki
+   index.html@komputer: Start
+   cennik.html@komputer: Start
+   uslugi.html@komputer: Start
+   kontakt.html@komputer: Start
+   o-firmie.html@komputer: Start
+   mapa-strony.html@komputer: Start
+   internet.html@komputer: Start
+   monitoring-alarmy.html@komputer: Start
+   sieci-it.html@komputer: Start
+   strony-www-hosting.html@komputer: Start
+   instalacje-tv-sat.html@komputer: Start

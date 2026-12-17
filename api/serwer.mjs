@@ -35,7 +35,8 @@ async function uruchom(){
   magazyn=new MagazynZapytan(konfiguracja);
   const porzadkuj=()=>{const liczba=magazyn.porzadkuj();if(liczba)log({zdarzenie:'expired_unhandled_requests',liczba});};
   const polecenie=process.argv[2]||'serve';
-  if(polecenie==='status'){console.log(JSON.stringify(magazyn.statystyki()));return;}
+  if(polecenie==='status'){console.log(JSON.stringify({grupy:magazyn.statystyki(),najstarszeOczekujaceMinuty:magazyn.najstarszeOczekujace()}));return;}
+  if(polecenie==='kopia'){magazyn.kopia(process.argv[3]);log({zdarzenie:'backup_completed'});return;}
   if(polecenie==='cleanup'){porzadkuj();log({zdarzenie:'cleanup_completed'});return;}
   if(polecenie==='retry'){
    if(!process.argv.includes('--akceptuje-ryzyko-duplikatu')||!/^MN_[a-f0-9]{32}$/.test(process.argv[3]||''))throw new Error();
@@ -46,7 +47,7 @@ async function uruchom(){
    const transport=await utworzTransportSMTP(konfiguracja);
    while(await obsluzKolejke(magazyn,transport,konfiguracja,log)){}
    porzadkuj();
-   if(magazyn.statystyki().some(grupa=>['uncertain','failed','sending','pending'].includes(grupa.stan)||['uncertain','failed','sending','pending'].includes(grupa.potwierdzenie))){log({zdarzenie:'queue_requires_attention'});process.exitCode=2;}
+   if(magazyn.statystyki().some(grupa=>['uncertain','failed','sending','pending'].includes(grupa.stan)||['uncertain','failed','sending','pending'].includes(grupa.potwierdzenie))){log({zdarzenie:'queue_requires_attention',najstarszeMinuty:magazyn.najstarszeOczekujace()});process.exitCode=2;}
    return;
   }
   if(polecenie!=='serve')throw new Error();

@@ -10,6 +10,8 @@ import {sprawdzKonfiguracje,konfiguracjaZeSrodowiska} from '../api/konfiguracja.
 import {przygotujWiadomosc,obsluzKolejke,utworzTransportSMTP} from '../api/poczta.mjs';
 import {odczytajZasieg,ocenZasieg} from '../api/zasieg.mjs';
 import {readFile} from 'node:fs/promises';
+import {join} from 'node:path';
+import {DatabaseSync} from 'node:sqlite';
 import {przykladoweDane,srodowiskoTestowe} from './backend-pomoc.mjs';
 
 test('backend: poprawne zapytanie zostaje trwale przyjęte przed odpowiedzią',async test=>{
@@ -68,6 +70,22 @@ test('backend: limit prób i ponowienie przyjętego zgłoszenia ponad limit',asy
  assert.equal((await wyslij(dane,klucz)).status,200);
  assert.ok(!JSON.stringify(magazyn.baza.prepare('SELECT * FROM limity').all()).includes('127.0.0.1'));
  magazyn.baza.prepare('UPDATE limity SET wygasa=0').run();assert.equal((await wyslij()).status,202);
+});
+test('backend: próby ponad limit jednego IP nie wyczerpują limitu globalnego',async test=>{
+ const {magazyn}=await srodowiskoTestowe(test,{limitIP:2,limitGlobalny:5});
+ const wynikiA=Array.from({length:20},()=>magazyn.ogranicz('192.0.2.10'));
+ assert.equal(wynikiA.filter(przerwa=>przerwa===0).length,2);assert.ok(wynikiA.slice(2).every(przerwa=>przerwa>0));
+ assert.deepEqual(['192.0.2.11','192.0.2.11','192.0.2.12'].map(ip=>magazyn.ogranicz(ip)),[0,0,0],'Inni klienci nadal mogą wysłać zapytanie');
+ assert.ok(magazyn.ogranicz('192.0.2.13')>0,'Limit globalny nadal działa');
+});
+test('backend: wiek najstarszego oczekującego zgłoszenia i spójna kopia bazy',async test=>{
+ const {wyslij,magazyn,konfiguracja,katalog}=await srodowiskoTestowe(test);
+ assert.equal(magazyn.najstarszeOczekujace(),null);
+ await wyslij();magazyn.baza.prepare('UPDATE zapytania SET utworzono=?').run(Date.now()-30*60000);
+ assert.equal(magazyn.najstarszeOczekujace(),30);
+ const cel=join(katalog,'kopia-test.sqlite');magazyn.kopia(cel);
+ const kopia=new DatabaseSync(cel);try{assert.equal(kopia.prepare('SELECT count(*) AS liczba FROM zapytania').get().liczba,1);}finally{kopia.close();}
+ for(const zly of [cel,'kopia.sqlite',join(konfiguracja.publiczny,'kopia.sqlite'),join(katalog,'kopia.txt')])assert.throws(()=>magazyn.kopia(zly),/backup_target_invalid/);
 });
 test('backend: atomowa idempotencja, konflikt i równoległe HTTP',async test=>{
  const {wyslij,magazyn}=await srodowiskoTestowe(test);const klucz='2'.repeat(32);

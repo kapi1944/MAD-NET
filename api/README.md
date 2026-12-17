@@ -24,3 +24,11 @@ Testy SMTP używają wyłącznie loopback, tymczasowego certyfikatu i adresów e
 Konfiguracja: [.env.example](.env.example); prawdziwy plik poza repo i katalogiem publicznym. Nie kopiować api ani bazy do dist. GitHub Pages nie uruchamia Node ani PHP.
 
 [Kontrakt 09A](../docs/etap-09/09A-kontrakt-api.md) · [Architektura, testy i wdrożenie 09B](../docs/etap-09/09B-backend.md) · [Informacje od właściciela](../docs/etap-09/09B-decyzje-wlasciciela.md)
+
+## Monitorowanie i kopie (audyt 2026-12-17)
+
+- `node --env-file=… api/serwer.mjs status` — liczniki stanów i `najstarszeOczekujaceMinuty` (wiek najstarszego zgłoszenia czekającego na wysyłkę lub operatora; `null`, gdy nic nie czeka).
+- `node --env-file=… api/serwer.mjs kopia /abs/sciezka/zapytania-RRRR-MM-DD.sqlite` — spójna kopia przez `VACUUM INTO`; tylko nowy plik `.sqlite` poza katalogiem publicznym, prawa 0600. Nie kopiuj pliku bazy zwykłym `cp` przy działającym WAL.
+- Próba ponad limit jednego IP nie zużywa limitu globalnego.
+
+Pełny audyt: [09C-audyt-gotowosci.md](../docs/etap-09/09C-audyt-gotowosci.md).
