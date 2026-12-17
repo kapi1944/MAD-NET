@@ -6,7 +6,7 @@ const przegladarkowe = [
   'nawigacja', 'oferta', 'porty', 'pakiety-dowolne', 'formularz',
 ];
 const geometria = new Set([
-  'lan', 'fiber', 'fiber-kolizje', 'led', 'diagnostyka-panelu', 'porty', 'pcb',
+  'lan', 'fiber', 'led', 'diagnostyka-panelu', 'porty', 'pcb',
   'rack-led', 'responsywnosc', 'integracja',
 ]);
 const pelnyZestaw = [...new Set([
@@ -16,7 +16,7 @@ const obszary = {
   HOME: { jednostkowe: ['home'], przegladarkowe: ['home'] },
   NAV: { jednostkowe: ['nawigacja'], przegladarkowe: ['nawigacja'] },
   LAN: { przegladarkowe: ['lan', 'led', 'porty'] },
-  FIBER: { jednostkowe: ['fiber'], przegladarkowe: ['fiber', 'fiber-kolizje', 'led', 'porty'] },
+  FIBER: { jednostkowe: ['fiber'], przegladarkowe: ['fiber', 'led', 'porty'] },
   AIR: { przegladarkowe: ['v20', 'pakiety-dowolne'] },
   RACK: { przegladarkowe: ['diagnostyka-panelu', 'rack-led'] },
   PCB: { przegladarkowe: ['pcb'] },

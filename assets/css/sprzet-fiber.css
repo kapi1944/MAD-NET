@@ -48,7 +48,7 @@
 .compare-head-port--FIBER>.port-leds{width:37px;justify-content:space-between}
 
 /* Instrukcja podglądu nie może zmieniać wysokości strony i anulować przytrzymania. */
-@media(max-width:560px){.tech-FIBER .device-guide{min-height:2.6em}.speed-port--FIBER .sc-simplex{width:45px;height:38px}}
+@media(max-width:560px){.speed-port--FIBER .sc-simplex{width:45px;height:38px}}
 .mot-off .sc-konektor,.mot-off .sc-zaslepka{transition:none!important}
 .sc-bez-ruchu,.sc-bez-ruchu *{transition:none!important}
 @media(prefers-reduced-motion:reduce){.sc-konektor,.sc-zaslepka{transition:none!important}}

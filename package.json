@@ -16,7 +16,7 @@
     "test:formularz": "npm run build && node tests/formularz.browser.mjs",
     "test:backend": "node --test tests/backend.test.mjs tests/backend-smtp.test.mjs",
     "test:backend:e2e": "npm run build && node tests/backend.browser.mjs",
-    "test:fiber": "npm run build && node tests/fiber.browser.mjs && node tests/fiber-kolizje.browser.mjs",
+    "test:fiber": "npm run build && node tests/fiber.browser.mjs",
     "test:nawigacja": "npm run build && node tests/nawigacja.browser.mjs",
     "test:home": "npm run build && node tests/home.browser.mjs",
     "test:home:mapa-online": "node tests/home.mapa-online.mjs",

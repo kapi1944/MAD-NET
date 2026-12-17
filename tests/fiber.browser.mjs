@@ -82,10 +82,6 @@ async function rozpocznijPomiar(strona){
     const ekranPoczatku=poczatek.matrixTransform(macierz),ekranKonca=koniec.matrixTransform(macierz);
     const przeszkody=[...document.querySelectorAll('#plans .plan-body,#plans .plan-bottom,#plans .card-terminal-label'),
      ...[...document.querySelectorAll('#plans .plan')].filter(karta=>karta.dataset.planId!==polaczenieFiber.id)].map(element=>element.getBoundingClientRect());
-    const zakres=document.createRange();
-    for(const element of document.querySelectorAll('#device-guide,.device-hint')){
-     zakres.selectNodeContents(element);przeszkody.push(...zakres.getClientRects());
-    }
     let kolizje=0;
     for(let odleglosc=0;odleglosc<=dlugosc;odleglosc+=3){
      const punkt=przewod.getPointAtLength(odleglosc).matrixTransform(macierz);
@@ -114,14 +110,7 @@ async function rozpocznijPomiar(strona){
       // Obrys obróconego wtyku na zakręcie jest ukośny; ramki kart skracamy o 6 px (przy 320 px pas obok karty ma ok. 11 px).
       return {nazwa:element.className||element.textContent,prostokat:{left:prostokat.left+luz,right:prostokat.right-luz,top:prostokat.top+luz,bottom:prostokat.bottom-luz}};
      });
-     // Instrukcja pod urządzeniem: mierzymy glify tekstu (jak dla przewodu), nie ramkę na całą szerokość urządzenia.
-     const zakresInstrukcji=document.createRange();zakresInstrukcji.selectNodeContents(document.querySelector('#device-guide'));
-     // Przy 320 px jedyny wolny pas obok instrukcji ma ok. 25 px, a obrys obróconego wtyku jest na zakręcie ukośny: skracamy go o 8 px z każdej strony.
-     for(const prostokat of zakresInstrukcji.getClientRects())przeszkodyKonektora.push({nazwa:'device-guide',prostokat:{left:prostokat.left+8,right:prostokat.right-8,top:prostokat.top+8,bottom:prostokat.bottom-8}});
-     // Podpis urządzenia (.device-hint) omija również przewód: jego wiersze tekstu są pełnymi przeszkodami wtyku.
-     // Stopka (.device-foot) celowo nie jest przeszkodą — przewód FIBER schodzi przez nią pionowo.
-     zakresInstrukcji.selectNodeContents(document.querySelector('.device-hint'));
-     for(const prostokat of zakresInstrukcji.getClientRects())przeszkodyKonektora.push({nazwa:'device-hint',prostokat});
+     // Pod urządzeniem nie ma napisów. Stopka (.device-foot) celowo nie jest przeszkodą — przewód FIBER schodzi przez nią pionowo.
      // Prostokąt ekranowy obróconego wtyku zawiera puste narożniki. Rzutujemy
      // obie bryły na osie wtyku, a osie ekranu sprawdzamy jego obrysem.
      const osie=[[uklad.a,uklad.b],[uklad.c,uklad.d]];
@@ -199,11 +188,6 @@ async function sprawdzGeometrie(strona,id){
   const karty=[...document.querySelectorAll('#plans .plan')].filter(karta=>karta.dataset.planId!==id);
   const przeszkody=[...karty,...document.querySelectorAll('#plans .plan-body,#plans .plan-bottom,#plans .card-terminal-label')]
    .map(element=>({nazwa:element.className,prostokat:element.getBoundingClientRect()}));
-  const zakres=document.createRange();
-  for(const element of document.querySelectorAll('#device-guide,.device-hint')){
-   zakres.selectNodeContents(element);
-   for(const prostokat of zakres.getClientRects())przeszkody.push({nazwa:element.textContent,prostokat});
-  }
   const kolizje=new Set();
   for(let odleglosc=0;odleglosc<=dlugosc;odleglosc+=2){
    const punkt=przewod.getPointAtLength(odleglosc),x=punkt.x+strefa.left,y=punkt.y+strefa.top;
@@ -240,15 +224,7 @@ try{
  for(const szerokosc of [320,360,390,430,768,1024,1280,1366,1440,1920]){
   await strona.setViewportSize({width:szerokosc,height:1100});await strona.goto(adres);
   await strona.evaluate(()=>document.fonts.ready);
-  if(szerokosc<=430){
-   const instrukcja=await strona.evaluate(()=>{
-    const element=document.querySelector('#device-guide'),czcionka=element.style.fontFamily;
-    element.style.fontFamily='monospace';setHover(null);const przed=element.getBoundingClientRect().height;
-    setHover('FIBER-50M');const po=element.getBoundingClientRect().height;
-    setHover(null);element.style.fontFamily=czcionka;return {przed,po};
-   });
-   assert.equal(instrukcja.po,instrukcja.przed,'Podgląd nie zmienia wysokości instrukcji także przy czcionce zastępczej');
-  }
+  assert.equal(await strona.locator('#device-guide,.device-hint').count(),0,'Pod urządzeniem nie ma napisów, które zasłaniałyby trasę kabla');
   assert.equal(await strona.locator('.sc-simplex').count(),6);
   assert.equal(await strona.locator('.adapter-szafy-fiber').count(),3);
   const portPakietu=strona.locator(portFiber(50));
@@ -313,8 +289,6 @@ try{
   // Szeroka czcionka zastępcza przy 430 px zajmuje część domyślnego korytarza w karcie.
   if(szerokosc===430)await strona.addStyleTag({content:`
    .card-terminal-label{letter-spacing:.12em}
-   #device-guide,#device-guide b{width:100%}
-   #device-guide b{display:inline-block}
   `});
   for(const id of [50,100,300]){
    await strona.locator(`[data-select-plan="FIBER-${id}M"]`).click();await stan(strona,'CONNECTED');

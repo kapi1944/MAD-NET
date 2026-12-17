@@ -26,7 +26,7 @@ Strona ma 11 podstron (od 2026-12-11 także „Mapa strony”), własny backend 
 - [x] Hover, dotyk i klawiatura; przewijanie palcem nie podłącza urządzeń (decyzje w `DECYZJE.md`).
 - [x] Układ desktop / tablet / mobile (testy `responsywnosc`, 9–11 szerokości).
 - [x] `prefers-reduced-motion` obsłużone, jest też przełącznik animacji w stopce.
-- [ ] Wykończenie logo na urządzeniach RACK — decyzja 3.7 rundy 4: nadruk w kolorach oryginalnego logo na blaszce z czernionego, szczotkowanego metalu.
+- [x] Wykończenie logo na urządzeniach RACK — decyzja 3.7 rundy 4 (2026-12-17): wygenerowana blaszka `assets/img/rack-blaszka-logo.svg` (czerniony, szczotkowany metal, logo w oryginalnych kolorach) nałożona na trzy urządzenia w `cennik.html` i `internet.html`; `hero-rack.png` bez zmian.
 - [~] Audyt kontrastu i podstaw dostępności (WCAG AA) — automatyczny przegląd 11 stron na 1440 i 390 px: `scripts/audyt-dostepnosci.mjs` (2026-12-11: 0 uwag po poprawce kontrastu „Wczytaj mapę” i przełącznika Dom/Firma). Pomija tekst na tłach z gradientem/zdjęciem — te sprawdzić ręcznie; formalny audyt i Lighthouse — patrz Etap 5.
 
 ## Etap 2 — silnik połączeń / cable management
@@ -79,10 +79,11 @@ Strona ma 11 podstron (od 2026-12-11 także „Mapa strony”), własny backend 
   - 6.5 — po jednej sekcji specjalnej: Monitoring „ile kamer”, Sieci IT schemat dom/firma, WWW „ta strona jako przykład”, TV/SAT dobór anteny (`assets/js/sekcje-specjalne.js`); Internet — szafa RACK (bez zmian).
   - 7.4 — O firmie: Grzegorz Madej, miejsce na kilka zdań (F7) i na grafikę z logo zamiast zdjęcia osoby (7.5).
   - F8 — „Odpowiadamy w ciągu 2 dni roboczych” zamiast placeholderów na 6 stronach i w mailu. F14 — sprawdzone: brak marek sprzętu na stronach.
-- [ ] 3.7 — logo na urządzeniach RACK jako nadruk na blaszce z czernionego, szczotkowanego metalu: czeka na grafikę wzorcową właściciela `R4_3.7_wlasna_mx800xt899i.png` (logo jest częścią grafiki `hero-rack.png`).
-- [ ] F12 — zdjęcie `assets/img/home/usluga-anteny.jpg` (czasza i anteny z logo MAD-NET) na stronie głównej i w katalogu może naruszać zakaz zdjęć anten — zamiana na ilustrację `assets/img/uslugi/tv-sat.svg` po akceptacji galerii **(właściciel)**.
+- [x] 3.7 — logo na urządzeniach RACK: właściciel nie ma grafiki wzorcowej, więc 2026-12-17 wygenerowano ją (`assets/img/rack-blaszka-logo.svg`).
+- [x] F12 — zdjęcie `usluga-anteny.jpg` (czasza z logo) zastąpione 2026-12-17 ilustracją `assets/img/uslugi/tv-sat.svg` na stronie głównej i w katalogu usług (plik zdjęcia został tylko w galerii `GRAFIKA.html` jako „przed”).
 - [x] Runda 5 ankiety UI rozstrzygnięta 2026-12-15 (`docs/ui-redesign/decyzje/runda-5.md`): 18 z 21 odpowiedzi. Wdrożone tego dnia: hasła HERO H.1–H.5 i 6.6, 9 głównych miejscowości + „Pokaż wszystkie 38” (2.7), mail z „Co dalej” i „Jak przygotować się do rozmowy” (4.8); 4.4 — SeoHost.
-- [~] Runda 6 ankiety UI (`ANKIETA_UI_R6.html`), część 1 rozstrzygnięta 2026-12-16 (`docs/ui-redesign/decyzje/runda-6.md`): 3.11 — każdy pakiet w wersji Standard i Z opieką; 3.12 — opieka = przyjazdy, priorytet, router, coroczna zmiana sieci (raczej rabaty niż „za darmo”, do potwierdzenia z Tatą); 3.13 — prototyp A/B gotowy (`docs/ui-redesign/prototypy/3.13-przewijanie-kart.html`); 8.4 — przejście + snop → nowe pytanie 8.6 (4 wizualizacje, latarnia z lewej/prawej). Czeka: 3.10, 5.4, 6.4, 6.7–6.10, 7.5, 7.6, 8.5/8.6 i wynik prototypu **(właściciel / Tata)**.
+- [~] Runda 6 ankiety UI (`ANKIETA_UI_R6.html`), część 1 rozstrzygnięta 2026-12-16 (`docs/ui-redesign/decyzje/runda-6.md`): 3.11 — każdy pakiet w wersji Standard i Z opieką; 3.12 — opieka = przyjazdy, priorytet, router, coroczna zmiana sieci (raczej rabaty niż „za darmo”, do potwierdzenia z Tatą); 3.13 — prototyp A/B gotowy (`docs/ui-redesign/prototypy/3.13-przewijanie-kart.html`); 8.4 — przejście + snop → nowe pytanie 8.6 (4 wizualizacje, latarnia z lewej/prawej). Czeka: 3.10, 5.4, 6.4, 6.7–6.10, 7.5, 7.6, 8.5/8.6 i wynik prototypu **(właściciel / Tata)**.
+- [x] 7.5 — „O firmie” zamiast zdjęcia osoby (2026-12-17): właściciel nie ma zdjęć, więc wdrożono rekomendowany wariant A — render tabliczki z logo na czernionym, szczotkowanym metalu `assets/img/o-firmie-tabliczka.svg` (spójny z 3.7). Do zmiany, jeśli Tata wybierze inaczej.
 - [ ] Uzupełnienie ok. 37 miejsc `[do uzupełnienia: …]` (stan 2026-12-14; było ok. 50) (godziny pracy, czasy odpowiedzi i realizacji F8–F10, historia firmy F7, zdjęcia, potwierdzenie technologii per miejscowość F11) **(właściciel)**. Lista `zasieg.js` ma flagę `tymczasowe: true`.
 
 ## Etap 5 — uruchomienie oficjalnej witryny

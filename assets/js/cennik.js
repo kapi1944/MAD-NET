@@ -52,9 +52,6 @@ function etykietaDlaKogo(technologia,pakiet){
 }
 const odmiana=(liczba,jeden,dwa,piec)=>liczba===1?jeden:[2,3,4].includes(liczba%10)&&![12,13,14].includes(liczba%100)?dwa:piec;
 const liczbaPakietow=liczba=>liczba+' '+odmiana(liczba,'pakiet','pakiety','pakietów');
-// R7/T.6: jedyna podpowiedź przy urządzeniu, zależna od sposobu obsługi (mysz / dotyk).
-const wskaznikPrecyzyjny=window.matchMedia('(hover:hover) and (pointer:fine)');
-const podpowiedzPortu=()=>wskaznikPrecyzyjny.matches?'Wskaż port':'Dotknij portu';
 let technology='FIBER';let term='24';let animations=true;
 // 1.5: przełącznik „Animacje” w stopce strony (nie w nagłówku). Tworzony tutaj, bo stopka jest wspólna dla 9 stron.
 (()=>{
@@ -170,7 +167,7 @@ function makeCentralDevice(plans){
   <div class="device-top"><img src="${logoSrc}" class="device-logo" alt="Logo Mad-Net"><div class="device-title">MAD-NET · SWITCH <strong>${technology} / ${String(plans.length).padStart(2,'0')} ${technology==='AIR'?'CH':'PORT'}</strong></div></div>
   <div class="device-mid"><div class="device-power"><i class="power-light" aria-hidden="true"></i><span>PWR</span></div><div class="device-ports" role="group" aria-label="Wybierz prędkość internetu">${plans.map(makeCentralPort).join('')}</div></div>
   <div class="device-foot"><span>${descriptor}</span><span>LINK / ACT · DEMO</span></div>
-  </div><div class="device-hint">${plans.length} ${technology==='AIR'?odmiana(plans.length,'kanał','kanały','kanałów'):odmiana(plans.length,'port','porty','portów')} do wyboru • JEDNO URZĄDZENIE</div></div>`;
+  </div></div>`;
 }
 function makePlan(p){
  const hz=blinkHz(p.down)*1.5;
@@ -304,25 +301,24 @@ function locate(id){
  return best?roundedCablePath(best.points,promien,polowaWtyku?10.2:0,prostyKoniec,technology!=='AIR'):'';
 }
 function wyjsciePrzewodu(poczatek,korytarz,obszar,polowaWtyku,zapasLan){
- // Omijamy napisy, mierząc rzeczywiste wiersze tekstu zamiast całej obudowy.
- // FIBER (polowaWtyku>0): przewód może przejść pionowo przez wiersz stopki urządzenia
- // („ADAPTERY SC/APC SIMPLEX”, „LINK / ACT · DEMO”), więc z napisów liczą się tylko podpis i instrukcja
- // POD obudową, a zakręt wypada w szczelinie pod urządzeniem, tak jak w LAN. Wymiary urządzenia nie zależą od trasy.
- const odstep=polowaWtyku?polowaWtyku+22:6;
+ // FIBER (polowaWtyku>0): pod urządzeniem nie ma żadnych napisów, a przewód może przejść pionowo przez wiersz
+ // stopki („ADAPTERY SC/APC SIMPLEX”, „LINK / ACT · DEMO”), więc zjeżdża prosto do korytarza.
+ if(polowaWtyku)return [poczatek,{x:poczatek.x,y:korytarz}];
+ // LAN: omijamy napisy stopki urządzenia, mierząc rzeczywiste wiersze tekstu zamiast całej obudowy.
+ const odstep=6;
  const szerokoscEkranu=document.documentElement.clientWidth;
- const lewyBrzeg=polowaWtyku?polowaWtyku+2-obszar.left:zapasLan?Math.max(3,zapasLan-obszar.left):3;
- const prawyBrzeg=polowaWtyku?szerokoscEkranu-obszar.left-polowaWtyku-2:
-  zapasLan?Math.min(obszar.width-3,szerokoscEkranu-obszar.left-zapasLan):obszar.width-3;
+ const lewyBrzeg=zapasLan?Math.max(3,zapasLan-obszar.left):3;
+ const prawyBrzeg=zapasLan?Math.min(obszar.width-3,szerokoscEkranu-obszar.left-zapasLan):obszar.width-3;
  const zakres=document.createRange();
- const przeszkody=[...zone.querySelectorAll(polowaWtyku?'.device-hint,#device-guide':'.device-foot span,.device-hint,#device-guide')].flatMap(element=>{
+ const przeszkody=[...zone.querySelectorAll('.device-foot span')].flatMap(element=>{
   zakres.selectNodeContents(element);
-  // Mierzymy glify tekstu (a nie pustą ramkę na całą szerokość urządzenia), by przewód nie obchodził instrukcji bokiem.
+  // Mierzymy glify tekstu (a nie pustą ramkę na całą szerokość urządzenia), by przewód nie obchodził napisu bokiem.
   const prostokaty=[...zakres.getClientRects()];
   return prostokaty.map(prostokat=>({
    // Zapas może wejść w boczny margines, ale oś przewodu mieści się w SVG.
    lewo:Math.max(lewyBrzeg,prostokat.left-obszar.left-odstep),
    prawo:Math.min(prawyBrzeg,prostokat.right-obszar.left+odstep),
-   gora:prostokat.top-obszar.top-odstep,dol:prostokat.bottom-obszar.top+(polowaWtyku?2:odstep)
+   gora:prostokat.top-obszar.top-odstep,dol:prostokat.bottom-obszar.top+odstep
   }));
  }).filter(prostokat=>prostokat.dol>poczatek.y&&prostokat.gora<korytarz);
  const wolnyPion=x=>przeszkody.every(prostokat=>x<=prostokat.lewo||x>=prostokat.prawo);
@@ -331,15 +327,7 @@ function wyjsciePrzewodu(poczatek,korytarz,obszar,polowaWtyku,zapasLan){
   .filter(wolnyPion)
   .sort((lewa,prawa)=>Math.abs(lewa-poczatek.x)-Math.abs(prawa-poczatek.x));
  const przeciete=przeszkody.filter(prostokat=>prostokat.lewo<Math.max(x,poczatek.x)&&prostokat.prawo>Math.min(x,poczatek.x));
- let skret=Math.max(poczatek.y+(polowaWtyku?11:0),Math.min(...przeciete.map(prostokat=>prostokat.gora)));
- if(polowaWtyku){
-  // Zakręt tuż pod dolną krawędzią obudowy, w szczelinie przed podpisem urządzenia (maksymalny luz od instrukcji).
-  const obudowa=zone.querySelector('.device-shell'),podpis=zone.querySelector('.device-hint');
-  if(obudowa&&podpis){
-   const dol=obudowa.getBoundingClientRect().bottom,szczelina=podpis.getBoundingClientRect().top-dol;
-   skret=Math.max(poczatek.y+11,dol+Math.min(4,szczelina/2)-obszar.top);
-  }
- }
+ const skret=Math.max(poczatek.y,Math.min(...przeciete.map(prostokat=>prostokat.gora)));
  return [poczatek,{x:poczatek.x,y:skret},{x,y:skret},{x,y:korytarz}];
 }
 // Promień gięcia wynika z szerokości fizycznego wtyku także podczas jego ruchu.
@@ -552,7 +540,6 @@ function syncStates(){
   zone.style.setProperty('--wifi-period',ms+'ms');
   zone.dataset.radioPeriodMs=String(ms);
  }else{zone.style.removeProperty('--wifi-period');delete zone.dataset.radioPeriodMs;}
- document.getElementById('device-guide').innerHTML=hoveredPlanId?`<b>${escapeText(hoveredPlanId)}</b> — wskazany port i odpowiadająca mu karta`:selectedPlanId?`<b>${escapeText(selectedPlanId)}</b> — aktywne połączenie`:podpowiedzPortu();
  scheduleLinks();
 }
 function setHover(id){
@@ -842,7 +829,6 @@ buttonsTech.forEach(b=>b.addEventListener('click',()=>{
  }render();
 }));
 buttonsTerm.forEach(b=>b.addEventListener('click',()=>{if(!b.disabled){term=b.dataset.term;render();}}));
-wskaznikPrecyzyjny.addEventListener('change',()=>syncStates());
 document.getElementById('animation-toggle').addEventListener('click',ev=>{
  animations=!animations;
  try {

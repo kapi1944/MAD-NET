@@ -32,3 +32,11 @@ Bez zmian względem rundy 5. Nadal brak: F3, F7, F9, F10, F11, F17–F21; F5 do 
 - `prototypy/3.13-przewijanie-kart.html` — samodzielny prototyp do sprawdzenia palcem: wersja A (stuknięcie portu) i B (karta na środku), FIBER/LAN/AIR, ceny z obecnego cennika.
 - `ANKIETA_UI_R6.html` — dodane pytanie 8.6. Odpowiedzi zapisane wcześniej zostają, jeśli ankieta jest otwierana z tego samego miejsca; gdy ankieta była otwarta z podglądu (adres `data:`), przeglądarka nic nie zapisuje — wtedy w Podsumowaniu „Wczytaj odpowiedzi z pliku .json” i plik `decyzje/runda-6-czesc1.json` (odpowiedzi i fakty z części 1, sprawdzone: 5/15 decyzji, 11/21 faktów).
 - Silnik ankiety (skill): eksport nie wkleja już całej treści pliku, gdy ankieta jest otwarta z podglądu (wcześniej linia „Plik ankiety” miała ~215 KB).
+
+## Uzupełnienie (2026-12-17)
+
+Właściciel: „nie mam żadnych zdjęć, skorzystaj z darmowych zdjęć z banków zdjęć online lub wygeneruj je”. Wybrano grafiki generowane (SVG, bez licencji zewnętrznych i bez zdjęć anten — F12):
+
+- **F12** — na stronie głównej i w katalogu usług zdjęcie anten zastąpione ilustracją `assets/img/uslugi/tv-sat.svg`.
+- **3.7** — blaszka z logo w oryginalnych kolorach na czernionym, szczotkowanym metalu: `assets/img/rack-blaszka-logo.svg`, nałożona na urządzenia LAN, FIBER i AIR w `cennik.html` i `internet.html`.
+- **7.5** — wariant A (rekomendowany): tabliczka z logo `assets/img/o-firmie-tabliczka.svg` w „O firmie” w miejscu znacznika. Pytanie 7.5 w ankiecie pozostaje — inny wybór Taty zastąpi grafikę.
