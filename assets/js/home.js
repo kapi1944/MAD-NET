@@ -386,3 +386,39 @@
     setTimeout(kasuj, PAUZA);
   }
 })();
+
+// HERO: snop latarni w Niechorzu obiega mapę wybrzeża; nazwa miejscowości jest widoczna tylko w świetle.
+// Bez JS albo przy ograniczonym ruchu wszystkie nazwy pozostają widoczne, a snop stoi.
+(function snopLatarni(){
+ const mapa=document.querySelector('.hero-mapa');
+ const wiazka=mapa?.querySelector('.hs-wiazka');
+ if(!mapa||!wiazka)return;
+ const [lx,ly]=(wiazka.getAttribute('transform').match(/[-\d.]+/g)||[]).map(Number);
+ const etykiety=[...mapa.querySelectorAll('.hm-etyk text')].map(tekst=>{
+  const ramka=tekst.getBBox();
+  const kat=Math.atan2(ramka.y+ramka.height/2-ly,ramka.x+ramka.width/2-lx)*180/Math.PI;
+  return {tekst,kat};
+ });
+ const ruch=matchMedia('(prefers-reduced-motion: reduce)');
+ const OKRES=14000,POL_SNOPU=8,MIEKKOSC=10;
+ let widoczna=true,klatka=0,start=performance.now();
+ const ustaw=kat=>{
+  wiazka.setAttribute('transform',`translate(${lx} ${ly}) rotate(${kat.toFixed(2)})`);
+  for(const e of etykiety){
+   const roznica=Math.abs(((e.kat-kat)%360+540)%360-180);
+   const jasnosc=Math.max(0,Math.min(1,1-(roznica-POL_SNOPU)/MIEKKOSC));
+   e.tekst.style.opacity=jasnosc.toFixed(3);
+  }
+ };
+ const krok=teraz=>{klatka=0;ustaw(((teraz-start)/OKRES*360)%360);zaplanuj();};
+ const zaplanuj=()=>{if(!klatka&&widoczna&&!document.hidden&&!ruch.matches)klatka=requestAnimationFrame(krok);};
+ const zatrzymaj=()=>{cancelAnimationFrame(klatka);klatka=0;};
+ const odswiez=()=>{
+  if(ruch.matches){zatrzymaj();mapa.removeAttribute('data-snop');etykiety.forEach(e=>e.tekst.style.opacity='');ustaw(15);etykiety.forEach(e=>e.tekst.style.opacity='');return;}
+  mapa.setAttribute('data-snop','');zaplanuj();
+ };
+ new IntersectionObserver(wpisy=>{widoczna=wpisy[0].isIntersecting;widoczna?zaplanuj():zatrzymaj();}).observe(mapa);
+ document.addEventListener('visibilitychange',()=>document.hidden?zatrzymaj():zaplanuj());
+ ruch.addEventListener?.('change',odswiez);
+ odswiez();
+})();

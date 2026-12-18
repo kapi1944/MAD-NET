@@ -3,7 +3,7 @@ import { copyFile, mkdir, open, rm } from 'node:fs/promises';
 
 const przegladarkowe = [
   'home', 'lan', 'fiber', 'led', 'diagnostyka-panelu', 'v20', 'v21',
-  'nawigacja', 'oferta', 'porty', 'pakiety-dowolne', 'formularz',
+  'nawigacja', 'oferta', 'porty', 'pakiety-dowolne', 'formularz', 'plik-lokalny',
 ];
 const geometria = new Set([
   'lan', 'fiber', 'led', 'diagnostyka-panelu', 'porty', 'pcb',
@@ -18,7 +18,7 @@ const obszary = {
   LAN: { przegladarkowe: ['lan', 'led', 'porty'] },
   FIBER: { jednostkowe: ['fiber'], przegladarkowe: ['fiber', 'led', 'porty'] },
   AIR: { przegladarkowe: ['v20', 'pakiety-dowolne'] },
-  RACK: { przegladarkowe: ['diagnostyka-panelu', 'rack-led'] },
+  RACK: { przegladarkowe: ['diagnostyka-panelu', 'rack-led', 'plik-lokalny'] },
   PCB: { przegladarkowe: ['pcb'] },
   FORMULARZ: { przegladarkowe: ['formularz', 'backend'] },
   BACKEND: { jednostkowe: ['backend', 'backend-smtp'], przegladarkowe: ['backend'] },

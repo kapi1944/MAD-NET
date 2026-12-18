@@ -19,6 +19,8 @@ npm run dev
 
 Otwórz **http://127.0.0.1:4173**. Serwer odświeża stronę po zmianach HTML/CSS/JS. Zatrzymanie: `Ctrl+C`.
 
+**Szafa RACK działa także bez skryptów** (zrzut w panelu podglądu aplikacji Claude, wyłączony JS): statyczne części, które rysuje `sprzet-fiber.js` (porty RJ-45, panel FIBER, łatki napisów), są wypalone w `assets/img/hero-rack.png`. Po zmianie ich geometrii uruchom `node scripts/wypal-szafe.mjs` (zawsze startuje z oryginału `docs/grafika-zrodlowe/hero-rack-oryginal.png`) i `npm run test:obszar -- RACK`. Animacje (diody, fale AIR, ruchome złącze) nadal wymagają skryptów, więc interaktywny podgląd uruchamiaj przez `npm run dev`. Test `tests/plik-lokalny.browser.mjs` pilnuje, że cennik z `file://` zgadza się z wersją przez serwer, a bez skryptów szafa nie pokazuje starych niebieskich złączy.
+
 Strona główna HOME V5: **http://127.0.0.1:4173/** (`index.html`). Cennik: **http://127.0.0.1:4173/cennik.html**. Dawny `home.html` usunięto; HOME ma jedno źródło. Test obu stron i porównanie z oryginałami: `npm run test:home`; raport migracji: [etap 02](docs/integracja-home-v3/02-raport-migracji.md). Kompozycja, zakres regresji i zrzuty PRZED/PO: [HOME V5](docs/home-v5/README.md); poprzedni etap: [HERO V4](docs/hero-v4/README.md).
 
 Katalog: **http://127.0.0.1:4173/uslugi.html**. Pięć podstron usług ma indywidualne kompozycje, ilustracyjne schematy, FAQ i drogi kontaktu: [raport etapu 07](docs/etap-07/README.md). Kontakt pozostaje stroną tymczasową. Wspólne menu, linki i stare hashe sprawdza `npm run test:nawigacja`. [Raport etapu 03](docs/integracja-home-v3/03-raport-nawigacji.md) zawiera mapę nawigacji. Jeśli port jest zajęty, ustaw wolny `PORT`; nie zatrzymuj innych projektów.
