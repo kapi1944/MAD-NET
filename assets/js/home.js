@@ -400,7 +400,11 @@
   return {tekst,kat};
  });
  const ruch=matchMedia('(prefers-reduced-motion: reduce)');
- const OKRES=14000,POL_SNOPU=8,MIEKKOSC=10;
+ // Snop ma ±20°, więc nazwy są oświetlone dłużej. Obrót nie jest jednostajny: nad lądem snop zwalnia,
+ // a nad morzem przyspiesza (ok. 2/3 okresu przypada na mapę z miejscowościami).
+ const OKRES=7000,POL_SNOPU=20,MIEKKOSC=12,ZWOLNIENIE=.45;
+ const katy=etykiety.map(e=>e.kat),srodekLadu=(Math.min(...katy)+Math.max(...katy))/2;
+ const katWChwili=faza=>{const f=faza*2*Math.PI;return srodekLadu+(f-ZWOLNIENIE*Math.sin(f))*180/Math.PI;};
  let widoczna=true,klatka=0,start=performance.now();
  const ustaw=kat=>{
   wiazka.setAttribute('transform',`translate(${lx} ${ly}) rotate(${kat.toFixed(2)})`);
@@ -410,7 +414,7 @@
    e.tekst.style.opacity=jasnosc.toFixed(3);
   }
  };
- const krok=teraz=>{klatka=0;ustaw(((teraz-start)/OKRES*360)%360);zaplanuj();};
+ const krok=teraz=>{klatka=0;ustaw(katWChwili(((teraz-start)/OKRES)%1));zaplanuj();};
  const zaplanuj=()=>{if(!klatka&&widoczna&&!document.hidden&&!ruch.matches)klatka=requestAnimationFrame(krok);};
  const zatrzymaj=()=>{cancelAnimationFrame(klatka);klatka=0;};
  const odswiez=()=>{
