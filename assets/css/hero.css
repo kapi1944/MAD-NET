@@ -71,8 +71,10 @@
 /* Mapa wybrzeża z latarnią: linia brzegowa oddziela mapę lądu (dół) od fotografii nieba i morza (góra).
    Snop latarni w Niechorzu obiega mapę; nazwy miejscowości pojawiają się tylko w świetle (assets/js/home.js). */
 @media(min-width:781px){.hero-zawartosc{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,2.4vw,44px)}}
-.hero-fotografia{aspect-ratio:160/118;background:#0b1824}
-.hero-latarnia{position:absolute;left:-24%;top:-44.5%;width:150%;height:auto;max-width:none;object-fit:fill;transform:none;filter:brightness(.82) saturate(.8) contrast(1.05);border-radius:0}
+/* Kadr mapy: viewBox 16 0 144 112 (bez pustego morza z lewej i pustego lądu na dole).
+   Zdjęcie ma 240 jednostek szerokości i zaczyna się w x=−38,4, y=−52,5 — pozycja przeliczona na procent kadru. */
+.hero-fotografia{aspect-ratio:144/112;background:#0b1824}
+.hero-latarnia{position:absolute;left:-37.78%;top:-46.88%;width:166.67%;height:auto;max-width:none;object-fit:fill;transform:none;filter:brightness(.82) saturate(.8) contrast(1.05);border-radius:0}
 .sekcja-hero .hero-latarnia{border-radius:0}
 .hero-mapa{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .hm-morze{fill:url(#hm-morze-g)}
@@ -81,12 +83,11 @@
 .hm-brzeg-poswiata{fill:none;stroke:#8fc4e4;stroke-opacity:.22;stroke-width:2.2;stroke-linejoin:round}
 .hm-brzeg{fill:none;stroke:#bfe2f5;stroke-width:.55;stroke-linejoin:round}
 .hm-pkt circle{fill:#7f909d}.hm-pkt circle.g{fill:#ef4a61}
-.hm-etyk text{font-size:3.5px;fill:#f3f6f9;font-weight:650;paint-order:stroke;stroke:#0b1218;stroke-width:.7px;stroke-linejoin:round}
+.hm-etyk text{font-size:4.4px;fill:#f3f6f9;font-weight:650;paint-order:stroke;stroke:#0b1218;stroke-width:.85px;stroke-linejoin:round}
 .hero-mapa[data-snop] .hm-etyk text{opacity:0}
 .hs-wiazka path{mix-blend-mode:screen}
 .hl-wieza{fill:#f1ece2}.hl-pas{fill:#d3283f}.hl-cien{fill:#0b1218;opacity:.22}
 .hl-okno{fill:#3a2a1c}.hl-skaly{fill:#05090d;opacity:.7}
 .hl-galeria,.hl-dach{fill:#232a31}.hl-barierka,.hl-ramka{fill:none;stroke:#232a31;stroke-width:.28}
 .hl-lampa{fill:#ffe7a3}.hl-poswiata{fill:url(#hm-poswiata-g);mix-blend-mode:screen}
-.hero-fotografia::after{z-index:1;background:linear-gradient(180deg,transparent 70%,#101318cc 100%)}
-.hero-fotografia figcaption{z-index:2}
+.sekcja-hero .hero-fotografia::after{content:none}

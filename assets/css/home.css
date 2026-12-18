@@ -364,13 +364,17 @@ body {background:#090e14;}
 .sekcja-hero .hero-przyciski .hero-kontakt{margin-top:0;font-size:14px}
 
 /* 2.2 — krótki pasek faktów zamiast pięciu atutów (atuty są raz, w „Dlaczego MAD-NET”). */
-.sekcja-hero .pasek-faktow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:0;margin-bottom:0;padding:25px 0 28px;border-top:1px solid #30343c;list-style:none}
-.sekcja-hero .fakt{display:flex;align-items:flex-start;gap:12px;min-width:0;padding-right:18px;border-right:1px solid #30343c}
-.sekcja-hero .fakt:last-child{border-right:0;padding-right:0}
-.sekcja-hero .fakt>.ikona{width:22px;height:22px;color:#c3808b;stroke-width:1.5}
-.sekcja-hero .fakt>span{display:flex;flex-direction:column;gap:5px;min-width:0}
-.sekcja-hero .fakt strong{font-size:14px;font-weight:700;line-height:1.35;color:#e5e8ed}
-.sekcja-hero .fakt span span{font-size:14px;line-height:1.5;color:var(--madnet-szary,#a3adb9)}
+/* Fakty jako trzy karty: ikona w czerwonym kafelku, tytuł i opis wyrównane do jednej osi. */
+.sekcja-hero .pasek-faktow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:0;margin-bottom:0;padding:26px 0 30px;border-top:1px solid #30343c;list-style:none}
+.sekcja-hero .fakt{display:flex;align-items:center;gap:14px;min-width:0;padding:16px 18px;border:1px solid #2a313b;border-radius:12px;background:linear-gradient(180deg,#161c25,#11161e)}
+.sekcja-hero .fakt>.ikona{flex:0 0 auto;width:44px;height:44px;padding:11px;box-sizing:border-box;border-radius:10px;color:#ff5a70;background:#ff203e1a;border:1px solid #ff203e3d;stroke-width:1.7}
+.sekcja-hero .fakt>span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.sekcja-hero .fakt strong{font-size:15px;font-weight:750;line-height:1.3;color:#f5f6f8}
+.sekcja-hero .fakt span span{font-size:13px;line-height:1.45;color:var(--madnet-szary,#a3adb9)}
+.sekcja-hero .fakt-technologie b{font-weight:inherit}
+.sekcja-hero .fakt-technologie .t-lan{color:var(--madnet-lan,#ff203e)}
+.sekcja-hero .fakt-technologie .t-fiber{color:var(--madnet-fiber,#ff7b19)}
+.sekcja-hero .fakt-technologie .t-air{color:var(--madnet-air,#2d9cff)}
 
 /* 2.4 — karty technologii: tylko maksymalna prędkość z PLAN_DATA, bez cen. */
 .technologia-naglowek span{font-size:12px;letter-spacing:.1em;text-transform:uppercase}
@@ -417,13 +421,13 @@ body {background:#090e14;}
 
 @media(max-width:1120px){
  .naglowek-z-opisem>.mn-link{grid-column:2;grid-row:1}
- .sekcja-hero .pasek-faktow{gap:16px}
- .sekcja-hero .fakt{gap:8px;padding-right:10px}
+ .sekcja-hero .pasek-faktow{gap:10px}
+ .sekcja-hero .fakt{gap:11px;padding:14px}
 }
 @media(max-width:780px){
  .naglowek-z-opisem>.mn-link{grid-column:1;grid-row:3}
- .sekcja-hero .pasek-faktow{grid-template-columns:1fr;gap:14px;padding-block:22px}
- .sekcja-hero .fakt{border-right:0;padding-right:0}
+ .sekcja-hero .pasek-faktow{grid-template-columns:1fr;gap:10px;padding-block:22px 26px}
+ .sekcja-hero .fakt{padding:14px 16px}
  .sekcja-hero .hero-sprawdz{max-width:none}
 }
 @media(max-width:520px){
