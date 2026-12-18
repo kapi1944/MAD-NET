@@ -58,7 +58,7 @@ const warstwaSzafyFiber=document.querySelector('.grafika-hybrydowa');
 if(warstwaSzafyFiber){
  const portySzafyLan=document.createElementNS('http://www.w3.org/2000/svg','g');
  portySzafyLan.setAttribute('class','porty-szafy-lan');
- portySzafyLan.innerHTML=[559,638,718,798,878].map((polozenie,numer)=>`<svg x="${554+numer*82}" y="300" width="79" height="81" viewBox="${polozenie} 304 70 72"><use href="#grafika-szafy"/><path d="M${polozenie} 304h19v17h-19zM${polozenie+51} 304h19v17h-19z" fill="#18201b"/></svg>`).join('');
+ portySzafyLan.innerHTML=[559,638,718,798,878].map((polozenie,numer)=>`<svg x="${polozenie}" y="304" width="70" height="72" viewBox="${polozenie} 304 70 72"><use href="#grafika-szafy"/><path d="M${polozenie} 304h22v21h-22zM${polozenie+45} 304h25v21h-25z" fill="#18201b"/></svg>`).join('');
  warstwaSzafyFiber.insertBefore(portySzafyLan,warstwaSzafyFiber.querySelector('[data-technologia-kanalu]'));
  // R3 (etap 3): drobne napisy frontów (ETHERNET / RJ-45, SC/UPC SIMPLEX, RADIO / RF, „-PORT”, „-CH”, numery portów)
  // miały na stronie 5–7 px. Zakrywamy je łatkami w kolorze blachy (próbki tła tuż nad i pod napisem, miękka krawędź).
