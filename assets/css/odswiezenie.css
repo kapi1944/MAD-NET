@@ -1,0 +1,87 @@
+/* Odświeżenie wyglądu strony głównej (2026-12-18).
+   Nakładka ładowana jako ostatnia: tylko kosmetyka (tło, nagłówki, karty, przyciski, ruch).
+   Nie zmienia układu HERO RACK, kolorów LAN/FIBER/AIR ani treści. */
+
+/* Tło: subtelna głębia i delikatna siatka */
+body::before{
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -8%,rgba(255,32,62,.16),transparent 60%),
+    radial-gradient(ellipse 50% 40% at 100% 35%,rgba(63,168,255,.05),transparent 70%),
+    linear-gradient(90deg,transparent 98%,rgba(255,255,255,.014) 99%) 0 0/44px 44px,
+    linear-gradient(0deg,transparent 98%,rgba(255,255,255,.01) 99%) 0 0/44px 44px;
+}
+
+/* Nawigacja: szkło i cienka linia akcentu */
+.naglowek{
+  background:linear-gradient(180deg,rgba(10,13,18,.92),rgba(10,13,18,.78));
+  -webkit-backdrop-filter:blur(14px) saturate(1.2);
+  backdrop-filter:blur(14px) saturate(1.2);
+  border-bottom:1px solid rgba(255,255,255,.07);
+  box-shadow:0 1px 0 rgba(255,32,62,.18),0 12px 30px rgba(0,0,0,.35);
+}
+
+/* Nagłówki sekcji: większy kontrast, krótszy akcent pod tytułem */
+.sekcja h2,.sekcja-kontakt h2{
+  letter-spacing:-.035em;
+  text-wrap:balance;
+}
+.sekcja h2 span,.sekcja-kontakt h2 span{
+  background:linear-gradient(100deg,#ff4a63,#ff203e 55%,#d10f2f);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+}
+.mikro-etykieta{color:#d3d9e1;letter-spacing:.2em}
+
+/* Przyciski: wyraźniejszy główny CTA, gładki ruch */
+.przycisk{border-radius:10px;transition:background .22s,border-color .22s,transform .22s,box-shadow .22s}
+.przycisk-czerwony{
+  background:linear-gradient(150deg,#ff3555,#e0002b 70%);
+  box-shadow:0 10px 28px rgba(220,10,50,.32),inset 0 1px 0 rgba(255,255,255,.22);
+}
+.przycisk-czerwony:hover{box-shadow:0 14px 38px rgba(255,32,62,.45),inset 0 1px 0 rgba(255,255,255,.28)}
+.przycisk-obrys:hover{box-shadow:0 8px 24px rgba(255,32,62,.18)}
+
+/* Karty: spójny promień, delikatny gradient, uniesienie przy hoverze */
+.technologia-karta,.karta-uslugi,.powod,.krok-procesu,.usluga-wyroznienie{
+  border-radius:14px;
+  transition:transform .28s cubic-bezier(.2,.7,.3,1),box-shadow .28s,border-color .28s;
+}
+.technologia-karta,.karta-uslugi,.powod,.krok-procesu{
+  background-image:linear-gradient(160deg,rgba(255,255,255,.035),rgba(255,255,255,0) 45%);
+  box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 14px 34px rgba(0,0,0,.28);
+}
+@media (hover:hover){
+  .technologia-karta:hover,.karta-uslugi:hover,.powod:hover,.krok-procesu:hover{
+    transform:translateY(-4px);
+    box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 22px 46px rgba(0,0,0,.42);
+  }
+}
+.karta-uslugi{overflow:hidden}
+
+/* Pola formularza w HERO: wyraźny fokus */
+.sekcja-hero .hero-sprawdz__pole{border-radius:10px;transition:border-color .2s,box-shadow .2s}
+.sekcja-hero .hero-sprawdz__pole:focus{
+  outline:none;border-color:#ff4a63;box-shadow:0 0 0 3px rgba(255,32,62,.28);
+}
+
+/* Zdjęcie w HERO: miękka ramka i poświata */
+.sekcja-hero img{border-radius:14px}
+
+/* Fokus klawiatury widoczny wszędzie */
+a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:6px}
+
+/* Wejście sekcji: łagodne pojawienie (tylko gdy przeglądarka wspiera scroll-timeline) */
+@supports (animation-timeline:view()){
+  .sekcja:not(.sekcja-hero) .naglowek-sekcji{
+    animation:odswiezenie-wejscie linear both;
+    animation-timeline:view();
+    animation-range:entry 0% entry 35%;
+  }
+  @keyframes odswiezenie-wejscie{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .technologia-karta,.karta-uslugi,.powod,.krok-procesu,.przycisk{transition:none}
+  .technologia-karta:hover,.karta-uslugi:hover,.powod:hover,.krok-procesu:hover,.przycisk:hover{transform:none}
+  .sekcja .naglowek-sekcji{animation:none!important}
+}
