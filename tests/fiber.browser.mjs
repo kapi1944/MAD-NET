@@ -195,8 +195,8 @@ try{
    });
    assert.equal(instrukcja.po,instrukcja.przed,'Podgląd nie zmienia wysokości instrukcji także przy czcionce zastępczej');
   }
-  assert.equal(await strona.locator('.sc-simplex').count(),6);
-  assert.equal(await strona.locator('.adapter-szafy-fiber').count(),3);
+  assert.equal(await strona.locator('.sc-simplex').count(),10);
+  assert.equal(await strona.locator('.adapter-szafy-fiber').count(),5);
   await strona.locator(portFiber(50)).scrollIntoViewIfNeeded();await uspokojPrzewijanie(strona);
   await rozpocznijPomiar(strona);
   await strona.locator(portFiber(50)).click();

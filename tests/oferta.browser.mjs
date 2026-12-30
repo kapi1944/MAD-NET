@@ -71,8 +71,8 @@ try{
         assert.equal(await strona.locator('.oferta-hero .hero-infrastruktura').count(),1,'RACK w HERO Internet');
         assert.equal(await strona.locator('.oferta-hero .scena-internetu').count(),0);
         assert.equal(await strona.locator('.oferta-rozdzial .droga-internetu').count(),3,'Zachowany schemat trzech mediów');
-        assert.equal(await strona.locator('.porty-szafy-lan>svg').count(),5);
-        assert.equal(await strona.locator('.adapter-szafy-fiber').count(),3);
+        assert.equal(await strona.locator('.porty-szafy-lan [data-technologia-kanalu="LAN"]').count(),5);
+        assert.equal(await strona.locator('.adapter-szafy-fiber').count(),5);
         assert.equal(await strona.locator('[data-technologia-kanalu="AIR"]').count(),5);
         const wysokosci=[];
         for(const technologia of ['LAN','FIBER','AIR']){
@@ -206,7 +206,7 @@ try{
       if(cel.search){
         const technologia=cel.searchParams.get('technologia');
         assert.equal(await strona.locator(`.device-tech-tabs button[data-technology="${technologia}"]`).getAttribute('aria-pressed'),'true');
-        assert.equal(await strona.locator('#plans .plan').count(),technologia==='FIBER'?3:5);
+        assert.equal(await strona.locator('#plans .plan').count(),technologia==='FIBER'?5:5);
       }
       cele.push({plik,href,status:'PASS'});
     }

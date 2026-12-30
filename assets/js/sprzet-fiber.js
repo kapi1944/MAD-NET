@@ -53,43 +53,8 @@ function adapterTabeliFiber(){
  return `<span class="adapter-tabeli-fiber">${rysunekSprzetuFiber('adapter','sc-adapter')}<span class="port-leds port-leds--fiber-case" aria-hidden="true"><i></i><i></i></span></span>`;
 }
 
-// Lokalne wycinki RJ-45 zachowują metal, zagłębienie i osiem styków bitmapy RACK.
+// Panel, adaptery i diody szafy są w statycznym SVG strony (cennik.html); skrypt dopisuje tylko identyfikatory pakietów.
 const warstwaSzafyFiber=document.querySelector('.grafika-hybrydowa');
 if(warstwaSzafyFiber){
- const portySzafyLan=document.createElementNS('http://www.w3.org/2000/svg','g');
- portySzafyLan.setAttribute('class','porty-szafy-lan');
- portySzafyLan.innerHTML=[559,638,718,798,878].map((polozenie,numer)=>`<svg x="${554+numer*82}" y="300" width="79" height="81" viewBox="${polozenie} 304 70 72"><use href="#grafika-szafy"/><path d="M${polozenie} 304h19v17h-19zM${polozenie+51} 304h19v17h-19z" fill="#18201b"/></svg>`).join('');
- warstwaSzafyFiber.insertBefore(portySzafyLan,warstwaSzafyFiber.querySelector('[data-technologia-kanalu]'));
- const panelFiber=document.createElementNS('http://www.w3.org/2000/svg','g');
- panelFiber.setAttribute('class','panel-sprzetu-fiber');
- panelFiber.innerHTML=`<path d="M603 492l250-3v78l-250 1z" fill="url(#sc-panel)" stroke="#4f5554"/>
-  <path d="M610 498h236M610 563h236" stroke="#747e77" stroke-opacity=".25"/>
-  ${[610,846].map(polozenie=>`<circle cx="${polozenie}" cy="530" r="3" fill="#121816" stroke="#67746b"/><path d="M${polozenie-1.5} 530h3" stroke="#9ca79b"/>`).join('')}
-  ${[616,694,772].map(polozenie=>`<g class="adapter-szafy-fiber" transform="translate(${polozenie} 498)"><use href="#sc-apc-adapter" width="70" height="58.333"/><use href="#sc-apc-zaslepka" width="70" height="58.333"/></g>`).join('')}
-  <path d="M270 558h202v26H270z" fill="url(#sc-tlo-opisu)"/>
-  <text x="272" y="578" fill="#f4f1e8" font-family="Arial,sans-serif" font-size="18" font-weight="600">SC/APC SIMPLEX</text>`;
- warstwaSzafyFiber.append(panelFiber);
-}
-
-// LINK/ACT w istniejących narożnikach RJ-45 oraz na panelu FIBER, poza adapterami.
-for(const kanal of document.querySelectorAll('[data-technologia-kanalu="LAN"],[data-technologia-kanalu="FIBER"]')){
- const technologia=kanal.dataset.technologiaKanalu;
- kanal.dataset.ledPakiet=technologia+'-'+kanal.dataset.speed+'M';
- const numer=[...kanal.parentNode.querySelectorAll('[data-technologia-kanalu="'+technologia+'"]')].indexOf(kanal);
- const obudowaFiber=[616,694,772][numer];
- const prawy=technologia==='LAN'?618+numer*82:obudowaFiber+54.5;
- const lewy=technologia==='LAN'?prawy-60:obudowaFiber+2;
- const gora=technologia==='LAN'?304:500;
- const tloX=technologia==='LAN'?lewy-2:lewy-1.5;
- const tloPrawy=technologia==='LAN'?prawy-2:prawy-1.5;
- const tloSzerokosc=technologia==='LAN'?18:16.5;
- const tloWysokosc=technologia==='LAN'?18:12.5;
- const tlo=document.createElementNS('http://www.w3.org/2000/svg','g');
- tlo.innerHTML='<rect x="'+tloX+'" y="'+(technologia==='LAN'?gora-2:gora-1.5)+'" width="'+tloSzerokosc+'" height="'+tloWysokosc+'" fill="#18201b"/><rect x="'+tloPrawy+'" y="'+(technologia==='LAN'?gora-2:gora-1.5)+'" width="'+tloSzerokosc+'" height="'+tloWysokosc+'" fill="#18201b"/>';
- kanal.prepend(tlo);
- const aktywnosc=kanal.querySelector('.rj-link,.fiber-activity');
- aktywnosc.innerHTML='<rect x="'+prawy+'" y="'+gora+'" width="13.5" height="9.5" rx="1.5" fill="#e6a346" stroke="#ffe0a5" stroke-opacity=".4"/>';
- const link=document.createElementNS('http://www.w3.org/2000/svg','rect');
- for(const [nazwa,wartosc] of Object.entries({x:lewy,y:gora,width:13.5,height:9.5,rx:1.5,class:'dioda-link-szafy'}))link.setAttribute(nazwa,wartosc);
- kanal.append(link);
+ for(const kanal of warstwaSzafyFiber.querySelectorAll('[data-technologia-kanalu="LAN"],[data-technologia-kanalu="FIBER"]'))kanal.dataset.ledPakiet=kanal.dataset.technologiaKanalu+'-'+kanal.dataset.speed+'M';
 }

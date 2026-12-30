@@ -91,15 +91,15 @@ try{
    assert.ok(await strona.locator(`.availability-package[value="${pakiet.id}"]`).isChecked());
   }
  }
- assert.equal(await strona.locator('.availability-package:checked').count(),13);
+ assert.equal(await strona.locator('.availability-package:checked').count(),15);
  await wybierzOkres('none');assert.equal(await strona.evaluate(()=>term),'none');
  await wyslij();await strona.waitForFunction(()=>!document.querySelector('#availability-thanks').hidden);
- assert.equal(zapytania[0].dane.interest.flatMap(wybor=>wybor.packages).length,13);
+ assert.equal(zapytania[0].dane.interest.flatMap(wybor=>wybor.packages).length,15);
  for(const wybor of zapytania[0].dane.interest)assert.deepEqual(wybor.packages,danePakietow[wybor.tech].map(pakiet=>pakiet.id));
  assert.equal(zapytania[0].dane.term,'none');assert.ok(!('price' in zapytania[0].dane));
  await strona.locator('.availability-package[value=LAN-10M]').uncheck();
  await strona.locator('.availability-tech-toggle[data-tech=AIR]').uncheck();
- assert.equal(await strona.locator('.availability-package:checked').count(),7);
+ assert.equal(await strona.locator('.availability-package:checked').count(),9);
  await strona.locator('.device-tech-tabs [data-technology=LAN]').click();
  await wybierzOkres('12');assert.equal(await strona.evaluate(()=>term),'12');
  await strona.locator('.device-tech-tabs [data-technology=FIBER]').click();assert.equal(await strona.locator('[name=umowa]:checked').inputValue(),'24');

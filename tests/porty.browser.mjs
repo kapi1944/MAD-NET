@@ -52,11 +52,12 @@ try{
      if(obrysy.length!==2||obrysy.some(obrys=>obrys.left<adapter.left||obrys.right>adapter.right||obrys.top<adapter.top||obrys.bottom>adapter.top+12)||obrysy[0]?.left>=obrysy[1]?.left)kolizje.push('Diody FIBER tabeli nie leżą w górnych narożnikach obudowy');
     }
     // Obrys zawartości SVG obejmuje całą bitmapę; mierzymy widoczne, przycięte okno portu.
-    const portySzafy=[...document.querySelectorAll('.porty-szafy-lan svg')].map(element=>{
-     const macierz=element.parentNode.getScreenCTM();
-     const poczatek=new DOMPoint(element.x.baseVal.value,element.y.baseVal.value).matrixTransform(macierz);
-     const koniec=new DOMPoint(element.x.baseVal.value+element.width.baseVal.value,element.y.baseVal.value+element.height.baseVal.value).matrixTransform(macierz);
-     return {left:poczatek.x,right:koniec.x};
+    const portySzafy=[...document.querySelectorAll('.grafika-hybrydowa [data-technologia-kanalu="LAN"]')].map((grupa,numer)=>{
+     const przycinanie=document.querySelector('#kanal-szafy-'+numer+' rect');
+     const macierz=przycinanie.getScreenCTM();
+     const lewo=new DOMPoint(przycinanie.x.baseVal.value,0).matrixTransform(macierz);
+     const prawo=new DOMPoint(przycinanie.x.baseVal.value+przycinanie.width.baseVal.value,0).matrixTransform(macierz);
+     return {left:lewo.x,right:prawo.x};
     });
     const przeskalowanePorty=[...document.querySelectorAll('#central-device '+klasa+',#plans '+klasa)].filter(element=>{
      const macierz=new DOMMatrixReadOnly(getComputedStyle(element).transform);

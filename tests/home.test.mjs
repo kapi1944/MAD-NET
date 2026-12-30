@@ -42,9 +42,9 @@ test('cennik: specjalistyczny main i chronione moduły pozostają zgodne z basel
   const manifest = JSON.parse(czytaj('docs/integracja-home-v3/dowody/manifest-cennika.json'));
   // Kontrakt portów, pionowych przewodów i lokalnej biblioteki mapy po konsolidacji.
   const skrotyEtapu05 = {
-  "assets/css/hero-hybryda.css": "bfd2165094d6bb39ce53236f554731b0e1b4354ee6f1a40cf0324b089a7dcc1b",
+  "assets/css/hero-hybryda.css": "9285588cc918446216762a9885be1172d589ed7c4fd397612c7e812b2404a289",
   "assets/css/styles.css": "ed95b7d0065ee14a8662773b5792df72366e5d944e93a80a913b481f98750721",
-  "assets/js/cennik.js": "76255ec36d3c84f185af5f24419cf3b2d601da8ec40922db15b26a5fb697f8c3",
+  "assets/js/cennik.js": "717a23f70a2cdf26e05bb4565286467313938dbdfcfd06bdda532df82c124528",
   "assets/js/hero-rack.js": "4c11a7d6bdc8da3ac38af32bcd09cd50d54dec15b647d4d56ffa1d424e8e91aa",
   "assets/js/dostepnosc.js": "625b0137409ecf4a6a250eeface2932f3ea5fd819e0d1b4058547b8bf6842132"
 };
@@ -61,14 +61,25 @@ test('cennik: specjalistyczny main i chronione moduły pozostają zgodne z basel
   const opisEtapu05 = "<p class=\"compare-sub\">Zaznacz dowolną liczbę technologii — jedną, dwie lub wszystkie trzy. Wybrane cenniki pojawią się poniżej, jeden pod drugim, z oddzielnymi kolorami i pełnymi parametrami. Diody ACT w portach LAN i FIBER oraz symbole Wi-Fi w tabeli AIR pokazują tempo odpowiadające prędkości pakietu.</p>";
   const opisBazowy = przed.match(/<p class="compare-sub">[\s\S]*?<\/p>/)[0];
   const daneBazowe = execFileSync('git', ['show', '1987ad3aa8a65fd1aa86f077af1addf3225bb228:assets/js/cennik.js'], {encoding:'utf8'}).replaceAll('\r\n', '\n');
-  assert.equal(czytaj('assets/js/cennik.js').toString().replaceAll('\r\n', '\n').split('const TITLES=')[0], daneBazowe.split('const TITLES=')[0], '13 pakietów, ceny i opłaty bez zmian');
+  assert.equal(czytaj('assets/js/cennik.js').toString().replaceAll('\r\n', '\n').replace(/  \{id:'FIBER-(500|1000)M'[^\n]*\n/g, '').replace(/(\{id:'FIBER-300M'[^\n]*?)\},\n/, '$1}\n').split('const TITLES=')[0], daneBazowe.split('const TITLES=')[0], '13 pakietów bazowych bez zmian; FIBER-500M i FIBER-1000M są jedynymi dodatkami');
   const main = tresc => tresc.match(/<main>[\s\S]*?<\/main>/)[0].replaceAll('\r\n', '\n');
   // Zatwierdzony zakres 09A: nowy wzorzec wyłącznie formularza, reszta main nadal identyczna.
   const sekcjaFormularza=/<section class="contact contact--with-map"[\s\S]*?<\/section>/;
   const aktualnyCennik=czytaj('cennik.html').toString();
   assert.equal(skrot(aktualnyCennik.match(sekcjaFormularza)[0].replaceAll('\r\n','\n')),'4e67449a182c0b8562cfa500fe49dd7532ee0d40b8f480e1b3810e8e65e43df9','Zatwierdzony formularz 09A');
   assert.equal(skrot(czytaj('assets/css/dostepnosc.css').toString().replaceAll('\r\n','\n')),'90e862954569c471d1354563d76ca01aa9ea22c8d6044bc58111204503771f73','Lokalne style formularza 09A');
-  assert.equal(main(aktualnyCennik.replace(sekcjaFormularza,przed.match(sekcjaFormularza)[0]).replace(opisEtapu05, opisBazowy).replaceAll('SC/APC', 'SC/UPC')), main(przed));
+  // Celowa zmiana szafy FIBER (5 portów, czysta grafika) jest zdejmowana przed porównaniem z baseline; reszta main pozostaje identyczna.
+  const bezSzafyFiber = tresc => tresc
+    .replace(/<clipPath id="strefa-fiber-cennik">[\s\S]*?<\/clipPath>/, '')
+    .replace(/<use href="#grafika-szafy" clip-path="url\(#strefa-fiber-cennik\)"\/>/, '')
+    .replace(/<text x="\d+" y="492"[^>]*>\d<\/text>/g, '')
+    .replace(/<g class="adapter-szafy-fiber"[\s\S]*?<rect x="4" y="3"[^>]*class="dioda-link-szafy"\/><\/g><\/g>/g, '')
+    .replace(/<text x="990" y="547"[\s\S]*?<\/text>/, '')
+    .replace(/<g data-technologia-kanalu="FIBER"[^\n]*<\/g><\/g>/g, '')
+    .replace('5 pakietów · SC/UPC simplex', '3 pakiety · SC/UPC simplex')
+    .replace('aria-label="FIBER: 5 portów', 'aria-label="FIBER: 3 porty')
+    .replace(/\s+/g, ' ');
+  assert.equal(bezSzafyFiber(main(aktualnyCennik.replace(sekcjaFormularza,przed.match(sekcjaFormularza)[0]).replace(opisEtapu05, opisBazowy).replaceAll('SC/APC', 'SC/UPC'))), bezSzafyFiber(main(przed)));
 });
 
 

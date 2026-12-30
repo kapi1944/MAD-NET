@@ -9,7 +9,7 @@ export function odczytajKatalog(){
  for(const [,technologia,pakiety] of blok.matchAll(/\b(AIR|LAN|FIBER):\[([\s\S]*?)\]/g)){
   katalog[technologia]=[...pakiety.matchAll(/\bid:'([^']+)'/g)].map(wynik=>wynik[1]);
  }
- if(Object.keys(katalog).length!==3||katalog.AIR?.length!==5||katalog.LAN?.length!==5||katalog.FIBER?.length!==3)throw new Error('catalog_unavailable');
+ if(Object.keys(katalog).length!==3||katalog.AIR?.length!==5||katalog.LAN?.length!==5||katalog.FIBER?.length!==5)throw new Error('catalog_unavailable');
  return katalog;
 }
 export function poprawnyEmail(wartosc){

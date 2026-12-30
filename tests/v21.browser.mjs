@@ -10,7 +10,7 @@ const adres=`http://127.0.0.1:${port}/cennik.html`;
 const selektorAnimacjiTabel='.compare-head-port :is(.port-leds i:last-child,.wifi-arc)';
 async function sprawdzOgraniczonyRuchTabel(strona){
  const animacje=await strona.locator(selektorAnimacjiTabel).evaluateAll(elementy=>elementy.map(element=>getComputedStyle(element).animationName));
- assert.equal(animacje.length,23);
+ assert.equal(animacje.length,25);
  assert.ok(animacje.every(nazwa=>nazwa==='none'),JSON.stringify(animacje));
 }
 async function odczytajPolaczenie(strona){
@@ -43,7 +43,7 @@ try{
  assert.equal(await strona.locator('.device-tech-tabs [aria-pressed=true]').getAttribute('data-technology'),poczatek);
  assert.equal(await strona.evaluate(()=>document.documentElement.scrollWidth),szerokosc);
  }
- assert.equal(await strona.locator('.compare-head-port').count(),13);
+ assert.equal(await strona.locator('.compare-head-port').count(),15);
  const blednePorty=await strona.locator('.compare-head-port').evaluateAll(porty=>porty.flatMap(port=>{
   const bledy=[];
   const naglowek=port.closest('th').getBoundingClientRect();
@@ -91,7 +91,7 @@ try{
  await strona.locator('.compare-block').scrollIntoViewIfNeeded();await strona.screenshot({path:`${katalog}/po/tabele-${szerokosc}.png`});
  await strona.locator('.availability-contract-options label').nth(1).click();assert.equal(await strona.locator('input[name=umowa]:checked').inputValue(),'12');
  await strona.waitForTimeout(250);if([390,1440].includes(szerokosc)){await strona.locator('.availability-contract').scrollIntoViewIfNeeded();await strona.screenshot({path:`${katalog}/po/formularz-${szerokosc}.png`});}
- console.log('PASS V21 '+szerokosc+'px / 8 kombinacji / 13 miniportów');
+ console.log('PASS V21 '+szerokosc+'px / 8 kombinacji / 15 miniportów');
  }
  await strona.locator('#compare-clear').click();await strona.locator('#compare-show-all').focus();await strona.keyboard.press('Enter');assert.equal(await strona.locator('.compare-tech-panel').count(),3);
  await strona.locator('[data-table-technology=LAN]').focus();await strona.keyboard.press('Space');assert.equal(await strona.locator('.compare-tech-panel').count(),2);

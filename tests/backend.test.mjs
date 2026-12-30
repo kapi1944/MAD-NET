@@ -41,8 +41,8 @@ test('backend: walidacja pól, typów, struktur, kontaktu, lokalizacji i zgody',
  assert.ok(zwaliduj({...przykladoweDane(),comment:'😀'.repeat(300)}).dane);
  assert.ok(!zwaliduj({...przykladoweDane(),comment:'😀'.repeat(301)}).dane);
 });
-test('backend: wszystkie 13 pakietów ze źródła, wiele pakietów i okresy',()=>{
- const katalog=odczytajKatalog();assert.equal(Object.values(katalog).flat().length,13);
+test('backend: wszystkie 15 pakietów ze źródła, wiele pakietów i okresy',()=>{
+ const katalog=odczytajKatalog();assert.equal(Object.values(katalog).flat().length,15);
  for(const term of ['12','24','none'])assert.ok(zwaliduj({...przykladoweDane(),term,interest:Object.entries(katalog).map(([tech,packages])=>({tech,packages}))}).dane);
  for(const interest of [[{tech:'LAN',packages:['LAN-999M']}],[{tech:'LAN',packages:['FIBER-50M']}],[{tech:'LAN',packages:['LAN-10M','LAN-10M']}],[{tech:'LAN',packages:[],price:1}],[{tech:'LAN',packages:[]},{tech:'LAN',packages:[]}],[{tech:'__proto__',packages:[]}],[]])assert.ok(!zwaliduj({...przykladoweDane(),interest}).dane);
  assert.ok(zwaliduj({...przykladoweDane(),interest:[{tech:'FIBER',packages:[]}]}).dane);

@@ -20,7 +20,9 @@ const PLAN_DATA = Object.freeze({
  FIBER:[
   {id:'FIBER-50M',down:50,up:20,monthly24:45,monthly12:null},
   {id:'FIBER-100M',down:100,up:40,monthly24:55,monthly12:null},
-  {id:'FIBER-300M',down:300,up:80,monthly24:65,monthly12:null}
+  {id:'FIBER-300M',down:300,up:80,monthly24:65,monthly12:null},
+  {id:'FIBER-500M',down:500,up:150,monthly24:79,monthly12:null}, // CENA DO POTWIERDZENIA
+  {id:'FIBER-1000M',down:1000,up:300,monthly24:99,monthly12:null}
  ]
 });
 const FEES=[
@@ -43,7 +45,7 @@ const plansRoot=document.getElementById('plans');
 const buttonsTech=[...document.querySelectorAll('[data-technology]')];
 const buttonsTerm=[...document.querySelectorAll('[data-term]')];
 const escapeText=(s)=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const BLINK_POINTS=Object.freeze([[10,0.2],[50,1],[100,3],[300,6]]);
+const BLINK_POINTS=Object.freeze([[10,0.2],[50,1],[100,3],[300,6],[500,8],[1000,12]]);
 function blinkHz(mbps){
  if(mbps<=BLINK_POINTS[0][0])return BLINK_POINTS[0][1];
  for(let i=1;i<BLINK_POINTS.length;i++){

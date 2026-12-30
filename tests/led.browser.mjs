@@ -33,8 +33,8 @@ try{
    await strona.locator(`.device-tech-tabs [data-technology="${technologia}"]`).click();
    assert.equal(await strona.locator('[data-link="connected"]').count(),0);
    if(technologia==='FIBER'){
-    assert.equal(await strona.locator('.sc-simplex .port-leds').count(),6,'Dwie diody są częścią każdej obudowy FIBER');
-    assert.equal(await strona.locator('.adapter-tabeli-fiber .port-leds').count(),3,'Statyczne porty tabeli mają diody w narożnikach obudowy');
+    assert.equal(await strona.locator('.sc-simplex .port-leds').count(),10,'Dwie diody są częścią każdej obudowy FIBER');
+    assert.equal(await strona.locator('.adapter-tabeli-fiber .port-leds').count(),5,'Statyczne porty tabeli mają diody w narożnikach obudowy');
     assert.equal(await strona.locator('.adapter-szafy-fiber .port-leds').count(),0,'Adaptery RACK pozostają osobnymi elementami od diod');
    }
    const okresy=await strona.locator('.speed-port .port-leds i:last-child').evaluateAll(elementy=>elementy.map(element=>parseFloat(getComputedStyle(element).animationDuration)));
@@ -69,7 +69,7 @@ try{
     },id);
     assert.ok(narozniki.every(diody=>diody.length===2&&diody[0].lewy<.08&&diody[1].prawy<.08&&diody.every(dioda=>dioda.gora<.1)),`LINK lewy górny i ACT prawy górny narożnik: ${JSON.stringify(narozniki)}`);
    }
-   assert.equal(await strona.locator(`.grafika-hybrydowa [data-led-pakiet="${id}"] .rj-link,.grafika-hybrydowa [data-led-pakiet="${id}"] .fiber-activity`).evaluate(element=>Math.min(...element.getAnimations()[0].effect.getKeyframes().map(klatka=>Number(klatka.opacity)))),.85,'RACK zachowuje ten sam czytelny stan ACT');
+   assert.equal(await strona.locator(`.grafika-hybrydowa [data-led-pakiet="${id}"] .rj-link,.grafika-hybrydowa [data-led-pakiet="${id}"] .fiber-activity`).evaluate(element=>Math.min(...element.getAnimations()[0].effect.getKeyframes().map(klatka=>Number(klatka.opacity)))),.1,'RACK wyraźnie wygasza ACT pomiędzy impulsami');
    const jasnosci=await strona.locator(`[data-port-plan-id="${id}"] .port-leds,.plan[data-plan-id="${id}"] .port-leds,.compare-head-port[data-led-pakiet="${id}"] .port-leds,.grafika-hybrydowa [data-led-pakiet="${id}"] :is(.rj-link,.fiber-activity)`).evaluateAll(elementy=>elementy.map(element=>Number(getComputedStyle(element).filter.match(/brightness\(([0-9.]+)\)/)[1])));
    assert.ok(jasnosci.length>=4&&jasnosci.every(jasnosc=>jasnosc===.7),'70% we wszystkich reprezentacjach ACT');
    const przed=await strona.evaluate(id=>{

@@ -1,7 +1,7 @@
 // Funkcja jest wykonywana w stronie przez Playwright; mierzy rzeczywiste SVG i obszary trafienia.
 export function zmierzKanalyRack(){
  const rysunek=document.querySelector('.grafika-hybrydowa');
- const oczekiwane={LAN:[10,20,40,60,80],FIBER:[50,100,300],AIR:[10,20,40,60,80]};
+ const oczekiwane={LAN:[10,20,40,60,80],FIBER:[50,100,300,500,1000],AIR:[10,20,40,60,80]};
  const adaptery=[...rysunek.querySelectorAll('.adapter-szafy-fiber')];
  const liczniki={LAN:0,FIBER:0,AIR:0};
  return [...rysunek.querySelectorAll('[data-technologia-kanalu]')].map(kanal=>{
@@ -11,7 +11,8 @@ export function zmierzKanalyRack(){
   const przycisk=document.querySelector(`[data-rack-tech="${technologia}"]`);
   const wycinek=kanal.querySelector('[clip-path]');
   const identyfikator=wycinek?.getAttribute('clip-path').match(/^url\(#([^)]+)\)$/)?.[1];
-  const ksztalty=technologia==='AIR'?[document.getElementById(identyfikator)?.querySelector('rect')]:[kanal.querySelector('.dioda-link-szafy'),kanal.querySelector('.rj-link rect,.fiber-activity rect')];
+  const kształtWycinka=document.getElementById(identyfikator)?.querySelector('rect');
+  const ksztalty=technologia==='AIR'?[kształtWycinka]:[kanal.querySelector('.dioda-link-szafy')??kształtWycinka,kanal.querySelector('.rj-link rect,.fiber-activity rect')??kształtWycinka];
   if(technologia==='FIBER')ksztalty.push(adaptery[numer]);
   const punkty=ksztalty.map(element=>{
    if(!element)return {blad:'Brak kształtu kanału'};
@@ -24,6 +25,6 @@ export function zmierzKanalyRack(){
    return {x:punkt.x,y:punkt.y,trafiony:!!przycisk&&przycisk.contains(trafiony)};
   });
   return {technologia,predkosc,numer,punkty,adaptery:adaptery.length,
-   zgodny:oczekiwane[technologia]?.[numer]===predkosc&&punkty.length>0&&punkty.every(punkt=>punkt.trafiony===true)&& (technologia!=='FIBER'||adaptery.length===3)};
+   zgodny:oczekiwane[technologia]?.[numer]===predkosc&&punkty.length>0&&punkty.every(punkt=>punkt.trafiony===true)&& (technologia!=='FIBER'||adaptery.length===5)};
  });
 }

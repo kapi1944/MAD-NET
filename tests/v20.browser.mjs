@@ -21,7 +21,7 @@ const pomiaryGotowosci=[],pomiaryWyborow=[];
 let czcionkiPlatformy=[];
 const oferta = {
   LAN: [[10, 2, 49, 54], [20, 2, 59, 64], [40, 5, 64, 69], [60, 5, 69, 74], [80, 10, 74, 79]],
-  FIBER: [[50, 20, 45, null], [100, 40, 55, null], [300, 80, 65, null]],
+  FIBER: [[50, 20, 45, null], [100, 40, 55, null], [300, 80, 65, null], [500, 150, 79, null], [1000, 300, 99, null]],
   AIR: [[10, 2, 54, 59], [20, 2, 64, 69], [40, 5, 74, 79], [60, 5, 84, 89], [80, 10, 94, 99]],
 };
 
@@ -194,11 +194,11 @@ try {
       assert.ok(pomiar.trescMiesciSie && pomiar.szafaMiesciSie && pomiar.portyDostepne);
       assert.ok(pomiar.trescNieNachodzi, `Informacje i przycisk panelu nie mogą się zasłaniać: ${szerokosc}px ${technologia}`);
       assert.equal(await strona.locator('.hero-rack-hybryda .rack-device').count(), 3);
-      assert.equal(await strona.locator('.grafika-hybrydowa [data-speed]').count(), 13);
+      assert.equal(await strona.locator('.grafika-hybrydowa [data-speed]').count(), 15);
       assert.equal(await strona.locator('#grafika-szafy').getAttribute('href'), './assets/img/hero-rack.png');
       const kanaly = await strona.evaluate(zmierzKanalyRack);
-      assert.equal(kanaly.length,13);
-      for(const [technologia,liczba] of Object.entries({LAN:5,FIBER:3,AIR:5}))assert.equal(kanaly.filter(kanal=>kanal.technologia===technologia).length,liczba);
+      assert.equal(kanaly.length,15);
+      for(const [technologia,liczba] of Object.entries({LAN:5,FIBER:5,AIR:5}))assert.equal(kanaly.filter(kanal=>kanal.technologia===technologia).length,liczba);
       assert.ok(kanaly.every(kanal=>kanal.zgodny),JSON.stringify(kanaly));
       if(szerokosc===1440&&technologia==='LAN'){
         // Próby negatywne dowodzą, że kontrola wykrywa uszkodzone modele i mapowanie.
@@ -320,7 +320,7 @@ try {
       assert.equal(await strona.locator('#plans .plan.is-selected').count(), 1);
       assert.match(await strona.locator('#availability-choice-summary').innerText(), new RegExp(technologia));
     }
-    console.log(`PASS ${szerokosc}px: HERO, ceny, okresy, tabela i 13 tras`);
+    console.log(`PASS ${szerokosc}px: HERO, ceny, okresy, tabela i 15 tras`);
   }
 
   // Rzeczywisty Tab/Enter/Space i szybkie wskazania nie gubią ostatniego wyboru.
@@ -376,7 +376,7 @@ try {
     await strona.screenshot({ path: fileURLToPath(new URL(`technologia-${technologia}-1440.png`, katalog)) });
   }
 
-  const oczekiwaneOkresy = { LAN: [5, 2.5, 1.25, .714, .455], FIBER: [1, .333, .167], AIR: [2.4, 1.818, 1.224, .923, .741] };
+  const oczekiwaneOkresy = { LAN: [5, 2.5, 1.25, .714, .455], FIBER: [1, .333, .167, .143, .1], AIR: [2.4, 1.818, 1.224, .923, .741] };
   for (const technologia of ['LAN', 'FIBER', 'AIR']) {
     const okresy = await strona.locator(`[data-technologia-kanalu="${technologia}"]`).evaluateAll(kanaly => kanaly.map(kanal => parseFloat(getComputedStyle(kanal.querySelector('.rj-link,.fiber-activity,.wi')).animationDuration)));
     assert.equal(okresy.length, oferta[technologia].length);
@@ -412,10 +412,10 @@ try {
     return kanaly.map(kanal => ({ nazwa: kanal.nazwa, technologia: kanal.technologia, minimum: Math.min(...kanal.probki), maksimum: Math.max(...kanal.probki),
       czas: kanal.dioda.getAnimations()[0].currentTime, stan: kanal.dioda.getAnimations()[0].playState }));
   });
-  assert.equal(miganie.length, 13);
+  assert.equal(miganie.length, 15);
   miganie.forEach(kanal => {
     if(kanal.technologia==='AIR')assert.ok(kanal.maksimum-kanal.minimum>.2,`Brak emisji: ${kanal.nazwa}`);
-    else {assert.equal(kanal.minimum,.85,`Przygaszone ACT: ${kanal.nazwa}`);assert.equal(kanal.maksimum,1,`Impuls ACT: ${kanal.nazwa}`);}
+    else {assert.equal(kanal.minimum,.1,`Przygaszone ACT: ${kanal.nazwa}`);assert.equal(kanal.maksimum,1,`Impuls ACT: ${kanal.nazwa}`);}
     assert.equal(kanal.stan,'running',`Zatrzymana animacja: ${kanal.nazwa}`);
   });
   for (const technologia of ['LAN', 'FIBER', 'AIR']) {
@@ -464,7 +464,7 @@ try {
   assert.equal(await dotyk.evaluate(() => document.documentElement.scrollWidth), 390);
   assert.deepEqual(bledy, [], 'Błędy JavaScript');
   assert.deepEqual(konsola, [], 'Błędy konsoli');
-  console.log(`PASS klawiatura, dotyk, scroll, ograniczony ruch, 13 kanałów; ${liczbaTras} tras bez kolizji`);
+  console.log(`PASS klawiatura, dotyk, scroll, ograniczony ruch, 15 kanałów; ${liczbaTras} tras bez kolizji`);
 } finally {
   await writeFile(new URL('wyniki.json', katalog), JSON.stringify({ pomiary, liczbaTras, animacjeKanalow, pomiaryGotowosci, pomiaryWyborow, czcionkiPlatformy, bledy, konsola, siec }, null, 2));
   await przegladarka?.close();
